@@ -339,6 +339,16 @@ main{min-height:60vh}
 .hlist{margin:0;padding-left:20px;display:grid;gap:8px}
 .hlist li{line-height:1.5}
 .hsay{margin:0 0 12px;padding:14px 16px;border-left:4px solid var(--slug);background:var(--surface);border-radius:0 12px 12px 0;font-size:1.02rem;line-height:1.55;color:var(--ink)}
+.hremind{margin:0 0 22px;background:var(--warn-bg);border:2px solid var(--ink);border-radius:16px;padding:18px 22px}
+.hremhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.hremind h2{font-size:1.25rem;display:flex;align-items:center;gap:8px;margin:0}
+.hupd{font-size:.85rem;color:var(--muted)}
+.hremind ul{list-style:none;margin:0;padding:0}
+.hremind li{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);color:var(--text)}
+.hremind li:first-child{border-top:0}
+.hremind li a{white-space:nowrap;font-weight:600}
+.hdate span a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:640px){.hremind li{flex-direction:column;gap:4px}}
 .hdates{margin-top:80px;border-top:2px solid var(--ink);padding-top:22px}
 .hdates h2,.htools h2{font-size:1.5rem;margin-bottom:10px}
 .hdate{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -557,6 +567,7 @@ footer .brand{font-size:1rem;margin-bottom:10px}
 
 <script src="assets/config.js"></script>
 <script src="assets/share.js"></script>
+<script src="assets/campus-updates.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -857,6 +868,7 @@ function applyChrome(){
  if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));
 }
 const IC={
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
  cap:'<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.3 2.2 8.7 2.2 12 0v-4.5"/><path d="M22 9.5V15"/>',
  card:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/>',
  cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',
@@ -1625,10 +1637,12 @@ const SIT=[
   site:[]}
 ];
 
-const HDATES=[
- {d:'2027-03-02',t:{en:'FAFSA and California Dream Act priority deadline, and the Cal Grant deadline',es:'Fecha prioritaria de la FAFSA y la Solicitud del California Dream Act, y fecha límite de Cal Grant',ko:'FAFSA·California Dream Act 우선 마감일 및 Cal Grant 마감일',zh:'FAFSA 和 California Dream Act 优先截止日期，以及 Cal Grant 截止日期'},u:'https://www.csac.ca.gov'},
- {d:'2027-04-15',t:{en:'Tax Day: 2026 federal and California returns are due',es:'Día de impuestos: vencen las declaraciones federales y de California de 2026',ko:'세금 신고일: 2026년 연방 및 캘리포니아 소득세 신고 마감',zh:'报税日：2026 年联邦和加州所得税申报截止'},u:'https://www.irs.gov/filing/free-file-do-your-federal-taxes-for-free'}
-];
+const CU=window.CAMPUS_UPDATES||{updated:CHECKED,reminders:[],dates:[]};
+const HDATES=CU.dates;
+const todayISO=()=>{const n=new Date();return new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+const liveDates=()=>{const td=todayISO();return HDATES.filter(x=>(x.e||x.d)>=td);};
+const liveRem=()=>{const td=todayISO();return (CU.reminders||[]).filter(r=>(!r.from||r.from<=td)&&(!r.until||r.until>=td));};
+const fmtRange=x=>{if(!x.e)return fmtDate(x.d);const a=new Date(x.d+'T12:00:00'),b=new Date(x.e+'T12:00:00');try{return new Intl.DateTimeFormat(LOCALE[LANG],{month:'long',day:'numeric',year:'numeric'}).formatRange(a,b);}catch(e){return fmtDate(x.d)+' – '+fmtDate(x.e);}};
 
 const HTOOLS=[
  ['StudentAid.gov',{en:'Federal loans, the FAFSA, repayment plans',es:'Préstamos federales, la FAFSA, planes de pago',ko:'연방 학자금 대출, FAFSA, 상환 계획',zh:'联邦贷款、FAFSA、还款计划'},'https://studentaid.gov'],
@@ -1653,6 +1667,9 @@ Object.assign(STR,{
  hp_call:['Call','Llamar','전화','拨打'],
  hp_where:['Where','Dónde','위치','地点'],hp_when:['When','Cuándo','시간','时间'],hp_web:['Website','Sitio web','웹사이트','网站'],
  hp_dates:['Coming up','Próximas fechas','다가오는 일정','即将到来的日期'],
+ hp_remind:['Reminders','Recordatorios','알림','提醒'],
+ hp_more:['Details','Detalles','자세히','详情'],
+ hp_updated:[d=>`Updated ${d}`,d=>`Actualizado el ${d}`,d=>`${d} 업데이트`,d=>`更新于 ${d}`],
  hp_addcal:['Add to calendar','Agregar al calendario','캘린더에 추가','加入日历'],
  hp_tools:['Online tools','Herramientas en línea','온라인 도구','在线工具'],
  hp_crisis:['In danger right now? Call 911.','¿Estás en peligro ahora? Llama al 911.','지금 위험한 상황인가요? 911에 전화하세요.','现在有危险吗？请拨打 911。'],
@@ -1694,15 +1711,16 @@ function sitDetail(s){const bring=tx(s.bring),know=tx(s.know);
   ${s.site.length?`<h3 class="hsub">${t('hp_site')}</h3><div class="btnrow">${s.site.map(id=>`<a class="btn line sm" href="${siteHref(id)}">${siteLabel(id)}</a>`).join('')}</div>`:''}
  </div>`;}
 
-V.resources=()=>{const today=new Date().toISOString().slice(0,10),dates=HDATES.filter(x=>x.d>=today),sel=SIT.find(s=>s.id===helpSel);
+V.resources=()=>{const dates=liveDates(),rem=liveRem(),sel=SIT.find(s=>s.id===helpSel);
  return `<div class="wrap page helpp">
  <div class="pagehead"><h1>${t('nav_resources')}</h1><p>${t('hp_lead')} ${t('hp_free')}</p></div>
+ ${rem.length?`<section class="hremind" aria-labelledby="hrem-h"><div class="hremhead"><h2 id="hrem-h">${icon('bell','ic')}${t('hp_remind')}</h2><span class="hupd">${t('hp_updated',fmtDate(CU.updated))}</span></div><ul>${rem.map(r=>`<li><span>${tx(r.t)}</span><a href="${r.u}" target="_blank" rel="noopener">${t('hp_more')} →</a></li>`).join('')}</ul></section>`:''}
  <p class="hcrisis"><b>${t('hp_crisis')}</b> ${t('hp_crisis2',tel('8314592628','(831) 459-2628'),'<a class="tel" href="tel:988">988</a>')}</p>
  <div class="hwrap ${sel?'has':''}">
   <nav class="hsits" aria-label="${t('hp_pick')}"><h2 class="hpick">${t('hp_pick')}</h2>${SIT.map(s=>`<button class="hsit ${s.id===helpSel?'on':''}" data-sit="${s.id}" aria-pressed="${s.id===helpSel}">${icon(s.ic)}<span>${tx(s.t)}</span>${icon('chev','ic chev')}</button>`).join('')}</nav>
   <div class="hpane" aria-live="polite">${sel?sitDetail(sel):`<div class="hempty"><p>${t('hp_choose')}</p></div>`}</div>
  </div>
- ${dates.length?`<section class="hdates"><h2>${t('hp_dates')}</h2>${dates.map((x,i)=>`<div class="hdate"><time datetime="${x.d}">${fmtDate(x.d)}</time><span>${tx(x.t)}</span><button class="btn line sm" data-ics="${i}">${t('hp_addcal')}</button></div>`).join('')}</section>`:''}
+ ${dates.length?`<section class="hdates"><div class="hremhead"><h2>${t('hp_dates')}</h2><span class="hupd">${t('hp_updated',fmtDate(CU.updated))}</span></div>${dates.map((x,i)=>`<div class="hdate"><time datetime="${x.d}">${fmtRange(x)}</time><span><a href="${x.u}" target="_blank" rel="noopener">${tx(x.t)}</a></span><button class="btn line sm" data-ics="${i}">${t('hp_addcal')}</button></div>`).join('')}</section>`:''}
  <section class="htools"><h2>${t('hp_tools')}</h2><ul>${HTOOLS.map(([n,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener" lang="en">${n}</a><span>${tx(d)}</span></li>`).join('')}</ul></section>
  <p class="hchecked">${t('hp_checked',fmtDate(CHECKED))} ${LANG!=='en'?t('hp_officeen')+' ':''}${t('hp_wrong')} <a href="https://www.linkedin.com/in/sungjun-lee-572283340" target="_blank" rel="noopener">${t('hp_tell')}</a>.</p>
  </div>`;};
@@ -1711,8 +1729,8 @@ function bindHelp(){
  $$('[data-sit]').forEach(b=>b.onclick=()=>{helpSel=b.dataset.sit===helpSel&&innerWidth>900?null:b.dataset.sit;render();const d=$('#hdet');if(d){d.focus({preventScroll:true});if(innerWidth<=900)d.scrollIntoView({block:'start'});}});
  $$('[data-hback]').forEach(b=>b.onclick=()=>{const id=helpSel;helpSel=null;render();const x=$(`[data-sit="${id}"]`);if(x){x.focus();if(innerWidth<=900)x.scrollIntoView({block:'center'});}});
  $$('[data-hcopy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($('#hsay').textContent);b.textContent=t('hp_copied');}catch(e){const r=document.createRange();r.selectNodeContents($('#hsay'));const s=getSelection();s.removeAllRanges();s.addRange(r);}});
- const today=new Date().toISOString().slice(0,10),dates=HDATES.filter(x=>x.d>=today);
- $$('[data-ics]').forEach(b=>b.onclick=()=>{const x=dates[+b.dataset.ics],d=x.d.replace(/-/g,''),n=new Date(new Date(x.d+'T12:00:00').getTime()+864e5).toISOString().slice(0,10).replace(/-/g,'');
+ const dates=liveDates();
+ $$('[data-ics]').forEach(b=>b.onclick=()=>{const x=dates[+b.dataset.ics],d=x.d.replace(/-/g,''),n=new Date(new Date((x.e||x.d)+'T12:00:00').getTime()+864e5).toISOString().slice(0,10).replace(/-/g,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Slugonomics//Campus help//EN','BEGIN:VEVENT',`UID:${d}-${Date.now()}@slugonomics`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${tx(x.t).replace(/,/g,'\\,')}`,`URL:${x.u}`,'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download=`slugonomics-${x.d}.ics`;document.body.appendChild(a);a.click();a.remove();});
 }

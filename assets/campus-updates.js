@@ -1,0 +1,44 @@
+/* Campus help: Reminders and Coming up.
+   This file is refreshed every morning. Only the data below changes.
+   - updated:   the day this file was last checked (YYYY-MM-DD)
+   - reminders: short "right now" notes. Each shows from `from` until `until` (inclusive). Keep 2-4 live at a time.
+   - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
+   Every item needs en, es, ko and zh text and an official link in `u`. */
+window.CAMPUS_UPDATES={
+ updated:'2026-11-29',
+ reminders:[
+  {id:'finals-food',from:'2026-11-29',until:'2026-12-11',
+   t:{en:'Finals week is Dec 7–11. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
+      es:'La semana de finales es del 7 al 11 de diciembre. Si el dinero para comida está justo, el Redwood Free Market y las otras despensas del campus son gratis para todos los estudiantes de UCSC. No necesitas papeles.',
+      ko:'기말고사 주간은 12월 7~11일이에요. 식비가 빠듯하다면 Redwood Free Market과 다른 캠퍼스 푸드 팬트리를 UCSC 학생 누구나 무료로 이용할 수 있어요. 서류는 필요 없어요.',
+      zh:'期末考试周是 12 月 7 日至 11 日。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费，无需任何材料。'},
+   u:'https://basicneeds.ucsc.edu'},
+  {id:'winter-bill',from:'2026-11-29',until:'2027-01-04',
+   t:{en:'Check MyUCSC for your winter quarter bill, which usually posts around Thanksgiving. The due date is printed at the top of the bill. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
+      es:'Revisa en MyUCSC tu factura del trimestre de invierno, que normalmente aparece alrededor del Día de Acción de Gracias. La fecha límite aparece arriba en la factura. Si tu ayuda llega tarde o no alcanza, llama a Financial Aid o a Student Business Services antes de la fecha límite, no después.',
+      ko:'MyUCSC에서 겨울 학기 고지서를 확인하세요. 보통 추수감사절 무렵에 올라와요. 납부 기한은 고지서 맨 위에 적혀 있어요. 재정 지원이 늦거나 부족하면 기한이 지나기 전에 Financial Aid나 Student Business Services에 전화하세요.',
+      zh:'请在 MyUCSC 查看冬季学期账单，通常在感恩节前后发布。截止日期印在账单顶部。如果资助迟到或不够，请在截止日期之前（而不是之后）致电 Financial Aid 或 Student Business Services。'},
+   u:'https://sbs.ucsc.edu'},
+  {id:'break-closure',from:'2026-11-29',until:'2026-12-23',
+   t:{en:'Campus offices close for winter break from Dec 24 through Jan 3. Sort out aid, billing and housing questions before Dec 23. CAPS still answers 24/7 at (831) 459-2628.',
+      es:'Las oficinas del campus cierran por las vacaciones de invierno del 24 de diciembre al 3 de enero. Resuelve tus dudas de ayuda, facturas y vivienda antes del 23 de diciembre. CAPS sigue contestando las 24 horas al (831) 459-2628.',
+      ko:'캠퍼스 사무실은 겨울방학 동안 12월 24일부터 1월 3일까지 문을 닫아요. 재정 지원, 고지서, 주거 관련 문의는 12월 23일 전에 해결하세요. CAPS는 (831) 459-2628에서 24시간 전화를 받아요.',
+      zh:'校园办公室在寒假期间（12 月 24 日至 1 月 3 日）关闭。请在 12 月 23 日前处理好资助、账单和住房问题。CAPS 仍 24 小时接听：(831) 459-2628。'},
+   u:'https://www.ucsc.edu'},
+  {id:'fafsa-open',from:'2026-11-29',until:'2027-03-02',
+   t:{en:'The 2027–28 FAFSA and California Dream Act Application are open now. Filing early is the easiest way to protect your Cal Grant.',
+      es:'La FAFSA y la Solicitud del California Dream Act para 2027–28 ya están abiertas. Presentarlas temprano es la forma más fácil de proteger tu Cal Grant.',
+      ko:'2027–28학년도 FAFSA와 California Dream Act 신청이 지금 열려 있어요. 일찍 제출하는 것이 Cal Grant를 지키는 가장 쉬운 방법이에요.',
+      zh:'2027–28 学年的 FAFSA 和 California Dream Act 申请现已开放。尽早提交是保住 Cal Grant 最简单的方法。'},
+   u:'https://studentaid.gov/h/apply-for-aid/fafsa'}
+ ],
+ dates:[
+  {d:'2026-12-07',e:'2026-12-11',t:{en:'Fall quarter finals week. The quarter ends Dec 11.',es:'Semana de exámenes finales del trimestre de otoño. El trimestre termina el 11 de diciembre.',ko:'가을 학기 기말고사 주간. 학기는 12월 11일에 끝나요.',zh:'秋季学期期末考试周，学期于 12 月 11 日结束。'},u:'https://registrar.ucsc.edu'},
+  {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://www.ucsc.edu'},
+  {d:'2027-01-04',t:{en:'Winter quarter classes begin',es:'Empiezan las clases del trimestre de invierno',ko:'겨울 학기 수업 시작',zh:'冬季学期开课'},u:'https://registrar.ucsc.edu'},
+  {d:'2027-02-01',t:{en:'Employers must send your W-2 by today. Check your mail and your job\'s payroll portal.',es:'Tu empleador debe enviarte tu W-2 a más tardar hoy. Revisa tu correo y el portal de nómina de tu trabajo.',ko:'고용주는 오늘까지 W-2를 보내야 해요. 우편함과 직장 급여 포털을 확인하세요.',zh:'雇主须在今天之前寄出你的 W-2。请查看邮箱和工作单位的工资系统。'},u:'https://www.irs.gov/forms-pubs/about-form-w-2'},
+  {d:'2027-02-24',t:{en:'Spring quarter priority enrollment begins',es:'Empieza la inscripción prioritaria del trimestre de primavera',ko:'봄 학기 우선 수강신청 시작',zh:'春季学期优先选课开始'},u:'https://registrar.ucsc.edu/soc/key-dates-enrollment.html'},
+  {d:'2027-03-02',t:{en:'FAFSA and California Dream Act priority deadline, and the Cal Grant deadline',es:'Fecha prioritaria de la FAFSA y la Solicitud del California Dream Act, y fecha límite de Cal Grant',ko:'FAFSA·California Dream Act 우선 마감일 및 Cal Grant 마감일',zh:'FAFSA 和 California Dream Act 优先截止日期，以及 Cal Grant 截止日期'},u:'https://www.csac.ca.gov'},
+  {d:'2027-04-15',t:{en:'Tax Day: 2026 federal and California returns are due',es:'Día de impuestos: vencen las declaraciones federales y de California de 2026',ko:'세금 신고일: 2026년 연방 및 캘리포니아 소득세 신고 마감',zh:'报税日：2026 年联邦和加州所得税申报截止'},u:'https://www.irs.gov/filing/free-file-do-your-federal-taxes-for-free'}
+ ]
+};
