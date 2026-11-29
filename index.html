@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slugonomics: practice the money decisions of college"><meta property="og:description" content="Free, UCSC-specific money practice: real decisions, calculators with 2026 numbers, videos, campus help and two Santa Cruz life simulators."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slugonomics: practice the money decisions of college"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slugonomics: practice the money decisions of college"><meta name="twitter:description" content="Free, UCSC-specific money practice: real decisions, calculators with 2026 numbers, videos, campus help and two Santa Cruz life simulators."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/">
 <title>Slugonomics: practice the money decisions of college</title>
 <meta name="description" content="Free, UCSC-specific money practice: six real decisions, calculators with 2026 numbers, and two Santa Cruz life simulators.">
 <style>
@@ -632,6 +633,7 @@ footer .brand{font-size:1rem;margin-bottom:10px}
 <script src="assets/config.js"></script>
 <script src="assets/share.js"></script>
 <script src="assets/campus-updates.js"></script>
+<script src="assets/paths-i18n.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -953,9 +955,37 @@ const STR={
   ['2026-11-29',['Campus help started getting fresh reminders and deadlines every morning','Ayuda del campus empezó a recibir recordatorios y fechas nuevas cada mañana','캠퍼스 도움에 매일 아침 새 알림과 마감일 업데이트 시작','校园求助开始每天早上更新提醒和截止日期']]],
  ab_inv_h:['Get involved','Participa','함께하기','参与进来'],
  ab_inv:[[['Students','Estudiantes','학생','学生'],['Start with one decision. If something is missing or wrong, tell us and we\'ll fix it.','Empieza con una decisión. Si falta algo o algo está mal, avísanos y lo corregimos.','결정 가이드 하나부터 시작해 보세요. 빠진 내용이나 틀린 점이 있으면 알려 주세요. 바로 고칠게요.','从一个决定开始。如果发现缺漏或错误，告诉我们，我们会修正。'],['Pick a decision','Elige una decisión','결정 가이드 고르기','选择一个决定'],'#paths'],
-  [['Instructors and campus staff','Profesores y personal del campus','교수진과 캠퍼스 직원','教师和校园工作人员'],['Run Workshop week in Slug College with a class, residence hall or club. It takes about 15 minutes, with a before-and-after check built in.','Usa Workshop week de Slug College con una clase, residencia o club. Toma unos 15 minutos e incluye una evaluación de antes y después.','수업, 기숙사, 동아리에서 Slug College의 Workshop week를 진행해 보세요. 약 15분이 걸리고, 전후 비교 체크가 들어 있어요.','在课堂、宿舍或社团中使用 Slug College 的 Workshop week。约 15 分钟，内置前后对比测验。'],['Open Slug College','Abrir Slug College','Slug College 열기','打开 Slug College'],'slug-college.html'],
+  [['Instructors and campus staff','Profesores y personal del campus','교수진과 캠퍼스 직원','教师和校园工作人员'],['Run Workshop week in Slug College with a class, residence hall or club. It takes about 15 minutes, with a before-and-after check built in.','Usa Workshop week de Slug College con una clase, residencia o club. Toma unos 15 minutos e incluye una evaluación de antes y después.','수업, 기숙사, 동아리에서 Slug College의 Workshop week를 진행해 보세요. 약 15분이 걸리고, 전후 비교 체크가 들어 있어요.','在课堂、宿舍或社团中使用 Slug College 的 Workshop week。约 15 分钟，内置前后对比测验。'],['Open Workshop week','Abrir Workshop week','Workshop week 열기','打开 Workshop week'],'college-sim.html'],
   [['Partners and sponsors','Socios y patrocinadores','파트너와 후원자','合作伙伴与赞助方'],['Credit unions, campus programs and grant makers can help bring Slugonomics to more students.','Cooperativas de crédito, programas del campus y fundaciones pueden ayudar a llevar Slugonomics a más estudiantes.','신용조합, 캠퍼스 프로그램, 재단이 더 많은 학생에게 Slugonomics를 전할 수 있도록 도와주세요.','信用合作社、校园项目和资助机构可以帮助 Slugonomics 惠及更多学生。'],['Contact Sungjun','Contactar a Sungjun','Sungjun에게 연락하기','联系 Sungjun'],'https://www.linkedin.com/in/sungjun-lee-572283340']],
  ab_note:['Slugonomics is a student-led project and is not an official UC Santa Cruz website. It is education, not financial, tax or legal advice.','Slugonomics es un proyecto dirigido por estudiantes y no es un sitio oficial de UC Santa Cruz. Es educación, no asesoría financiera, fiscal ni legal.','Slugonomics는 학생이 이끄는 프로젝트이며 UC Santa Cruz의 공식 웹사이트가 아니에요. 교육용 정보이며 금융, 세무, 법률 자문이 아니에요.','Slugonomics 是学生主导的项目，并非 UC Santa Cruz 官方网站。内容仅供学习，不构成财务、税务或法律建议。'],
+ pv_steps:[['Guess','Adivina','추측','猜一猜'],['Learn','Aprende','배우기','学一学'],['Run the numbers','Haz las cuentas','계산해 보기','算一算'],['Decide','Decide','결정','做决定'],['Plan','Planea','계획','定计划']],
+ pv_guess_sub:['Guess before you learn. Being wrong here costs nothing.','Adivina antes de aprender. Equivocarte aquí no cuesta nada.','배우기 전에 먼저 추측해 보세요. 여기서는 틀려도 손해가 없어요.','先猜再学。在这里猜错没有任何代价。'],
+ pv_right:['You got it.','¡Correcto!','맞았어요.','答对了。'],
+ pv_wrong:['Not quite.','No exactamente.','아쉬워요.','不太对。'],
+ pv_conf0:['How confident do you feel about this decision right now?','¿Qué tan seguro te sientes ahora sobre esta decisión?','지금 이 결정에 대해 얼마나 자신 있나요?','你现在对这个决定有多大把握？'],
+ pv_conf1:['How confident do you feel about this decision now?','¿Qué tan seguro te sientes ahora sobre esta decisión?','이제 이 결정에 대해 얼마나 자신 있나요?','现在你对这个决定有多大把握？'],
+ pv_notatall:['Not at all','Nada','전혀','完全没有'],
+ pv_very:['Very','Mucho','매우','非常有'],
+ pv_of5:[n=>`${n} of 5`,n=>`${n} de 5`,n=>`5점 중 ${n}점`,n=>`5 分中的 ${n} 分`],
+ pv_learn_h:['What you need to know','Lo que necesitas saber','꼭 알아야 할 것','你需要知道的'],
+ pv_run_h:['Run your own numbers','Haz tus propias cuentas','내 숫자로 계산해 보기','用你自己的数字算一算'],
+ pv_run_sub:['Move the sliders to match your situation. Nothing is saved or sent.','Mueve los controles según tu situación. No se guarda ni se envía nada.','내 상황에 맞게 슬라이더를 움직여 보세요. 아무것도 저장되거나 전송되지 않아요.','拖动滑块，调成你的情况。不会保存或发送任何内容。'],
+ pv_call_h:['Your call','Tú decides','당신의 선택','由你决定'],
+ pv_good:['Strong choice.','Buena decisión.','좋은 선택이에요.','明智的选择。'],
+ pv_bad:['This one costs you.','Esta te sale cara.','이 선택은 손해예요.','这个选择会让你吃亏。'],
+ pv_meh:['This works, with a catch.','Funciona, pero tiene un detalle.','괜찮지만, 함정이 있어요.','可行，但有个问题。'],
+ pv_compare:['Pick another option to compare outcomes.','Elige otra opción para comparar resultados.','다른 선택지를 골라 결과를 비교해 보세요.','选另一个选项，比较一下结果。'],
+ pv_plan_h:['Choose what you\'ll actually do','Elige lo que de verdad vas a hacer','실제로 할 일을 고르세요','选出你真正会去做的事'],
+ pv_plan_sub:['Pick at least one. Your choices go to My plan, where you can check them off.','Elige al menos uno. Tus elecciones van a Mi plan, donde puedes marcarlas.','최소 하나를 고르세요. 고른 항목은 나의 계획에 저장되고, 거기서 체크할 수 있어요.','至少选一项。你的选择会保存到"我的计划"，可以在那里逐项打勾。'],
+ pv_moved:[(a,b)=>`You started at ${a} and you're now at ${b}.`,(a,b)=>`Empezaste en ${a} y ahora estás en ${b}.`,(a,b)=>`처음엔 ${a}점이었는데 지금은 ${b}점이에요.`,(a,b)=>`你一开始是 ${a} 分，现在是 ${b} 分。`],
+ pv_back:['Back','Atrás','이전','上一步'],
+ pv_continue:['Continue','Continuar','계속','继续'],
+ pv_save:['Save to my plan','Guardar en mi plan','내 계획에 저장','保存到我的计划'],
+ pv_update:['Update my plan','Actualizar mi plan','내 계획 업데이트','更新我的计划'],
+ pv_rate:['Rate your confidence to continue.','Califica tu confianza para continuar.','계속하려면 자신감을 평가해 주세요.','请先评分你的把握程度再继续。'],
+ pv_pick1:['Pick at least one step first','Primero elige al menos un paso','먼저 최소 한 단계를 고르세요','请先至少选一个步骤'],
+ pv_saved:['Saved to My plan','Guardado en Mi plan','나의 계획에 저장했어요','已保存到我的计划'],
+ pv_steps_aria:['Steps','Pasos','단계','步骤'],
  us_h:['About us','Sobre nosotros','만든 사람','关于我们'],
  us_p:['Slugonomics is created by Sungjun Lee, UC Santa Cruz.','Slugonomics es creado por Sungjun Lee, UC Santa Cruz.','Slugonomics는 UC Santa Cruz의 Sungjun Lee가 만들었어요.','Slugonomics 由 UC Santa Cruz 的 Sungjun Lee 创建。']
 };
@@ -1520,41 +1550,48 @@ function bindCheckup(){
 }
 
 /* ----- decision player ----- */
-function pathView(p){
+const pxl=p=>{const L=(window.PATHS_I18N||{})[LANG]?.[p.id];if(!L)return p;
+ return {...p,gut:{...p.gut,q:L.gut.q,opts:L.gut.opts,ex:L.gut.ex},learn:L.learn,
+  decide:{...p.decide,s:L.decide.s,opts:p.decide.opts.map((o,i)=>({...o,t:L.decide.opts[i].t,fb:L.decide.opts[i].fb}))},
+  plan:p.plan.map((a,i)=>({...a,t:L.plan[i].t,w:L.plan[i].w}))};};
+const planIdx=(P,x)=>x.i!=null?x.i:P.plan.findIndex(a=>a.t===x.t);
+const planTxt=x=>{const P=PATH[x.path];if(!P)return{t:x.t,w:x.w,loc:false};const i=planIdx(P,x);if(i<0)return{t:x.t,w:x.w,loc:false};const a=pxl(P).plan[i];return{t:a.t,w:a.w,loc:true};};
+function pathView(p0){
+ const p=pxl(p0);
  const st=S.paths[p.id]=S.paths[p.id]||{step:0};
  const step=st.view??st.step??0;
  let body='';
  if(step===0){
   const g=p.gut,ans=st.gut;
-  body=`<h2>${g.q}</h2><p class="sub">Guess before you learn. Being wrong here costs nothing.</p>
+  body=`<h2>${g.q}</h2><p class="sub">${t('pv_guess_sub')}</p>
   <div class="opts">${g.opts.map((o,i)=>`<button class="opt ${ans==null?'':i===g.a?'right':i===ans?'wrong':''}" data-gut="${i}" ${ans!=null?'disabled':''}><i>${L[i]}</i><span>${o}</span></button>`).join('')}</div>
-  ${ans!=null?`<div class="fb ${ans===g.a?'good':'bad'}"><h4>${ans===g.a?'You got it.':'Not quite.'}</h4><p>${g.ex}</p></div>
-  <div><h4 style="margin-bottom:10px">How confident do you feel about this decision right now?</h4><div class="conf"><span>Not at all</span>${[1,2,3,4,5].map(n=>`<button data-c0="${n}" class="${st.c0===n?'pick':''}" aria-label="${n} of 5">${n}</button>`).join('')}<span>Very</span></div></div>`:''}`;
+  ${ans!=null?`<div class="fb ${ans===g.a?'good':'bad'}"><h4>${ans===g.a?t('pv_right'):t('pv_wrong')}</h4><p>${g.ex}</p></div>
+  <div><h4 style="margin-bottom:10px">${t('pv_conf0')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c0="${n}" class="${st.c0===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div></div>`:''}`;
  } else if(step===1){
-  body=`<h2>What you need to know</h2><div class="learn">${p.learn.map(([h,t],i)=>`<div><b>${i+1}</b><span><h4>${h}</h4><p>${t}</p></span></div>`).join('')}</div>`;
+  body=`<h2>${t('pv_learn_h')}</h2><div class="learn">${p.learn.map(([h,t],i)=>`<div><b>${i+1}</b><span><h4>${h}</h4><p>${t}</p></span></div>`).join('')}</div>`;
  } else if(step===2){
-  body=`<h2>Run your own numbers</h2><p class="sub">Move the sliders to match your situation. Nothing is saved or sent.</p><div id="ptool"></div>`;
+  body=`<h2>${t('pv_run_h')}</h2><p class="sub">${t('pv_run_sub')}</p><div id="ptool"></div>`;
  } else if(step===3){
   const d=p.decide,pick=st.pick;
-  body=`<h2>Your call</h2><div class="scenario"><p>${d.s}</p></div>
+  body=`<h2>${t('pv_call_h')}</h2><div class="scenario"><p>${d.s}</p></div>
   <div class="opts">${d.opts.map((o,i)=>`<button class="opt ${pick===i?(o.r==='good'?'right':o.r==='bad'?'wrong':'meh'):''}" data-pick="${i}"><i>${L[i]}</i><span>${o.t}</span></button>`).join('')}</div>
-  ${pick!=null?`<div class="fb ${d.opts[pick].r}"><h4>${d.opts[pick].r==='good'?'Strong choice.':d.opts[pick].r==='bad'?'This one costs you.':'This works, with a catch.'}</h4><p>${d.opts[pick].fb}</p></div>${d.opts[pick].r!=='good'?'<p class="note">Pick another option to compare outcomes.</p>':''}`:''}`;
+  ${pick!=null?`<div class="fb ${d.opts[pick].r}"><h4>${d.opts[pick].r==='good'?t('pv_good'):d.opts[pick].r==='bad'?t('pv_bad'):t('pv_meh')}</h4><p>${d.opts[pick].fb}</p></div>${d.opts[pick].r!=='good'?`<p class="note">${t('pv_compare')}</p>`:''}`:''}`;
  } else {
-  const chosen=new Set(S.plan.filter(x=>x.path===p.id).map(x=>x.t));
-  body=`<h2>Choose what you'll actually do</h2><p class="sub">Pick at least one. Your choices go to My plan, where you can check them off.</p>
-  <div class="checks">${p.plan.map((a,i)=>`<label class="check"><input type="checkbox" id="pl-${p.id}-${i}" data-plan="${i}" ${chosen.has(a.t)?'checked':''}><span><b>${a.t}</b>${a.w?`<small>${a.href?`<a href="${a.href}" target="_blank" rel="noopener">${a.w}</a>`:a.w}</small>`:''}</span></label>`).join('')}</div>
-  <div><h4 style="margin-bottom:10px">How confident do you feel about this decision now?</h4><div class="conf"><span>Not at all</span>${[1,2,3,4,5].map(n=>`<button data-c1="${n}" class="${st.c1===n?'pick':''}" aria-label="${n} of 5">${n}</button>`).join('')}<span>Very</span></div>
-  ${st.c0&&st.c1?`<p class="note" style="margin-top:10px">You started at ${st.c0} and you're now at ${st.c1}.</p>`:''}</div>`;
+  const chosen=new Set(S.plan.filter(x=>x.path===p.id).map(x=>planIdx(p0,x)));
+  body=`<h2>${t('pv_plan_h')}</h2><p class="sub">${t('pv_plan_sub')}</p>
+  <div class="checks">${p.plan.map((a,i)=>`<label class="check"><input type="checkbox" id="pl-${p.id}-${i}" data-plan="${i}" ${chosen.has(i)?'checked':''}><span><b>${a.t}</b>${a.w?`<small>${a.href?`<a href="${a.href}" target="_blank" rel="noopener">${a.w}</a>`:a.w}</small>`:''}</span></label>`).join('')}</div>
+  <div><h4 style="margin-bottom:10px">${t('pv_conf1')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c1="${n}" class="${st.c1===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div>
+  ${st.c0&&st.c1?`<p class="note" style="margin-top:10px">${t('pv_moved',st.c0,st.c1)}</p>`:''}</div>`;
  }
  const canNext=step===0?(st.gut!=null&&!!st.c0):step===3?st.pick!=null:true;
  const reach=st.done?4:(st.step||0);
- return `<div class="wrap page"><a class="back" href="#paths">${icon('left')}${t('all_decisions')}</a>${LANG!=='en'?`<p class="enonly">${t('en_only')}</p>`:''}
+ return `<div class="wrap page"><a class="back" href="#paths">${icon('left')}${t('all_decisions')}</a>
  <div class="dtitle"><span class="badge">${icon(PICON[p.id])}</span><div><h1>${pathTitle(p.id)}</h1><p class="muted" style="margin-top:4px">${pathQ(p.id)} ${t('about_time',pathTime(p))}</p></div></div>
- <div class="player"><nav class="stepper" aria-label="Steps">${STEPS.map((s,i)=>`<button data-go="${i}" class="${i===step?'on':i<reach||st.done?'done':''}" ${i>reach?'disabled':''} ${i===step?'aria-current="step"':''}><i>${i+1}</i>${s}</button>`).join('')}</nav>
+ <div class="player"><nav class="stepper" aria-label="${t('pv_steps_aria')}">${STR.pv_steps.map(row4).map((s,i)=>`<button data-go="${i}" class="${i===step?'on':i<reach||st.done?'done':''}" ${i>reach?'disabled':''} ${i===step?'aria-current="step"':''}><i>${i+1}</i>${s}</button>`).join('')}</nav>
  <div class="stage">${body}
- <div class="btnrow" style="margin-top:8px">${step>0?'<button class="btn line" id="pv-back">Back</button>':''}
- ${step===4?`<button class="btn slug" id="pv-finish">${st.done?'Update my plan':'Save to my plan'}</button>`:`<button class="btn" id="pv-next" ${canNext?'':'disabled'}>Continue</button>`}</div>
- ${step===0&&st.gut!=null&&!st.c0?'<p class="note">Rate your confidence to continue.</p>':''}</div></div>${relatedHTML(REL.path[p.id])}</div>`;
+ <div class="btnrow" style="margin-top:8px">${step>0?`<button class="btn line" id="pv-back">${t('pv_back')}</button>`:''}
+ ${step===4?`<button class="btn slug" id="pv-finish">${st.done?t('pv_update'):t('pv_save')}</button>`:`<button class="btn" id="pv-next" ${canNext?'':'disabled'}>${t('pv_continue')}</button>`}</div>
+ ${step===0&&st.gut!=null&&!st.c0?`<p class="note">${t('pv_rate')}</p>`:''}</div></div>${relatedHTML(REL.path[p.id])}</div>`;
 }
 function bindPath(p){
  const st=S.paths[p.id];const step=st.view??st.step??0;
@@ -1564,15 +1601,15 @@ function bindPath(p){
  $$('[data-c0]').forEach(b=>b.onclick=()=>{st.c0=+b.dataset.c0;save();render();});
  $$('[data-c1]').forEach(b=>b.onclick=()=>{st.c1=+b.dataset.c1;save();render();});
  $$('[data-pick]').forEach(b=>b.onclick=()=>{st.pick=+b.dataset.pick;save();render();});
- $$('[data-plan]').forEach(c=>c.onchange=()=>{const a=p.plan[+c.dataset.plan];
-  if(c.checked){if(!S.plan.some(x=>x.path===p.id&&x.t===a.t))S.plan.push({path:p.id,t:a.t,w:a.w,href:a.href||'',done:false});}
-  else S.plan=S.plan.filter(x=>!(x.path===p.id&&x.t===a.t));save();});
- const t=$('#ptool');if(t)mountTool(t,p.tool,p.preset);
+ $$('[data-plan]').forEach(c=>c.onchange=()=>{const i=+c.dataset.plan,a=p.plan[i],same=x=>x.path===p.id&&planIdx(p,x)===i;
+  if(c.checked){if(!S.plan.some(same))S.plan.push({path:p.id,i,t:a.t,w:a.w,href:a.href||'',done:false});}
+  else S.plan=S.plan.filter(x=>!same(x));save();});
+ const pt=$('#ptool');if(pt)mountTool(pt,p.tool,p.preset);
  const n=$('#pv-next');if(n)n.onclick=()=>go(step+1);
  const b=$('#pv-back');if(b)b.onclick=()=>{st.view=step-1;save();render();window.scrollTo({top:0});};
  const f=$('#pv-finish');if(f)f.onclick=()=>{
-  if(!S.plan.some(x=>x.path===p.id)){toast('Pick at least one step first');return;}
-  st.done=true;st.view=4;save();toast('Saved to My plan');location.hash='plan';};
+  if(!S.plan.some(x=>x.path===p.id)){toast(t('pv_pick1'));return;}
+  st.done=true;st.view=4;save();toast(t('pv_saved'));location.hash='plan';};
 }
 
 /* ----- calculators ----- */
@@ -1860,7 +1897,7 @@ V.plan=()=>{
  <div class="summary"><div><b>${t('of',done.length,PATHS.length)}</b><span>${t('s_dec')}</span></div><div><b>${t('of',finished,items.length)}</b><span>${t('s_steps')}</span></div>
  <div><b>${gains.length?t('to',avg('c0').toFixed(1),avg('c1').toFixed(1)):t('none_yet')}</b><span>${t('s_conf')}</span></div><div><b>${tried.length?t('of',tried.filter(p=>S.paths[p.id].gut===p.gut.a).length,tried.length):t('none_yet')}</b><span>${t('s_guess')}</span></div></div>
  <div class="meter" aria-label="${t('of',finished,items.length)} ${t('s_steps')}"><div style="width:${items.length?finished/items.length*100:0}%"></div></div>
- <div style="margin-top:12px">${PATHS.filter(p=>items.some(x=>x.path===p.id)).map(p=>`<div class="plangroup"><h3>${icon(PICON[p.id])}${pathTitle(p.id)}</h3>${items.map((x,i)=>x.path!==p.id?'':`<label class="planitem ${x.done?'done':''}" lang="en"><input type="checkbox" id="pi-${i}" data-done="${i}" ${x.done?'checked':''}><span><b>${esc(x.t)}</b>${x.w?`<small>${x.href?`<a href="${x.href}" target="_blank" rel="noopener">${esc(x.w)}</a>`:esc(x.w)}</small>`:''}</span></label>`).join('')}</div>`).join('')}</div>
+ <div style="margin-top:12px">${PATHS.filter(p=>items.some(x=>x.path===p.id)).map(p=>`<div class="plangroup"><h3>${icon(PICON[p.id])}${pathTitle(p.id)}</h3>${items.map((x,i)=>x.path!==p.id?'':`${(()=>{const T=planTxt(x);return `<label class="planitem ${x.done?'done':''}" ${T.loc?'':'lang="en"'}><input type="checkbox" id="pi-${i}" data-done="${i}" ${x.done?'checked':''}><span><b>${esc(T.t)}</b>${T.w?`<small>${x.href?`<a href="${x.href}" target="_blank" rel="noopener">${esc(T.w)}</a>`:esc(T.w)}</small>`:''}</span></label>`;})()}`).join('')}</div>`).join('')}</div>
  ${calcs.length?`<div class="plangroup"><h3>${icon('cal')}${t('plan_saved')}</h3>${calcs.map((c,i)=>`<div class="savedcalc">${icon(TICON[c.id])}<span><b>${TOOLS[c.id].name}</b><small>${esc(c.sum)}</small></span><a class="btn line sm" href="#${c.id}${c.q?'?'+c.q:''}">${t('plan_open')}</a><button type="button" class="btn line sm" data-rmcalc="${i}">${t('plan_remove')}</button></div>`).join('')}</div>`:''}
  <div class="btnrow" style="margin-top:28px"><button class="btn" id="copyplan">${t('plan_copy')}</button><a class="btn line" href="#paths">${t('plan_another')}</a><button class="btn line" id="resetall">${t('plan_clear')}</button></div>
  <div id="resetconfirm"></div>
@@ -1870,7 +1907,7 @@ function bindPlan(){
  $$('[data-rmcalc]').forEach(b=>b.onclick=()=>{const live=(S.calcs||[]).filter(c=>TOOLS[c.id]);const x=live[+b.dataset.rmcalc];S.calcs=S.calcs.filter(c=>c!==x);save();render();});
  $$('[data-done]').forEach(c=>c.onchange=()=>{S.plan[+c.dataset.done].done=c.checked;save();render();});
  const cp=$('#copyplan');if(cp)cp.onclick=async()=>{
-  const txt=t('plan_title')+'\n\n'+PATHS.filter(p=>S.plan.some(x=>x.path===p.id)).map(p=>pathTitle(p.id)+'\n'+S.plan.filter(x=>x.path===p.id).map(x=>`[${x.done?'x':' '}] ${x.t}${x.w?' ('+x.w+')':''}${x.href?' '+x.href:''}`).join('\n')).join('\n\n')+((S.calcs||[]).filter(c=>TOOLS[c.id]).length?'\n\n'+t('plan_saved')+'\n'+(S.calcs||[]).filter(c=>TOOLS[c.id]).map(c=>`${TOOLS[c.id].name}: ${c.sum}\n${location.origin+location.pathname}#${c.id}${c.q?'?'+c.q:''}`).join('\n'):'');
+  const txt=t('plan_title')+'\n\n'+PATHS.filter(p=>S.plan.some(x=>x.path===p.id)).map(p=>pathTitle(p.id)+'\n'+S.plan.filter(x=>x.path===p.id).map(x=>{const T=planTxt(x);return `[${x.done?'x':' '}] ${T.t}${T.w?' ('+T.w+')':''}${x.href?' '+x.href:''}`;}).join('\n')).join('\n\n')+((S.calcs||[]).filter(c=>TOOLS[c.id]).length?'\n\n'+t('plan_saved')+'\n'+(S.calcs||[]).filter(c=>TOOLS[c.id]).map(c=>`${TOOLS[c.id].name}: ${c.sum}\n${location.origin+location.pathname}#${c.id}${c.q?'?'+c.q:''}`).join('\n'):'');
   try{await navigator.clipboard.writeText(txt);toast(t('plan_copied'));}catch(e){$('#resetconfirm').innerHTML=`<textarea class="copybox" id="copybox" readonly>${esc(txt)}</textarea><p class="note">${t('plan_nocopy')}</p>`;}};
  const r=$('#resetall');if(r)r.onclick=()=>{$('#resetconfirm').innerHTML=`<div class="fb bad" style="margin-top:16px"><h4>${t('plan_sure')}</h4><p style="margin-bottom:12px">${t('plan_undo')}</p><button class="btn" id="resetyes">${t('plan_clear')}</button></div>`;$('#resetyes').onclick=()=>{S={paths:{},plan:[],checkup:null};save();ck={i:0,a:[]};render();toast(t('plan_cleared'));};};
 }

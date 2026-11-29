@@ -9,7 +9,9 @@ Financial literacy for UC Santa Cruz students — a UCSC-themed website with:
 - **Slug College** (`slug-college.html`) — Slug Life version 2, focused on school: four years at UCSC, month by month
 - **Slug College · Workshop week** (`college-sim.html`) — the 15-minute version of Slug College for classes and club sessions: one week of Spring quarter, with a before/after check
 
-Languages: English, Spanish, Korean and Simplified Chinese via the picker in the header (homepage, calculators, Campus help, About, My plan). The six decision walkthroughs and the games are English for now.
+Languages: English, Spanish, Korean and Simplified Chinese via the picker in the header (homepage, decisions, calculators, Campus help, About, My plan). Decision translations live in `assets/paths-i18n.js`. The games and videos are English for now.
+
+Campus help reminders and upcoming dates live in `assets/campus-updates.js` and are refreshed each morning.
 
 Static site, no build step. Hosted with GitHub Pages.
 
