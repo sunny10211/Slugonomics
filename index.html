@@ -175,6 +175,70 @@ main{min-height:60vh}
 .proof dd{margin:0;color:var(--muted)}
 .proof aside p{color:var(--muted);margin-top:14px}
 
+/* about */
+.abhero{position:relative;overflow:hidden;padding:92px 0 72px;border-bottom:1px solid var(--line)}
+.abhero .wrap{position:relative}
+.abeye{font-weight:700;color:var(--slug-deep);letter-spacing:.02em;margin-bottom:14px}
+.abhero h1{font-size:clamp(2.6rem,6.4vw,5rem);line-height:.98;letter-spacing:-.045em;max-width:15ch;font-weight:800}
+.ablead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--text);max-width:60ch;margin:24px 0 30px}
+.abhero .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.abstats{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink)}
+.abstats li{padding:18px 16px 4px 0;display:grid;gap:2px}
+.abstats li+li{padding-left:16px;border-left:1px solid var(--line)}
+.abstats b{font-family:var(--display);font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.abstats span{color:var(--muted);font-size:.95rem}
+.abfree{display:flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;color:var(--good)}
+.abfree .ic{width:20px;height:20px}
+.abslug{position:absolute;right:0;top:40px;width:220px;opacity:.95;transform:rotate(-8deg)}
+.abslug svg{width:100%;height:auto}
+@media (max-width:980px){.abslug{display:none}}
+@media (max-width:760px){.abstats{grid-template-columns:repeat(3,minmax(0,1fr))}.abstats li:nth-child(4){padding-left:0;border-left:0}.abstats li:nth-child(n+4){border-top:1px solid var(--line)}.abhero{padding:64px 0 52px}}
+.abwhy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+.abwhy p{color:var(--muted);font-size:1.08rem;max-width:62ch}
+.abwhy p+p{margin-top:16px}
+.abwhy .abbig{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25;letter-spacing:-.02em;color:var(--ink);font-weight:650}
+@media (max-width:820px){.abwhy{grid-template-columns:1fr}}
+.abpr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.abp{padding:26px 22px 8px 0;position:relative}
+.abp+.abp{padding-left:22px;border-left:1px solid var(--line)}
+.abn{display:block;font:700 .85rem var(--sans);color:var(--muted);margin-bottom:22px;font-variant-numeric:tabular-nums}
+.abic{width:30px;height:30px;stroke-width:1.6;color:var(--ink);margin-bottom:14px}
+.abp h3{font-size:1.18rem;margin-bottom:8px}
+.abp p{color:var(--muted);font-size:.98rem}
+@media (max-width:1050px){.abpr{grid-template-columns:repeat(2,minmax(0,1fr))}.abp,.abp+.abp{padding:24px 20px 20px 0;border-left:0;border-bottom:1px solid var(--line)}.abp:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
+@media (max-width:600px){.abpr{grid-template-columns:1fr}.abp:nth-child(even){padding-left:0;border-left:0}.abn{margin-bottom:10px}}
+.abfband{padding:96px 0;border-block:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .abfband{background:var(--band-2)}}
+:root[data-theme="dark"] .abfband{background:var(--band-2)}
+.abfounder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px 64px;align-items:center}
+.abmono{width:220px;aspect-ratio:1;border-radius:36px;background:var(--slug);color:var(--slug-ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.abmono span{font-family:var(--display);font-weight:800;font-size:5.4rem;letter-spacing:-.05em;line-height:1}
+.abmono .abmslug{position:absolute;bottom:14px;right:14px;width:70px;filter:brightness(.55) saturate(1.4)}
+.abrole{color:var(--slug)!important;font-weight:700;margin-bottom:6px}
+.abfounder h2{font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.04em}
+.abfp{font-size:1.1rem;margin:16px 0 20px;max-width:60ch;color:var(--band-text)!important}
+.abfacts{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px}
+.abfacts li{display:flex;gap:10px;align-items:flex-start;color:var(--band-text)}
+.abfacts .ic{width:20px;height:20px;color:var(--slug);flex:none;margin-top:2px}
+.btn .ic{width:18px;height:18px;vertical-align:-3px}
+@media (max-width:760px){.abfounder{grid-template-columns:1fr}.abmono{width:140px;border-radius:26px}.abmono span{font-size:3.4rem}.abmono .abmslug{width:44px;bottom:8px;right:8px}}
+.abtl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+@media (max-width:820px){.abtl2{grid-template-columns:1fr}}
+.abtl{list-style:none;margin:0;padding:0;position:relative}
+.abtl:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.abtl li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:0 0 26px 34px}
+.abtl li:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--slug);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--slug-deep)}
+.abtl li:last-child{padding-bottom:0}
+.abtl time{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.abtl span{color:var(--text)}
+@media (max-width:600px){.abtl li{grid-template-columns:1fr}}
+.abinv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.abi{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.abi h3{font-size:1.3rem}
+.abi p{color:var(--muted);flex:1}
+.abi .btn{align-self:flex-start;margin-top:8px}
+@media (max-width:900px){.abinv{grid-template-columns:1fr}}
+.abnote{margin-top:40px;color:var(--muted);font-size:.9rem;max-width:70ch}
 /* founder */
 .founder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 34px}
 .founder .mark{width:76px;height:76px;border-radius:20px;background:var(--ink);display:grid;place-items:center}
@@ -848,6 +912,50 @@ const STR={
  nx:[[['More decisions','Más decisiones','더 많은 결정 가이드','更多决定'],['Six decisions today. New ones get chosen from what students ask for in interviews.','Hoy hay seis decisiones. Las nuevas se eligen según lo que piden los estudiantes en entrevistas.','지금은 6개예요. 새 가이드는 인터뷰에서 학생들이 요청한 주제로 정해요.','目前有六个决定，新增内容将根据学生在访谈中的需求来选择。']],
   [['Campus dashboard','Panel para el campus','캠퍼스 대시보드','校园数据看板'],['A privacy-reviewed view for campus staff to see learning results across students, without tracking individuals.','Una vista revisada en privacidad para que el personal del campus vea resultados de aprendizaje de los estudiantes, sin rastrear a nadie individualmente.','개인을 추적하지 않고, 캠퍼스 직원이 학생 전체의 학습 결과를 볼 수 있는 개인정보 검토 완료 화면.','经过隐私审查的视图，让校园工作人员查看学生整体的学习成果，而不追踪个人。']],
   [['Official review','Revisión oficial','공식 검토','官方审核'],['Our numbers follow 2026 federal and California rules. The next step is a review by UCSC Financial Aid.','Nuestras cifras siguen las reglas federales y de California de 2026. El siguiente paso es una revisión de UCSC Financial Aid.','수치는 2026년 연방 및 캘리포니아 규정을 따라요. 다음 단계는 UCSC Financial Aid의 검토예요.','我们的数据遵循 2026 年联邦和加州规定，下一步是请 UCSC Financial Aid 审核。']]],
+ ab_eye:['About Slugonomics','Acerca de Slugonomics','Slugonomics 소개','关于 Slugonomics'],
+ ab_h:['Money help for the moment you actually need it.','Ayuda con el dinero para el momento en que de verdad la necesitas.','정말 필요한 순간에 받는 돈 공부.','在你真正需要的那一刻，给你理财帮助。'],
+ ab_lead:['Slugonomics is a free financial literacy site made at UC Santa Cruz, for UCSC students. It turns the money decisions of college, like an aid offer, a first lease, a credit card or a paycheck, into short walkthroughs, calculators, videos and games set in Santa Cruz.',
+  'Slugonomics es un sitio gratuito de educación financiera hecho en UC Santa Cruz para estudiantes de UCSC. Convierte las decisiones de dinero de la universidad, como una oferta de ayuda, tu primer contrato de renta, una tarjeta de crédito o un cheque de pago, en guías cortas, calculadoras, videos y juegos ambientados en Santa Cruz.',
+  'Slugonomics는 UC Santa Cruz에서 UCSC 학생을 위해 만든 무료 금융 교육 사이트예요. 학자금 제안, 첫 임대 계약, 신용카드, 월급처럼 대학 생활의 돈 결정을 산타크루즈를 배경으로 한 짧은 가이드, 계산기, 영상, 게임으로 풀어냈어요.',
+  'Slugonomics 是在 UC Santa Cruz 为 UCSC 学生打造的免费理财教育网站。它把大学里的金钱决定，比如助学金通知、第一份租约、信用卡或工资单，变成以圣克鲁兹为背景的简短演练、计算器、视频和游戏。'],
+ ab_cta1:['Start with a decision','Empieza con una decisión','결정 가이드로 시작하기','从一个决定开始'],
+ ab_cta2:['Get involved','Participa','함께하기','参与进来'],
+ ab_st:[['decisions','decisiones','결정 가이드','个决定'],['calculators','calculadoras','계산기','个计算器'],['life simulators','simuladores de vida','인생 시뮬레이터','个人生模拟'],['videos','videos','영상','个视频'],['campus help guides','guías de ayuda del campus','캠퍼스 도움 가이드','个校园求助指南'],['languages','idiomas','개 언어','种语言']],
+ ab_free:['Free. No account. No ads.','Gratis. Sin cuenta. Sin anuncios.','무료. 가입 없음. 광고 없음.','免费、无需账号、无广告。'],
+ ab_why_h:['Why it exists','Por qué existe','왜 만들었나요','为什么要做它'],
+ ab_why1:['In a single quarter, a UCSC student can accept loans, sign a lease, start a job and get a first credit card offer. Each of those has real costs, and most arrive with no one around to explain them.',
+  'En un solo trimestre, un estudiante de UCSC puede aceptar préstamos, firmar un contrato de renta, empezar un trabajo y recibir su primera oferta de tarjeta de crédito. Cada una tiene costos reales, y casi siempre llegan sin nadie que las explique.',
+  'UCSC 학생은 한 쿼터 안에 대출을 받고, 임대 계약을 하고, 일을 시작하고, 첫 신용카드 권유를 받을 수 있어요. 모두 실제 비용이 따르지만, 대부분 설명해 줄 사람 없이 찾아와요.',
+  '在一个学季里，UCSC 学生可能要接受贷款、签租约、开始打工，还会收到第一张信用卡的推销。每一件都有真实的成本，而且大多没有人在旁边解释。'],
+ ab_why2:['Most college money help is a large library of general articles and courses. Slugonomics starts from the decision in front of you instead, uses Santa Cruz rents and UCSC\'s quarter calendar, and ends with a short list of what to do next.',
+  'La mayoría de la ayuda financiera universitaria es una gran biblioteca de artículos y cursos generales. Slugonomics empieza por la decisión que tienes enfrente, usa las rentas de Santa Cruz y el calendario de trimestres de UCSC, y termina con una lista corta de lo que debes hacer después.',
+  '대학의 돈 관련 도움 대부분은 일반적인 기사와 강좌를 모아 둔 거대한 자료실이에요. Slugonomics는 대신 지금 마주한 결정에서 시작하고, 산타크루즈 월세와 UCSC 쿼터 일정을 그대로 쓰며, 다음에 할 일을 짧은 목록으로 정리해 줘요.',
+  '大多数大学理财帮助都是一座装满通用文章和课程的资料库。Slugonomics 则从你眼前的决定出发，使用圣克鲁兹的真实房租和 UCSC 的学季日历，最后给你一份简短的下一步清单。'],
+ ab_why3:['It started with interviews with UCSC students about the money decisions they actually face, and it keeps growing from what students ask for.',
+  'Empezó con entrevistas a estudiantes de UCSC sobre las decisiones de dinero que realmente enfrentan, y sigue creciendo según lo que piden los estudiantes.',
+  'UCSC 학생들이 실제로 마주하는 돈 결정에 대한 인터뷰에서 시작했고, 학생들의 요청에 따라 계속 커지고 있어요.',
+  '它始于对 UCSC 学生的访谈，了解他们真正面对的金钱决定，并且会根据学生的需求不断扩充。'],
+ ab_pr_h:['How we build it','Cómo lo hacemos','이렇게 만들어요','我们如何打造它'],
+ ab_pr:[['cap',['Start from the decision','Empezar por la decisión','결정에서 시작해요','从决定出发'],['Every walkthrough opens with a real choice: which loan, which lease, which card. You learn the idea while you make the call.','Cada guía empieza con una elección real: qué préstamo, qué contrato, qué tarjeta. Aprendes la idea mientras decides.','모든 가이드는 어떤 대출, 어떤 계약, 어떤 카드처럼 실제 선택으로 시작해요. 결정하면서 개념을 배워요.','每个演练都从一个真实选择开始：选哪笔贷款、哪份租约、哪张卡。你在做决定的同时学会背后的道理。']],
+  ['pin',['Local, real numbers','Números reales y locales','진짜 지역 숫자','真实的本地数字'],['Santa Cruz rents, UCSC quarters and aid timing, and the names of the campus offices that can actually help.','Rentas de Santa Cruz, trimestres y fechas de ayuda de UCSC, y los nombres de las oficinas del campus que de verdad pueden ayudar.','산타크루즈 월세, UCSC 쿼터와 학자금 지급 시기, 실제로 도와줄 수 있는 캠퍼스 기관 이름까지.','圣克鲁兹房租、UCSC 学季与助学金发放时间，以及真正能帮上忙的校园部门名称。']],
+  ['check',['Checked against current rules','Verificado con las reglas actuales','최신 규정으로 확인해요','对照最新规定核实'],['Figures follow 2026 federal and California rules. Campus contacts are checked against official pages, and campus reminders are refreshed every morning.','Las cifras siguen las reglas federales y de California de 2026. Los contactos del campus se verifican con páginas oficiales y los recordatorios se actualizan cada mañana.','수치는 2026년 연방 및 캘리포니아 규정을 따라요. 캠퍼스 연락처는 공식 페이지로 확인하고, 캠퍼스 알림은 매일 아침 업데이트해요.','数据遵循 2026 年联邦和加州规定。校园联系方式对照官方页面核实，校园提醒每天早上更新。']],
+  ['lock',['Free and private','Gratis y privado','무료, 그리고 프라이버시','免费且私密'],['No account and no ads. Your progress and budget stay in your browser. Sharing anonymous results is opt-in only.','Sin cuenta y sin anuncios. Tu progreso y tu presupuesto se quedan en tu navegador. Compartir resultados anónimos es opcional.','가입도 광고도 없어요. 진행 상황과 예산은 내 브라우저에만 저장돼요. 익명 결과 공유는 원할 때만 해요.','无需账号，没有广告。你的进度和预算只保存在你的浏览器里。匿名分享结果完全自愿。']],
+  ['globe',['For every student','Para cada estudiante','모든 학생을 위해','为每一位学生'],['The site works in English, Spanish, Korean and Simplified Chinese, on a phone or a laptop.','El sitio funciona en inglés, español, coreano y chino simplificado, en el teléfono o la computadora.','영어, 스페인어, 한국어, 중국어 간체로, 휴대폰과 노트북 어디서든 쓸 수 있어요.','网站支持英语、西班牙语、韩语和简体中文，手机和电脑都能用。']]],
+ ab_cmp_h:['How we compare','Cómo nos comparamos','다른 플랫폼과 비교','与其他平台的比较'],
+ ab_cmp_p:['iGrad and similar platforms are licensed by hundreds of universities. Here is where Slugonomics takes a different approach.','iGrad y plataformas similares tienen licencia en cientos de universidades. Aquí está en qué Slugonomics es diferente.','iGrad 같은 플랫폼은 수백 개 대학이 라이선스로 써요. Slugonomics가 다르게 접근하는 지점은 이래요.','iGrad 等平台被数百所大学采用。以下是 Slugonomics 的不同之处。'],
+ ab_f_role:['Founder','Fundador','창업자','创始人'],
+ ab_f_facts:[['UC Santa Cruz, Business Economics','UC Santa Cruz, Business Economics','UC Santa Cruz 경영경제학','UC Santa Cruz 商业经济学'],['Financial accounting analyst since 2023','Analista de contabilidad financiera desde 2023','2023년부터 재무회계 분석가','2023 年起任财务会计分析师'],['Designs and builds every decision, calculator, video and game on the site','Diseña y construye cada decisión, calculadora, video y juego del sitio','사이트의 모든 결정 가이드, 계산기, 영상, 게임을 기획하고 만들어요','设计并打造网站上的每一个决定、计算器、视频和游戏']],
+ ab_tl_h:['How it grew','Cómo creció','지금까지의 발자취','成长历程'],
+ ab_tl:[['2026-11-12',['Launched with decision walkthroughs, calculators and the Slug Life simulator','Lanzamiento con guías de decisión, calculadoras y el simulador Slug Life','결정 가이드, 계산기, Slug Life 시뮬레이터로 출시','上线：决策演练、计算器和 Slug Life 模拟游戏']],
+  ['2026-11-18',['Added Slug College, a simulator built around four years at UCSC','Se agregó Slug College, un simulador sobre cuatro años en UCSC','UCSC 4년을 담은 시뮬레이터 Slug College 추가','新增 Slug College：以在 UCSC 的四年为主线的模拟游戏']],
+  ['2026-11-19',['Redesigned the site, rebuilt Campus help, added four languages and the Renting 101 videos','Rediseño del sitio, nueva Ayuda del campus, cuatro idiomas y los videos de Renting 101','사이트 리디자인, 캠퍼스 도움 개편, 4개 언어와 Renting 101 영상 추가','网站改版，重做校园求助，新增四种语言和 Renting 101 视频']],
+  ['2026-11-20',['Released the Money 101 videos: aid, credit, paychecks, taxes, banking and budgeting','Se publicaron los videos de Money 101: ayuda, crédito, cheques de pago, impuestos, bancos y presupuesto','Money 101 영상 공개: 학자금, 신용, 월급, 세금, 은행, 예산','发布 Money 101 视频：助学金、信用、工资、税务、银行和预算']],
+  ['2026-11-29',['Campus help started getting fresh reminders and deadlines every morning','Ayuda del campus empezó a recibir recordatorios y fechas nuevas cada mañana','캠퍼스 도움에 매일 아침 새 알림과 마감일 업데이트 시작','校园求助开始每天早上更新提醒和截止日期']]],
+ ab_inv_h:['Get involved','Participa','함께하기','参与进来'],
+ ab_inv:[[['Students','Estudiantes','학생','学生'],['Start with one decision. If something is missing or wrong, tell us and we\'ll fix it.','Empieza con una decisión. Si falta algo o algo está mal, avísanos y lo corregimos.','결정 가이드 하나부터 시작해 보세요. 빠진 내용이나 틀린 점이 있으면 알려 주세요. 바로 고칠게요.','从一个决定开始。如果发现缺漏或错误，告诉我们，我们会修正。'],['Pick a decision','Elige una decisión','결정 가이드 고르기','选择一个决定'],'#paths'],
+  [['Instructors and campus staff','Profesores y personal del campus','교수진과 캠퍼스 직원','教师和校园工作人员'],['Run Workshop week in Slug College with a class, residence hall or club. It takes about 15 minutes, with a before-and-after check built in.','Usa Workshop week de Slug College con una clase, residencia o club. Toma unos 15 minutos e incluye una evaluación de antes y después.','수업, 기숙사, 동아리에서 Slug College의 Workshop week를 진행해 보세요. 약 15분이 걸리고, 전후 비교 체크가 들어 있어요.','在课堂、宿舍或社团中使用 Slug College 的 Workshop week。约 15 分钟，内置前后对比测验。'],['Open Slug College','Abrir Slug College','Slug College 열기','打开 Slug College'],'slug-college.html'],
+  [['Partners and sponsors','Socios y patrocinadores','파트너와 후원자','合作伙伴与赞助方'],['Credit unions, campus programs and grant makers can help bring Slugonomics to more students.','Cooperativas de crédito, programas del campus y fundaciones pueden ayudar a llevar Slugonomics a más estudiantes.','신용조합, 캠퍼스 프로그램, 재단이 더 많은 학생에게 Slugonomics를 전할 수 있도록 도와주세요.','信用合作社、校园项目和资助机构可以帮助 Slugonomics 惠及更多学生。'],['Contact Sungjun','Contactar a Sungjun','Sungjun에게 연락하기','联系 Sungjun'],'https://www.linkedin.com/in/sungjun-lee-572283340']],
+ ab_note:['Slugonomics is a student-led project and is not an official UC Santa Cruz website. It is education, not financial, tax or legal advice.','Slugonomics es un proyecto dirigido por estudiantes y no es un sitio oficial de UC Santa Cruz. Es educación, no asesoría financiera, fiscal ni legal.','Slugonomics는 학생이 이끄는 프로젝트이며 UC Santa Cruz의 공식 웹사이트가 아니에요. 교육용 정보이며 금융, 세무, 법률 자문이 아니에요.','Slugonomics 是学生主导的项目，并非 UC Santa Cruz 官方网站。内容仅供学习，不构成财务、税务或法律建议。'],
  us_h:['About us','Sobre nosotros','만든 사람','关于我们'],
  us_p:['Slugonomics is created by Sungjun Lee, UC Santa Cruz.','Slugonomics es creado por Sungjun Lee, UC Santa Cruz.','Slugonomics는 UC Santa Cruz의 Sungjun Lee가 만들었어요.','Slugonomics 由 UC Santa Cruz 的 Sungjun Lee 创建。']
 };
@@ -868,6 +976,11 @@ function applyChrome(){
  if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));
 }
 const IC={
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/>',
+ pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
  cap:'<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.3 2.2 8.7 2.2 12 0v-4.5"/><path d="M22 9.5V15"/>',
  card:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/>',
@@ -1763,13 +1876,65 @@ function bindPlan(){
 }
 
 /* ----- about / comparison ----- */
-V.why=()=>`<div class="wrap page"><div class="pagehead"><h1>${t('why_h')}</h1><p>${t('why_p')}</p></div>
- <div class="scroll"><table class="cmp"><thead><tr><th></th><th>${t('cmp_typ')}</th><th>Slugonomics</th></tr></thead><tbody>
- ${STR.cmp.map(r=>`<tr><td>${row4(r[0])}</td><td>${row4(r[1])}</td><td>${row4(r[2])}</td></tr>`).join('')}
- </tbody></table></div>
- <section style="margin-top:72px"><h2>${t('next_h')}</h2>
- <div class="gaps">${STR.nx.map(r=>`<div><h3>${row4(r[0])}</h3><p>${row4(r[1])}</p></div>`).join('')}</div></section>
- <section style="margin-top:64px;padding-top:32px;border-top:1px solid var(--line)"><h2>${t('us_h')}</h2><p class="muted" style="margin-top:10px">${t('us_p')}</p></section></div>`;
+const abDate=d=>new Date(d+'T12:00:00').toLocaleDateString(LOCALE[LANG],{month:'short',day:'numeric',year:'numeric'});
+V.why=()=>{
+ const n=[PATHS.length,Object.keys(TOOLS).length,2,VIDEOS.length,SIT.length,LANGS.length];
+ const ext=u=>u.startsWith('http')?' target="_blank" rel="noopener"':'';
+ return `<div class="abt">
+ <section class="abhero"><div class="wrap">
+  <p class="abeye">${t('ab_eye')}</p>
+  <h1>${t('ab_h')}</h1>
+  <p class="ablead">${t('ab_lead')}</p>
+  <div class="btnrow"><a class="btn slug" href="#paths">${t('ab_cta1')}</a><button type="button" class="btn line" onclick="document.getElementById('abinv').scrollIntoView({behavior:'smooth'})">${t('ab_cta2')}</button></div>
+  <ul class="abstats">${n.map((v,k)=>`<li><b>${v}</b><span>${row4(STR.ab_st[k])}</span></li>`).join('')}</ul>
+  <p class="abfree">${icon('check','ic')}${t('ab_free')}</p>
+  <div class="abslug" aria-hidden="true">${SLUG_SVG()}</div>
+ </div></section>
+
+ <section class="sec"><div class="wrap abwhy">
+  <h2>${t('ab_why_h')}</h2>
+  <div><p class="abbig">${t('ab_why1')}</p><p>${t('ab_why2')}</p><p>${t('ab_why3')}</p></div>
+ </div></section>
+
+ <section class="sec"><div class="wrap">
+  <div class="sechead"><div><h2>${t('ab_pr_h')}</h2></div></div>
+  <div class="abpr">${STR.ab_pr.map(([ic,h,d],k)=>`<div class="abp"><span class="abn">0${k+1}</span>${icon(ic,'ic abic')}<h3>${row4(h)}</h3><p>${row4(d)}</p></div>`).join('')}</div>
+ </div></section>
+
+ <section class="sec"><div class="wrap">
+  <div class="sechead"><div><h2>${t('ab_cmp_h')}</h2><p>${t('ab_cmp_p')}</p></div></div>
+  <div class="scroll"><table class="cmp"><thead><tr><th></th><th>${t('cmp_typ')}</th><th>Slugonomics</th></tr></thead><tbody>
+  ${STR.cmp.map(r=>`<tr><td>${row4(r[0])}</td><td>${row4(r[1])}</td><td>${row4(r[2])}</td></tr>`).join('')}
+  </tbody></table></div>
+ </div></section>
+
+ <section class="band abfband"><div class="wrap abfounder">
+  <div class="abmono" aria-hidden="true"><span>SL</span>${SLUG_SVG('#F4C21B','abmslug')}</div>
+  <div>
+   <p class="abrole">${t('ab_f_role')}</p>
+   <h2>Sungjun Lee</h2>
+   <p class="abfp">${t('founder_p')}</p>
+   <ul class="abfacts">${STR.ab_f_facts.map(f=>`<li>${icon('check','ic')}<span>${row4(f)}</span></li>`).join('')}</ul>
+   <a class="btn slug" href="https://www.linkedin.com/in/sungjun-lee-572283340" target="_blank" rel="noopener">${t('contact')} ${icon('arrow','ic')}</a>
+  </div>
+ </div></section>
+
+ <section class="sec"><div class="wrap abtl2">
+  <h2>${t('ab_tl_h')}</h2>
+  <ol class="abtl">${STR.ab_tl.map(([d,x])=>`<li><time datetime="${d}">${abDate(d)}</time><span>${row4(x)}</span></li>`).join('')}</ol>
+ </div></section>
+
+ <section class="sec"><div class="wrap">
+  <div class="sechead"><div><h2>${t('next_h')}</h2></div></div>
+  <div class="gaps">${STR.nx.map(r=>`<div><h3>${row4(r[0])}</h3><p>${row4(r[1])}</p></div>`).join('')}</div>
+ </div></section>
+
+ <section class="sec" id="abinv"><div class="wrap">
+  <div class="sechead"><div><h2>${t('ab_inv_h')}</h2></div></div>
+  <div class="abinv">${STR.ab_inv.map(([h,d,c,u])=>`<div class="abi"><h3>${row4(h)}</h3><p>${row4(d)}</p><a class="btn line" href="${u}"${ext(u)}>${row4(c)} ${icon('arrow','ic')}</a></div>`).join('')}</div>
+  <p class="abnote">${t('ab_note')}</p>
+ </div></section>
+ </div>`;};
 
 /* ----- video resources ----- */
 const VIDEOS=[
