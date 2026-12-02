@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-01',
+ updated:'2026-12-02',
  reminders:[
   {id:'finals-food',from:'2026-11-29',until:'2026-12-11',
    t:{en:'Finals week is Dec 7–11. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
@@ -14,11 +14,11 @@ window.CAMPUS_UPDATES={
       zh:'期末考试周是 12 月 7 日至 11 日。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费，无需任何材料。'},
    u:'https://basicneeds.ucsc.edu'},
   {id:'winter-bill',from:'2026-11-29',until:'2027-01-04',
-   t:{en:'Check MyUCSC for your winter quarter bill, which usually posts around Thanksgiving. The due date is printed at the top of the bill. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
-      es:'Revisa en MyUCSC tu factura del trimestre de invierno, que normalmente aparece alrededor del Día de Acción de Gracias. La fecha límite aparece arriba en la factura. Si tu ayuda llega tarde o no alcanza, llama a Financial Aid o a Student Business Services antes de la fecha límite, no después.',
-      ko:'MyUCSC에서 겨울 학기 고지서를 확인하세요. 보통 추수감사절 무렵에 올라와요. 납부 기한은 고지서 맨 위에 적혀 있어요. 재정 지원이 늦거나 부족하면 기한이 지나기 전에 Financial Aid나 Student Business Services에 전화하세요.',
-      zh:'请在 MyUCSC 查看冬季学期账单，通常在感恩节前后发布。截止日期印在账单顶部。如果资助迟到或不够，请在截止日期之前（而不是之后）致电 Financial Aid 或 Student Business Services。'},
-   u:'https://sbs.ucsc.edu'},
+   t:{en:'Your winter quarter fees (registration, and housing and dining if you live on campus) are due Dec 16. Check your bill in MyUCSC now. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
+      es:'Las cuotas del trimestre de invierno (matrícula, y vivienda y comida si vives en el campus) vencen el 16 de diciembre. Revisa tu factura en MyUCSC ahora. Si tu ayuda llega tarde o no alcanza, llama a Financial Aid o a Student Business Services antes de la fecha límite, no después.',
+      ko:'겨울 학기 등록금(기숙사에 살면 주거·식비 포함) 납부 기한은 12월 16일이에요. 지금 MyUCSC에서 고지서를 확인하세요. 재정 지원이 늦거나 부족하면 기한이 지나기 전에 Financial Aid나 Student Business Services에 전화하세요.',
+      zh:'冬季学期费用（注册费；住校的话还有住宿和餐费）须在 12 月 16 日前缴清。请现在就在 MyUCSC 查看账单。如果资助迟到或不够，请在截止日期之前（而不是之后）致电 Financial Aid 或 Student Business Services。'},
+   u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
   {id:'break-closure',from:'2026-11-29',until:'2026-12-23',
    t:{en:'Campus offices close for winter break from Dec 24 through Jan 3. Sort out aid, billing and housing questions before Dec 23. CAPS still answers 24/7 at (831) 459-2628.',
       es:'Las oficinas del campus cierran por las vacaciones de invierno del 24 de diciembre al 3 de enero. Resuelve tus dudas de ayuda, facturas y vivienda antes del 23 de diciembre. CAPS sigue contestando las 24 horas al (831) 459-2628.',
@@ -34,6 +34,8 @@ window.CAMPUS_UPDATES={
  ],
  dates:[
   {d:'2026-12-07',e:'2026-12-11',t:{en:'Fall quarter finals week. The quarter ends Dec 11.',es:'Semana de exámenes finales del trimestre de otoño. El trimestre termina el 11 de diciembre.',ko:'가을 학기 기말고사 주간. 학기는 12월 11일에 끝나요.',zh:'秋季学期期末考试周，学期于 12 月 11 日结束。'},u:'https://registrar.ucsc.edu'},
+  {d:'2026-12-16',t:{en:'Winter quarter registration fees and housing/dining fees are due',es:'Vencen las cuotas de matrícula y de vivienda/comida del trimestre de invierno',ko:'겨울 학기 등록금 및 주거·식비 납부 마감',zh:'冬季学期注册费和住宿/餐费缴费截止'},u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
+  {d:'2026-12-28',t:{en:'Winter financial aid is sent to student accounts. It pays your charges first, and any extra comes to you as a refund.',es:'La ayuda financiera de invierno se deposita en las cuentas estudiantiles. Primero cubre tus cargos y lo que sobre te llega como reembolso.',ko:'겨울 학기 재정 지원금이 학생 계정에 지급돼요. 먼저 학비 등 청구액에 쓰이고, 남는 금액은 환급금으로 받아요.',zh:'冬季学期助学金发放到学生账户。助学金先用于支付你的费用，剩余部分会作为退款发给你。'},u:'https://financialaid.ucsc.edu/managing-aid/disbursement-refunds/'},
   {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://www.ucsc.edu'},
   {d:'2027-01-04',t:{en:'Winter quarter classes begin',es:'Empiezan las clases del trimestre de invierno',ko:'겨울 학기 수업 시작',zh:'冬季学期开课'},u:'https://registrar.ucsc.edu'},
   {d:'2027-02-01',t:{en:'Employers must send your W-2 by today. Check your mail and your job\'s payroll portal.',es:'Tu empleador debe enviarte tu W-2 a más tardar hoy. Revisa tu correo y el portal de nómina de tu trabajo.',ko:'고용주는 오늘까지 W-2를 보내야 해요. 우편함과 직장 급여 포털을 확인하세요.',zh:'雇主须在今天之前寄出你的 W-2。请查看邮箱和工作单位的工资系统。'},u:'https://www.irs.gov/forms-pubs/about-form-w-2'},
