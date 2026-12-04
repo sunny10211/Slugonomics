@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-03',
+ updated:'2026-12-04',
  reminders:[
   {id:'finals-food',from:'2026-11-29',until:'2026-12-11',
    t:{en:'Finals week is Dec 7–11. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
