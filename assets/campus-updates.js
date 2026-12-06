@@ -5,13 +5,13 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-05',
+ updated:'2026-12-06',
  reminders:[
   {id:'finals-food',from:'2026-11-29',until:'2026-12-11',
-   t:{en:'Finals week is Dec 7–11. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
-      es:'La semana de finales es del 7 al 11 de diciembre. Si el dinero para comida está justo, el Redwood Free Market y las otras despensas del campus son gratis para todos los estudiantes de UCSC. No necesitas papeles.',
-      ko:'기말고사 주간은 12월 7~11일이에요. 식비가 빠듯하다면 Redwood Free Market과 다른 캠퍼스 푸드 팬트리를 UCSC 학생 누구나 무료로 이용할 수 있어요. 서류는 필요 없어요.',
-      zh:'期末考试周是 12 月 7 日至 11 日。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费，无需任何材料。'},
+   t:{en:'Finals week is Dec 7–11. Dining halls serve their last meals on Dec 11 and stay closed Dec 12 through Jan 1, so plan your break meals. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
+      es:'La semana de finales es del 7 al 11 de diciembre. Los comedores sirven su última comida el 11 de diciembre y cierran del 12 de diciembre al 1 de enero, así que planea tus comidas de las vacaciones. Si el dinero para comida está justo, el Redwood Free Market y las otras despensas del campus son gratis para todos los estudiantes de UCSC. No necesitas papeles.',
+      ko:'기말고사 주간은 12월 7~11일이에요. 학생 식당은 12월 11일이 마지막 운영일이고 12월 12일부터 1월 1일까지 문을 닫으니 방학 중 식사 계획을 세워 두세요. 식비가 빠듯하다면 Redwood Free Market과 다른 캠퍼스 푸드 팬트리를 UCSC 학생 누구나 무료로 이용할 수 있어요. 서류는 필요 없어요.',
+      zh:'期末考试周是 12 月 7 日至 11 日。学校餐厅 12 月 11 日供应最后一餐，12 月 12 日至 1 月 1 日关闭，请提前安排好假期的吃饭。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费，无需任何材料。'},
    u:'https://basicneeds.ucsc.edu'},
   {id:'winter-bill',from:'2026-11-29',until:'2027-01-04',
    t:{en:'Your winter quarter fees (registration, and housing and dining if you live on campus) are due Dec 16. Check your bill in MyUCSC now. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
@@ -24,7 +24,7 @@ window.CAMPUS_UPDATES={
       es:'Las oficinas del campus cierran por las vacaciones de invierno del 24 de diciembre al 3 de enero. Resuelve tus dudas de ayuda, facturas y vivienda antes del 23 de diciembre. CAPS sigue contestando las 24 horas al (831) 459-2628.',
       ko:'캠퍼스 사무실은 겨울방학 동안 12월 24일부터 1월 3일까지 문을 닫아요. 재정 지원, 고지서, 주거 관련 문의는 12월 23일 전에 해결하세요. CAPS는 (831) 459-2628에서 24시간 전화를 받아요.',
       zh:'校园办公室在寒假期间（12 月 24 日至 1 月 3 日）关闭。请在 12 月 23 日前处理好资助、账单和住房问题。CAPS 仍 24 小时接听：(831) 459-2628。'},
-   u:'https://www.ucsc.edu'},
+   u:'https://news.ucsc.edu/2026/10/winter-curtailment-2026-2027/'},
   {id:'fafsa-open',from:'2026-11-29',until:'2027-03-02',
    t:{en:'The 2027–28 FAFSA and California Dream Act Application are open now. Filing early is the easiest way to protect your Cal Grant.',
       es:'La FAFSA y la Solicitud del California Dream Act para 2027–28 ya están abiertas. Presentarlas temprano es la forma más fácil de proteger tu Cal Grant.',
@@ -34,9 +34,10 @@ window.CAMPUS_UPDATES={
  ],
  dates:[
   {d:'2026-12-07',e:'2026-12-11',t:{en:'Fall quarter finals week. The quarter ends Dec 11.',es:'Semana de exámenes finales del trimestre de otoño. El trimestre termina el 11 de diciembre.',ko:'가을 학기 기말고사 주간. 학기는 12월 11일에 끝나요.',zh:'秋季学期期末考试周，学期于 12 月 11 日结束。'},u:'https://registrar.ucsc.edu'},
+  {d:'2026-12-12',e:'2027-01-01',t:{en:'All UCSC Dining halls, cafes and markets are closed. Three dining halls reopen for dinner Jan 2, with regular hours from Jan 4.',es:'Todos los comedores, cafés y tiendas de UCSC Dining están cerrados. Tres comedores reabren para la cena el 2 de enero, con horario normal desde el 4 de enero.',ko:'UCSC Dining의 모든 학생 식당, 카페, 매점이 문을 닫아요. 식당 세 곳은 1월 2일 저녁부터 다시 열고, 1월 4일부터 정상 운영해요.',zh:'UCSC Dining 所有餐厅、咖啡馆和小卖部关闭。三家餐厅 1 月 2 日晚餐起重新开放，1 月 4 日起恢复正常营业时间。'},u:'https://news.ucsc.edu/2026/12/ucsc-dining-winter-break-hours-and-closures'},
   {d:'2026-12-16',t:{en:'Winter quarter registration fees and housing/dining fees are due',es:'Vencen las cuotas de matrícula y de vivienda/comida del trimestre de invierno',ko:'겨울 학기 등록금 및 주거·식비 납부 마감',zh:'冬季学期注册费和住宿/餐费缴费截止'},u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
   {d:'2026-12-28',t:{en:'Winter financial aid is sent to student accounts. It pays your charges first, and any extra comes to you as a refund.',es:'La ayuda financiera de invierno se deposita en las cuentas estudiantiles. Primero cubre tus cargos y lo que sobre te llega como reembolso.',ko:'겨울 학기 재정 지원금이 학생 계정에 지급돼요. 먼저 학비 등 청구액에 쓰이고, 남는 금액은 환급금으로 받아요.',zh:'冬季学期助学金发放到学生账户。助学金先用于支付你的费用，剩余部分会作为退款发给你。'},u:'https://financialaid.ucsc.edu/managing-aid/disbursement-refunds/'},
-  {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://www.ucsc.edu'},
+  {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://news.ucsc.edu/2026/10/winter-curtailment-2026-2027/'},
   {d:'2027-01-04',t:{en:'Winter quarter classes begin',es:'Empiezan las clases del trimestre de invierno',ko:'겨울 학기 수업 시작',zh:'冬季学期开课'},u:'https://registrar.ucsc.edu'},
   {d:'2027-02-01',t:{en:'Employers must send your W-2 by today. Check your mail and your job\'s payroll portal.',es:'Tu empleador debe enviarte tu W-2 a más tardar hoy. Revisa tu correo y el portal de nómina de tu trabajo.',ko:'고용주는 오늘까지 W-2를 보내야 해요. 우편함과 직장 급여 포털을 확인하세요.',zh:'雇主须在今天之前寄出你的 W-2。请查看邮箱和工作单位的工资系统。'},u:'https://www.irs.gov/forms-pubs/about-form-w-2'},
   {d:'2027-02-24',t:{en:'Spring quarter priority enrollment begins',es:'Empieza la inscripción prioritaria del trimestre de primavera',ko:'봄 학기 우선 수강신청 시작',zh:'春季学期优先选课开始'},u:'https://registrar.ucsc.edu/soc/key-dates-enrollment.html'},
