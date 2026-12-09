@@ -5,14 +5,14 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-08',
+ updated:'2026-12-09',
  reminders:[
-  {id:'finals-food',from:'2026-11-29',until:'2026-12-11',
-   t:{en:'Finals week is Dec 7–11. Dining halls serve their last meals on Dec 11 and stay closed Dec 12 through Jan 1, so plan your break meals. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student. No paperwork needed.',
-      es:'La semana de finales es del 7 al 11 de diciembre. Los comedores sirven su última comida el 11 de diciembre y cierran del 12 de diciembre al 1 de enero, así que planea tus comidas de las vacaciones. Si el dinero para comida está justo, el Redwood Free Market y las otras despensas del campus son gratis para todos los estudiantes de UCSC. No necesitas papeles.',
-      ko:'기말고사 주간은 12월 7~11일이에요. 학생 식당은 12월 11일이 마지막 운영일이고 12월 12일부터 1월 1일까지 문을 닫으니 방학 중 식사 계획을 세워 두세요. 식비가 빠듯하다면 Redwood Free Market과 다른 캠퍼스 푸드 팬트리를 UCSC 학생 누구나 무료로 이용할 수 있어요. 서류는 필요 없어요.',
-      zh:'期末考试周是 12 月 7 日至 11 日。学校餐厅 12 月 11 日供应最后一餐，12 月 12 日至 1 月 1 日关闭，请提前安排好假期的吃饭。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费，无需任何材料。'},
-   u:'https://basicneeds.ucsc.edu'},
+  {id:'finals-food',from:'2026-11-29',until:'2026-12-12',
+   t:{en:'Finals end Dec 11. Residence halls close at noon on Dec 12 and reopen Jan 2. Staying without approved late checkout costs a $100 fee plus a nightly charge, so pack early. Dining halls close after Dec 11 dinner. If money for food is tight, the Redwood Free Market and other campus pantries are free for every UCSC student.',
+      es:'Los finales terminan el 11 de diciembre. Las residencias cierran al mediodía del 12 de diciembre y reabren el 2 de enero. Quedarte sin una salida tardía aprobada cuesta $100 más un cargo por noche, así que empaca con tiempo. Los comedores cierran después de la cena del 11 de diciembre. Si el dinero para comida está justo, el Redwood Free Market y las otras despensas del campus son gratis para todos los estudiantes de UCSC.',
+      ko:'기말고사는 12월 11일에 끝나요. 기숙사는 12월 12일 정오에 문을 닫고 1월 2일에 다시 열어요. 승인된 늦은 퇴실 없이 남아 있으면 $100 수수료와 1박 요금이 붙으니 미리 짐을 싸 두세요. 학생 식당은 12월 11일 저녁 식사 후 문을 닫아요. 식비가 빠듯하다면 Redwood Free Market과 다른 캠퍼스 푸드 팬트리를 UCSC 학생 누구나 무료로 이용할 수 있어요.',
+      zh:'期末考试 12 月 11 日结束。宿舍 12 月 12 日中午关闭，1 月 2 日重新开放。没有获批延迟退房就留下会被收取 100 美元罚款外加每晚费用，请提前收拾行李。学校餐厅 12 月 11 日晚餐后关闭。如果买食物的钱紧张，Redwood Free Market 和校园其他食物站对所有 UCSC 学生免费。'},
+   u:'https://housing.ucsc.edu/dates-deadlines/quarter-breaks/'},
   {id:'winter-bill',from:'2026-11-29',until:'2027-01-04',
    t:{en:'Your winter quarter fees (registration, and housing and dining if you live on campus) are due Dec 16. Check your bill in MyUCSC now. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
       es:'Las cuotas del trimestre de invierno (matrícula, y vivienda y comida si vives en el campus) vencen el 16 de diciembre. Revisa tu factura en MyUCSC ahora. Si tu ayuda llega tarde o no alcanza, llama a Financial Aid o a Student Business Services antes de la fecha límite, no después.',
@@ -34,6 +34,7 @@ window.CAMPUS_UPDATES={
  ],
  dates:[
   {d:'2026-12-07',e:'2026-12-11',t:{en:'Fall quarter finals week. The quarter ends Dec 11.',es:'Semana de exámenes finales del trimestre de otoño. El trimestre termina el 11 de diciembre.',ko:'가을 학기 기말고사 주간. 학기는 12월 11일에 끝나요.',zh:'秋季学期期末考试周，学期于 12 月 11 日结束。'},u:'https://registrar.ucsc.edu'},
+  {d:'2026-12-12',t:{en:'Residence halls close at noon for winter break (reopen Jan 2, 10 a.m.)',es:'Las residencias cierran al mediodía por las vacaciones de invierno (reabren el 2 de enero a las 10 a.m.)',ko:'겨울방학으로 기숙사 정오에 폐쇄 (1월 2일 오전 10시 재개방)',zh:'宿舍中午关闭过寒假（1 月 2 日上午 10 点重新开放）'},u:'https://housing.ucsc.edu/dates-deadlines/quarter-breaks/'},
   {d:'2026-12-12',e:'2027-01-01',t:{en:'All UCSC Dining halls, cafes and markets are closed. Three dining halls reopen for dinner Jan 2, with regular hours from Jan 4.',es:'Todos los comedores, cafés y tiendas de UCSC Dining están cerrados. Tres comedores reabren para la cena el 2 de enero, con horario normal desde el 4 de enero.',ko:'UCSC Dining의 모든 학생 식당, 카페, 매점이 문을 닫아요. 식당 세 곳은 1월 2일 저녁부터 다시 열고, 1월 4일부터 정상 운영해요.',zh:'UCSC Dining 所有餐厅、咖啡馆和小卖部关闭。三家餐厅 1 月 2 日晚餐起重新开放，1 月 4 日起恢复正常营业时间。'},u:'https://news.ucsc.edu/2026/12/ucsc-dining-winter-break-hours-and-closures'},
   {d:'2026-12-16',t:{en:'Winter quarter registration fees and housing/dining fees are due',es:'Vencen las cuotas de matrícula y de vivienda/comida del trimestre de invierno',ko:'겨울 학기 등록금 및 주거·식비 납부 마감',zh:'冬季学期注册费和住宿/餐费缴费截止'},u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
   {d:'2026-12-28',t:{en:'Winter financial aid is sent to student accounts. It pays your charges first, and any extra comes to you as a refund.',es:'La ayuda financiera de invierno se deposita en las cuentas estudiantiles. Primero cubre tus cargos y lo que sobre te llega como reembolso.',ko:'겨울 학기 재정 지원금이 학생 계정에 지급돼요. 먼저 학비 등 청구액에 쓰이고, 남는 금액은 환급금으로 받아요.',zh:'冬季学期助学金发放到学生账户。助学金先用于支付你的费用，剩余部分会作为退款发给你。'},u:'https://financialaid.ucsc.edu/managing-aid/disbursement-refunds/'},
