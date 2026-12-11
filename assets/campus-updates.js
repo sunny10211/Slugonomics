@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-10',
+ updated:'2026-12-11',
  reminders:[
   {id:'finals-food',from:'2026-11-29',until:'2026-12-12',
    t:{en:'Finals end Dec 11. Residence halls close at noon on Dec 12 and reopen Jan 2. Staying without approved late checkout costs a $100 fee plus a nightly charge, so pack early. Dining halls close after Dec 11 dinner. The Redwood Free Market is now closed for break and reopens Jan 11; it is free for every UCSC student.',
@@ -41,6 +41,7 @@ window.CAMPUS_UPDATES={
   {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://news.ucsc.edu/2026/10/winter-curtailment-2026-2027/'},
   {d:'2027-01-04',t:{en:'Winter quarter classes begin',es:'Empiezan las clases del trimestre de invierno',ko:'겨울 학기 수업 시작',zh:'冬季学期开课'},u:'https://registrar.ucsc.edu'},
   {d:'2027-01-11',t:{en:'Redwood Free Market (free campus food pantry) reopens after winter break',es:'El Redwood Free Market (despensa gratuita del campus) reabre después de las vacaciones de invierno',ko:'Redwood Free Market(무료 캠퍼스 푸드 팬트리) 겨울방학 후 재개장',zh:'Redwood Free Market（校园免费食物站）寒假后重新开放'},u:'https://basicneeds.ucsc.edu/food-security/on-campus/'},
+  {d:'2027-01-25',t:{en:'Last day to add, drop or swap winter classes. If dropping would put you below full-time, talk to Financial Aid first, since it can change your aid.',es:'Último día para agregar, dejar o cambiar clases de invierno. Si dejar una clase te bajaría de tiempo completo, habla primero con Financial Aid, porque puede cambiar tu ayuda.',ko:'겨울 학기 수업 추가·취소·변경 마감일. 수업을 취소해서 풀타임 아래로 내려가게 되면 재정 지원이 바뀔 수 있으니 먼저 Financial Aid와 상담하세요.',zh:'冬季学期加课、退课或换课的最后一天。如果退课会让你低于全日制，请先咨询 Financial Aid，因为这可能会影响你的助学金。'},u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
   {d:'2027-02-01',t:{en:'Employers must send your W-2 by today. Check your mail and your job\'s payroll portal.',es:'Tu empleador debe enviarte tu W-2 a más tardar hoy. Revisa tu correo y el portal de nómina de tu trabajo.',ko:'고용주는 오늘까지 W-2를 보내야 해요. 우편함과 직장 급여 포털을 확인하세요.',zh:'雇主须在今天之前寄出你的 W-2。请查看邮箱和工作单位的工资系统。'},u:'https://www.irs.gov/forms-pubs/about-form-w-2'},
   {d:'2027-02-24',t:{en:'Spring quarter priority enrollment begins',es:'Empieza la inscripción prioritaria del trimestre de primavera',ko:'봄 학기 우선 수강신청 시작',zh:'春季学期优先选课开始'},u:'https://registrar.ucsc.edu/soc/key-dates-enrollment.html'},
   {d:'2027-03-02',t:{en:'FAFSA and California Dream Act priority deadline, and the Cal Grant deadline',es:'Fecha prioritaria de la FAFSA y la Solicitud del California Dream Act, y fecha límite de Cal Grant',ko:'FAFSA·California Dream Act 우선 마감일 및 Cal Grant 마감일',zh:'FAFSA 和 California Dream Act 优先截止日期，以及 Cal Grant 截止日期'},u:'https://www.csac.ca.gov'},
