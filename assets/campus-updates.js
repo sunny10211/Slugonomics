@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-11',
+ updated:'2026-12-12',
  reminders:[
   {id:'finals-food',from:'2026-11-29',until:'2026-12-12',
    t:{en:'Finals end Dec 11. Residence halls close at noon on Dec 12 and reopen Jan 2. Staying without approved late checkout costs a $100 fee plus a nightly charge, so pack early. Dining halls close after Dec 11 dinner. The Redwood Free Market is now closed for break and reopens Jan 11; it is free for every UCSC student.',
@@ -33,11 +33,11 @@ window.CAMPUS_UPDATES={
    u:'https://studentaid.gov/h/apply-for-aid/fafsa'}
  ],
  dates:[
-  {d:'2026-12-07',e:'2026-12-11',t:{en:'Fall quarter finals week. The quarter ends Dec 11.',es:'Semana de exámenes finales del trimestre de otoño. El trimestre termina el 11 de diciembre.',ko:'가을 학기 기말고사 주간. 학기는 12월 11일에 끝나요.',zh:'秋季学期期末考试周，学期于 12 月 11 日结束。'},u:'https://registrar.ucsc.edu'},
   {d:'2026-12-12',t:{en:'Residence halls close at noon for winter break (reopen Jan 2, 10 a.m.)',es:'Las residencias cierran al mediodía por las vacaciones de invierno (reabren el 2 de enero a las 10 a.m.)',ko:'겨울방학으로 기숙사 정오에 폐쇄 (1월 2일 오전 10시 재개방)',zh:'宿舍中午关闭过寒假（1 月 2 日上午 10 点重新开放）'},u:'https://housing.ucsc.edu/dates-deadlines/quarter-breaks/'},
   {d:'2026-12-12',e:'2027-01-01',t:{en:'All UCSC Dining halls, cafes and markets are closed. Three dining halls reopen for dinner Jan 2, with regular hours from Jan 4.',es:'Todos los comedores, cafés y tiendas de UCSC Dining están cerrados. Tres comedores reabren para la cena el 2 de enero, con horario normal desde el 4 de enero.',ko:'UCSC Dining의 모든 학생 식당, 카페, 매점이 문을 닫아요. 식당 세 곳은 1월 2일 저녁부터 다시 열고, 1월 4일부터 정상 운영해요.',zh:'UCSC Dining 所有餐厅、咖啡馆和小卖部关闭。三家餐厅 1 月 2 日晚餐起重新开放，1 月 4 日起恢复正常营业时间。'},u:'https://news.ucsc.edu/2026/12/ucsc-dining-winter-break-hours-and-closures'},
   {d:'2026-12-16',t:{en:'Winter quarter registration fees and housing/dining fees are due',es:'Vencen las cuotas de matrícula y de vivienda/comida del trimestre de invierno',ko:'겨울 학기 등록금 및 주거·식비 납부 마감',zh:'冬季学期注册费和住宿/餐费缴费截止'},u:'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'},
   {d:'2026-12-28',t:{en:'Winter financial aid is sent to student accounts. It pays your charges first, and any extra comes to you as a refund.',es:'La ayuda financiera de invierno se deposita en las cuentas estudiantiles. Primero cubre tus cargos y lo que sobre te llega como reembolso.',ko:'겨울 학기 재정 지원금이 학생 계정에 지급돼요. 먼저 학비 등 청구액에 쓰이고, 남는 금액은 환급금으로 받아요.',zh:'冬季学期助学金发放到学生账户。助学金先用于支付你的费用，剩余部分会作为退款发给你。'},u:'https://financialaid.ucsc.edu/managing-aid/disbursement-refunds/'},
+  {d:'2026-12-18',t:{en:'Winter UC SHIP waiver deadline (mostly for students starting in winter). If you have other qualifying health insurance, waive by today so the UC SHIP fee comes off your bill.',es:'Fecha límite para renunciar a UC SHIP en invierno (sobre todo para quienes empiezan en invierno). Si tienes otro seguro médico que califica, renuncia hoy a más tardar para que te quiten el cargo de UC SHIP de tu factura.',ko:'겨울 학기 UC SHIP 면제(waiver) 신청 마감 (주로 겨울 학기에 입학한 학생 대상). 자격을 갖춘 다른 건강보험이 있다면 오늘까지 면제를 신청해야 UC SHIP 요금이 고지서에서 빠져요.',zh:'冬季学期 UC SHIP 豁免申请截止（主要针对冬季入学的学生）。如果你有其他符合条件的医疗保险，请在今天之前申请豁免，UC SHIP 费用就会从账单中扣除。'},u:'https://health.ucsc.edu/billing-insurance/uc-ship/waiving/'},
   {d:'2026-12-24',e:'2027-01-03',t:{en:'Winter break: campus offices closed',es:'Vacaciones de invierno: oficinas del campus cerradas',ko:'겨울방학: 캠퍼스 사무실 휴무',zh:'寒假：校园办公室关闭'},u:'https://news.ucsc.edu/2026/10/winter-curtailment-2026-2027/'},
   {d:'2027-01-04',t:{en:'Winter quarter classes begin',es:'Empiezan las clases del trimestre de invierno',ko:'겨울 학기 수업 시작',zh:'冬季学期开课'},u:'https://registrar.ucsc.edu'},
   {d:'2027-01-11',t:{en:'Redwood Free Market (free campus food pantry) reopens after winter break',es:'El Redwood Free Market (despensa gratuita del campus) reabre después de las vacaciones de invierno',ko:'Redwood Free Market(무료 캠퍼스 푸드 팬트리) 겨울방학 후 재개장',zh:'Redwood Free Market（校园免费食物站）寒假后重新开放'},u:'https://basicneeds.ucsc.edu/food-security/on-campus/'},
