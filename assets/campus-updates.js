@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-13',
+ updated:'2026-12-14',
  reminders:[
   {id:'winter-bill',from:'2026-11-29',until:'2027-01-04',
    t:{en:'Your winter quarter fees (registration, and housing and dining if you live on campus) are due Dec 16. Check your bill in MyUCSC now. If your aid is late or short, call Financial Aid or Student Business Services before the due date, not after.',
