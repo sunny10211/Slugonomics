@@ -1,0 +1,16 @@
+# On Hold live characters · Cloudflare Worker
+# Deploy:  npm install && npx wrangler deploy
+# Key:     npx wrangler secret put ANTHROPIC_API_KEY
+name = "on-hold"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Who may call this Worker (comma-separated). Add your custom domain if you get one.
+ALLOWED_ORIGINS = "https://sunny10211.github.io,http://localhost:8765"
+# Claude model that plays the characters. Opus is the most natural; Sonnet or
+# Haiku cost less. Change here and redeploy, no code changes needed.
+MODEL = "claude-opus-5-5"
+# Hard stop on very long calls, in player lines per call.
+MAX_TURNS = "16"

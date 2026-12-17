@@ -10,6 +10,7 @@ Financial literacy for UC Santa Cruz students — a UCSC-themed website with:
 - **Slug Life** (`slug-life.html`) — life sim starting at 18, playable with your real finances
 - **Slug College** (`slug-college.html`) — Slug Life version 2, focused on school: four years at UCSC, month by month
 - **Slug College · Workshop week** (`college-sim.html`) — the 15-minute version of Slug College for classes and club sessions: one week of Spring quarter, with a before/after check
+- **On Hold** (`on-hold.html`) — a phone-call game: six money calls (late fee, overdraft, card APR, aid appeal, job offer, scam caller) where you type what you'd say and each character follows a hidden rulebook. Code in `assets/on-hold/` (`calls.js` holds every call, its rulebook and sources). Runs fully scripted on the device by default; an optional live AI mode turns on when `onHoldEndpoint` in `assets/config.js` points to the Worker in `workers/on-hold/` (see its README; update the Privacy Policy first).
 
 Languages: English, Spanish, Korean and Simplified Chinese via the picker in the header (homepage, decisions, calculators, Campus help, About, My plan). Decision translations live in `assets/paths-i18n.js`. The games are English for now; all videos ship in all four languages.
 
