@@ -136,7 +136,7 @@ def music(dur, quiet=()):
 def main(cue_file, out_wav):
     spec = json.load(open(cue_file))
     dur = spec['duration']
-    quiet = [(55.9, 64.6)]
+    quiet = [tuple(q) for q in spec.get('quiet', [])]
     mix = music(dur, quiet)
     cache = {}
     for c in spec['cues']:

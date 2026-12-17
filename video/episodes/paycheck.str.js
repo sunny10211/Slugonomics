@@ -58,6 +58,10 @@ en: {
   o_items: ['Net is what lands. Plan with that, not hours × rate.', 'Off campus: 7.65% FICA + 1.4% CA SDI. UC student jobs skip both.', 'Check every stub, keep every stub.'],
   o_cta: 'Run your own numbers in the Slugonomics paycheck calculator',
   o_legal: 'For education, not tax advice. 2027 federal and California rules, checked December 2026. Names, employers and amounts are fictional.',
+  t_terms: [['Gross pay', 'What you earn before anything comes out.'], ['Deductions', 'Taxes and insurance taken out of each check.'], ['Net pay', 'What actually lands in your account.']],
+  o_action: 'Find your last pay stub and check the hours and rate.',
+  o_help: 'Questions about a job or your stub? UCSC Career Success and SlugCents can help.',
+  ch: [[0, 'Payday'], [7.5, 'Words to know'], [12.7, 'Day-one forms'], [24.5, 'Gross pay'], [35.7, 'Deductions'], [57.6, 'Why $0 tax'], [66.3, 'Campus jobs'], [80.7, 'Check your stub'], [93.5, 'Recap']],
 },
 
 es: {
@@ -117,6 +121,10 @@ es: {
   o_items: ['El neto es lo que llega. Planea con eso, no con horas × tarifa.', 'Fuera del campus: 7.65% de FICA + 1.4% de CA SDI. Los trabajos estudiantiles de UC no pagan ninguno.', 'Revisa cada talón y guárdalos todos.'],
   o_cta: 'Calcula tus propios números en la calculadora de pago de Slugonomics',
   o_legal: 'Con fines educativos, no es asesoría fiscal. Reglas federales y de California de 2027, verificadas en diciembre de 2026. Nombres, empleadores y montos son ficticios.',
+  t_terms: [['Pago bruto', 'Lo que ganas antes de que te descuenten nada.'], ['Deducciones', 'Impuestos y seguros que salen de cada cheque.'], ['Pago neto', 'Lo que de verdad llega a tu cuenta.']],
+  o_action: 'Busca tu último talón de pago y revisa las horas y la tarifa.',
+  o_help: '¿Dudas sobre un trabajo o tu talón? Career Success y SlugCents de UCSC te ayudan.',
+  ch: [[0, 'Día de pago'], [7.5, 'Palabras clave'], [12.7, 'Formularios'], [24.5, 'Pago bruto'], [35.7, 'Deducciones'], [57.6, '¿Por qué $0?'], [66.3, 'Trabajo en campus'], [80.7, 'Revisa tu talón'], [93.5, 'Resumen']],
 },
 ko: {
   bug: 'Money 101',
@@ -175,6 +183,10 @@ ko: {
   o_items: ['통장에 들어오는 건 실수령액. 시간 × 시급이 아니라 이걸로 계획하세요.', '교외 일자리: FICA 7.65% + CA SDI 1.4%. UC 학생 일자리는 둘 다 없어요.', '명세서는 매번 확인하고, 전부 보관하세요.'],
   o_cta: 'Slugonomics 급여 계산기로 내 숫자를 넣어 보세요',
   o_legal: '교육용이며 세무 자문이 아닙니다. 2026년 12월에 확인한 2027년 연방 및 캘리포니아 규정입니다. 이름, 고용주, 금액은 모두 가상입니다.',
+  t_terms: [['총급여', '아무것도 빠지기 전에 번 돈.'], ['공제', '급여마다 빠지는 세금과 보험.'], ['실수령액', '실제로 계좌에 들어오는 돈.']],
+  o_action: '가장 최근 급여 명세서를 찾아 근무 시간과 시급을 확인하세요.',
+  o_help: '일자리나 명세서가 궁금하다면? UCSC Career Success와 SlugCents가 도와줘요.',
+  ch: [[0, '월급날'], [7.5, '알아 둘 단어'], [12.7, '첫날 서류'], [24.5, '총급여'], [35.7, '공제'], [57.6, '세금이 $0인 이유'], [66.3, '캠퍼스 일자리'], [80.7, '명세서 확인'], [93.5, '정리']],
 },
 zh: {
   bug: 'Money 101',
@@ -233,5 +245,9 @@ zh: {
   o_items: ['到账的才是实发。按这个计划，而不是工时 × 时薪。', '校外工作：7.65% FICA + 1.4% CA SDI。UC 学生工作两样都不扣。', '每张工资单都要检查、都要保存。'],
   o_cta: '用 Slugonomics 工资计算器算算你自己的数字',
   o_legal: '仅供学习，不构成税务建议。2027 年联邦和加州规定，于 2026 年 12 月核实。姓名、雇主和金额均为虚构。',
+  t_terms: [['税前工资', '还没扣任何钱之前你挣的钱。'], ['扣款', '每张工资单里扣掉的税和保险。'], ['实发工资', '真正打进你账户的钱。']],
+  o_action: '找出你最近一张工资单，核对工时和时薪。',
+  o_help: '对工作或工资单有疑问？UCSC Career Success 和 SlugCents 可以帮你。',
+  ch: [[0, '发薪日'], [7.5, '关键词'], [12.7, '入职表格'], [24.5, '税前工资'], [35.7, '扣款'], [57.6, '为什么税是 $0'], [66.3, '校内工作'], [80.7, '核对工资单'], [93.5, '回顾']],
 },
 };

@@ -1,7 +1,8 @@
 # Slugonomics video process
 
-How the Money 101 and Renting 101 explainers are made. The first episode built this way is
-**Your first paycheck** (Money 101, episode 3, 2027 edition).
+How the Money 101 and Renting 101 explainers are made. All nine episodes (aid, credit, paycheck,
+taxes, banking, budget, and Renting 101 episodes 1 to 3) are built this way, with 2027 figures, in
+English, Spanish, Korean and Simplified Chinese.
 
 ## Why a new process
 
@@ -38,6 +39,19 @@ This process aims for something closer to a produced explainer:
 9. **Close with the recap, the tool to try, and the legal line** (education, not advice; rules as
    of a month and year; names and amounts are fictional).
 
+## Lesson structure (every episode)
+
+Built from multimedia-learning research (Mayer's segmenting, signaling, coherence and
+pre-training principles) and how CFPB, NGPF and PBS money lessons are paced:
+
+1. **Cold open (0 to 7 s):** a moment the student recognizes, framed as a question.
+2. **Title band with "Words to know":** three terms defined before they are used (pre-training).
+3. **Three to five scenes of 7 to 18 s each,** one idea per scene, numbered `01 ·`, `02 ·`.
+4. **One concept band:** the "why" on a dark band, with the music ducked (`K.quiet`).
+5. **Recap band:** three takeaways, a **Do this today** action, the free campus office, the legal line.
+
+Target length 80 to 105 s. Chapters (`ch` in each strings file) drive the chapter list on the site.
+
 ## Files
 
 ```
@@ -45,6 +59,10 @@ video/
   episode.html            loads an episode; open in a browser to preview
   lib/engine.js           timing helpers, easing, camera, grain, text reveals, sound cues
   lib/style.css           the design system for all episodes
+  lib/kit.js              shared building blocks: paper docs, statements, envelopes, phones,
+                          app rows, toggles, stamps, highlighter, pen rings, bands, scenes
+  lib/common.str.js       strings shared by every episode (chapter labels, "Sample" marks)
+  site-data.mjs           builds assets/videos-data.js (titles, chapters, takeaways) for the site
   episodes/<ep>.js        the scenes: objects on the desk, camera keys, seek(t)
   episodes/<ep>.str.js    every on-screen string in en/es/ko/zh
   render.mjs              steps the clock frame by frame, encodes MP4, adds sound
@@ -68,7 +86,11 @@ video/
    `node video/render.mjs paycheck es --stills 5,15,40,70,97` writes JPEGs to `video/out/`.
 7. **Render:** `./video/fetch-fonts.sh` once, then `node video/render.mjs paycheck en`
    (about 8 minutes per language on a laptop). Output: `video/out/paycheck-en.mp4`.
-8. **Poster:** `ffmpeg -ss 3.8 -i video/out/paycheck-en.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 80 poster.webp`.
-9. Copy the MP4 and poster into `assets/videos/` and update the `VIDEOS` entry.
+8. **Poster:** `ffmpeg -ss 6.4 -i video/out/paycheck-en.mp4 -frames:v 1 -vf scale=1280:720 -c:v libwebp -quality 82 poster.webp`.
+9. Copy the MP4 and poster into `assets/videos/` as `<name>-2027-<lang>.mp4/.webp`
+   (`money101-<ep>` or `renting101-epN`).
+10. **Update the site:** `node video/site-data.mjs` regenerates `assets/videos-data.js` from the
+   strings files, so the Videos page titles, chapters and takeaways match the video. For a new
+   episode, add it to the `EPS` list in `site-data.mjs` first.
 
 Requirements: Node 18+ with Playwright and Chromium, Python 3 with NumPy, and ffmpeg.
