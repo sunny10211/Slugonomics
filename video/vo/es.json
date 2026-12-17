@@ -1,0 +1,596 @@
+{
+ "aid": [
+  [
+   0.4,
+   "Tu oferta de ayuda dice treinta y siete mil dólares. Solo una parte es dinero gratis."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: ayuda gratuita, work-study y préstamos."
+  ],
+  [
+   13.2,
+   "Esta es una oferta de muestra. Ordenemos cada línea."
+  ],
+  [
+   17.9,
+   "Las becas son ayuda gratuita. No se devuelven."
+  ],
+  [
+   21.5,
+   "El work-study es un sueldo, no un regalo."
+  ],
+  [
+   24.5,
+   "Y estos dos son préstamos. Se devuelven, con intereses."
+  ],
+  [
+   30.6,
+   "El precio neto es lo que cuesta la universidad después del dinero gratis."
+  ],
+  [
+   35.6,
+   "Aquí, unos diecinueve mil seiscientos. Compara universidades con este número."
+  ],
+  [
+   41.2,
+   "No todos los préstamos son iguales."
+  ],
+  [
+   43.6,
+   "Los subsidiados no cobran intereses mientras estudias. Los paga el gobierno."
+  ],
+  [
+   49.8,
+   "Los no subsidiados cobran intereses desde el primer día: unos quinientos ochenta y siete sobre dos mil."
+  ],
+  [
+   55.8,
+   "Y se descuenta un cargo, pero debes el monto completo."
+  ],
+  [
+   62.4,
+   "Acepta en este orden."
+  ],
+  [
+   64.6,
+   "Toda la ayuda gratuita. Work-study, si vas a trabajar. Subsidiados antes que no subsidiados."
+  ],
+  [
+   70.4,
+   "Y pide prestado solo lo que falte. Puedes bajar un préstamo ahora y subirlo después."
+  ],
+  [
+   80.8,
+   "La ayuda no es automática. Llena la FAFSA o el Dream Act cada año, y no pierdas la fecha del Cal Grant: el dos de marzo."
+  ],
+  [
+   89.9,
+   "Las becas son gratis, el work-study se gana, los préstamos se deben. Hoy, marca cada línea de tu oferta."
+  ]
+ ],
+ "credit": [
+  [
+   0.4,
+   "Tu primer estado de cuenta: debes mil dólares, y el mínimo es solo veintiocho."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: APR, pago mínimo y período de gracia."
+  ],
+  [
+   13.2,
+   "Este es el estado de cuenta. Importan cuatro líneas."
+  ],
+  [
+   17.3,
+   "Paga el saldo completo antes de la fecha límite y no pagas intereses."
+  ],
+  [
+   21.7,
+   "El mínimo te mantiene al día, no te saca de la deuda."
+  ],
+  [
+   25.5,
+   "El APR se cobra sobre lo que no pagues."
+  ],
+  [
+   28.7,
+   "¿Solo el mínimo? Casi seis años para pagarlo."
+  ],
+  [
+   33.2,
+   "Los mismos mil dólares. Con el mínimo, unos ochocientos de intereses. Con cien al mes, unos ciento dieciocho."
+  ],
+  [
+   42.8,
+   "Tu puntaje de crédito depende de dos hábitos."
+  ],
+  [
+   47.1,
+   "Paga a tiempo, siempre. Un pago atrasado puede quedar en tu historial siete años."
+  ],
+  [
+   53.1,
+   "Y usa poco de tu límite. Quédate por debajo del treinta por ciento."
+  ],
+  [
+   61.0,
+   "Configúralo una vez."
+  ],
+  [
+   62.6,
+   "Pago automático del saldo total, no del mínimo. Luego, un recordatorio y una alerta de saldo."
+  ],
+  [
+   71.1,
+   "¿Un mes no puedes pagar todo? Paga lo más que puedas, nunca menos del mínimo."
+  ],
+  [
+   79.9,
+   "Paga todo y a tiempo. Hoy, activa el pago automático del saldo total."
+  ]
+ ],
+ "paycheck": [
+  [
+   0.4,
+   "Treinta horas a diecisiete cuarenta son quinientos veintidós dólares. ¿Por qué llegó menos a tu banco?"
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: pago bruto, deducciones y pago neto."
+  ],
+  [
+   12.8,
+   "Primer día: cuatro formularios."
+  ],
+  [
+   14.0,
+   "El W-4 y el DE 4 fijan tu retención de impuestos, el I-9 prueba que puedes trabajar, y el depósito directo envía tu pago."
+  ],
+  [
+   21.5,
+   "¿Soltero y un trabajo? Dos pasos."
+  ],
+  [
+   24.7,
+   "El pago bruto es fácil: horas por tarifa."
+  ],
+  [
+   29.2,
+   "Treinta horas a diecisiete cuarenta, el salario mínimo de California en 2027."
+  ],
+  [
+   35.9,
+   "Luego vienen las deducciones."
+  ],
+  [
+   38.4,
+   "Seguro Social, seis punto dos por ciento."
+  ],
+  [
+   42.4,
+   "Medicare, uno punto cuarenta y cinco."
+  ],
+  [
+   46.4,
+   "Y el SDI de California, uno punto cuatro por ciento."
+  ],
+  [
+   50.4,
+   "¿Impuesto sobre la renta? Cero. Te explico."
+  ],
+  [
+   57.9,
+   "La nómina calcula como si cada cheque durara todo el año. Queda por debajo de la deducción estándar, así que no se retiene impuesto."
+  ],
+  [
+   66.6,
+   "Ahora, las mismas horas en un trabajo de UC."
+  ],
+  [
+   69.6,
+   "Los trabajos estudiantiles de UC no pagan Seguro Social ni Medicare si estudias al menos medio tiempo, ni SDI. Son cuarenta y siete dólares más."
+  ],
+  [
+   81.0,
+   "Revisa cada talón: horas, tarifa, horas extra. Y guárdalos hasta declarar impuestos."
+  ],
+  [
+   88.1,
+   "¿Recibes propinas? Una nueva deducción federal cubre hasta veinticinco mil."
+  ],
+  [
+   93.8,
+   "Planea con el pago neto. Hoy, busca tu último talón y revísalo."
+  ]
+ ],
+ "taxes": [
+  [
+   0.4,
+   "Llegó tu W-2. Ganaste seis mil dólares, y te retuvieron doscientos cuarenta de impuestos."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: W-2, deducción estándar y reembolso."
+  ],
+  [
+   13.2,
+   "Primero, junta tus formularios."
+  ],
+  [
+   15.4,
+   "Tu W-2: la casilla uno es lo que ganaste, la dos, el impuesto ya pagado."
+  ],
+  [
+   22.4,
+   "Tu 1098-T de UCSC muestra matrícula y becas."
+  ],
+  [
+   25.8,
+   "Y un 1099 de tu banco, si te pagó intereses."
+  ],
+  [
+   30.8,
+   "¿Por qué te lo devuelven?"
+  ],
+  [
+   32.6,
+   "Seis mil de salario, menos tu deducción estándar, deja cero para impuestos. Así que vuelven los doscientos cuarenta."
+  ],
+  [
+   38.8,
+   "Si declaras."
+  ],
+  [
+   42.0,
+   "Luego: ¿eres dependiente?"
+  ],
+  [
+   44.6,
+   "¿Menor de veinticuatro, estudiante de tiempo completo, y tus padres pagan casi todo? Probablemente te declaran. Marca esta casilla."
+  ],
+  [
+   50.6,
+   "El crédito educativo suele ir en su declaración."
+  ],
+  [
+   57.4,
+   "Nunca pagues por declarar."
+  ],
+  [
+   59.6,
+   "IRS Free File, CalFile para California, o un sitio VITA gratis. Elige depósito directo y declara antes del quince de abril."
+  ],
+  [
+   72.9,
+   "Declarar suele pagarte. Hoy, crea una carpeta para tus W-2 y tu 1098-T."
+  ]
+ ],
+ "banking": [
+  [
+   0.4,
+   "Un café de seis dólares te costó treinta y tres. Tenías cuatro con diez, y el sobregiro estaba activado."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: cheques, ahorros y APY."
+  ],
+  [
+   13.2,
+   "Dos cuentas, dos trabajos."
+  ],
+  [
+   15.0,
+   "Gasta desde cheques. Ahorra donde tu tarjeta no llegue."
+  ],
+  [
+   19.6,
+   "Y deja que una transferencia automática ahorre por ti."
+  ],
+  [
+   29.0,
+   "Importa dónde ahorras."
+  ],
+  [
+   30.8,
+   "Mil dólares en una cuenta promedio ganan unos seis dólares al año. En una de alto rendimiento, unos cuarenta."
+  ],
+  [
+   40.0,
+   "Tres ajustes te ahorran dinero."
+  ],
+  [
+   42.6,
+   "Sobregiro: desactivado. La compra se rechaza, sin cargo."
+  ],
+  [
+   48.4,
+   "Alerta de saldo bajo: activada, para mover dinero a tiempo."
+  ],
+  [
+   53.2,
+   "Y una alerta de depósito, para saber cuándo llega tu dinero."
+  ],
+  [
+   59.2,
+   "Mantenlo seguro. Busca el sello FDIC o NCUA: asegurado hasta doscientos cincuenta mil."
+  ],
+  [
+   66.2,
+   "¿Un banco te escribe para mover dinero? Cuelga y llama al número de tu tarjeta."
+  ],
+  [
+   72.7,
+   "Los cargos son opcionales. Hoy, abre la app de tu banco y activa una alerta de saldo bajo."
+  ]
+ ],
+ "budget": [
+  [
+   0.4,
+   "Te llegaron casi cinco mil novecientos dólares. Deben durar once semanas, y la renta se lleva tres mil ciento cincuenta."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: gastos fijos, gastos flexibles y colchón."
+  ],
+  [
+   13.2,
+   "Empieza con lo que de verdad llega."
+  ],
+  [
+   15.8,
+   "La ayuda paga primero tu cuenta de UCSC. Lo que sobra te llega, más o menos cada trimestre."
+  ],
+  [
+   26.8,
+   "Primero, los gastos fijos."
+  ],
+  [
+   29.4,
+   "La renta primero. Es la más grande y la menos flexible."
+  ],
+  [
+   33.6,
+   "Luego, cada cuenta fija: teléfono, seguro, suscripciones, libros."
+  ],
+  [
+   40.4,
+   "Y un colchón de doscientos dólares para sorpresas."
+  ],
+  [
+   44.8,
+   "Ahora, un solo número."
+  ],
+  [
+   46.6,
+   "Lo que queda, entre once semanas, son ciento ochenta y ocho a la semana."
+  ],
+  [
+   50.4,
+   "Si gastas menos, lo que sobra pasa a la siguiente."
+  ],
+  [
+   55.0,
+   "Dale un trabajo a cada dólar: súper, comer fuera, transporte, diversión y lo demás."
+  ],
+  [
+   62.6,
+   "¿Falta para comida? CalFresh puede darte hasta trescientos seis al mes."
+  ],
+  [
+   69.2,
+   "Ahora, en automático."
+  ],
+  [
+   70.8,
+   "Deja el reembolso en ahorros. Pasa ciento ochenta y ocho a cheques cada lunes. Revisa el domingo."
+  ],
+  [
+   81.1,
+   "Primero lo fijo, luego un número. Hoy, busca tu reembolso y calcula tu número semanal."
+  ]
+ ],
+ "rent1": [
+  [
+   0.4,
+   "Mil doscientos cincuenta al mes. Pero necesitarás unos dos mil ochocientos antes de recibir las llaves."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: depósito, contrato y aval."
+  ],
+  [
+   13.2,
+   "Primero: ¿calificas?"
+  ],
+  [
+   17.0,
+   "Muchos caseros piden ingresos de tres veces la renta."
+  ],
+  [
+   20.0,
+   "Pocos estudiantes ganan eso, así que suele firmar un aval."
+  ],
+  [
+   23.8,
+   "Paga si tú no puedes, así que háblalo primero."
+  ],
+  [
+   28.6,
+   "Ahora, las cuentas para mudarte."
+  ],
+  [
+   30.6,
+   "Primer mes, depósito, seguro y mudanza."
+  ],
+  [
+   35.4,
+   "En California, casi todos los depósitos tienen un tope de un mes de renta."
+  ],
+  [
+   40.4,
+   "Ten tus documentos listos: identificación, prueba de ingresos, tu aval y referencias."
+  ],
+  [
+   48.4,
+   "Y nunca pagues antes de ver el lugar y el contrato. Nada de transferencias, tarjetas de regalo ni cripto."
+  ],
+  [
+   56.6,
+   "Lee todo el contrato y luego firma. Si te lo prometieron, que quede por escrito."
+  ],
+  [
+   67.2,
+   "El día de la mudanza, toma fotos de todo, con fecha. Protegen tu depósito."
+  ],
+  [
+   80.7,
+   "Planea unas dos rentas en efectivo. Hoy, suma lo que necesitas antes de aplicar."
+  ]
+ ],
+ "rent2": [
+  [
+   0.4,
+   "Doce páginas para entregar hoy. Casi todos hojean y firman. Lee primero estas partes."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: plazo, responsabilidad solidaria y subarriendo."
+  ],
+  [
+   13.2,
+   "Primero, el dinero."
+  ],
+  [
+   15.0,
+   "Renta: cuánto, cuándo, y cuándo empiezan los recargos."
+  ],
+  [
+   18.6,
+   "Tu depósito vuelve en veintiún días."
+  ],
+  [
+   22.2,
+   "Y servicios: pregunta cuánto pagaron el invierno pasado."
+  ],
+  [
+   27.4,
+   "Luego, el tiempo."
+  ],
+  [
+   30.4,
+   "Un contrato de doce meses son doce meses de renta, incluso en verano."
+  ],
+  [
+   34.4,
+   "Si te vas antes, podrías deber renta hasta que se vuelva a rentar."
+  ],
+  [
+   38.8,
+   "Luego, la convivencia."
+  ],
+  [
+   41.2,
+   "Pide reparaciones por escrito, con fotos."
+  ],
+  [
+   44.8,
+   "Para entrar, necesitan aviso por escrito con veinticuatro horas."
+  ],
+  [
+   48.4,
+   "Y si quizá subarriendas en verano, pide permiso por escrito."
+  ],
+  [
+   53.0,
+   "Ojo con esto: responsabilidad solidaria."
+  ],
+  [
+   56.0,
+   "Cuatro compañeros dividen cuatro mil doscientos. Si uno se va, los otros tres cubren toda la renta."
+  ],
+  [
+   64.6,
+   "Antes de firmar, haz cinco preguntas por correo, para tener las respuestas por escrito."
+  ],
+  [
+   80.3,
+   "Léelo antes de que te obligue. Hoy, pide el contrato completo dos días antes de firmar."
+  ]
+ ],
+ "rent3": [
+  [
+   0.4,
+   "Lo dice el contrato: el depósito no es reembolsable. Pero en California, esa cláusula no vale."
+  ],
+  [
+   7.9,
+   "Primero, tres palabras: cláusula nula, habitabilidad y represalia."
+  ],
+  [
+   13.4,
+   "¿Alerta, pregunta u OK?"
+  ],
+  [
+   16.2,
+   "¿Entrar cuando quiera? Alerta. Tu casero debe avisarte por escrito."
+  ],
+  [
+   20.4,
+   "¿Recargo después del día cinco?"
+  ],
+  [
+   23.2,
+   "Está bien. Fecha clara y cargo fijo."
+  ],
+  [
+   27.4,
+   "¿El inquilino paga todas las reparaciones?"
+  ],
+  [
+   30.2,
+   "Alerta. Mantener el lugar habitable le toca al casero."
+  ],
+  [
+   34.4,
+   "¿Desgaste descontado del depósito?"
+  ],
+  [
+   37.2,
+   "Alerta. El desgaste normal no es daño."
+  ],
+  [
+   41.4,
+   "¿Sin subarriendo sin permiso por escrito?"
+  ],
+  [
+   44.2,
+   "Es común y legal. Pregunta ahora si lo necesitarás."
+  ],
+  [
+   48.4,
+   "¿Depósito de dos meses?"
+  ],
+  [
+   51.2,
+   "Pregunta. Casi todos los caseros pueden cobrar un mes como máximo."
+  ],
+  [
+   55.6,
+   "Cuatro números que debes saber."
+  ],
+  [
+   57.6,
+   "Un mes: el depósito máximo para casi todos. Veintiún días para devolverlo. Veinticuatro horas de aviso para entrar. Y recibos para cargos de más de ciento veinticinco."
+  ],
+  [
+   67.6,
+   "¿Dudas con una cláusula? Tenant Sanctuary y UCSC Community Rentals te ayudan gratis."
+  ],
+  [
+   80.5,
+   "Firmar no lo hace legal. Hoy, busca estas seis cláusulas en tu contrato."
+  ]
+ ]
+}

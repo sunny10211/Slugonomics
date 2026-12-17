@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Slugonomics video</title>
+<meta name="viewport" content="width=1920,height=1080">
+<link rel="stylesheet" href="lib/style.css">
+</head><body><div id="frame"></div>
+<script src="lib/engine.js"></script>
+<script src="lib/kit.js"></script>
+<script src="lib/common.str.js"></script>
+<script>
+/* episode.html?ep=paycheck&lang=en&t=12.5 — open in a browser to scrub; ?play=1 plays in real time */
+const q=new URLSearchParams(location.search),ep=q.get('ep')||'paycheck';
+const load=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;document.body.appendChild(s);});
+const lang=q.get('lang')||'en';
+for(const w of [500,700,800]){if(lang==='ko'||lang==='zh'){const l=document.createElement('link');l.rel='stylesheet';l.href=`fonts/noto-sans-${lang==='ko'?'kr':'sc'}/${w}.css`;document.head.appendChild(l);}}
+window.ready=(async()=>{await load(`episodes/${ep}.str.js`);await load(`episodes/${ep}.js`);await document.fonts.ready;for(let t=0;t<EP.duration;t+=1){seek(t);document.body.offsetHeight;}await new Promise(r=>setTimeout(r,400));await document.fonts.ready;
+ const t0=+(q.get('t')||0);seek(t0);
+ if(q.get('play')){const st=performance.now()-t0*1000;const f=()=>{seek(((performance.now()-st)/1000)%EP.duration);requestAnimationFrame(f)};f();}
+ return true;})();
+</script></body></html>
