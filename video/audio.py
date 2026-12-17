@@ -4,7 +4,7 @@ UI sound effects placed at the cue times the episode emits.
     python3 video/audio.py out/paycheck-en.cues.json out/paycheck-en.wav
 
 Everything is generated (no samples), so there is nothing to license."""
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 
 SR = 44100
@@ -133,6 +133,24 @@ def music(dur, quiet=()):
     return out * fade[:, None]
 
 
+def with_voice(bed, vo_wav, lines):
+    """Narration on top; music and effects duck under each line (fast attack, slow release)."""
+    with wave.open(vo_wav) as w:
+        v = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float64) / 32768
+    v = v[:len(bed)]; v = np.pad(v, (0, len(bed) - len(v)))
+    duck = np.ones(len(bed))
+    for ln in lines:
+        a, z = int((ln['start'] - .18) * SR), int((ln['end'] + .35) * SR)
+        duck[max(0, a):z] = 0.0
+    # smooth the on/off gate into ~0.15 s attack and ~0.5 s release
+    k = int(.15 * SR); g = np.convolve(duck, np.ones(k) / k, 'same')
+    g = np.minimum(g, np.convolve(duck, np.ones(4 * k) / (4 * k), 'same') + .02)
+    gain = 0.30 + 0.70 * np.clip(g, 0, 1)      # bed sits about 10 dB under the voice
+    v = v / max(1e-9, np.max(np.abs(v))) * 0.92
+    out = bed * gain[:, None] * 0.55 + v[:, None]
+    return out / max(1e-9, np.max(np.abs(out))) * 0.95
+
+
 def main(cue_file, out_wav):
     spec = json.load(open(cue_file))
     dur = spec['duration']
@@ -147,6 +165,9 @@ def main(cue_file, out_wav):
         seg += s[:len(seg), None]
     mix = np.tanh(mix * 1.6) / 1.6  # gentle limiter
     mix = mix / max(1e-9, np.max(np.abs(mix))) * 0.89
+    vo = cue_file.replace('.cues.json', '.voice.wav')
+    if os.path.exists(vo):
+        mix = with_voice(mix, vo, json.load(open(vo.replace('.wav', '.json')))['lines'])
     pcm = (mix * 32767).astype('<i2')
     with wave.open(out_wav, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

@@ -93,4 +93,18 @@ video/
    strings files, so the Videos page titles, chapters and takeaways match the video. For a new
    episode, add it to the `EPS` list in `site-data.mjs` first.
 
+## Narration
+
+Narration scripts live in `vo/<lang>.json` as `{episode: [[cue_seconds, line], ...]}`. Each cue is
+the moment the matching visual appears, so the voice points at what is on screen. Keep lines short
+(about 2.5 words a second in English) and say the idea, not the exact on-screen text.
+
+`./video/narrate.sh [ep ...]` voices every line with ElevenLabs (`voice.py`, cached in
+`vo/cache/`), places each line at its cue or right after the previous one, speeds a line up to 12%
+only if it would run into the next chapter, ducks the music about 10 dB under the voice
+(`audio.py`), normalizes to -16 LUFS and muxes onto the already-rendered picture. No re-render.
+`python3 video/voice.py <ep> <lang> --dry` checks timing without calling the API.
+The key comes from the environment's network secret for `api.elevenlabs.io` (or `ELEVENLABS_API_KEY`);
+pick the voice with `ELEVENLABS_VOICE_ID`.
+
 Requirements: Node 18+ with Playwright and Chromium, Python 3 with NumPy, and ffmpeg.
