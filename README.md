@@ -3,7 +3,8 @@
 Financial literacy for UC Santa Cruz students — a UCSC-themed website with:
 
 - **Home** (`index.html`) — decisions, calculators, campus help and the Slugonomics overview
-- `assets/` — self-hosted fonts (Bricolage Grotesque, Instrument Sans; SIL Open Font License) and game screenshots
+- **Sources** (`index.html#sources`) — every rate, limit and price the site uses, with the period it applies to and a link to the official page. When a rule changes, update the constant in `index.html` and its row in `SRC`.
+- `assets/` — self-hosted fonts (Bricolage Grotesque, Instrument Sans; the simulators' fonts in `assets/fonts/games/`; all SIL Open Font License) and game screenshots. No page loads fonts or scripts from a CDN.
 - **Videos** (`index.html#videos`) — animated video lessons; two series: Money 101 (aid, credit, paycheck, taxes, banking, budgeting) and Renting 101 (3 episodes), all in `assets/videos/`
 - **Slug Life** (`slug-life.html`) — life sim starting at 18, playable with your real finances
 - **Slug College** (`slug-college.html`) — Slug Life version 2, focused on school: four years at UCSC, month by month

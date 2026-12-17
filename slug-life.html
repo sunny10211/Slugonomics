@@ -1,8 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slug Life · Slugonomics"><meta property="og:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slug Life · Slugonomics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slug Life · Slugonomics"><meta name="twitter:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta name="description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Slug Life</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/fonts/games/life.css">
 <style>
 /* Layout: a phone-first life journal. Header card (who you are now), stat gauges, a year-by-year diary;
    a fixed dock at the bottom with five sections and the big Age button. UCSC blue and gold, redwood green for good news. */
@@ -489,8 +488,8 @@ body{background:radial-gradient(600px 400px at 0% 0%,color-mix(in srgb,var(--gol
    Sources noted in the About sheet. */
 const YEAR0=2026;
 const MINWAGE=16.90;            // California minimum wage, 2026
-const UCSC_FEES=17230;          // UCSC tuition + fees for CA residents 2026-27, excluding UC SHIP
-const UCSC_HOUSING=20500;       // on-campus housing + meal plan, estimate
+const UCSC_FEES=17439;          // UCSC tuition + campus fees, entering CA residents 2026-27, excluding UC SHIP (UCSC Financial Aid budget)
+const UCSC_HOUSING=21957;       // on-campus housing $15,120 + food $6,837, 2026-27 (UCSC Financial Aid budget)
 const CABRILLO_FEES=1400;       // community college enrollment fees, estimate
 const LOAN_RATE=0.0652, MORT_RATE=0.063, CARD_APR=0.2499;
 const HOME_PRICE=1150000;       // Santa Cruz median sale price, early 2026 (Redfin via Stacker)
@@ -2044,7 +2043,7 @@ function sheet(){
   <p class="credit-about">Created by <b>Sungjun Lee</b>, UC Santa Cruz.</p>
   <p>A life simulator set in Santa Cruz County, made by UCSC students. Each year you age up, life happens, and you decide what to do with three actions. Money, school and careers use rough local numbers so the choices feel real.</p>
   <h3>Where the numbers come from</h3><ul class="small facts">
-  <li>Minimum wage $16.90/hr: California, 2026</li><li>UCSC tuition and fees about $17,200 a year for California residents (2026–27 catalog), plus an estimated $20,500 for campus housing and food</li>
+  <li>Minimum wage $16.90/hr: California, 2026</li><li>UCSC tuition and fees $17,439 a year for entering California residents, plus $21,957 for campus housing and food (UCSC Financial Aid 2026–27 budget)</li>
   <li>Rents: Santa Cruz averages from Zumper, fall 2026 (studio $2,325, 1-bedroom $2,495, 2-bedroom $3,495)</li><li>Home prices: Santa Cruz median sale price about $1.15 million, early 2026 (Redfin)</li>
   <li>Student loans at 6.52%, the 2026–27 undergraduate federal rate; mortgage and card rates are typical estimates</li><li>All money stays in 2026 dollars, so prices and pay don't inflate as you age</li><li>Local spots are real Santa Cruz County places used as the setting: the Wharf (fully reopened in 2026), the Rio Theatre, First Friday, Verve, The Penny, Gayle's, the Warriors at Kaiser Permanente Arena, Banana Slugs athletics and more. Not sponsored by or affiliated with any of them</li><li>Salaries, aid and costs are simplified game estimates, not advice</li></ul>
   <p class="small muted">Not affiliated with UC Santa Cruz, Cabrillo College, or any business, agency or place named. Places are used as the game's setting.</p><button class="btn ghost" id="closesheet">Close</button>`,true,"About");

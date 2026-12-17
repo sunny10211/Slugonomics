@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slugonomics: practice the money decisions of college"><meta property="og:description" content="Free, UCSC-specific money practice: real decisions, calculators with 2026 numbers, videos, campus help and two Santa Cruz life simulators."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slugonomics: practice the money decisions of college"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slugonomics: practice the money decisions of college"><meta name="twitter:description" content="Free, UCSC-specific money practice: real decisions, calculators with 2026 numbers, videos, campus help and two Santa Cruz life simulators."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slugonomics: practice the money decisions of college"><meta property="og:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slugonomics: practice the money decisions of college"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slugonomics: practice the money decisions of college"><meta name="twitter:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/">
 <title>Slugonomics: practice the money decisions of college</title>
-<meta name="description" content="Free, UCSC-specific money practice: six real decisions, calculators with 2026 numbers, and two Santa Cruz life simulators.">
+<meta name="description" content="Free, UCSC-specific money practice: six real decisions, calculators with current, sourced numbers, and two Santa Cruz life simulators.">
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url(assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(assets/fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
@@ -48,53 +48,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .stack{display:flex;flex-direction:column;gap:14px}
 
-/* header */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.navrow{display:flex;align-items:center;gap:24px;height:70px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.32rem;letter-spacing:-.035em;font-variation-settings:"opsz" 48}
-.brand svg{width:30px;height:30px}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{position:relative;padding:8px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
-.links a:hover{color:var(--ink)}
-.links a.on{color:var(--ink)}
-.links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-16px;height:3px;background:var(--slug);border-radius:2px}
-.links a.plan{margin-left:10px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink)}
-.links a.plan::after{display:none}
-.links a.plan .ct{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--slug);color:var(--slug-ink);font-size:.75rem;font-weight:800}
-.menubtn{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--ink)}
-@media (max-width:880px){
-  .menubtn{display:block}
-  .links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 18px 16px}
-  .links.open{display:flex}
-  .links a{padding:13px 0;border-bottom:1px solid var(--line)}
-  .links a.on::after{display:none}
-  .links a.plan{margin:12px 0 0;padding:12px;text-align:center}
-}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:650;font-size:1rem;letter-spacing:-.005em;text-decoration:none;background:var(--ink);color:var(--paper);line-height:1}
-.btn:hover{filter:brightness(1.12)}
-.btn.slug{background:var(--slug);color:var(--slug-ink);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink);filter:none}
-.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap}
-
 main{min-height:60vh}
 .page{padding-top:56px;padding-bottom:96px}
 .pagehead{display:grid;gap:14px;margin-bottom:36px;max-width:760px}
 .pagehead p{color:var(--muted);font-size:1.15rem}
 .label{font-weight:700;font-size:.9rem;color:var(--sea)}
 
-/* hero: big statement, then the slug-trail demo across the full width */
-.hero{padding:72px 0 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 64px;align-items:end}
-.hero h1{max-width:13ch}
-.hero .lead{font-size:1.18rem;color:var(--muted);margin:0 0 26px;max-width:38ch}
-.hero .who{margin-top:20px;font-size:.93rem;color:var(--muted)}
-.hero .who b{color:var(--ink)}
-@media (max-width:920px){.hero{grid-template-columns:1fr;padding:44px 0 28px}.hero h1{max-width:15ch}}
-
-.trail{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 34px 28px;margin-bottom:24px}
 .trail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,360px);gap:20px 48px;align-items:end}
 .trail h2{font-size:clamp(1.45rem,2.6vw,2rem);max-width:22ch}
 .trail .given{margin-top:8px;color:var(--muted);font-size:.98rem}
@@ -116,29 +75,6 @@ main{min-height:60vh}
 .trail .result b.short{color:var(--bark)}
 .trail .result span{color:var(--muted);font-size:.98rem}
 @media (max-width:760px){.trail{padding:22px 18px}.trail-top{grid-template-columns:1fr}.trail .wk{font-size:17px}.trail .wet{stroke-width:11}}
-
-/* sections */
-.sec{padding:88px 0}
-.sec+.sec{border-top:1px solid var(--line)}
-.sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:34px}
-.sechead p{color:var(--muted);margin-top:12px}
-@media (max-width:700px){.sechead{grid-template-columns:1fr}.sec{padding:64px 0}}
-
-/* decision index */
-.index{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto 20px;gap:20px;align-items:center;padding:22px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.row:hover{background:var(--surface)}
-.row:hover .chev{transform:translateX(3px);color:var(--ink)}
-.row .badge{width:40px;height:40px;color:var(--ink);display:grid;place-items:center}
-.row .badge .ic{width:28px;height:28px;stroke-width:1.5}
-.row h3{margin-bottom:4px;font-size:1.3rem}
-.row p{font-size:1rem;color:var(--muted)}
-.row .meta{font-size:.9rem;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.row .meta .st{display:block;font-weight:700;margin-top:2px}
-.row .meta .st.done{color:var(--good)}
-.row .meta .st.prog{color:var(--warn)}
-.chev{color:var(--muted);transition:transform .15s}
-@media (max-width:600px){.row{grid-template-columns:32px minmax(0,1fr) 18px;gap:14px}.row .badge{width:32px;height:32px}.row .meta{display:none}}
 
 /* games band */
 .band{background:var(--band);color:var(--band-text);padding:96px 0 88px;overflow:hidden}
@@ -166,20 +102,10 @@ main{min-height:60vh}
 .band .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 .band .btn.line:hover{box-shadow:inset 0 0 0 1.5px #fff}
 
-/* proof list */
-.proof{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px 80px;align-items:start}
-@media (max-width:860px){.proof{grid-template-columns:1fr}}
-.proof dl{margin:0;border-top:2px solid var(--ink)}
-.proof dl div{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
-@media (max-width:560px){.proof dl div{grid-template-columns:1fr}}
-.proof dt{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink);letter-spacing:-.01em}
-.proof dd{margin:0;color:var(--muted)}
-.proof aside p{color:var(--muted);margin-top:14px}
-
 /* about */
 .abhero{position:relative;overflow:hidden;padding:92px 0 72px;border-bottom:1px solid var(--line)}
 .abhero .wrap{position:relative}
-.abeye{font-weight:700;color:var(--slug-deep);letter-spacing:.02em;margin-bottom:14px}
+.abeye{font-weight:700;color:var(--warn);letter-spacing:.02em;margin-bottom:14px}
 .abhero h1{font-size:clamp(2.6rem,6.4vw,5rem);line-height:.98;letter-spacing:-.045em;max-width:15ch;font-weight:800}
 .ablead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--text);max-width:60ch;margin:24px 0 30px}
 .abhero .btnrow{display:flex;gap:12px;flex-wrap:wrap}
@@ -240,14 +166,6 @@ main{min-height:60vh}
 .abi .btn{align-self:flex-start;margin-top:8px}
 @media (max-width:900px){.abinv{grid-template-columns:1fr}}
 .abnote{margin-top:40px;color:var(--muted);font-size:.9rem;max-width:70ch}
-/* founder */
-.founder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 34px}
-.founder .mark{width:76px;height:76px;border-radius:20px;background:var(--ink);display:grid;place-items:center}
-.founder .mark svg{width:58px}
-.founder h3{font-size:1.5rem}
-.founder p{color:var(--muted);margin-top:6px}
-@media (max-width:760px){.founder{grid-template-columns:1fr;padding:24px}}
-
 /* decision player */
 .player{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
 @media (max-width:860px){.player{grid-template-columns:1fr;gap:24px}}
@@ -434,8 +352,8 @@ main{min-height:60vh}
 .langpick select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 .95rem var(--sans);color:var(--ink);padding:0 16px 0 0;cursor:pointer;outline:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 2px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .langrow{display:flex;align-items:center}
 .langlbl{font-weight:600;font-size:.95rem;color:var(--muted)}
-@media (min-width:881px){.langlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
-@media (max-width:880px){.langrow{display:block;padding:14px 0 6px}.langpick{margin-left:0;width:100%;height:48px;border-radius:10px;padding:0 14px;gap:10px}.langpick select{margin-left:auto;font-size:1rem}}
+.top:not(.compact) .langlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.compact .langrow{display:block;padding:14px 0 6px}.compact .langpick{margin-left:0;width:100%;height:48px;border-radius:10px;padding:0 14px;gap:10px}.compact .langpick select{margin-left:auto;font-size:1rem}
 .top .brand,.menubtn,.langpick select,.links a{white-space:nowrap;word-break:normal}
 .top .brand{flex-shrink:0}
 @media (max-width:420px){.langpick{padding:0 8px 0 9px;gap:4px}.top .brand{font-size:1.15rem}.top .brand svg{width:26px;height:26px}}
@@ -485,9 +403,6 @@ table.cmp td:nth-child(2){color:var(--muted)}
 .ck{max-width:640px}
 .ck .meter{margin:14px 0 28px}
 
-footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.88rem}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-@media (max-width:760px){footer .cols{grid-template-columns:1fr;gap:16px}}
 .vidgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
 @media (max-width:980px){.vidgrid{grid-template-columns:1fr;max-width:640px}}
 .vid{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -520,18 +435,8 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
 @keyframes vflash{0%{box-shadow:0 0 0 4px #F4C21B}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.vid.flash{animation:none}}
 
-/* proof points: open list on desktop, tap-to-open on phones */
-.pts{border-top:2px solid var(--ink)}
-.pt{border-bottom:1px solid var(--line);padding:20px 0}
-.pt summary{list-style:none;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink);letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pt summary::-webkit-details-marker{display:none}
-.pt summary::after{content:'+';font-family:var(--sans);font-weight:500;font-size:1.4rem;color:var(--muted);line-height:1}
-.pt[open] summary::after{content:'–'}
-.pt p{color:var(--muted);margin-top:8px}
-@media (min-width:601px){.pts{display:grid}.pt{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:8px 28px;align-items:start}.pt summary{pointer-events:none}.pt summary::after{display:none}.pt p{margin-top:0}}
 /* phones: compact homepage */
 @media (max-width:600px){
- .pt{padding:16px 0}
  .homeband .games{gap:28px;margin-top:28px}
  .homeband .game{grid-template-columns:96px minmax(0,1fr);gap:4px 18px;align-items:start}
  .homeband .game .phones{min-height:0;display:block;order:0}
@@ -541,10 +446,7 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
  .homeband .game h3{font-size:1.5rem}
  .homeband .game .what{font-size:.98rem;margin:6px 0 14px}
  .homeband .workshop{margin-top:28px;padding-top:22px}
- .row{padding:16px 4px}
 }
-footer p{font-family:var(--sans);font-size:.88rem;max-width:none;margin-bottom:8px}
-footer .brand{font-size:1rem;margin-bottom:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:8px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;z-index:50}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -589,6 +491,327 @@ footer .brand{font-size:1rem;margin-bottom:10px}
 .savedcalc small{color:var(--muted);font-size:.88rem}
 .savedcalc .btn.sm{padding:8px 12px;font-size:.86rem}
 @media (max-width:520px){.savedcalc{flex-wrap:wrap}.savedcalc>span{flex-basis:calc(100% - 40px)}}
+/* sources */
+.srcp .pagehead{max-width:820px}
+.srcp h1{max-width:16ch}
+.srcp .eyebrow{color:var(--warn)}
+.srcmeta{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.srcmeta li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.9rem;font-weight:600;color:var(--text)}
+.srcmeta .ic{width:18px;height:18px;color:var(--good)}
+.srcjump{display:flex;flex-wrap:wrap;gap:6px 22px;padding:16px 0;margin-bottom:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.srcjump a{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 0}
+.srcjump a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.srcjump .ic{width:18px;height:18px;color:var(--muted)}
+.srcgroup{padding-top:48px;scroll-margin-top:84px}
+.srcgroup h2{display:flex;align-items:center;gap:12px;font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:18px}
+.srcgroup h2 .ic{width:26px;height:26px;flex:none}
+.srctable{border-top:3px solid var(--ink)}
+.srcrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.srchead{padding:12px 0;font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.srcw{color:var(--ink);font-weight:650}
+.srcf{font-family:var(--display);font-weight:750;font-size:1.18rem;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.srcf small{display:block;font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:0;color:var(--warn);margin-top:2px}
+.srca{color:var(--muted);font-size:.95rem}
+.srcs{font-size:.92rem}
+.srcs a{display:inline;color:var(--sea);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.srcs .ic{width:14px;height:14px;margin-left:5px;vertical-align:-2px}
+.srchow{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px}
+.srchow ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:3px solid var(--ink)}
+.srchow li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.srchow li b{font-size:.85rem;color:var(--muted);padding-top:3px}
+.srchow li p{color:var(--text)}
+.srcwrong{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:26px 28px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.srcwrong h3{font-size:1.2rem;margin-bottom:4px}
+.srcwrong p{color:var(--muted)}
+.srcn{margin-top:28px;max-width:760px}
+@media (max-width:860px){
+ .srchead{display:none}
+ .srcrow{grid-template-columns:1fr auto;gap:6px 16px;padding:18px 0}
+ .srcw{grid-column:1}
+ .srcf{grid-column:2;grid-row:1;text-align:right}
+ .srca,.srcs{grid-column:1 / -1}
+ .srchow{grid-template-columns:1fr}
+}
+/* ==================== design system (Dec 2026 redesign) ====================
+   Same palette and fonts; new scale, depth and rhythm. One loud thing per screen: slug yellow. */
+:root{--r-sm:10px;--r:16px;--r-lg:24px;--ease:cubic-bezier(.2,.7,.2,1);
+ --sh-1:0 1px 2px color-mix(in srgb,var(--band) 7%,transparent),0 8px 20px -12px color-mix(in srgb,var(--band) 22%,transparent);
+ --sh-2:0 2px 4px color-mix(in srgb,var(--band) 6%,transparent),0 34px 70px -30px color-mix(in srgb,var(--band) 42%,transparent);
+ --hair:color-mix(in srgb,var(--line) 75%,transparent);--on-band:rgba(255,255,255,.12)}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.97;letter-spacing:-.04em}
+h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.02;letter-spacing:-.035em}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font:700 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sea);max-width:none}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+:root[lang="ko"] .kicker,:root[lang="zh-CN"] .kicker{letter-spacing:.04em;font-size:.86rem}
+
+/* header: a dark rail that every page shares */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--band) 94%,transparent);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:var(--band-text)}
+.navrow{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.035em;font-variation-settings:"opsz" 48}
+.brand svg{width:32px;height:32px;flex:none}
+.links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.links a{position:relative;padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--band-muted);font-weight:600;font-size:.94rem;transition:color .15s,background .15s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.links a.on{color:#fff}
+.links a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:-15px;height:2px;border-radius:2px;background:var(--slug)}
+.links a.plan{margin-left:8px;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.links a.plan::after{display:none}
+.links a.plan .ct[hidden]{display:none}
+.links a.plan .ct{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--slug);color:var(--slug-ink);font-size:.75rem;font-weight:800}
+.links a.navcta{display:none;margin-left:10px;color:var(--slug-ink);background:var(--slug);padding:10px 16px;border-radius:999px;font-weight:700}
+.links a.navcta:hover{background:var(--slug);filter:brightness(1.05)}
+.top.cta .links a.navcta{display:inline-flex}
+.top .langpick{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);color:#fff}
+.top .langpick .ic{color:var(--band-muted)}
+.top .langpick select{color:#fff}
+.top .langpick select option{color:var(--text);background:var(--surface)}
+.menubtn{display:none;margin-left:auto;background:none;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 16px;font-weight:700;color:#fff}
+/* compact header: set by fitNav() whenever the full menu would not fit */
+.top.compact .menubtn{display:block}
+.top.compact .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--band);border-bottom:1px solid rgba(255,255,255,.08);padding:8px 18px 18px;box-shadow:0 30px 40px -20px rgba(0,0,0,.5)}
+.top.compact .links.open{display:flex}
+.top.compact .links a{padding:14px 2px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.top.compact .links a:hover{background:none}
+.top.compact .links a.on::after{display:none}
+.top.compact .links a.on{box-shadow:inset 3px 0 0 var(--slug);padding-left:12px}
+.top.compact .links a.plan{margin:14px 0 0;padding:13px;text-align:center;border-radius:12px;border-bottom:0}
+.top.compact .links a.navcta{display:flex;justify-content:center;margin:10px 0 0;padding:14px;border-bottom:0}
+.top.compact .langlbl{color:var(--band-muted)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:650;font-size:1rem;letter-spacing:-.005em;text-decoration:none;background:var(--ink);color:var(--paper);line-height:1.1;transition:transform .18s var(--ease),box-shadow .18s,filter .18s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn.slug{background:var(--slug);color:var(--slug-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px color-mix(in srgb,var(--slug) 90%,transparent)}
+.btn.slug:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink);filter:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff;filter:none}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none;transform:none}
+.btn.sm{padding:10px 16px;font-size:.92rem;border-radius:999px}
+.btn .ic{width:18px;height:18px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+/* inner pages: every page opens on a quiet full-bleed band */
+.page>.pagehead:first-child{max-width:none;margin:-56px 0 44px;padding:68px 0 44px;background:var(--sunk);box-shadow:0 0 0 100vmax var(--sunk);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--line)}
+.page>.pagehead:first-child>*{max-width:780px}
+.pagehead h1{font-size:clamp(2.4rem,5vw,3.9rem)}
+.helpp>.pagehead:first-child{padding-right:220px}
+@media (max-width:700px){.helpp>.pagehead:first-child{padding-right:0}.page>.pagehead:first-child{padding:44px 0 32px;margin-bottom:32px}}
+.hlang{top:68px}
+
+/* home: hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--band);color:var(--band-text);padding:88px 0 184px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(52% 70% at 92% -8%,color-mix(in srgb,var(--slug) 20%,transparent),transparent 66%),radial-gradient(48% 70% at -6% 112%,color-mix(in srgb,var(--sea) 55%,transparent),transparent 70%)}
+.topo{position:absolute;left:0;right:0;bottom:-40px;width:100%;height:120%;z-index:-1;pointer-events:none}
+.topo path{fill:none;stroke:#fff;stroke-opacity:.06;stroke-width:1.2}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 72px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;padding:7px 15px 7px 11px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--on-band);color:var(--band-text);font-size:.88rem;font-weight:600;max-width:none}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--slug);box-shadow:0 0 0 4px color-mix(in srgb,var(--slug) 22%,transparent)}
+.hero h1{color:#fff;font-size:clamp(2.8rem,6.3vw,5.4rem);line-height:.96;letter-spacing:-.035em;max-width:13ch}
+.hero h1::after{content:"";display:block;width:72px;height:6px;margin-top:28px;border-radius:3px;background:var(--slug)}
+.hero .lead{color:var(--band-text);font-size:1.2rem;line-height:1.55;margin:0 0 30px;max-width:40ch}
+.hero .who{margin-top:18px;color:var(--band-muted);font-size:.93rem}
+.hero .who b{color:#fff}
+.hero .who a{color:var(--slug)}
+.trust{list-style:none;margin:28px 0 0;padding:22px 0 0;border-top:1px solid var(--on-band);display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.93rem;color:var(--band-muted)}
+.trust li{display:inline-flex;align-items:center;gap:8px}
+.trust .ic{width:18px;height:18px;color:var(--slug)}
+.trust a{color:var(--band-text);text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
+.trust a:hover{text-decoration-color:var(--slug)}
+:root[lang="ko"] .hero h1,:root[lang="zh-CN"] .hero h1{max-width:15ch;font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.15}
+@media (max-width:920px){.hgrid{grid-template-columns:1fr}.hero{padding:56px 0 150px}.hero h1{max-width:15ch}}
+@media (prefers-reduced-motion:no-preference){
+ .hero .rise{animation:rise .9s var(--ease) both}
+ .hero .rise.d2{animation-delay:.08s}.hero .rise.d3{animation-delay:.16s}
+ .trail.lift{animation:rise 1s .22s var(--ease) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.checkrow,.founder{border:1px solid var(--on-band)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:color-mix(in srgb,var(--surface) 55%,var(--band));border-bottom:1px solid var(--line)}}
+:root[data-theme="dark"] .hero{background:color-mix(in srgb,var(--surface) 55%,var(--band));border-bottom:1px solid var(--line)}
+/* home: the quarter demo floats over the hero edge */
+.trail{position:relative;z-index:2;margin:-124px 0 16px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);padding:32px 38px 28px;box-shadow:var(--sh-2)}
+.trail .chip{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;padding:5px 11px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.8rem;font-weight:700}
+.trail .chip .ic{width:15px;height:15px}
+.trailnote{margin:0 4px;color:var(--muted);font-size:.9rem}
+
+/* home: at a glance */
+.stats{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.stats li{padding:2px 18px;border-left:1px solid var(--line)}
+.stats li:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,4.2vw,3.4rem);line-height:1;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem;line-height:1.35}
+@media (max-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px;margin-top:48px}.stats li:nth-child(4){padding-left:0;border-left:0}}
+
+/* home: sections */
+.sec{padding:120px 0}
+.sec.alt{background:var(--sunk);border-block:1px solid var(--line)}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;margin-bottom:52px}
+.sechead h2{max-width:20ch}
+.sechead p{color:var(--muted);margin-top:16px;font-size:1.1rem;max-width:58ch}
+@media (max-width:700px){.sechead{grid-template-columns:1fr;margin-bottom:36px}.sec{padding:80px 0}}
+
+/* five steps of a decision */
+.how{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s}
+.how li{position:relative;padding-right:20px}
+.how li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font:700 .84rem var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.how li::after{content:"";position:absolute;top:21px;left:42px;right:0;height:1.5px;background:var(--line)}
+.how li:last-child::after{display:none}
+.how li:last-child::before{background:var(--slug);box-shadow:none;color:var(--slug-ink)}
+.how b{display:block;margin-bottom:4px;font-family:var(--display);font-size:1.1rem;letter-spacing:-.01em;color:var(--ink)}
+.how span{display:block;color:var(--muted);font-size:.94rem;line-height:1.45}
+@media (max-width:820px){
+ .how{grid-template-columns:1fr;gap:0}
+ .how li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 16px;padding:0 0 18px}
+ .how li::before{grid-row:span 2;margin:0}
+ .how li::after{top:42px;bottom:0;left:20px;right:auto;width:1.5px;height:auto}
+ .how b{margin:9px 0 2px}
+}
+
+/* decision cards (home, Decisions page, checkup results) */
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"badge meta" "body body" "go go";grid-template-rows:auto 1fr auto;gap:20px 12px;align-items:start;padding:26px 26px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-1);text-decoration:none;color:inherit;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s}
+.row:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--line)}
+.row .badge{grid-area:badge;width:50px;height:50px;border-radius:15px;background:var(--sunk);color:var(--ink);display:grid;place-items:center;transition:background .22s,color .22s}
+.row .badge .ic{width:26px;height:26px;stroke-width:1.6}
+.row:hover .badge{background:var(--slug);color:var(--slug-ink)}
+.row>span:nth-child(2){grid-area:body}
+.row h3{margin-bottom:8px;font-size:1.32rem}
+.row p{color:var(--muted);font-size:.99rem}
+.row .meta{grid-area:meta;justify-self:end;text-align:right;font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .meta .st{display:block;font-weight:700;margin-top:2px}
+.row .meta .st.done{color:var(--good)}
+.row .meta .st.prog{color:var(--warn)}
+.row .chev{grid-area:go;justify-self:end;width:38px;height:38px;padding:9px;border-radius:50%;background:var(--sunk);color:var(--ink);transition:transform .22s var(--ease),background .22s}
+.row:hover .chev{transform:translateX(3px);background:var(--ink);color:var(--paper)}
+@media (max-width:1000px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+ .index{grid-template-columns:1fr;gap:10px}
+ .row{grid-template-columns:44px minmax(0,1fr) 30px;grid-template-areas:"badge body go";grid-template-rows:auto;gap:14px;padding:16px;align-items:center;border-radius:var(--r)}
+ .row .badge{width:44px;height:44px;border-radius:13px}
+ .row .meta{display:none}
+ .row h3{font-size:1.12rem;margin-bottom:2px}
+ .row p{font-size:.92rem;line-height:1.45}
+ .row .chev{width:30px;height:30px;padding:6px}
+}
+.checkrow{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border-radius:var(--r-lg);background:var(--band);color:var(--band-text)}
+.checkrow p{color:var(--band-text);font-size:1.05rem}
+.checkrow b{color:#fff}
+
+/* calculators teaser: a real paycheck, computed live */
+.calc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px 80px;align-items:center}
+.tlist{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid var(--line)}
+.tlist a{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:650;line-height:1.25}
+.tlist a>.ic:first-child{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+.tlist a:hover>.ic:first-child{background:var(--slug);color:var(--slug-ink);box-shadow:none}
+.tlist .chev{width:16px;height:16px;color:var(--muted)}
+@media (max-width:960px){.calc2{grid-template-columns:1fr}}
+@media (max-width:480px){.tlist{grid-template-columns:1fr}}
+.stub{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden}
+.stubhd{padding:24px 26px 18px}
+.stubhd h3{font-size:1.3rem}
+.stubhd p{margin-top:4px;color:var(--muted);font-size:.94rem}
+.stub table{width:100%;border-collapse:collapse;font-size:.95rem}
+.stub th{padding:10px 26px;background:var(--sunk);text-align:right;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.stub th:first-child,.stub td:first-child{text-align:left}
+.stub td{padding:12px 26px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+.stub td+td{font-weight:600}
+.stub td.z{color:var(--good)}
+.stub tr.tot td{border-bottom:0;padding-top:16px;padding-bottom:16px;font-family:var(--display);font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.stub tr.tot td:first-child{font-family:var(--sans);font-size:.95rem;font-weight:700}
+.stubdiff{margin:0 16px;padding:16px 18px;border-radius:14px;background:var(--good-bg);color:var(--text);font-size:.95rem;line-height:1.5;max-width:none}
+.stubdiff b{color:var(--good)}
+.stubft{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:16px 26px 22px}
+.stubft small{color:var(--muted);font-size:.84rem;flex:1 1 220px}
+@media (min-width:521px){.stub th{white-space:nowrap}}
+@media (max-width:520px){.stub table{font-size:.88rem}.stub th{font-size:.7rem;letter-spacing:.02em;vertical-align:bottom}.stub th,.stub td{padding-left:10px;padding-right:10px}.stub td:first-child{padding-left:18px}.stubhd,.stubft{padding-left:18px;padding-right:18px}.stub tr.tot td{font-size:1.15rem}.stubdiff{margin:0 10px}}
+
+/* simulators band */
+.band{padding:120px 0 104px}
+.band .kicker{color:var(--slug)}
+
+/* campus help teaser */
+.sits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sits a{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:14px;align-items:center;padding:16px 18px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);text-decoration:none;color:var(--ink);font-weight:600;line-height:1.3;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.sits a:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:var(--sh-1)}
+.sits a>.ic:first-child{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--sunk);color:var(--ink)}
+.sits .chev{width:16px;height:16px;color:var(--muted)}
+@media (max-width:960px){.sits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sits{grid-template-columns:1fr;gap:8px}.sits a{padding:12px 14px}}
+
+/* trust: a ledger of real figures, then the five principles */
+.trustgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:48px 80px;align-items:center}
+.trustgrid p{color:var(--muted);margin-top:16px;font-size:1.1rem}
+.trustgrid .btn{margin-top:28px}
+@media (max-width:900px){.trustgrid{grid-template-columns:1fr}}
+.ledger{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:8px 28px 10px}
+.ledhd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 14px;border-bottom:2px solid var(--ink);font-size:.86rem;font-weight:700;color:var(--muted)}
+.ledhd span{display:inline-flex;align-items:center;gap:8px;color:var(--good)}
+.ledhd .ic{width:18px;height:18px}
+.ledger a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:15px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit}
+.ledger a:last-child{border-bottom:0}
+.ledger a b{color:var(--ink);font-weight:600;font-size:.98rem}
+.ledger a small{grid-column:1;color:var(--muted);font-size:.84rem}
+.ledger a strong{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (max-width:520px){.ledger{padding:6px 20px 8px}.ledger a{grid-template-columns:1fr}.ledger a strong{grid-column:1;grid-row:2;text-align:left;font-size:1.2rem;margin:2px 0}}
+.ledger a:hover b{text-decoration:underline;text-underline-offset:3px}
+.pts{list-style:none;margin:88px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);counter-reset:p}
+.pts li{padding:24px 22px 4px 0}
+.pts li+li{padding-left:22px;border-left:1px solid var(--line)}
+.pts li::before{counter-increment:p;content:counter(p,decimal-leading-zero);display:block;margin-bottom:18px;font:700 .82rem var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.pts h3{font-size:1.12rem;margin-bottom:8px}
+.pts p{color:var(--muted);font-size:.95rem}
+@media (max-width:1050px){.pts{grid-template-columns:repeat(2,minmax(0,1fr))}.pts li,.pts li+li{padding:22px 20px 22px 0;border-left:0;border-bottom:1px solid var(--line)}.pts li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
+@media (max-width:600px){.pts{grid-template-columns:1fr;margin-top:56px}.pts li:nth-child(even){padding-left:0;border-left:0}.pts li::before{margin-bottom:8px}}
+
+/* founder */
+.sec.fsec{padding:88px 0}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 40px;align-items:center;padding:36px 40px;border-radius:var(--r-lg);background:var(--band);color:var(--band-text);position:relative;overflow:hidden;isolation:isolate}
+.founder::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--slug) 14%,transparent),transparent 60%)}
+.founder .mark{width:84px;height:84px;border-radius:22px;background:var(--slug);display:grid;place-items:center}
+.founder .mark svg{width:60px}
+.founder h3{font-size:1.6rem;color:#fff}
+.founder p{color:var(--band-muted);margin-top:8px}
+@media (max-width:760px){.founder{grid-template-columns:1fr;padding:28px 24px}}
+
+/* footer */
+footer{background:var(--band);color:var(--band-muted);padding:80px 0 40px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.06)}
+footer p{font-family:var(--sans);font-size:.9rem;max-width:none;color:var(--band-muted)}
+footer a{color:var(--band-text)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px 72px;padding-bottom:44px;border-bottom:1px solid var(--on-band)}
+.fbrand .brand{margin-bottom:18px}
+.fbrand p{max-width:46ch;line-height:1.6}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.fcols h2{margin:0 0 16px;font:700 .76rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+:root[lang="ko"] .fcols h2,:root[lang="zh-CN"] .fcols h2{letter-spacing:.04em;font-size:.86rem}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fcols a{color:var(--band-text);text-decoration:none}
+.fcols a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.fnotes{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px;padding:28px 0;border-bottom:1px solid var(--on-band)}
+.fnotes p{font-size:.85rem;line-height:1.6}
+.fbottom{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:24px}
+.fbottom p{margin:0}
+.totop{background:none;border:0;padding:6px 0;color:var(--band-text);font-weight:600}
+.totop:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+footer .sharetoggle .linkbtn{color:var(--band-text)}
+@media (max-width:860px){.fgrid,.fnotes{grid-template-columns:1fr}}
+@media (max-width:520px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:last-child{grid-column:1 / -1}footer{padding-top:56px}}
+
+/* inner pages: same depth and radius as home */
+.tool{border-color:var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.toolnav a{border-radius:10px}
+.opt{border-radius:14px;transition:border-color .15s,transform .15s var(--ease),box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh-1)}
+.check{border-radius:14px}
+.hc{border-color:var(--hair);box-shadow:var(--sh-1)}
+.next{border-radius:var(--r)}
+.vid{border-color:var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.relc{border-color:var(--hair)}
+.dtitle .badge{border-radius:16px}
+.srcwrong,.abi{border-color:var(--hair);box-shadow:var(--sh-1)}
+@media (prefers-reduced-motion:reduce){.row,.row .chev,.sits a,.opt,.btn{transition:none}.row:hover,.sits a:hover,.opt:hover:not(:disabled){transform:none}}
 </style>
 </head>
 <body>
@@ -608,6 +831,7 @@ footer .brand{font-size:1rem;margin-bottom:10px}
       <a href="#why" data-nav="why">About</a>
       <a href="#plan" data-nav="plan" class="plan">My plan<span class="ct" id="planct" hidden></span></a>
       <span id="langslot" class="langrow"></span>
+      <a href="#checkup" class="navcta" id="navcta">Find where to start</a>
     </nav>
   </div>
 </header>
@@ -615,17 +839,13 @@ footer .brand{font-size:1rem;margin-bottom:10px}
 <main id="app"></main>
 
 <footer>
-  <div class="wrap cols">
-    <div>
-      <div class="brand"><span>Slugonomics</span></div>
-      <p id="foot1"></p>
-      <p id="foot_copy"></p>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="brand" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#10251F"/><g transform="translate(5 14) scale(.45)"><path d="M4 62C4 56 14 54 28 52C44 50 52 36 68 31C86 26 102 32 107 45C111 55 106 62 96 62Z" fill="#F4C21B"/><path d="M90 31 93 9M98 33 110 14" stroke="#F4C21B" stroke-width="6" stroke-linecap="round"/><circle cx="93" cy="8" r="6" fill="#F4C21B"/><circle cx="110.5" cy="13" r="6" fill="#F4C21B"/></g></svg>Slugonomics</a><p id="foot1"></p></div>
+      <nav class="fcols" id="footnav" aria-label="Footer"></nav>
     </div>
-    <div>
-      <p id="foot2"></p>
-      <p id="foot3"></p>
-      <p id="sharetoggle" class="sharetoggle" hidden></p>
-    </div>
+    <div class="fnotes"><p id="foot2"></p><div><p id="foot3"></p><p id="sharetoggle" class="sharetoggle" hidden></p></div></div>
+    <div class="fbottom"><p id="foot_copy"></p><button type="button" class="totop" id="totop">Back to top</button></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -637,6 +857,7 @@ footer .brand{font-size:1rem;margin-bottom:10px}
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const neg=x=>x>=.005?'−'+money(x,2):money(0,2);
 const money=(n,d=0)=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('slugo:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('slugo:'+k,JSON.stringify(v));}catch(e){}}};
@@ -674,7 +895,7 @@ const STR={
  vid_series_p:['Three episodes, about five minutes total, from apartment search to move-in day. Captions are built in, so you can watch with the sound off.','Tres episodios, unos cinco minutos en total. Los subtítulos están dentro del video, así que puedes verlo sin sonido.','총 3편, 약 5분 분량입니다. 자막이 영상에 들어 있어 소리 없이도 볼 수 있어요.','共三集，总长约五分钟。字幕已内嵌在视频中，静音也能看。'],
  vid_ep:['Episode','Episodio','에피소드','第'],
  vs_money:['Money 101 · The essentials','Dinero 101 · Lo esencial','머니 101 · 꼭 알아야 할 것','理财 101 · 必修课'],
- vs_money_p:['Six short lessons on the money you\'ll handle in your first year: financial aid, credit cards, paychecks, taxes, banking and budgeting. Real 2026 numbers, captions built in.','Seis lecciones cortas sobre el dinero de tu primer año: ayuda financiera, tarjetas de crédito, cheques de pago, impuestos, bancos y presupuesto. Cifras reales de 2026, con subtítulos.','첫해에 다루게 될 돈에 관한 짧은 강의 6편: 학자금 지원, 신용카드, 급여, 세금, 은행, 예산. 2026년 실제 수치와 자막이 포함되어 있어요.','六节短课，讲你第一年会碰到的钱：助学金、信用卡、工资、报税、银行和预算。使用 2026 年真实数据，内嵌字幕。'],
+ vs_money_p:['Six short lessons on the money you\'ll handle in your first year: financial aid, credit cards, paychecks, taxes, banking and budgeting. Numbers as of November 2026, captions built in.','Seis lecciones cortas sobre el dinero de tu primer año: ayuda financiera, tarjetas de crédito, cheques de pago, impuestos, bancos y presupuesto. Cifras a noviembre de 2026, con subtítulos.','첫해에 다루게 될 돈에 관한 짧은 강의 6편: 학자금 지원, 신용카드, 급여, 세금, 은행, 예산. 2026년 11월 기준 수치와 자막이 포함되어 있어요.','六节短课，讲你第一年会碰到的钱：助学金、信用卡、工资、报税、银行和预算。数据截至 2026 年 11 月，内嵌字幕。'],
  vid_learn:['You\'ll learn','Aprenderás','배울 내용','你将学到'],
  vid_en:['Videos are in English for now.','Por ahora los videos están en inglés.','영상은 현재 영어로만 제공됩니다.','视频目前仅提供英文版。'],
  vid_note:['For education, not legal advice. California rules as of November 2026; laws change, so check current rules before you sign. All names, addresses and amounts in the videos are fictional.','Con fines educativos, no es asesoría legal. Reglas de California a noviembre de 2026; las leyes cambian, así que verifica las reglas vigentes antes de firmar. Todos los nombres, direcciones y montos son ficticios.','교육용이며 법률 자문이 아닙니다. 2026년 11월 기준 캘리포니아 규정이며, 법은 바뀔 수 있으니 서명 전에 최신 규정을 확인하세요. 영상 속 이름·주소·금액은 모두 가상입니다.','仅供学习，不构成法律建议。内容基于 2026 年 11 月的加州规定；法律可能变化，签约前请核实最新规定。视频中的姓名、地址和金额均为虚构。'],
@@ -687,11 +908,12 @@ const STR={
   'Un proyecto de educación financiera creado por un estudiante de UC Santa Cruz. No es un sitio oficial de UCSC ni constituye asesoría financiera, fiscal o legal. Confirma cualquier dato sobre tu propia ayuda con la Financial Aid and Scholarship Office de UCSC.',
   'UC Santa Cruz 학생이 이끄는 금융 교육 프로젝트입니다. UCSC 공식 웹사이트가 아니며, 금융·세무·법률 자문이 아닙니다. 본인의 학자금 지원에 관한 내용은 UCSC Financial Aid and Scholarship Office에 꼭 확인하세요.',
   '由 UC Santa Cruz 学生主导的理财教育项目。本网站不是 UCSC 官方网站，也不构成财务、税务或法律建议。有关你本人助学金的任何问题，请向 UCSC Financial Aid and Scholarship Office 确认。'],
- foot_copy:['© 2026 Sungjun Lee. All rights reserved.','© 2026 Sungjun Lee. Todos los derechos reservados.','© 2026 Sungjun Lee. 모든 권리 보유.','© 2026 Sungjun Lee。保留所有权利。'],
- foot2:['Numbers reflect 2026 rules: a 6.52% fixed rate on 2026–27 undergraduate Direct Loans with a 1.057% origination fee, a $16,100 federal standard deduction, and the $16.90 California minimum wage.',
-  'Las cifras siguen las reglas de 2026: una tasa fija de 6.52% para los préstamos Direct Loans de pregrado 2026–27 con una comisión de originación de 1.057%, una deducción estándar federal de $16,100 y el salario mínimo de California de $16.90.',
-  '모든 수치는 2026년 기준입니다: 2026–27학년도 학부 Direct Loan 고정금리 6.52%(대출 수수료 1.057%), 연방 표준공제 $16,100, 캘리포니아 최저임금 시간당 $16.90.',
-  '数字依据 2026 年规定：2026–27 学年本科 Direct Loan 固定利率 6.52%，贷款手续费 1.057%；联邦标准扣除额 $16,100；加州最低工资每小时 $16.90。'],
+ foot_copy:['© 2026 Sungjun (Sunny) Lee. All rights reserved.','© 2026 Sungjun (Sunny) Lee. Todos los derechos reservados.','© 2026 Sungjun (Sunny) Lee. 모든 권리 보유.','© 2026 Sungjun (Sunny) Lee。保留所有权利。'],
+ foot_nav:['Site','Sitio','사이트','网站导航'],
+ foot2:['Figures checked December 2026 against official sources, including the 6.52% rate on 2026–27 undergraduate Direct Loans (1.057% fee), the $16,600 federal standard deduction for 2027 and California\'s $17.40 minimum wage from January 1, 2027. <a href="#sources">See every source</a>.',
+  'Cifras verificadas en diciembre de 2026 con fuentes oficiales, como la tasa de 6.52% de los Direct Loans de pregrado 2026–27 (comisión de 1.057%), la deducción estándar federal de $16,600 para 2027 y el salario mínimo de California de $17.40 desde el 1 de enero de 2027. <a href="#sources">Ver todas las fuentes</a>.',
+  '2026년 12월에 공식 출처로 확인한 수치입니다. 2026–27학년도 학부 Direct Loan 금리 6.52%(수수료 1.057%), 2027년 연방 표준공제 $16,600, 2027년 1월 1일부터 캘리포니아 최저임금 $17.40 등. <a href="#sources">모든 출처 보기</a>.',
+  '数字于 2026 年 12 月对照官方来源核实，包括 2026–27 学年本科 Direct Loan 利率 6.52%（手续费 1.057%）、2027 年联邦标准扣除额 $16,600，以及自 2027 年 1 月 1 日起加州最低工资 $17.40。<a href="#sources">查看全部来源</a>。'],
  foot3:['Your progress, plan and real budget stay in this browser. If you opt in, the games share anonymous quiz scores and ratings, never your name or your numbers.','Tu progreso, tu plan y tu presupuesto real se quedan en este navegador. Si aceptas, los juegos comparten puntajes y calificaciones anónimos, nunca tu nombre ni tus cifras.','진행 상황, 계획, 실제 예산은 이 브라우저에만 저장돼요. 동의하면 게임이 익명의 퀴즈 점수와 평가만 공유하며, 이름이나 금액은 절대 공유하지 않아요.','你的进度、计划和真实预算只保存在这个浏览器中。若你同意，游戏只会匿名分享测验分数和评分，绝不包含你的姓名或金额。'],
  en_tag:['','en inglés','영어','英文'],
  en_only:['','Por ahora, esta guía está en inglés. Pronto estará en español.','이 가이드는 현재 영어로만 제공돼요. 한국어 버전도 곧 준비됩니다.','这份指南目前仅提供英文版，中文版即将推出。'],
@@ -699,9 +921,10 @@ const STR={
 
  /* home */
  h1:['Practice the money decisions of college before they cost you.','Practica las decisiones de dinero de la universidad antes de que te cuesten.','대학 생활의 돈 문제, 비싼 대가를 치르기 전에 미리 연습하세요.','在真正付出代价之前，先练习大学里的理财决定。'],
- lead:['Your aid offer, first credit card, first lease, first paycheck. Work through each one with real 2026 numbers and leave with a plan for this week.','Tu oferta de ayuda financiera, tu primera tarjeta de crédito, tu primer contrato de renta, tu primer cheque. Recorre cada uno con cifras reales de 2026 y sal con un plan para esta semana.','학자금 지원 제안서, 첫 신용카드, 첫 임대 계약, 첫 월급. 2026년 실제 숫자로 하나씩 따져 보고, 이번 주에 바로 실천할 계획을 세워 보세요.','助学金通知、第一张信用卡、第一份租约、第一份工资单。用 2026 年的真实数字逐一演练，带着本周就能执行的计划离开。'],
+ lead:['Your aid offer, first credit card, first lease, first paycheck. Work through each one with real numbers checked against official sources, and leave with a plan for this week.','Tu oferta de ayuda financiera, tu primera tarjeta de crédito, tu primer contrato de renta, tu primer cheque. Recorre cada uno con cifras reales verificadas en fuentes oficiales y sal con un plan para esta semana.','학자금 지원 제안서, 첫 신용카드, 첫 임대 계약, 첫 월급. 공식 출처로 확인한 실제 숫자로 하나씩 따져 보고, 이번 주에 바로 실천할 계획을 세워 보세요.','助学金通知、第一张信用卡、第一份租约、第一份工资单。用对照官方来源核实过的真实数字逐一演练，带着本周就能执行的计划离开。'],
  cta_start:['Find where to start','Encuentra por dónde empezar','어디서 시작할지 찾기','找到起点'],
  cta_play:['Play the simulators','Juega los simuladores','시뮬레이터 해 보기','玩模拟游戏'],
+ home_src:['See where every number comes from','Mira de dónde sale cada cifra','모든 숫자의 출처 보기','查看每个数字的出处'],
  free:['Free for every student. No account needed.','Gratis para todos los estudiantes. Sin crear cuenta.','모든 학생에게 무료. 회원가입 필요 없음.','对所有学生免费，无需注册账号。'],
  done_n:[(n,N)=>`You've finished <b>${n} of ${N}</b> decisions. <a href="#plan">Open your plan</a>`,(n,N)=>`Terminaste <b>${n} de ${N}</b> decisiones. <a href="#plan">Abre tu plan</a>`,(n,N)=>`결정 가이드 <b>${N}개 중 ${n}개</b>를 마쳤어요. <a href="#plan">내 계획 보기</a>`,(n,N)=>`你已完成 <b>${N} 个决定中的 ${n} 个</b>。<a href="#plan">查看你的计划</a>`],
  trail_h:['Your aid lands once a quarter. Will it last until finals?','Tu ayuda llega una vez por trimestre. ¿Te alcanzará hasta los finales?','학자금은 쿼터마다 한 번에 들어와요. 기말고사까지 버틸 수 있을까요?','助学金每个学季只发一次。它能撑到期末考吗？'],
@@ -723,8 +946,8 @@ const STR={
  proof_p:['Slugonomics is free and needs no account, so anyone can open it and check every claim on this page.','Slugonomics es gratis y no requiere cuenta, así que cualquiera puede abrirlo y comprobar cada afirmación de esta página.','Slugonomics는 무료이고 가입이 필요 없어서, 누구나 열어 보고 이 페이지의 모든 내용을 직접 확인할 수 있어요.','Slugonomics 免费且无需注册，任何人都可以打开它，亲自核实本页的每一项说法。'],
  p1t:['Learning you can measure','Aprendizaje que se puede medir','측정 가능한 학습 효과','可衡量的学习效果'],
  p1d:['Players answer the same six questions before their first run and after they finish. Students who opt in share their scores anonymously, so the change for each question can be shown across everyone who played.','Los jugadores responden las mismas seis preguntas antes de su primera partida y al terminar. Quienes aceptan comparten sus puntajes de forma anónima, así se puede mostrar el cambio en cada pregunta entre todos los que jugaron.','플레이어는 첫 플레이 전과 끝난 뒤에 같은 6문항에 답해요. 동의한 학생의 점수는 익명으로 공유되어, 플레이한 모든 학생의 문항별 변화를 보여 줄 수 있어요.','玩家在第一次游戏前和结束后回答同样的六个问题。同意分享的学生会匿名提交分数，从而可以展示所有玩家在每道题上的变化。'],
- p2t:['Real 2026 numbers','Cifras reales de 2026','2026년 실제 숫자','真实的 2026 年数据'],
- p2d:['The 6.52% federal loan rate, California\'s $16.90 minimum wage, current UCSC tuition, housing and UC SHIP costs, and CalFresh income limits.','La tasa federal de préstamos de 6.52%, el salario mínimo de California de $16.90, la colegiatura actual de UCSC, los costos de vivienda y de UC SHIP, y los límites de ingreso de CalFresh.','연방 학자금 대출 금리 6.52%, 캘리포니아 최저임금 $16.90, 현재 UCSC 등록금·주거비·UC SHIP 보험료, CalFresh 소득 기준까지 반영했어요.','联邦学生贷款利率 6.52%、加州最低工资 $16.90、UCSC 当前的学费、住宿和 UC SHIP 保险费用，以及 CalFresh 收入上限。'],
+ p2t:['Every number has a source','Cada cifra tiene su fuente','모든 숫자에 출처가 있어요','每个数字都有出处'],
+ p2d:['The 6.52% federal loan rate, California\'s $17.40 minimum wage for 2027, 2027 tax brackets, UCSC\'s 2026–27 cost of attendance and CalFresh limits, each linked to the official page it came from.','La tasa federal de préstamos de 6.52%, el salario mínimo de California de $17.40 para 2027, los tramos de impuestos de 2027, el costo de asistencia de UCSC para 2026–27 y los límites de CalFresh, cada uno enlazado a su página oficial.','연방 학자금 대출 금리 6.52%, 2027년 캘리포니아 최저임금 $17.40, 2027년 세율 구간, UCSC 2026–27 학비 예산, CalFresh 기준까지, 모두 출처가 된 공식 페이지로 연결돼요.','联邦学生贷款利率 6.52%、加州 2027 年最低工资 $17.40、2027 年税率表、UCSC 2026–27 学年就读费用和 CalFresh 标准，每一项都链接到对应的官方页面。'],
  p3t:['Local by design','Local desde el diseño','지역 맞춤 설계','为本地量身打造'],
  p3d:['Quarters instead of semesters, Santa Cruz rent, and the campus offices that actually help: Financial Aid, SlugCents, Basic Needs and Slug Support.','Trimestres en lugar de semestres, rentas de Santa Cruz y las oficinas del campus que de verdad ayudan: Financial Aid, SlugCents, Basic Needs y Slug Support.','학기제가 아닌 쿼터제, 산타크루즈 월세, 그리고 실제로 도움을 주는 캠퍼스 기관들: Financial Aid, SlugCents, Basic Needs, Slug Support.','采用学季制而非学期制，使用圣克鲁兹的真实房租，并介绍真正能提供帮助的校园部门：Financial Aid、SlugCents、Basic Needs 和 Slug Support。'],
  p4t:['Decisions, not a library','Decisiones, no una biblioteca','자료실이 아닌 결정 가이드','是决定，而不是资料库'],
@@ -790,7 +1013,7 @@ const STR={
  ck_also:['Also worth doing','También vale la pena','이것도 해 보세요','也值得一做'],
 
  /* calculators: page */
- tools_p:['Each one answers a question students actually ask. All of them use 2026 federal and California rules.','Cada una responde una pregunta que los estudiantes de verdad hacen. Todas usan las reglas federales y de California de 2026.','학생들이 실제로 궁금해하는 질문에 하나씩 답해 줘요. 모두 2026년 연방 및 캘리포니아 기준을 사용해요.','每个计算器都回答一个学生真正关心的问题，全部采用 2026 年联邦和加州规定。'],
+ tools_p:['Each one answers a question students actually ask, using the latest official federal and California figures. See <a href="#sources">where every number comes from</a>.','Cada una responde una pregunta que los estudiantes de verdad hacen, con las cifras oficiales federales y de California más recientes. Mira <a href="#sources">de dónde sale cada cifra</a>.','학생들이 실제로 궁금해하는 질문에 최신 연방 및 캘리포니아 공식 수치로 답해 줘요. <a href="#sources">모든 숫자의 출처</a>를 확인해 보세요.','每个计算器都用最新的联邦和加州官方数据，回答一个学生真正关心的问题。查看<a href="#sources">每个数字的出处</a>。'],
  tools_next:[(x,tm)=>`<b>Turn these numbers into a decision.</b> ${x} takes about ${tm} and ends with a plan.`,(x,tm)=>`<b>Convierte estos números en una decisión.</b> ${x} toma unos ${tm} y termina con un plan.`,(x,tm)=>`<b>이 숫자를 결정으로 바꿔 보세요.</b> ${x}는 약 ${tm} 정도 걸리고 계획으로 마무리돼요.`,(x,tm)=>`<b>把这些数字变成决定。</b>${x} 大约需要 ${tm}，最后会得到一份计划。`],
  start_dec:['Start the decision','Empezar la decisión','가이드 시작하기','开始这个决定'],
  type_any:['type any amount','escribe cualquier cantidad','금액 직접 입력','输入任意金额'],
@@ -824,7 +1047,7 @@ const STR={
  h_loancost_nyr:['Most students take a new loan each school year. Federal limits for dependent undergrads: $5,500 in year 1, $6,500 in year 2, $7,500 after that.','La mayoría pide un préstamo nuevo cada año escolar. Límites federales para estudiantes dependientes: $5,500 el año 1, $6,500 el año 2 y $7,500 después.','대부분 학년마다 새로 대출을 받아요. 부양 학부생 연방 한도: 1학년 $5,500, 2학년 $6,500, 그 이후 $7,500.','大多数学生每个学年都会借一笔新贷款。受抚养本科生的联邦上限：第一年 $5,500，第二年 $6,500，之后每年 $7,500。'],
  f_loancost_school:['Years from first loan to first payment (school + 6-month grace)','Años desde el primer préstamo hasta el primer pago (escuela + 6 meses de gracia)','첫 대출부터 첫 상환까지 (재학 + 6개월 유예)','从第一笔贷款到第一次还款的年数（在校 + 6 个月宽限期）'],
  f_loancost_sub:['Subsidized loan?','¿Préstamo subsidiado?','보조금 대출(subsidized)인가요?','是补贴贷款吗？'],
- l_tier:[(n,b)=>`Repayment term: ${n} years. For loans made after July 1, 2026, the federal Tiered Standard plan sets it from what you borrowed (${b}).`,(n,b)=>`Plazo de pago: ${n} años. Para préstamos desde el 1 de julio de 2026, el plan federal Tiered Standard lo fija según lo que pediste (${b}).`,(n,b)=>`상환 기간: ${n}년. 2026년 7월 1일 이후 대출은 연방 Tiered Standard 플랜이 빌린 금액(${b})에 따라 기간을 정해요.`,(n,b)=>`还款期：${n} 年。2026 年 7 月 1 日之后的贷款，由联邦 Tiered Standard 计划根据借款总额（${b}）决定期限。`],
+ l_tier:[(n,b)=>`Repayment term: ${n} years. For loans made on or after July 1, 2026, the federal Tiered Standard plan sets it from what you borrowed (${b}).`,(n,b)=>`Plazo de pago: ${n} años. Para préstamos desde el 1 de julio de 2026, el plan federal Tiered Standard lo fija según lo que pediste (${b}).`,(n,b)=>`상환 기간: ${n}년. 2026년 7월 1일 이후 대출은 연방 Tiered Standard 플랜이 빌린 금액(${b})에 따라 기간을 정해요.`,(n,b)=>`还款期：${n} 年。2026 年 7 月 1 日之后的贷款，由联邦 Tiered Standard 计划根据借款总额（${b}）决定期限。`],
  l_borrowN:[n=>`You borrow (${n} loans)`,n=>`Pides prestado (${n} préstamos)`,n=>`빌리는 금액 (대출 ${n}건)`,n=>`借款总额（${n} 笔）`],
  l_each:[x=>`Each extra $1,000 you borrow adds about <b>${x}</b> to what you repay.`,x=>`Cada $1,000 adicionales que pides suman unos <b>${x}</b> a lo que pagas.`,x=>`$1,000을 더 빌릴 때마다 갚을 돈이 약 <b>${x}</b> 늘어나요.`,x=>`每多借 $1,000，最终要还的钱就增加约 <b>${x}</b>。`],
  l_int:[x=>` Paying just the interest while in school (about ${x}/mo for each year's loan) stops it from piling up.`,x=>` Pagar solo los intereses mientras estudias (unos ${x}/mes por cada préstamo anual) evita que se acumulen.`,x=>` 재학 중 이자만이라도 내면(연간 대출 1건당 월 약 ${x}) 이자가 쌓이지 않아요.`,x=>` 在校期间只付利息（每笔年度贷款每月约 ${x}），就能避免利息越积越多。`],
@@ -834,7 +1057,7 @@ const STR={
  c_goal:[(n,x)=>`To be debt-free in ${n} months, pay ${x}/mo.`,(n,x)=>`Para quedar sin deuda en ${n} meses, paga ${x}/mes.`,(n,x)=>`${n}개월 안에 다 갚으려면 매달 ${x}를 내세요.`,(n,x)=>`想在 ${n} 个月内还清，每月需还 ${x}。`],
  c_goalint:[x=>` Interest along the way: ${x}.`,x=>` Intereses en el camino: ${x}.`,x=>` 그동안 내는 이자: ${x}.`,x=>` 期间利息共 ${x}。`],
  f_paycalc_job:['Type of job','Tipo de trabajo','일의 종류','工作类型'],
- h_paycalc_job:['Campus jobs while you\'re enrolled at least half-time usually skip Social Security and Medicare. Gig apps (DoorDash, Uber, Instacart) withhold nothing, so you set taxes aside yourself.','Los trabajos en el campus mientras estudias al menos medio tiempo normalmente no pagan Social Security ni Medicare. Las apps de encargos (DoorDash, Uber, Instacart) no retienen nada, así que tú apartas los impuestos.','하프타임 이상 재학 중 교내 근무는 보통 Social Security와 Medicare가 면제돼요. 긱 앱(DoorDash, Uber, Instacart)은 아무것도 떼지 않으니 세금을 직접 떼어 둬야 해요.','至少半日制在读期间的校内工作通常免缴 Social Security 和 Medicare。零工平台（DoorDash、Uber、Instacart）不预扣任何税，要自己留出税款。'],
+ h_paycalc_job:['UC campus jobs don\'t take out CA SDI, and while you\'re enrolled at least half-time they usually skip Social Security and Medicare too. Gig apps (DoorDash, Uber, Instacart) withhold nothing, so you set taxes aside yourself.','Los trabajos de UC en el campus no descuentan CA SDI y, mientras estudias al menos medio tiempo, normalmente tampoco Social Security ni Medicare. Las apps de encargos (DoorDash, Uber, Instacart) no retienen nada, así que tú apartas los impuestos.','UC 교내 근무는 CA SDI를 떼지 않고, 하프타임 이상 재학 중이면 보통 Social Security와 Medicare도 면제돼요. 긱 앱(DoorDash, Uber, Instacart)은 아무것도 떼지 않으니 세금을 직접 떼어 둬야 해요.','UC 校内工作不扣 CA SDI；至少半日制在读期间，通常也免缴 Social Security 和 Medicare。零工平台（DoorDash、Uber、Instacart）不预扣任何税，要自己留出税款。'],
  g_take:['Paid every two weeks (nothing withheld)','Pago cada dos semanas (sin retenciones)','2주마다 받는 돈 (원천징수 없음)','每两周到账（不预扣税）'],
  g_set:['Set aside for taxes','Aparta para impuestos','세금용으로 떼어둘 돈','留出缴税'],
  g_se:['Self-employment tax (15.3%)','Impuesto de autoempleo (15.3%)','자영업세 (15.3%)','自雇税（15.3%）'],
@@ -844,7 +1067,7 @@ const STR={
  g_keep:['What you can actually spend','Lo que realmente puedes gastar','실제로 쓸 수 있는 돈','真正能花的钱'],
  g_verdict:[(x,y)=>`Move ${x} from every two-week payout into savings for taxes. You'll owe about ${y} for the year.`,(x,y)=>`Pasa ${x} de cada pago quincenal a ahorros para impuestos. Deberás unos ${y} en el año.`,(x,y)=>`2주마다 받는 돈에서 ${x}를 세금용 저축으로 옮기세요. 1년 동안 약 ${y}를 내야 해요.`,(x,y)=>`每两周的收入里转 ${x} 到储蓄账户留作税款。全年大约要缴 ${y}。`],
  g_quarterly:[' If you\'ll owe $1,000 or more, the IRS expects quarterly estimated payments.',' Si vas a deber $1,000 o más, el IRS espera pagos estimados trimestrales.',' $1,000 이상 낼 것 같으면 IRS에 분기별 예정세를 내야 해요.',' 如果全年要缴 $1,000 或以上，IRS 要求按季度预缴税款。'],
- g_why:['Apps send you a 1099 instead of a W-2, so no one withholds tax for you. Track your miles: business driving is deductible and can cut what you owe. Estimate assumes no expenses and single-filer 2026 rules.','Las apps te mandan un 1099 en vez de un W-2, así que nadie te retiene impuestos. Anota tus millas: manejar por trabajo es deducible y puede bajar lo que debes. La estimación supone cero gastos y las reglas de 2026 para declarantes solteros.','앱은 W-2 대신 1099를 보내서 아무도 세금을 떼 주지 않아요. 운행 거리를 기록하세요. 업무용 운전은 공제돼서 낼 세금이 줄어요. 비용 없음, 2026년 단독 신고 기준으로 추정했어요.','平台给你的是 1099 而不是 W-2，所以没人替你预扣税。记录里程：工作用车可以抵扣，能少缴不少税。估算假设没有业务支出，按 2026 年单身报税规则计算。'],
+ g_why:['Apps send you a 1099 instead of a W-2, so no one withholds tax for you. Track your miles: business driving is deductible and can cut what you owe. Estimate assumes no expenses and single-filer 2027 rules.','Las apps te mandan un 1099 en vez de un W-2, así que nadie te retiene impuestos. Anota tus millas: manejar por trabajo es deducible y puede bajar lo que debes. La estimación supone cero gastos y las reglas de 2027 para declarantes solteros.','앱은 W-2 대신 1099를 보내서 아무도 세금을 떼 주지 않아요. 운행 거리를 기록하세요. 업무용 운전은 공제돼서 낼 세금이 줄어요. 비용 없음, 2027년 단독 신고 기준으로 추정했어요.','平台给你的是 1099 而不是 W-2，所以没人替你预扣税。记录里程：工作用车可以抵扣，能少缴不少税。估算假设没有业务支出，按 2027 年单身报税规则计算。'],
  tn_savegoal:['Savings Goal','Meta de ahorro','저축 목표','储蓄目标'],
  tb_savegoal:['Pick a goal and a deadline. See what to set aside each week.','Elige una meta y una fecha. Mira cuánto apartar cada semana.','목표 금액과 기한을 정하면 매주 얼마를 모아야 하는지 보여 드려요.','定一个目标和期限，看看每周该存多少。'],
  f_savegoal_goal:['Amount you need','Cantidad que necesitas','필요한 금액','需要的金额'],
@@ -913,7 +1136,7 @@ const STR={
  next_h:['What\'s next','Lo que sigue','앞으로의 계획','下一步'],
  nx:[[['More decisions','Más decisiones','더 많은 결정 가이드','更多决定'],['Six decisions today. New ones get chosen from what students ask for in interviews.','Hoy hay seis decisiones. Las nuevas se eligen según lo que piden los estudiantes en entrevistas.','지금은 6개예요. 새 가이드는 인터뷰에서 학생들이 요청한 주제로 정해요.','目前有六个决定，新增内容将根据学生在访谈中的需求来选择。']],
   [['Campus dashboard','Panel para el campus','캠퍼스 대시보드','校园数据看板'],['A privacy-reviewed view for campus staff to see learning results across students, without tracking individuals.','Una vista revisada en privacidad para que el personal del campus vea resultados de aprendizaje de los estudiantes, sin rastrear a nadie individualmente.','개인을 추적하지 않고, 캠퍼스 직원이 학생 전체의 학습 결과를 볼 수 있는 개인정보 검토 완료 화면.','经过隐私审查的视图，让校园工作人员查看学生整体的学习成果，而不追踪个人。']],
-  [['Official review','Revisión oficial','공식 검토','官方审核'],['Our numbers follow 2026 federal and California rules. The next step is a review by UCSC Financial Aid.','Nuestras cifras siguen las reglas federales y de California de 2026. El siguiente paso es una revisión de UCSC Financial Aid.','수치는 2026년 연방 및 캘리포니아 규정을 따라요. 다음 단계는 UCSC Financial Aid의 검토예요.','我们的数据遵循 2026 年联邦和加州规定，下一步是请 UCSC Financial Aid 审核。']]],
+  [['Official review','Revisión oficial','공식 검토','官方审核'],['Every figure is checked against official sources and listed on the Sources page. The next step is a review by UCSC Financial Aid.','Cada cifra se verifica con fuentes oficiales y aparece en la página de Fuentes. El siguiente paso es una revisión de UCSC Financial Aid.','모든 수치는 공식 출처로 확인하고 출처 페이지에 정리해요. 다음 단계는 UCSC Financial Aid의 검토예요.','每个数字都对照官方来源核实，并列在“数据来源”页面。下一步是请 UCSC Financial Aid 审核。']]],
  ab_eye:['About Slugonomics','Acerca de Slugonomics','Slugonomics 소개','关于 Slugonomics'],
  ab_h:['Money help for the moment you actually need it.','Ayuda con el dinero para el momento en que de verdad la necesitas.','정말 필요한 순간에 받는 돈 공부.','在你真正需要的那一刻，给你理财帮助。'],
  ab_lead:['Slugonomics is a free financial literacy site made at UC Santa Cruz, for UCSC students. It turns the money decisions of college, like an aid offer, a first lease, a credit card or a paycheck, into short walkthroughs, calculators, videos and games set in Santa Cruz.',
@@ -940,7 +1163,7 @@ const STR={
  ab_pr_h:['How we build it','Cómo lo hacemos','이렇게 만들어요','我们如何打造它'],
  ab_pr:[['cap',['Start from the decision','Empezar por la decisión','결정에서 시작해요','从决定出发'],['Every walkthrough opens with a real choice: which loan, which lease, which card. You learn the idea while you make the call.','Cada guía empieza con una elección real: qué préstamo, qué contrato, qué tarjeta. Aprendes la idea mientras decides.','모든 가이드는 어떤 대출, 어떤 계약, 어떤 카드처럼 실제 선택으로 시작해요. 결정하면서 개념을 배워요.','每个演练都从一个真实选择开始：选哪笔贷款、哪份租约、哪张卡。你在做决定的同时学会背后的道理。']],
   ['pin',['Local, real numbers','Números reales y locales','진짜 지역 숫자','真实的本地数字'],['Santa Cruz rents, UCSC quarters and aid timing, and the names of the campus offices that can actually help.','Rentas de Santa Cruz, trimestres y fechas de ayuda de UCSC, y los nombres de las oficinas del campus que de verdad pueden ayudar.','산타크루즈 월세, UCSC 쿼터와 학자금 지급 시기, 실제로 도와줄 수 있는 캠퍼스 기관 이름까지.','圣克鲁兹房租、UCSC 学季与助学金发放时间，以及真正能帮上忙的校园部门名称。']],
-  ['check',['Checked against current rules','Verificado con las reglas actuales','최신 규정으로 확인해요','对照最新规定核实'],['Figures follow 2026 federal and California rules. Campus contacts are checked against official pages, and campus reminders are refreshed every morning.','Las cifras siguen las reglas federales y de California de 2026. Los contactos del campus se verifican con páginas oficiales y los recordatorios se actualizan cada mañana.','수치는 2026년 연방 및 캘리포니아 규정을 따라요. 캠퍼스 연락처는 공식 페이지로 확인하고, 캠퍼스 알림은 매일 아침 업데이트해요.','数据遵循 2026 年联邦和加州规定。校园联系方式对照官方页面核实，校园提醒每天早上更新。']],
+  ['check',['Checked against current rules','Verificado con las reglas actuales','최신 규정으로 확인해요','对照最新规定核实'],['Every figure comes from an official source with an as-of date, listed on the Sources page. Campus contacts are checked against official pages, and campus reminders are refreshed every morning.','Cada cifra viene de una fuente oficial con fecha, y aparece en la página de Fuentes. Los contactos del campus se verifican con páginas oficiales y los recordatorios se actualizan cada mañana.','모든 수치는 기준 날짜가 있는 공식 출처에서 가져와 출처 페이지에 정리해요. 캠퍼스 연락처는 공식 페이지로 확인하고, 캠퍼스 알림은 매일 아침 업데이트해요.','每个数字都来自注明日期的官方来源，并列在“数据来源”页面。校园联系方式对照官方页面核实，校园提醒每天早上更新。']],
   ['lock',['Free and private','Gratis y privado','무료, 그리고 프라이버시','免费且私密'],['No account and no ads. Your progress and budget stay in your browser. Sharing anonymous results is opt-in only.','Sin cuenta y sin anuncios. Tu progreso y tu presupuesto se quedan en tu navegador. Compartir resultados anónimos es opcional.','가입도 광고도 없어요. 진행 상황과 예산은 내 브라우저에만 저장돼요. 익명 결과 공유는 원할 때만 해요.','无需账号，没有广告。你的进度和预算只保存在你的浏览器里。匿名分享结果完全自愿。']],
   ['globe',['For every student','Para cada estudiante','모든 학생을 위해','为每一位学生'],['The site works in English, Spanish, Korean and Simplified Chinese, on a phone or a laptop.','El sitio funciona en inglés, español, coreano y chino simplificado, en el teléfono o la computadora.','영어, 스페인어, 한국어, 중국어 간체로, 휴대폰과 노트북 어디서든 쓸 수 있어요.','网站支持英语、西班牙语、韩语和简体中文，手机和电脑都能用。']]],
  ab_cmp_h:['How we compare','Cómo nos comparamos','다른 플랫폼과 비교','与其他平台的比较'],
@@ -995,6 +1218,7 @@ const pathTime=p=>t('mins',parseInt(p.time)||p.time);
 const row4=r=>r[LIDX[LANG]]||r[0];
 
 function langPicker(){return `<label class="langpick" title="${t('lang')}"><span class="langlbl">${t('lang')}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="langsel" aria-label="${t('lang')} / Language">${LANGS.map(([k,n])=>`<option value="${k}" lang="${HTML_LANG[k]}" ${k===LANG?'selected':''}>${n}</option>`).join('')}</select></label>`;}
+const CONTACT_URL='https://www.linkedin.com/in/sungjun-lee-572283340';
 function applyChrome(){
  document.documentElement.lang=HTML_LANG[LANG];document.title=t('title');
  $$('.links a[data-nav]').forEach(a=>{const k=a.dataset.nav,ct=a.querySelector('.ct');a.firstChild&&a.firstChild.nodeType===3?a.firstChild.textContent=t('nav_'+k):a.prepend(t('nav_'+k));if(ct)a.appendChild(ct);});
@@ -1003,6 +1227,13 @@ function applyChrome(){
  const lp=$('#langslot');if(lp&&!$('#langsel')){lp.innerHTML=langPicker();$('#langsel').onchange=e=>{LANG=e.target.value;store.set('lang',LANG);render();};}
  const ll=$('.langlbl');if(ll)ll.textContent=t('lang');const ls=$('#langsel');if(ls){ls.value=LANG;ls.setAttribute('aria-label',t('lang')+' / Language');}
  const f=k=>{const el=$('#'+k);if(el)el.innerHTML=t(k);};['foot1','foot_copy','foot2','foot3'].forEach(f);
+ const fn=$('#footnav');if(fn){fn.setAttribute('aria-label',t('foot_nav'));
+  const col=(h,items)=>`<div><h2>${t(h)}</h2><ul>${items.map(([href,k])=>`<li><a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}>${t(k)}</a></li>`).join('')}</ul></div>`;
+  fn.innerHTML=col('fcol_learn',[['#paths','nav_paths'],['#tools','nav_tools'],['#play','nav_play'],['#videos','nav_videos']])
+   +col('fcol_help',[['#resources','nav_resources'],['#checkup','checkup2'],['#plan','nav_plan']])
+   +col('fcol_project',[['#why','nav_why'],['#sources','nav_sources'],[CONTACT_URL,'contact']]);}
+ const tt=$('#totop');if(tt){tt.textContent=t('top_link')+' ↑';tt.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ const nc=$('#navcta');if(nc)nc.textContent=t('cta_start');
  if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));
 }
 const IC={
@@ -1026,10 +1257,18 @@ const IC={
 const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const PICON={aid:'cap',credit:'card',paycheck:'cash',lease:'house',quarter:'cal',habit:'cup'};
 const TICON={budget:'cal',loancost:'cap',cardpayoff:'card',paycalc:'cash',savegoal:'jar',rent:'house'};
-/* ==================== 2026 constants ==================== */
-const LOAN_RATE=6.52, ORIG_FEE=0.01057, FED_STD=16100, CA_STD=5706, CA_CREDIT=153, SDI_R=0.013, MIN_WAGE=16.90;
-const FED_BR=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[1e12,.37]];
-const CA_BR=[[11079,.01],[26264,.02],[41452,.04],[57542,.06],[72724,.08],[371479,.093],[1e12,.103]];
+/* ==================== official figures ====================
+   Every value here is listed with its source on the Sources page (#sources). Checked December 2026.
+   Paychecks use 2027 rules because they apply from January 1, 2027. California hasn't published its 2027
+   tax schedule yet (FTB posts it late in the year), so the 2026 schedule is the latest available. */
+const LOAN_RATE=6.52;      // Direct Loans for undergrads, first disbursed Jul 1 2026 – Jun 30 2027 (FSA GENERAL-26-33)
+const ORIG_FEE=0.01057;    // Direct Loan origination fee, Oct 1 2026 – Oct 1 2027 (FSA GENERAL-26-28)
+const FED_STD=16600;       // federal standard deduction, single, tax year 2027 (IRS Rev. Proc. 2026-35)
+const CA_STD=5900, CA_CREDIT=158; // California standard deduction and personal exemption credit, single, 2026 (FTB)
+const SDI_R=0.014;         // CA SDI withholding rate, 2027, no wage cap (EDD). UC doesn't participate in SDI.
+const MIN_WAGE=17.40;      // California minimum wage from Jan 1 2027 (DIR release 2026-66)
+const FED_BR=[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[1e12,.37]]; // single, 2027
+const CA_BR=[[11456,.01],[27157,.02],[42861,.04],[59498,.06],[75197,.08],[384109,.093],[460927,.103],[768213,.113],[1e12,.123]]; // single, 2026
 function brTax(x,br){let t=0,p=0;for(const[top,r]of br){if(x<=p)break;t+=(Math.min(x,top)-p)*r;p=top;}return t;}
 const fedTax=inc=>brTax(Math.max(0,inc-FED_STD),FED_BR);
 const caTax=inc=>Math.max(0,brTax(Math.max(0,inc-CA_STD),CA_BR)-CA_CREDIT);
@@ -1078,7 +1317,7 @@ Object.assign(STR,{
  tb_cardpayoff:['The minimum-payment trap, in numbers.','La trampa del pago mínimo, en números.','최소 결제의 함정을 숫자로 보여 드려요.','用数字看清"最低还款"陷阱。'],
  f_cardpayoff_bal:['Card balance','Saldo de la tarjeta','카드 잔액','信用卡欠款'],
  f_cardpayoff_apr:['APR','APR (tasa anual)','연이율 (APR)','年利率（APR）'],
- h_cardpayoff_apr:['New card offers averaged about 24% APR in late 2026. Student cards are often lower.','Las nuevas ofertas de tarjetas promediaron cerca de 24% APR a fines de 2026. Las tarjetas para estudiantes suelen ser más bajas.','2026년 말 신규 카드의 평균 연이율은 약 24%였어요. 학생 카드는 대개 더 낮아요.','2026 年底新信用卡的平均年利率约为 24%，学生卡通常更低。'],
+ h_cardpayoff_apr:['New card offers averaged 24% APR in December 2026, and student cards about 22.5%.','Las nuevas ofertas de tarjetas promediaron 24% APR en diciembre de 2026, y las tarjetas para estudiantes cerca de 22.5%.','2026년 12월 신규 카드의 평균 연이율은 24%, 학생 카드는 약 22.5%였어요.','2026 年 12 月新信用卡的平均年利率为 24%，学生卡约为 22.5%。'],
  f_cardpayoff_pay:['Your monthly payment','Tu pago mensual','월 상환액','你每月的还款'],
  c_never:['never','nunca','갚지 못함','永远还不清'],
  c_yrs:[n=>n+' yrs',n=>n+' años',n=>n+'년',n=>n+' 年'],
@@ -1095,7 +1334,7 @@ Object.assign(STR,{
  tn_paycalc:['Paycheck','Cheque de pago','월급 계산','工资单'],
  tb_paycalc:['Gross vs. net: where your paycheck goes, and why filing taxes can pay you back.','Bruto vs. neto: a dónde se va tu cheque y por qué declarar impuestos te puede devolver dinero.','세전 vs. 실수령: 월급이 어디로 빠져나가는지, 그리고 세금 신고로 돈을 돌려받을 수 있는 이유.','税前与到手：你的工资去了哪里，以及为什么报税可能让你拿回钱。'],
  f_paycalc_wage:['Hourly wage','Salario por hora','시급','时薪'],
- h_paycalc_wage:['California minimum wage in 2026: $16.90/hr.','Salario mínimo de California en 2026: $16.90/hora.','2026년 캘리포니아 최저임금: 시간당 $16.90.','2026 年加州最低工资：每小时 $16.90。'],
+ h_paycalc_wage:['California minimum wage: $17.40/hr from January 1, 2027 (it was $16.90 in 2026).','Salario mínimo de California: $17.40/hora desde el 1 de enero de 2027 (en 2026 era $16.90).','캘리포니아 최저임금: 2027년 1월 1일부터 시간당 $17.40 (2026년에는 $16.90).','加州最低工资：自 2027 年 1 月 1 日起每小时 $17.40（2026 年为 $16.90）。'],
  f_paycalc_hours:['Hours per week','Horas por semana','주당 근무 시간','每周工时'],
  f_paycalc_weeks:['Weeks worked this year','Semanas trabajadas este año','올해 일한 주 수','今年工作周数'],
  p_take:['Take-home every two weeks','Pago neto cada dos semanas','2주마다 실수령액','每两周到手'],
@@ -1103,13 +1342,14 @@ Object.assign(STR,{
  p_gross:['Gross pay','Pago bruto','세전 급여','税前工资'],
  p_fed:['Federal income tax withheld','Impuesto federal retenido','연방 소득세 원천징수','预扣联邦所得税'],
  p_ca:['CA income tax withheld','Impuesto estatal de CA retenido','캘리포니아 소득세 원천징수','预扣加州所得税'],
+ p_nosdi:['not at UC','no en UC','UC는 해당 없음','UC 不扣'],
  p_exempt:['exempt','exento','면제','免缴'],
  p_net:['Net pay','Pago neto','실수령액','实发工资'],
  p_year:[x=>`This year you earn about <b>${x}</b>.`,x=>`Este año ganas unos <b>${x}</b>.`,x=>`올해 약 <b>${x}</b>를 벌어요.`,x=>`你今年大约收入 <b>${x}</b>。`],
- p_year_low:[x=>`This year you earn about <b>${x}</b>, which is under the $16,100 standard deduction, so you likely owe no federal income tax at all.`,x=>`Este año ganas unos <b>${x}</b>, lo cual está por debajo de la deducción estándar de $16,100, así que probablemente no debas nada de impuesto federal.`,x=>`올해 약 <b>${x}</b>를 벌어요. 표준공제 $16,100보다 적으니 연방 소득세는 아마 전혀 내지 않을 거예요.`,x=>`你今年大约收入 <b>${x}</b>，低于 $16,100 的标准扣除额，所以很可能完全不用缴联邦所得税。`],
+ p_year_low:[x=>`This year you earn about <b>${x}</b>, which is under the $16,600 standard deduction for 2027, so you likely owe no federal income tax at all.`,x=>`Este año ganas unos <b>${x}</b>, lo cual está por debajo de la deducción estándar de $16,600 para 2027, así que probablemente no debas nada de impuesto federal.`,x=>`올해 약 <b>${x}</b>를 벌어요. 2027년 표준공제 $16,600보다 적으니 연방 소득세는 아마 전혀 내지 않을 거예요.`,x=>`你今年大约收入 <b>${x}</b>，低于 2027 年 $16,600 的标准扣除额，所以很可能完全不用缴联邦所得税。`],
  p_refund:[x=>`Estimated refund if you file: ${x}. It only comes back if you file.`,x=>`Reembolso estimado si declaras: ${x}. Solo te lo devuelven si declaras.`,x=>`신고하면 예상 환급액: ${x}. 신고해야만 돌려받아요.`,x=>`如果报税，预计退税：${x}。只有报税才能拿回来。`],
  p_close:['Withholding is close to what you owe. Filing still builds a record and may unlock credits.','Lo retenido es parecido a lo que debes. Declarar igual crea un historial y puede darte acceso a créditos.','원천징수액이 내야 할 세금과 비슷해요. 그래도 신고하면 기록이 남고 세액공제를 받을 수도 있어요.','预扣金额与应缴税额接近。即便如此，报税也能留下记录，还可能获得抵税额。'],
- p_why:['Payroll withholds as if every paycheck lasts all year. If you only work part of the year, you\'re often over-withheld. Estimates use single-filer 2026 brackets and no other income.','La nómina retiene como si cada cheque durara todo el año. Si solo trabajas parte del año, a menudo te retienen de más. Las estimaciones usan los tramos de 2026 para declarantes solteros y sin otros ingresos.','급여 원천징수는 모든 월급이 1년 내내 이어진다고 가정해요. 1년 중 일부만 일하면 보통 더 많이 떼여요. 추정치는 2026년 단독 신고자 세율 구간과 다른 소득이 없다는 가정을 사용해요.','工资预扣是按每份工资持续一整年来计算的。如果你只工作了一年中的一部分，通常会被多扣。估算采用 2026 年单身报税人税率，且假设没有其他收入。'],
+ p_why:['Payroll withholds as if every paycheck lasts all year. If you only work part of the year, you\'re often over-withheld. Estimates assume a single filer with no other income, 2027 federal brackets, 1.4% CA SDI for 2027, and California\'s 2026 tax schedule, the latest the state has published.','La nómina retiene como si cada cheque durara todo el año. Si solo trabajas parte del año, a menudo te retienen de más. Las estimaciones suponen un declarante soltero sin otros ingresos, los tramos federales de 2027, CA SDI de 1.4% en 2027 y la tabla de impuestos de California de 2026, la más reciente publicada.','급여 원천징수는 모든 월급이 1년 내내 이어진다고 가정해요. 1년 중 일부만 일하면 보통 더 많이 떼여요. 추정치는 다른 소득이 없는 단독 신고자, 2027년 연방 세율 구간, 2027년 CA SDI 1.4%, 그리고 주정부가 가장 최근에 발표한 2026년 캘리포니아 세율표를 기준으로 해요.','工资预扣是按每份工资持续一整年来计算的。如果你只工作了一年中的一部分，通常会被多扣。估算假设单身报税、没有其他收入，采用 2027 年联邦税率表、2027 年 1.4% 的 CA SDI，以及加州最新公布的 2026 年税率表。'],
 
 
  tn_rent:['Off-Campus Move','Mudanza fuera del campus','캠퍼스 밖 이사','搬出校园'],
@@ -1208,24 +1448,24 @@ const TOOLS={
     const ti=Math.max(0,adj-FED_STD), fed=brTax(ti-.2*Math.min(adj,ti),FED_BR), ca=caTax(adj);
     const tax=se+fed+ca, rate=annual?tax/annual:0, aside=gw*rate, keep=gw-aside;
     return {html:`<div class="eyebrow">${t('g_take')}</div><div class="big">${money(gw,2)}</div><p class="sub">${t('g_from',v.hours,money(v.wage,2))}</p>
-    <table class="rows"><tr><td>${t('g_se')}</td><td class="n">−${money(se*gw/Math.max(annual,1),2)}</td></tr>
-    <tr><td>${t('g_fed')}</td><td class="n">−${money(fed*gw/Math.max(annual,1),2)}</td></tr>
-    <tr><td>${t('g_ca')}</td><td class="n">−${money(ca*gw/Math.max(annual,1),2)}</td></tr>
+    <table class="rows"><tr><td>${t('g_se')}</td><td class="n">${neg(se*gw/Math.max(annual,1))}</td></tr>
+    <tr><td>${t('g_fed')}</td><td class="n">${neg(fed*gw/Math.max(annual,1))}</td></tr>
+    <tr><td>${t('g_ca')}</td><td class="n">${neg(ca*gw/Math.max(annual,1))}</td></tr>
     <tr class="tot"><td>${t('g_keep')}</td><td class="n">${money(keep,2)}</td></tr></table>
     <div class="verdict meh">${t('g_verdict',money(aside,2),money(tax))}${tax>=1000?t('g_quarterly'):''}</div>
     <p class="why" style="margin-top:12px">${t('g_why')}</p>`,
     sum:`${t('g_set')}: ${money(aside,2)} / ${money(gw,2)}`};
    }
    const campus=v.job==='campus', ann=gw*26;
-   const wFed=fedTax(ann)/26, wSt=caTax(ann)/26, sdi=gw*SDI_R, ss=campus?0:gw*.062, med=campus?0:gw*.0145;
+   const wFed=fedTax(ann)/26, wSt=caTax(ann)/26, sdi=campus?0:gw*SDI_R, ss=campus?0:gw*.062, med=campus?0:gw*.0145;
    const net=gw-wFed-wSt-sdi-ss-med;
    const periods=v.weeks/2;
    const refund=(wFed*periods-fedTax(annual))+(wSt*periods-caTax(annual));
    return {html:`<div class="eyebrow">${t('p_take')}</div><div class="big">${money(net,2)}</div><p class="sub">${t('p_from',money(gw,2),v.hours,money(v.wage,2))}</p>
    <table class="rows"><tr><td>${t('p_gross')}</td><td class="n">${money(gw,2)}</td></tr>
-   <tr><td>${t('p_fed')}</td><td class="n">−${money(wFed,2)}</td></tr>
-   <tr><td>${t('p_ca')}</td><td class="n">−${money(wSt,2)}</td></tr>
-   <tr><td>CA SDI (1.3%)</td><td class="n">−${money(sdi,2)}</td></tr>
+   <tr><td>${t('p_fed')}</td><td class="n">${neg(wFed)}</td></tr>
+   <tr><td>${t('p_ca')}</td><td class="n">${neg(wSt)}</td></tr>
+   <tr><td>CA SDI (${(SDI_R*100).toFixed(1)}%)</td><td class="n">${campus?t('p_nosdi'):'−'+money(sdi,2)}</td></tr>
    <tr><td>Social Security (6.2%)</td><td class="n">${campus?t('p_exempt'):'−'+money(ss,2)}</td></tr>
    <tr><td>Medicare (1.45%)</td><td class="n">${campus?t('p_exempt'):'−'+money(med,2)}</td></tr>
    <tr class="tot"><td>${t('p_net')}</td><td class="n">${money(net,2)}</td></tr></table>
@@ -1365,10 +1605,10 @@ const PATHS=[
    {t:'Keep my balance under 30% of my limit at statement time',w:''},
    {t:'Book a free SlugCents peer session about credit',w:'SlugCents',href:'https://slugcents.ucsc.edu'}]},
  {id:'paycheck',ico:'💵',title:'Understand my first paycheck',q:'Why is my check smaller than I expected?',time:'6 min',tool:'paycalc',preset:{},
-  gut:{q:'You earned $6,000 this year from a campus job and had $280 in income tax withheld. You don\'t owe anything. What happens if you don\'t file a tax return?',opts:['Nothing, the $280 is gone either way','The IRS mails it back automatically','You get a penalty','You lose the $280 you\'re owed back'],a:3,ex:'With $6,000 in income you\'re well under the $16,100 standard deduction. The withheld money is yours, but it only comes back if you file.'},
+  gut:{q:'You earned $6,000 this year from a campus job and had $280 in income tax withheld. You don\'t owe anything. What happens if you don\'t file a tax return?',opts:['Nothing, the $280 is gone either way','The IRS mails it back automatically','You get a penalty','You lose the $280 you\'re owed back'],a:3,ex:'With $6,000 in income you\'re well under the standard deduction ($16,100 for 2026 income, $16,600 for 2027). The withheld money is yours, but it only comes back if you file.'},
   learn:[
    ['Gross vs. net','Gross is hours × wage. Net is what reaches your bank account after withholding.'],
-   ['What gets withheld','Federal and CA income tax, CA SDI (1.3%), and usually Social Security + Medicare (7.65%). Campus jobs while enrolled are often FICA-exempt.'],
+   ['What gets withheld','Federal and CA income tax, plus Social Security + Medicare (7.65%) and CA SDI (1.4% in 2027) at most jobs. UC campus jobs skip SDI, and skip Social Security + Medicare while you\'re enrolled at least half-time.'],
    ['Your W-4 controls withholding','You fill it out on day one. It tells payroll how much income tax to hold back.'],
    ['Filing can pay you','Part-time students are often over-withheld. Filing is how you get it back, and free filing options exist.'],
   ],
@@ -1439,6 +1679,40 @@ const PATHS=[
    {t:'Set up an automatic weekly transfer to savings',w:'Even $10 counts'},
    {t:'Open a high-yield savings account for my emergency fund',w:'Compare rates; look for no monthly fee'}]},
 ];
+/* home redesign, Dec 2026 */
+Object.assign(STR,{
+ hero_eye:['For UC Santa Cruz students · Free · No account','Para estudiantes de UC Santa Cruz · Gratis · Sin cuenta','UC Santa Cruz 학생을 위한 무료 사이트 · 가입 없음','为 UC Santa Cruz 学生打造 · 免费 · 无需注册'],
+ trail_chip:['Try it: drag the slider','Pruébalo: mueve el control','직접 해 보기: 슬라이더를 움직여 보세요','试一试：拖动滑块'],
+ stats_aria:['Slugonomics at a glance','Slugonomics de un vistazo','Slugonomics 한눈에 보기','Slugonomics 一览'],
+ how_d:[
+  ['Make your call before anyone explains it.','Elige antes de que nadie te lo explique.','설명을 듣기 전에 먼저 골라 보세요.','先凭直觉选，再看解释。'],
+  ['The few rules that actually change the answer.','Las pocas reglas que de verdad cambian la respuesta.','답을 실제로 바꾸는 몇 가지 규칙만 배워요.','只学真正影响答案的几条规则。'],
+  ['Put your own numbers into a calculator.','Pon tus propios números en una calculadora.','내 숫자를 계산기에 넣어 봐요.','把你自己的数字放进计算器。'],
+  ['Choose on a real Santa Cruz scenario.','Decide en un caso real de Santa Cruz.','실제 Santa Cruz 상황에서 골라 봐요.','在真实的 Santa Cruz 情境中做选择。'],
+  ['Leave with steps for this week.','Sal con pasos para esta semana.','이번 주에 할 일을 정하고 마쳐요.','带着本周的行动步骤离开。']],
+ ck_lbl:['Not sure which one is yours?','¿No sabes cuál te toca?','어떤 게 나한테 맞는지 모르겠나요?','不确定哪个适合你？'],
+ ck_lbl2:['Five quick questions point you to the right first decision.','Cinco preguntas rápidas te llevan a la primera decisión correcta.','짧은 질문 다섯 개로 먼저 볼 가이드를 찾아 드려요.','回答五个简单问题，找到最该先做的决定。'],
+ calc_h:['Run your own numbers','Haz tus propias cuentas','내 숫자로 직접 계산해 보세요','用你自己的数字算一算'],
+ calc_p:['Six calculators built on the current federal and California rules. Change any number and the answer updates as you type.','Seis calculadoras basadas en las reglas federales y de California vigentes. Cambia cualquier número y la respuesta se actualiza al instante.','최신 연방·캘리포니아 규정으로 만든 계산기 6개예요. 숫자를 바꾸면 결과가 바로 바뀌어요.','六个计算器，基于现行联邦和加州规则。改动任何数字，结果立即更新。'],
+ stub_h:['Same wage, two paychecks','Mismo salario, dos cheques','같은 시급, 다른 실수령액','同样的时薪，两张工资单'],
+ stub_sub:[(w,h)=>`${w} an hour, ${h} hours a week. One two-week paycheck under 2027 rules.`,(w,h)=>`${w} por hora, ${h} horas a la semana. Un cheque de dos semanas con las reglas de 2027.`,(w,h)=>`시급 ${w}, 주 ${h}시간 기준 2주치 급여 한 번 (2027년 규정).`,(w,h)=>`时薪 ${w}，每周 ${h} 小时。按 2027 年规则计算的一次两周工资。`],
+ stub_campus:['UC campus job','Trabajo en UC','UC 캠퍼스 일자리','UC 校内工作'],
+ stub_off:['Off-campus job','Trabajo fuera del campus','캠퍼스 밖 일자리','校外工作'],
+ stub_fica:['Social Security + Medicare','Seguro Social + Medicare','Social Security + Medicare','Social Security + Medicare'],
+ stub_tax:['Income tax withheld','Impuesto sobre la renta retenido','원천징수 소득세','预扣所得税'],
+ stub_diff:[a=>`On campus you keep <b>${a} more</b> of the same pay. UC student jobs don't take CA SDI, and they skip Social Security and Medicare while you're enrolled at least half-time.`,a=>`En el campus te quedas con <b>${a} más</b> del mismo pago. Los trabajos estudiantiles de UC no descuentan CA SDI, y tampoco Seguro Social ni Medicare mientras estés inscrito al menos medio tiempo.`,a=>`같은 급여인데 캠퍼스 일자리에서 <b>${a} 더</b> 받아요. UC 학생 일자리는 CA SDI를 떼지 않고, 하프타임 이상 등록돼 있으면 Social Security와 Medicare도 떼지 않아요.`,a=>`同样的工资，校内工作多拿 <b>${a}</b>。UC 学生工作不扣 CA SDI；只要你至少半时在读，也不扣 Social Security 和 Medicare。`],
+ stub_est:['An estimate. Your W-4 and your hours change the real number.','Es un estimado. Tu W-4 y tus horas cambian la cifra real.','추정치예요. W-4와 근무 시간에 따라 실제 금액은 달라져요.','这是估算。你的 W-4 和工时会影响实际金额。'],
+ stub_open:['Try it with your job','Pruébalo con tu trabajo','내 일자리로 계산하기','用你的工作试试'],
+ help_h:['Something going on right now?','¿Te está pasando algo ahora mismo?','지금 당장 곤란한 일이 있나요?','现在就遇到难题了？'],
+ help_tp:['Pick what\'s happening. You\'ll see the free UCSC office to contact first, what to bring and what to say.','Elige lo que está pasando. Verás la oficina gratuita de UCSC a la que acudir primero, qué llevar y qué decir.','지금 상황을 골라 보세요. 먼저 연락할 무료 UCSC 기관과 챙길 것, 할 말을 알려 드려요.','选出你遇到的情况，就能看到应该先联系哪个免费的 UCSC 部门、要带什么、该怎么说。'],
+ help_all:['See all campus help','Ver toda la ayuda del campus','캠퍼스 도움 전체 보기','查看全部校园帮助'],
+ why_k:['Why it works','Por qué funciona','효과가 있는 이유','为什么有效'],
+ ledger_more:[n=>`See all ${n} figures and their sources`,n=>`Ver las ${n} cifras y sus fuentes`,n=>`숫자 ${n}개와 출처 모두 보기`,n=>`查看全部 ${n} 个数字及出处`],
+ fcol_learn:['Learn','Aprende','배우기','学习'],
+ fcol_help:['Get help','Pide ayuda','도움 받기','获取帮助'],
+ top_link:['Back to top','Volver arriba','맨 위로','回到顶部'],
+ fcol_project:['Project','Proyecto','프로젝트','项目'],
+});
 const PATH=Object.fromEntries(PATHS.map(p=>[p.id,p]));
 const STEPS=['Guess','Learn','Run the numbers','Decide','Plan'];
 
@@ -1450,19 +1724,46 @@ function statusOf(id){const st=S.paths[id]||{};return st.done?`<span class="st d
 function rowHTML(p){return `<a class="row" href="#${p.id}"><span class="badge">${icon(PICON[p.id])}</span><span><h3>${pathTitle(p.id)}</h3><p>${pathQ(p.id)}</p></span><span class="meta">${pathTime(p)}${statusOf(p.id)}</span>${icon('chev','ic chev')}</a>`;}
 
 const SLUG_SVG=(fill='#F4C21B',cls='')=>`<svg class="${cls}" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 62C4 56 14 54 28 52C44 50 52 36 68 31C86 26 102 32 107 45C111 55 106 62 96 62Z" fill="${fill}"/><path d="M90 31 93 9M98 33 110 14" stroke="${fill}" stroke-width="4.5" stroke-linecap="round"/><circle cx="93" cy="8" r="5" fill="${fill}"/><circle cx="110.5" cy="13" r="5" fill="${fill}"/><path d="M38 50C50 46 58 38 70 35" stroke="#fff" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>`;
+const TOPO=`<svg class="topo" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 110Q60 125 90 131Q120 137 150 141Q180 145 210 146Q240 147 270 146Q300 145 330 141Q360 138 390 134Q420 130 450 127Q480 123 510 120Q540 118 570 116Q600 115 630 115Q660 114 690 114Q720 114 750 113Q780 113 810 111Q840 109 870 106Q900 102 930 98Q960 93 990 88Q1020 83 1050 79Q1080 75 1110 72Q1140 70 1170 70Q1200 70 1230 73Q1260 76 1290 81Q1320 87 1350 94Q1380 101 1410 109Q1440 116 1470 123"/><path d="M0 183Q60 189 90 190Q120 190 150 188Q180 186 210 183Q240 180 270 176Q300 172 330 169Q360 166 390 164Q420 162 450 162Q480 161 510 161Q540 161 570 161Q600 160 630 159Q660 158 690 156Q720 153 750 149Q780 145 810 140Q840 135 870 130Q900 125 930 120Q960 116 990 115Q1020 113 1050 114Q1080 115 1110 118Q1140 122 1170 128Q1200 134 1230 142Q1260 149 1290 156Q1320 164 1350 169Q1380 175 1410 179Q1440 183 1470 184"/><path d="M0 232Q60 228 90 224Q120 221 150 218Q180 215 210 213Q240 210 270 209Q300 208 330 208Q360 208 390 208Q420 208 450 208Q480 207 510 206Q540 204 570 201Q600 198 630 193Q660 188 690 183Q720 177 750 172Q780 167 810 163Q840 160 870 159Q900 157 930 159Q960 161 990 165Q1020 170 1050 176Q1080 183 1110 190Q1140 198 1170 204Q1200 211 1230 216Q1260 221 1290 224Q1320 226 1350 227Q1380 227 1410 226Q1440 224 1470 222"/><path d="M0 262Q60 257 90 256Q120 255 150 254Q180 254 210 254Q240 255 270 255Q300 255 330 255Q360 254 390 252Q420 250 450 246Q480 242 510 237Q540 232 570 226Q600 220 630 216Q660 211 690 208Q720 205 750 204Q780 204 810 207Q840 209 870 214Q900 219 930 226Q960 233 990 240Q1020 247 1050 253Q1080 259 1110 263Q1140 267 1170 269Q1200 271 1230 270Q1260 270 1290 268Q1320 266 1350 264Q1380 261 1410 259Q1440 257 1470 256"/><path d="M0 298Q60 299 90 300Q120 301 150 301Q180 301 210 301Q240 300 270 297Q300 295 330 290Q360 286 390 280Q420 275 450 270Q480 264 510 260Q540 255 570 253Q600 251 630 252Q660 252 690 256Q720 259 750 265Q780 271 810 278Q840 284 870 291Q900 298 930 303Q960 308 990 312Q1020 315 1050 316Q1080 316 1110 315Q1140 314 1170 312Q1200 310 1230 308Q1260 305 1290 304Q1320 302 1350 301Q1380 301 1410 301Q1440 301 1470 301"/><path d="M0 344Q60 345 90 344Q120 343 150 340Q180 337 210 333Q240 328 270 323Q300 317 330 312Q360 307 390 303Q420 300 450 299Q480 298 510 300Q540 301 570 306Q600 310 630 317Q660 323 690 330Q720 337 750 343Q780 350 810 354Q840 359 870 361Q900 364 930 364Q960 364 990 362Q1020 361 1050 359Q1080 356 1110 354Q1140 352 1170 351Q1200 349 1230 349Q1260 349 1290 349Q1320 349 1350 350Q1380 350 1410 349Q1440 348 1470 345"/><path d="M0 383Q60 377 90 372Q120 367 150 362Q180 357 210 353Q240 348 270 346Q300 343 330 344Q360 344 390 347Q420 350 450 356Q480 361 510 368Q540 375 570 383Q600 390 630 396Q660 402 690 406Q720 410 750 412Q780 413 810 413Q840 413 870 411Q900 409 930 407Q960 405 990 404Q1020 402 1050 401Q1080 400 1110 400Q1140 400 1170 400Q1200 401 1230 400Q1260 400 1290 398Q1320 397 1350 393Q1380 389 1410 383Q1440 377 1470 370"/><path d="M0 403Q60 394 90 390Q120 387 150 386Q180 385 210 387Q240 388 270 393Q300 398 330 404Q360 411 390 419Q420 426 450 434Q480 441 510 447Q540 453 570 457Q600 460 630 462Q660 463 690 463Q720 462 750 461Q780 460 810 458Q840 456 870 455Q900 454 930 454Q960 454 990 454Q1020 455 1050 455Q1080 455 1110 454Q1140 454 1170 451Q1200 448 1230 443Q1260 438 1290 431Q1320 424 1350 415Q1380 407 1410 398Q1440 389 1470 382"/><path d="M0 422Q60 423 90 426Q120 429 150 435Q180 441 210 449Q240 457 270 466Q300 474 330 482Q360 489 390 495Q420 501 450 505Q480 509 510 510Q540 512 570 512Q600 512 630 511Q660 510 690 509Q720 509 750 509Q780 509 810 510Q840 510 870 511Q900 512 930 512Q960 513 990 511Q1020 510 1050 506Q1080 503 1110 497Q1140 490 1170 482Q1200 474 1230 465Q1260 455 1290 446Q1320 437 1350 429Q1380 421 1410 416Q1440 411 1470 408"/><path d="M0 466Q60 481 90 490Q120 499 150 508Q180 517 210 525Q240 533 270 539Q300 545 330 549Q360 553 390 555Q420 557 450 558Q480 559 510 559Q540 559 570 560Q600 561 630 562Q660 564 690 566Q720 567 750 569Q780 571 810 571Q840 571 870 570Q900 568 930 564Q960 559 990 553Q1020 546 1050 537Q1080 528 1110 518Q1140 508 1170 498Q1200 489 1230 481Q1260 474 1290 469Q1320 463 1350 461Q1380 459 1410 460Q1440 461 1470 463"/></svg>`;
+const statN=()=>[PATHS.length,Object.keys(TOOLS).length,2,VIDEOS.length,SIT.length,LANGS.length];
+const srcRow=en=>{for(const g of SRC)for(const r of g.rows)if(r.w.en===en)return r;return null;};
+const LEDGER=['Interest rate, undergraduate Direct Loans','California minimum wage','Federal standard deduction, single','Tuition and campus fees, California residents','CalFresh maximum, 1 person'];
+/* Same wage, two paychecks: computed with the same rules as the paycheck calculator */
+function stubHTML(){
+ const H=12,gw=MIN_WAGE*H*2,ann=gw*26,tax=fedTax(ann)/26+caTax(ann)/26;
+ const off={fica:gw*.0765,sdi:gw*SDI_R},campusNet=gw-tax,offNet=gw-tax-off.fica-off.sdi;
+ const z=x=>x<.005?`<td class="z">${money(0,2)}</td>`:`<td>−${money(x,2)}</td>`;
+ return `<div class="stub"><div class="stubhd"><h3>${t('stub_h')}</h3><p>${t('stub_sub',money(MIN_WAGE,2),H)}</p></div>
+ <table><thead><tr><th scope="col"><span class="sr">${t('stub_h')}</span></th><th scope="col">${t('stub_campus')}</th><th scope="col">${t('stub_off')}</th></tr></thead><tbody>
+ <tr><td>${t('p_gross')}</td><td>${money(gw,2)}</td><td>${money(gw,2)}</td></tr>
+ <tr><td>${t('stub_fica')}</td>${z(0)}${z(off.fica)}</tr>
+ <tr><td>CA SDI (${(SDI_R*100).toFixed(1)}%)</td>${z(0)}${z(off.sdi)}</tr>
+ <tr><td>${t('stub_tax')}</td>${z(tax)}${z(tax)}</tr>
+ <tr class="tot"><td>${t('p_net')}</td><td>${money(campusNet,2)}</td><td>${money(offNet,2)}</td></tr></tbody></table>
+ <p class="stubdiff">${t('stub_diff',money(campusNet-offNet,2))}</p>
+ <div class="stubft"><small>${t('stub_est')}</small><a class="btn sm" href="#paycalc">${t('stub_open')} ${icon('arrow','ic')}</a></div></div>`;
+}
+function ledgerHTML(){
+ const rows=LEDGER.map(srcRow).filter(Boolean),n=SRC.reduce((a,g)=>a+g.rows.length,0);
+ return `<div class="ledger"><div class="ledhd"><span>${icon('check')}${t('src_checked',fmtDate(SRC_CHECKED))}</span></div>
+ ${rows.map(r=>`<a href="${r.u}" target="_blank" rel="noopener"><b>${tx(r.w)}</b><small lang="en">${r.s.replace(/-(?=\d)/g,'\u2011')}</small><strong>${tx(r.f)}</strong></a>`).join('')}
+ </div><p style="margin-top:16px"><a href="#sources">${t('ledger_more',n)}</a></p>`;
+}
 V.home=()=>{
- const done=PATHS.filter(p=>S.paths[p.id]?.done).length;
- return `<div class="wrap"><section class="hero">
-  <h1>${t('h1')}</h1>
-  <div>
+ const done=PATHS.filter(p=>S.paths[p.id]?.done).length,n=statN();
+ return `<section class="hero">${TOPO}<div class="wrap hgrid">
+  <div class="rise"><p class="pill"><i></i>${t('hero_eye')}</p><h1>${t('h1')}</h1></div>
+  <div class="rise d2">
    <p class="lead">${t('lead')}</p>
-   <div class="btnrow"><a class="btn slug" href="#checkup">${t('cta_start')}</a><a class="btn line" href="#play">${t('cta_play')}</a></div>
-   <p class="who">${done?t('done_n',done,PATHS.length):t('free')}</p>
+   <div class="btnrow"><a class="btn slug" href="#checkup">${t('cta_start')}</a><a class="btn ghost" href="#play">${t('cta_play')}</a></div>
+   ${done?`<p class="who">${t('done_n',done,PATHS.length)}</p>`:''}
+   <ul class="trust"><li>${icon('lock')}${t('free')}</li><li>${icon('check')}<a href="#sources">${t('home_src')}</a></li></ul>
   </div>
- </section>
- <section class="trail" aria-label="${t('trail_h')}">
+ </div></section>
+ <div class="wrap">
+ <section class="trail lift" aria-label="${t('trail_h')}">
   <div class="trail-top">
-   <div><h2>${t('trail_h')}</h2>
+   <div><p class="chip">${icon('play')}${t('trail_chip')}</p><h2>${t('trail_h')}</h2>
     <p class="given">${t('trail_given')}</p></div>
    <div><label for="demo-spend"><span>${t('spend_wk')}</span><output id="demo-out">$240</output></label>
     <input type="range" id="demo-spend" min="120" max="360" step="10" value="240"></div>
@@ -1470,28 +1771,45 @@ V.home=()=>{
   <svg class="path" id="demo-path" viewBox="0 0 1100 150" role="img" aria-labelledby="demo-res"></svg>
   <div class="result" aria-live="polite"><b id="demo-res"></b><span id="demo-sub"></span></div>
  </section>
- <p class="small muted" style="margin:0 4px 0">${t('trail_try')}</p>
+ <p class="trailnote">${t('trail_try')}</p>
+ <ul class="stats" aria-label="${t('stats_aria')}">${n.map((v,k)=>`<li><b>${v}</b><span>${row4(STR.ab_st[k])}</span></li>`).join('')}</ul>
  </div>
 
  <section class="sec"><div class="wrap">
-  <div class="sechead"><div><h2>${t('dec_h')}</h2><p>${t('dec_p')}</p></div><a class="btn line" href="#checkup">${t('checkup2')}</a></div>
+  <div class="sechead"><div><p class="kicker">${t('nav_paths')}</p><h2>${t('dec_h')}</h2><p>${t('dec_p')}</p></div></div>
+  <ol class="how">${STR.pv_steps.map((s,i)=>`<li><b>${row4(s)}</b><span>${row4(STR.how_d[i])}</span></li>`).join('')}</ol>
   <div class="index">${PATHS.map(rowHTML).join('')}</div>
+  <div class="checkrow"><p><b>${t('ck_lbl')}</b> ${t('ck_lbl2')}</p><a class="btn slug" href="#checkup">${t('checkup2')}</a></div>
+ </div></section>
+
+ <section class="sec alt"><div class="wrap calc2">
+  <div><p class="kicker">${t('nav_tools')}</p><h2>${t('calc_h')}</h2><p class="muted" style="margin-top:16px;font-size:1.1rem">${t('calc_p')}</p>
+   <ul class="tlist">${TOOL_IDS.map(k=>`<li><a href="#${k}">${icon(TICON[k])}<span>${TOOLS[k].name}</span>${icon('chev','ic chev')}</a></li>`).join('')}</ul></div>
+  ${stubHTML()}
  </div></section>
 
  <section class="band homeband"><div class="wrap">
-  <div class="sechead"><div><h2>${t('band_h')}</h2><p>${t('band_p')}</p></div></div>
+  <div class="sechead"><div><p class="kicker">${t('nav_play')}</p><h2>${t('band_h')}</h2><p>${t('band_p')}</p></div></div>
   ${gamesHTML()}
  </div></section>
 
- <section class="sec"><div class="wrap proof">
-  <aside><h2>${t('proof_h')}</h2><p>${t('proof_p')}</p></aside>
-  <div class="pts">${[1,2,3,4,5].map(i=>`<details class="pt" ${innerWidth>600?'open':''}><summary>${t('p'+i+'t')}</summary><p>${t('p'+i+'d')}</p></details>`).join('')}</div>
+ <section class="sec"><div class="wrap">
+  <div class="sechead"><div><p class="kicker">${t('nav_resources')}</p><h2>${t('help_h')}</h2><p>${t('help_tp')}</p></div><a class="btn line" href="#resources">${t('help_all')}</a></div>
+  <div class="sits">${SIT.map(x=>`<a href="#help-${x.id}">${icon(x.ic)}<span>${tx(x.t)}</span>${icon('chev','ic chev')}</a>`).join('')}</div>
  </div></section>
 
- <section class="sec" style="padding-top:0;border-top:0"><div class="wrap">
-  <div class="founder"><div class="mark">${SLUG_SVG()}</div>
+ <section class="sec alt"><div class="wrap">
+  <div class="trustgrid">
+   <div><p class="kicker">${t('why_k')}</p><h2>${t('proof_h')}</h2><p>${t('proof_p')}</p><a class="btn" href="#sources">${t('home_src')} ${icon('arrow','ic')}</a></div>
+   <div>${ledgerHTML()}</div>
+  </div>
+  <ol class="pts">${[1,2,3,4,5].map(i=>`<li><h3>${t('p'+i+'t')}</h3><p>${t('p'+i+'d')}</p></li>`).join('')}</ol>
+ </div></section>
+
+ <section class="sec fsec"><div class="wrap">
+  <div class="founder"><div class="mark">${SLUG_SVG('#10251F')}</div>
    <div><h3>${t('founder_h')}</h3><p>${t('founder_p')}</p></div>
-   <a class="btn" href="https://www.linkedin.com/in/sungjun-lee-572283340" target="_blank" rel="noopener">${t('contact')}</a></div>
+   <a class="btn slug" href="${CONTACT_URL}" target="_blank" rel="noopener">${t('contact')}</a></div>
  </div></section>`;
 };
 function bindHome(){
@@ -1761,7 +2079,7 @@ const SIT=[
   site:['cardpayoff']},
  {id:'taxes',ic:'cal',t:{en:'I need help with taxes or tax forms',es:'Necesito ayuda con los impuestos o formularios',ko:'세금이나 세금 서류 도움이 필요해요',zh:'我需要报税或税表方面的帮助'},
   first:['slugcents'],also:[],
-  extra:{en:'SlugCents has offered free, in-person tax preparation by IRS-certified student volunteers each spring, for students with incomes up to about $67,000. Check their site in January for this season\'s days. IRS Free File is the online option.',es:'SlugCents ha ofrecido cada primavera preparación de impuestos gratuita y en persona con voluntarios estudiantiles certificados por el IRS, para estudiantes con ingresos de hasta unos $67,000. Revisa su sitio en enero para ver los días de esta temporada. IRS Free File es la opción en línea.',ko:'SlugCents는 매년 봄 IRS 공인 학생 자원봉사자가 소득 약 $67,000 이하 학생의 세금 신고를 대면으로 무료로 도와 왔어요. 이번 시즌 일정은 1월에 사이트에서 확인하세요. 온라인으로는 IRS Free File을 이용할 수 있어요.',zh:'SlugCents 每年春季都由 IRS 认证的学生志愿者，为收入约 $67,000 以下的学生提供免费的现场报税服务。本季的具体日期请在 1 月查看他们的网站。线上可以使用 IRS Free File。'},
+  extra:{en:'Each spring, SlugCents has hosted free, in-person tax preparation by IRS-certified UCSC student volunteers (in 2025, for incomes up to $67,000). Check their site in January for this season\'s days and income limit. The IRS lists VITA sites near you, and IRS Free File is the online option.',es:'Cada primavera, SlugCents ha ofrecido preparación de impuestos gratuita y en persona con voluntarios estudiantiles de UCSC certificados por el IRS (en 2025, para ingresos de hasta $67,000). Revisa su sitio en enero para ver los días y el límite de ingresos de esta temporada. El IRS publica los sitios de VITA cerca de ti, e IRS Free File es la opción en línea.',ko:'SlugCents는 매년 봄 IRS 공인 UCSC 학생 자원봉사자가 대면으로 무료 세금 신고를 도와 왔어요(2025년에는 소득 $67,000 이하). 이번 시즌 일정과 소득 기준은 1월에 사이트에서 확인하세요. IRS 사이트에서 가까운 VITA 장소를 찾을 수 있고, 온라인으로는 IRS Free File을 이용할 수 있어요.',zh:'SlugCents 每年春季都由 IRS 认证的 UCSC 学生志愿者提供免费的现场报税服务（2025 年面向收入 $67,000 以下的学生）。本季的日期和收入标准请在 1 月查看他们的网站。IRS 网站可以查到你附近的 VITA 站点，线上可以使用 IRS Free File。'},
   bring:{en:['Photo ID','Your Social Security card or ITIN letter','Every W-2 and 1099 from last year','Your 1098-T from UCSC','Bank account and routing numbers for direct deposit'],es:['Identificación con foto','Tu tarjeta del Seguro Social o carta del ITIN','Todos tus W-2 y 1099 del año pasado','Tu 1098-T de UCSC','Números de cuenta y de ruta bancaria para el depósito directo'],ko:['사진이 있는 신분증','Social Security 카드 또는 ITIN 통지서','작년에 받은 모든 W-2와 1099','UCSC에서 받은 1098-T','직접 입금용 은행 계좌 번호와 라우팅 번호'],zh:['带照片的身份证件','你的 Social Security 卡或 ITIN 通知函','去年所有的 W-2 和 1099','UCSC 发的 1098-T','用于直接入账的银行账号和汇款路线号（routing number）']},
   say:{en:'I worked part-time last year and I\'ve never filed on my own. Can you help me file and see if I get a refund?',es:'Trabajé medio tiempo el año pasado y nunca he declarado impuestos por mi cuenta. ¿Me pueden ayudar a declarar y ver si me toca un reembolso?',ko:'작년에 파트타임으로 일했는데 혼자 세금 신고를 해 본 적이 없어요. 신고를 도와주시고 환급받을 수 있는지 봐 주실 수 있을까요?',zh:'我去年做过兼职，但从来没有自己报过税。能帮我报税，看看能不能拿到退税吗？'},
   know:{en:['Students who earn a little often get back most of what was withheld, but only if they file.','Delivery and gig apps don\'t withhold taxes. Set aside about 20% of what you make.','Your 1098-T can help your family claim an education tax credit.'],es:['Los estudiantes que ganan poco a menudo recuperan casi todo lo que les retuvieron, pero solo si declaran.','Las apps de entregas y trabajos por encargo no retienen impuestos. Aparta cerca del 20% de lo que ganes.','Tu 1098-T puede ayudar a tu familia a pedir un crédito fiscal por educación.'],ko:['소득이 적은 학생은 원천징수된 세금 대부분을 돌려받는 경우가 많지만, 신고를 해야만 받아요.','배달·긱 앱은 세금을 떼지 않아요. 번 돈의 약 20%는 따로 모아 두세요.','1098-T로 가족이 교육 세액공제를 받을 수 있어요.'],zh:['收入不高的学生通常能拿回大部分预扣税款，但前提是必须报税。','外卖和零工类应用不会预扣税款，请把收入的大约 20% 存起来。','你的 1098-T 可以帮家人申请教育类税收抵免。']},
@@ -1915,7 +2233,7 @@ function bindPlan(){
 /* ----- about / comparison ----- */
 const abDate=d=>new Date(d+'T12:00:00').toLocaleDateString(LOCALE[LANG],{month:'short',day:'numeric',year:'numeric'});
 V.why=()=>{
- const n=[PATHS.length,Object.keys(TOOLS).length,2,VIDEOS.length,SIT.length,LANGS.length];
+ const n=statN();
  const ext=u=>u.startsWith('http')?' target="_blank" rel="noopener"':'';
  return `<div class="abt">
  <section class="abhero"><div class="wrap">
@@ -2048,6 +2366,127 @@ function relatedHTML(list,head){
 }
 
 /* ==================== router ==================== */
+/* ==================== sources ====================
+   One row per figure the site relies on. When a rule changes, update the constant AND its row here.
+   Labels and notes are translated; source names stay as the agency publishes them. */
+const SRC_CHECKED='2026-12-17';
+Object.assign(STR,{
+ nav_sources:['Sources','Fuentes','출처','数据来源'],
+ src_eye:['Sources and methods','Fuentes y método','출처와 방법','来源与方法'],
+ src_h:['Where every number comes from','De dónde sale cada cifra','모든 숫자의 출처','每个数字从哪里来'],
+ src_p:['Every rate, limit and price on Slugonomics comes from an official page. Here is each one, the period it applies to and a link so you can check it yourself.','Cada tasa, límite y precio de Slugonomics viene de una página oficial. Aquí está cada uno, el periodo al que aplica y un enlace para que lo compruebes tú.','Slugonomics의 모든 금리, 한도, 가격은 공식 페이지에서 가져와요. 각 수치가 적용되는 기간과 직접 확인할 수 있는 링크를 함께 정리했어요.','Slugonomics 上的每个利率、上限和价格都来自官方页面。这里列出每一项、适用时间，以及可以亲自核对的链接。'],
+ src_checked:[d=>`Last checked ${d}`,d=>`Última revisión: ${d}`,d=>`마지막 확인: ${d}`,d=>`最近核对：${d}`],
+ src_official:['Official sources first','Primero fuentes oficiales','공식 출처 우선','优先使用官方来源'],
+ src_dated:['Every figure dated','Cada cifra con fecha','모든 수치에 기준 시점 표시','每个数字都注明时间'],
+ src_c_what:['What','Qué','항목','项目'],
+ src_c_fig:['Figure','Cifra','수치','数字'],
+ src_c_when:['Applies to','Aplica a','적용 기간','适用于'],
+ src_c_src:['Source','Fuente','출처','来源'],
+ src_g_loans:['Student loans and aid','Préstamos y ayuda estudiantil','학자금 대출과 지원','学生贷款与助学金'],
+ src_g_tax:['Paychecks and taxes','Cheques de pago e impuestos','급여와 세금','工资与税务'],
+ src_g_ucsc:['UCSC costs, 2026–27','Costos de UCSC, 2026–27','UCSC 비용, 2026–27','UCSC 费用，2026–27'],
+ src_g_food:['Food and benefits','Comida y beneficios','식비와 복지 혜택','食物与福利'],
+ src_g_credit:['Credit and renting','Crédito y renta','신용과 임대','信用与租房'],
+ src_how_h:['How we keep it right','Cómo lo mantenemos al día','정확성을 지키는 방법','我们如何保证准确'],
+ src_how:[
+  ['Primary sources only. Rates and limits come from the agency that sets them: Federal Student Aid, the IRS, California\'s FTB, EDD and DIR, CDSS, and UCSC offices. Market averages are labeled as such.','Solo fuentes primarias. Las tasas y límites vienen de la agencia que los fija: Federal Student Aid, el IRS, y en California FTB, EDD, DIR y CDSS, además de las oficinas de UCSC. Los promedios del mercado se indican como tales.','1차 출처만 사용해요. 금리와 한도는 이를 정하는 기관에서 가져와요: Federal Student Aid, IRS, 캘리포니아 FTB·EDD·DIR·CDSS, 그리고 UCSC 각 부서. 시장 평균은 시장 평균이라고 표시해요.','只用一手来源。利率和上限取自制定它们的机构：Federal Student Aid、IRS、加州 FTB、EDD、DIR、CDSS，以及 UCSC 各办公室。市场平均值会注明。'],
+  ['The newest rule that applies. Paychecks use 2027 rules because they start January 1. Tax returns you file in spring 2027 cover 2026 income, so those use 2026 figures.','La regla más reciente que aplica. Los cheques de pago usan las reglas de 2027 porque empiezan el 1 de enero. La declaración que presentas en la primavera de 2027 cubre ingresos de 2026, así que usa cifras de 2026.','적용되는 가장 최신 규정을 써요. 급여는 1월 1일부터 적용되는 2027년 규정을 쓰고, 2027년 봄에 하는 세금 신고는 2026년 소득에 대한 것이라 2026년 수치를 써요.','采用适用的最新规定。工资从 1 月 1 日起按 2027 年规定计算；2027 年春季报的是 2026 年的收入，所以用 2026 年的数字。'],
+  ['Estimates say so. Calculators assume a single filer with no other income, and the simulators round to friendly numbers. For your own aid or taxes, confirm with the office listed in Campus help.','Las estimaciones lo dicen. Las calculadoras suponen un declarante soltero sin otros ingresos, y los simuladores redondean. Para tu propia ayuda o impuestos, confirma con la oficina indicada en Ayuda en el campus.','추정치는 추정치라고 밝혀요. 계산기는 다른 소득이 없는 단독 신고자를 가정하고, 시뮬레이터는 숫자를 반올림해요. 본인의 학자금이나 세금은 캠퍼스 도움에 안내된 부서에서 꼭 확인하세요.','估算会注明。计算器假设单身报税且没有其他收入，模拟游戏会取整。涉及你本人的助学金或税务，请向“校园帮助”里列出的办公室确认。'],
+ ],
+ src_wrong:['Spot something out of date?','¿Ves algo desactualizado?','오래된 정보를 발견했나요?','发现过时的信息？'],
+ src_wrong_p:['Tell Sungjun and it gets fixed, usually the same day.','Avísale a Sungjun y se corrige, normalmente el mismo día.','Sungjun에게 알려 주면 보통 당일에 고쳐요.','告诉 Sungjun，通常当天就会修正。'],
+ src_market:['market average','promedio del mercado','시장 평균','市场平均值'],
+});
+const SRC=[
+ {g:'loans',ic:'cap',rows:[
+  {w:{en:'Interest rate, undergraduate Direct Loans',es:'Tasa de interés, Direct Loans de pregrado',ko:'학부 Direct Loan 금리',zh:'本科 Direct Loan 利率'},f:'6.52%',
+   a:{en:'Fixed, loans first paid out Jul 1, 2026 – Jun 30, 2027',es:'Fija, préstamos desembolsados del 1 de julio de 2026 al 30 de junio de 2027',ko:'고정, 2026.7.1–2027.6.30 첫 지급분',zh:'固定利率，2026.7.1–2027.6.30 首次发放的贷款'},
+   s:'Federal Student Aid, GENERAL-26-33',u:'https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-04/interest-rates-federal-direct-loans-first-disbursed-between-july-1-2026-and-june-30-2027'},
+  {w:{en:'Origination fee, Direct Loans',es:'Comisión de originación, Direct Loans',ko:'Direct Loan 대출 수수료',zh:'Direct Loan 贷款手续费'},f:'1.057%',
+   a:{en:'Loans first paid out Oct 1, 2026 – Oct 1, 2027',es:'Préstamos desembolsados del 1 de octubre de 2026 al 1 de octubre de 2027',ko:'2026.10.1–2027.10.1 첫 지급분',zh:'2026.10.1–2027.10.1 首次发放的贷款'},
+   s:'Federal Student Aid, GENERAL-26-28',u:'https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-05-13/fy27-sequester-required-changes-title-iv-student-aid-programs'},
+  {w:{en:'Yearly loan limit, dependent undergrads',es:'Límite anual, estudiantes dependientes',ko:'부양 학부생 연간 대출 한도',zh:'受抚养本科生每年贷款上限'},f:'$5,500 · $6,500 · $7,500',
+   a:{en:'Year 1 · year 2 · year 3 and up (up to $3,500 · $4,500 · $5,500 subsidized)',es:'Año 1 · año 2 · año 3 en adelante (hasta $3,500 · $4,500 · $5,500 subsidiado)',ko:'1학년 · 2학년 · 3학년 이상 (보조금 대출은 $3,500 · $4,500 · $5,500까지)',zh:'第 1 年 · 第 2 年 · 第 3 年及以后（补贴贷款最多 $3,500 · $4,500 · $5,500）'},
+   s:'FSA Handbook, Vol. 8, Ch. 4',u:'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2025-2026/vol8/ch4-annual-and-aggregate-loan-limits'},
+  {w:{en:'Repayment term, Tiered Standard plan',es:'Plazo de pago, plan Tiered Standard',ko:'Tiered Standard 플랜 상환 기간',zh:'Tiered Standard 计划还款期限'},f:{en:'10 to 25 years',es:'10 a 25 años',ko:'10–25년',zh:'10–25 年'},
+   a:{en:'By balance: under $25k, 10 years; $25k–$50k, 15; $50k–$100k, 20; $100k+, 25. Loans made from Jul 1, 2026',es:'Según el saldo: menos de $25k, 10 años; $25k–$50k, 15; $50k–$100k, 20; $100k o más, 25. Préstamos desde el 1 de julio de 2026',ko:'잔액 기준: $25k 미만 10년, $25k–$50k 15년, $50k–$100k 20년, $100k 이상 25년. 2026.7.1 이후 대출',zh:'按余额：低于 $25k 为 10 年；$25k–$50k 为 15 年；$50k–$100k 为 20 年；$100k 以上为 25 年。适用于 2026.7.1 起的贷款'},
+   s:'U.S. Department of Education',u:'https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf'},
+  {w:{en:'Maximum Pell Grant',es:'Beca Pell máxima',ko:'Pell Grant 최대 금액',zh:'Pell Grant 最高额'},f:'$7,395',
+   a:{en:'2026–27 school year',es:'Año escolar 2026–27',ko:'2026–27학년도',zh:'2026–27 学年'},
+   s:'Federal Student Aid, GEN-26-01',u:'https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts'},
+  {w:{en:'Cal Grant deadline (FAFSA or CA Dream Act)',es:'Fecha límite de Cal Grant (FAFSA o CA Dream Act)',ko:'Cal Grant 마감 (FAFSA 또는 CA Dream Act)',zh:'Cal Grant 截止日期（FAFSA 或 CA Dream Act）'},f:{en:'March 2',es:'2 de marzo',ko:'3월 2일',zh:'3 月 2 日'},
+   a:{en:'Each year for UC students; March 2, 2027 for 2027–28',es:'Cada año para estudiantes de UC; 2 de marzo de 2027 para 2027–28',ko:'UC 학생 매년; 2027–28학년도는 2027년 3월 2일',zh:'UC 学生每年适用；2027–28 学年为 2027 年 3 月 2 日'},
+   s:'California Student Aid Commission',u:'https://www.csac.ca.gov/cal-grants'},
+ ]},
+ {g:'tax',ic:'cash',rows:[
+  {w:{en:'California minimum wage',es:'Salario mínimo de California',ko:'캘리포니아 최저임금',zh:'加州最低工资'},f:'$17.40/hr',
+   a:{en:'From January 1, 2027 ($16.90 in 2026)',es:'Desde el 1 de enero de 2027 ($16.90 en 2026)',ko:'2027년 1월 1일부터 (2026년 $16.90)',zh:'自 2027 年 1 月 1 日起（2026 年为 $16.90）'},
+   s:'California DIR, release 2026-66',u:'https://dir.ca.gov/DIRNews/2026/2026-66.html'},
+  {w:{en:'Federal standard deduction, single',es:'Deducción estándar federal, soltero',ko:'연방 표준공제 (단독)',zh:'联邦标准扣除额（单身）'},f:'$16,100 · $16,600',
+   a:{en:'Tax year 2026 · tax year 2027',es:'Año fiscal 2026 · año fiscal 2027',ko:'2026 과세연도 · 2027 과세연도',zh:'2026 纳税年度 · 2027 纳税年度'},
+   s:'IRS newsroom',u:'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts'},
+  {w:{en:'Federal tax brackets, single',es:'Tramos de impuesto federal, soltero',ko:'연방 세율 구간 (단독)',zh:'联邦税率表（单身）'},f:'10% · 12% · 22%',
+   a:{en:'2027 taxable income up to $12,800 · $52,025 · $109,125',es:'Ingreso gravable de 2027 hasta $12,800 · $52,025 · $109,125',ko:'2027년 과세소득 $12,800 · $52,025 · $109,125까지',zh:'2027 年应税收入至 $12,800 · $52,025 · $109,125'},
+   s:'IRS newsroom',u:'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts'},
+  {w:{en:'California standard deduction and personal credit, single',es:'Deducción estándar y crédito personal de California, soltero',ko:'캘리포니아 표준공제와 인적 공제 (단독)',zh:'加州标准扣除额和个人抵免（单身）'},f:'$5,900 · $158',
+   a:{en:'Tax year 2026, the latest California has published',es:'Año fiscal 2026, el más reciente publicado por California',ko:'2026 과세연도 (캘리포니아 최신 발표)',zh:'2026 纳税年度（加州最新公布）'},
+   s:'California FTB, Tax News Oct 2026',u:'https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html'},
+  {w:{en:'CA SDI withheld from pay',es:'CA SDI retenido del pago',ko:'급여에서 떼는 CA SDI',zh:'工资中扣缴的 CA SDI'},f:'1.4%',
+   a:{en:'2027, no wage cap (1.3% in 2026)',es:'2027, sin tope salarial (1.3% en 2026)',ko:'2027년, 소득 상한 없음 (2026년 1.3%)',zh:'2027 年，无工资上限（2026 年为 1.3%）'},
+   s:'California EDD',u:'https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding'},
+  {w:{en:'UC jobs and CA SDI',es:'Trabajos de UC y CA SDI',ko:'UC 일자리와 CA SDI',zh:'UC 工作与 CA SDI'},f:{en:'Not withheld',es:'No se retiene',ko:'공제 없음',zh:'不扣缴'},
+   a:{en:'UC does not participate in the SDI program',es:'UC no participa en el programa SDI',ko:'UC는 SDI 프로그램에 참여하지 않아요',zh:'UC 不参加 SDI 计划'},
+   s:'UC Davis Human Resources',u:'https://hr.ucdavis.edu/employees/benefits/health-welfare/disability/filing-claim'},
+  {w:{en:'Student FICA exemption at UC',es:'Exención de FICA para estudiantes en UC',ko:'UC 학생 FICA 면제',zh:'UC 学生 FICA 豁免'},f:{en:'6+ units',es:'6+ unidades',ko:'6학점 이상',zh:'6 学分以上'},
+   a:{en:'Undergrads per quarter during the school year (4 in summer)',es:'Pregrado por trimestre durante el año escolar (4 en verano)',ko:'학부생 학기 중 쿼터당 (여름학기 4학점)',zh:'本科生学年内每学季（暑期 4 学分）'},
+   s:'UC Santa Barbara Payroll (UC-wide rule)',u:'https://bfs.ucsb.edu/payroll/fica-exception-rules'},
+ ]},
+ {g:'ucsc',ic:'pin',rows:[
+  {w:{en:'Tuition and campus fees, California residents',es:'Colegiatura y cuotas, residentes de California',ko:'등록금과 캠퍼스 수수료 (캘리포니아 거주자)',zh:'学费与校园费用（加州居民）'},f:'$17,439',
+   a:{en:'Entering undergraduates, fall–spring',es:'Estudiantes nuevos de pregrado, otoño a primavera',ko:'신입 학부생, 가을–봄',zh:'新入学本科生，秋季至春季'},
+   s:'UCSC Financial Aid',u:'https://financialaid.ucsc.edu/cost-to-attend/undergraduate-costs.html'},
+  {w:{en:'Campus housing and food',es:'Vivienda y comida en el campus',ko:'캠퍼스 기숙사와 식비',zh:'校内住宿与餐饮'},f:'$15,120 + $6,837',
+   a:{en:'On-campus budget for the 9-month year',es:'Presupuesto en el campus para el año de 9 meses',ko:'9개월 학년 기준 교내 예산',zh:'9 个月学年的校内预算'},
+   s:'UCSC Financial Aid',u:'https://financialaid.ucsc.edu/cost-to-attend/undergraduate-costs.html'},
+  {w:{en:'UC SHIP health insurance',es:'Seguro médico UC SHIP',ko:'UC SHIP 건강보험',zh:'UC SHIP 健康保险'},f:'$4,209',
+   a:{en:'Per year, unless you waive it with other coverage',es:'Por año, a menos que lo canceles con otro seguro',ko:'연간, 다른 보험으로 면제하지 않는 경우',zh:'每年，除非用其他保险申请豁免'},
+   s:'UCSC Financial Aid',u:'https://financialaid.ucsc.edu/cost-to-attend/undergraduate-costs.html'},
+  {w:{en:'Nonresident supplemental tuition',es:'Colegiatura adicional para no residentes',ko:'비거주자 추가 등록금',zh:'非加州居民附加学费'},f:'$39,270',
+   a:{en:'Per year, on top of tuition and fees',es:'Por año, además de la colegiatura y cuotas',ko:'연간, 등록금과 수수료에 추가',zh:'每年，在学费和杂费之外另付'},
+   s:'UCSC Financial Aid',u:'https://financialaid.ucsc.edu/cost-to-attend/undergraduate-costs.html'},
+ ]},
+ {g:'food',ic:'cup',rows:[
+  {w:{en:'CalFresh maximum, 1 person',es:'CalFresh máximo, 1 persona',ko:'CalFresh 최대 지원 (1인)',zh:'CalFresh 最高额（1 人）'},f:{en:'$306/month',es:'$306/mes',ko:'월 $306',zh:'每月 $306'},
+   a:{en:'Oct 1, 2026 – Sep 30, 2027',es:'1 de octubre de 2026 – 30 de septiembre de 2027',ko:'2026.10.1–2027.9.30',zh:'2026.10.1–2027.9.30'},
+   s:'California CDSS',u:'https://cdss.ca.gov/portals/9/calfreshoutreach/220000_English_Income_Inserts_FFY2027.pdf'},
+  {w:{en:'CalFresh gross income limit, 1 person',es:'Límite de ingreso bruto de CalFresh, 1 persona',ko:'CalFresh 총소득 기준 (1인)',zh:'CalFresh 总收入上限（1 人）'},f:{en:'$2,660/month',es:'$2,660/mes',ko:'월 $2,660',zh:'每月 $2,660'},
+   a:{en:'Oct 1, 2026 – Sep 30, 2027',es:'1 de octubre de 2026 – 30 de septiembre de 2027',ko:'2026.10.1–2027.9.30',zh:'2026.10.1–2027.9.30'},
+   s:'California CDSS',u:'https://cdss.ca.gov/portals/9/calfreshoutreach/220000_English_Income_Inserts_FFY2027.pdf'},
+ ]},
+ {g:'credit',ic:'card',rows:[
+  {w:{en:'Average APR on new credit card offers',es:'APR promedio de nuevas ofertas de tarjetas',ko:'신규 신용카드 평균 연이율',zh:'新信用卡平均年利率'},f:'24.00%',m:1,
+   a:{en:'December 2026; student cards 22.54%',es:'Diciembre de 2026; tarjetas para estudiantes 22.54%',ko:'2026년 12월; 학생 카드 22.54%',zh:'2026 年 12 月；学生卡 22.54%'},
+   s:'LendingTree monthly survey',u:'https://www.lendingtree.com/credit-cards/study/average-credit-card-interest-rate-in-america/'},
+  {w:{en:'Deadline to return a security deposit',es:'Plazo para devolver el depósito',ko:'보증금 반환 기한',zh:'押金退还期限'},f:{en:'21 days',es:'21 días',ko:'21일',zh:'21 天'},
+   a:{en:'After move-out, in full or with an itemized list (Civil Code §1950.5)',es:'Después de mudarte, completo o con lista detallada (Código Civil §1950.5)',ko:'퇴거 후, 전액 또는 공제 내역서와 함께 (민법 §1950.5)',zh:'搬走后，全额退还或附扣款明细（民法典 §1950.5）'},
+   s:'California Courts Self-Help',u:'https://selfhelp.courts.ca.gov/guide-security-deposits-california?locale=en'},
+ ]},
+];
+V.sources=()=>{
+ return `<div class="wrap page srcp">
+ <div class="pagehead"><div class="eyebrow">${t('src_eye')}</div><h1>${t('src_h')}</h1><p>${t('src_p')}</p></div>
+ <ul class="srcmeta"><li>${icon('check')}${t('src_checked',fmtDate(SRC_CHECKED))}</li><li>${icon('lock')}${t('src_official')}</li><li>${icon('cal')}${t('src_dated')}</li></ul>
+ <nav class="srcjump" aria-label="${t('src_eye')}">${SRC.map(g=>`<a href="#sources" data-jump="src-${g.g}">${icon(g.ic)}${t('src_g_'+g.g)}</a>`).join('')}</nav>
+ ${SRC.map(g=>`<section class="srcgroup" id="src-${g.g}" aria-labelledby="src-${g.g}-h"><h2 id="src-${g.g}-h">${icon(g.ic)}${t('src_g_'+g.g)}</h2>
+  <div class="srctable" role="table" aria-label="${esc(t('src_g_'+g.g))}"><div class="srcrow srchead" role="row"><span role="columnheader">${t('src_c_what')}</span><span role="columnheader">${t('src_c_fig')}</span><span role="columnheader">${t('src_c_when')}</span><span role="columnheader">${t('src_c_src')}</span></div>
+  ${g.rows.map(r=>`<div class="srcrow" role="row"><b role="cell" class="srcw">${tx(r.w)}</b><span role="cell" class="srcf">${tx(r.f)}${r.m?`<small>${t('src_market')}</small>`:''}</span><span role="cell" class="srca">${tx(r.a)}</span><span role="cell" class="srcs"><a href="${r.u}" target="_blank" rel="noopener" lang="en">${r.s.replace(/-(?=\d)/g,'\u2011')}${icon('arrow','ic')}</a></span></div>`).join('')}
+  </div></section>`).join('')}
+ <section class="srchow"><h2>${t('src_how_h')}</h2><ol>${STR.src_how.map((x,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><p>${x[LIDX[LANG]]||x[0]}</p></li>`).join('')}</ol></section>
+ <div class="srcwrong"><div><h3>${t('src_wrong')}</h3><p>${t('src_wrong_p')}</p></div><a class="btn line" href="https://www.linkedin.com/in/sungjun-lee-572283340" target="_blank" rel="noopener">${t('contact')} ${icon('arrow','ic')}</a></div>
+ <p class="note srcn">${t('ab_note')}</p>
+ </div>`;};
+function bindSources(){$$('.srcjump a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
+
 function render(){
  applyChrome();
  const hfull=(location.hash||'#home').slice(1)||'home',[h,hq]=hfull.split('?');
@@ -2065,9 +2504,19 @@ function render(){
  $('#navlinks').classList.remove('open');$('#menubtn').setAttribute('aria-expanded','false');
  if(h==='resources'||nav==='resources')bindHelp();
  if(h==='plan')bindPlan();
+ if(h==='sources')bindSources();
  if(after)after();
- updCount();
+ updCount();fitNav();
 }
+/* Pick the header layout that fits: full row with the CTA, full row without it, or the menu button. Works for every language. */
+function fitNav(){const top=$('.top'),row=$('.navrow');if(!top||!row)return;
+ top.classList.remove('compact');top.classList.add('cta');
+ if(innerWidth<=880){top.classList.add('compact');top.classList.remove('cta');return;}
+ const over=()=>row.scrollWidth>row.clientWidth+1||$('#navlinks').getBoundingClientRect().right>row.getBoundingClientRect().right+1;
+ if(over())top.classList.remove('cta');
+ if(over())top.classList.add('compact');}
+addEventListener('resize',()=>{clearTimeout(fitNav._t);fitNav._t=setTimeout(fitNav,80);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNav);addEventListener('load',fitNav);
 let lastHash=null;
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('?')[0];
  if(PATH[h]&&S.paths[h])S.paths[h].view=S.paths[h].done?4:S.paths[h].step||0;
