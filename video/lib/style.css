@@ -1,0 +1,55 @@
+/* Slugonomics video design system: "desk & redwood".
+   Real objects on a lit desk, one idea per shot, big editorial type.
+   Colors come only from the site's theme variables. */
+@font-face{font-family:'Bricolage Grotesque';src:url(../../assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Instrument Sans';src:url(../../assets/fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%}
+:root{
+  --paper:#EDF1EE;--surface:#FFFFFF;--sunk:#E1E8E3;--ink:#10251F;--text:#22352F;--muted:#56665F;--line:#CFD9D3;
+  --slug:#F4C21B;--slug-ink:#231B00;--slug-deep:#B98C00;--sea:#1E5A7A;--bark:#A4432A;
+  --good:#1F7048;--good-bg:#DDEFE4;--warn:#875A05;--warn-bg:#F7ECD0;--bad:#A4432A;--bad-bg:#F6E1DA;
+  --band:#10251F;--band-2:#1A372E;--band-text:#E6EEE9;--band-muted:#A5B8AF;
+  --sans:'Instrument Sans',var(--cjk),sans-serif;
+  --display:'Bricolage Grotesque','Instrument Sans',var(--cjk),sans-serif;
+  --cjk:'Noto Sans KR','Noto Sans SC';
+  --shadow:0 1px 1px rgba(16,37,31,.10),0 6px 14px rgba(16,37,31,.10),0 28px 56px -8px rgba(16,37,31,.20);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
+body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+#frame{position:absolute;inset:0;overflow:hidden}
+
+/* the desk: a soft window light from the top left, paper grain, vignette */
+#desk{position:absolute;inset:0;background:
+  radial-gradient(1400px 900px at 18% 8%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  linear-gradient(160deg,var(--paper),var(--sunk))}
+#world{position:absolute;left:0;top:0;width:6000px;height:4000px;transform-origin:0 0}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 120% at 50% 45%,transparent 55%,rgba(16,37,31,.20))}
+
+/* paper objects */
+.sheet{position:absolute;background:var(--surface);box-shadow:var(--shadow);border-radius:3px;overflow:hidden;color:var(--text)}
+.sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.0) 40%,rgba(16,37,31,.045));pointer-events:none}
+.sheet .grain{opacity:.45}
+
+/* screen-space type layer */
+#hud{position:absolute;inset:0;pointer-events:none}
+.kick{font:600 22px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sea);display:flex;align-items:center;gap:14px}
+.kick b{display:inline-block;width:34px;height:3px;background:var(--slug)}
+.hl{font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.035em;line-height:.98;font-variation-settings:"opsz" 96}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:inline-block;will-change:transform}
+.body{font:500 30px/1.38 var(--sans);color:var(--text)}
+.mark{background:linear-gradient(transparent 58%,var(--slug) 58%,var(--slug) 92%,transparent 92%);padding:0 .06em}
+.num{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* full-frame dark cards */
+.band{position:absolute;inset:0;background:var(--band);color:var(--band-text)}
+.band .hl{color:#fff}
+.band .kick{color:var(--band-muted)}
+.band .grain{mix-blend-mode:screen;opacity:.10}
+
+/* brand bug, top left, always on */
+#bug{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:12px;font:800 26px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+#bug i{width:12px;height:12px;border-radius:50%;background:var(--slug);box-shadow:0 0 0 4px rgba(244,194,27,.25)}
+#bug small{font:600 16px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+#progress{position:absolute;left:0;bottom:0;height:5px;background:var(--slug)}

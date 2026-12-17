@@ -1,0 +1,596 @@
+{
+ "aid": [
+  [
+   0.4,
+   "Your aid offer says thirty-seven thousand dollars. Only part of it is free money."
+  ],
+  [
+   7.9,
+   "Three words first: gift aid, work-study, and loans."
+  ],
+  [
+   13.2,
+   "Here's a sample offer. Let's sort every line."
+  ],
+  [
+   17.9,
+   "Grants are gift aid. Never paid back."
+  ],
+  [
+   21.5,
+   "Work-study is a paycheck, not a gift."
+  ],
+  [
+   24.5,
+   "And these two are loans. Borrowed, with interest."
+  ],
+  [
+   30.6,
+   "Net price is what college costs after the free money."
+  ],
+  [
+   35.6,
+   "Here, about nineteen thousand six hundred. Compare schools by this number."
+  ],
+  [
+   41.2,
+   "Loans aren't all equal."
+  ],
+  [
+   43.6,
+   "Subsidized loans charge no interest while you're in school. The government pays it."
+  ],
+  [
+   49.8,
+   "Unsubsidized loans charge interest from day one: about five hundred eighty-seven on two thousand."
+  ],
+  [
+   55.8,
+   "And a fee comes off the top. You still owe the full amount."
+  ],
+  [
+   62.4,
+   "Say yes in this order."
+  ],
+  [
+   64.6,
+   "All the gift aid. Work-study, if you'll work. Subsidized loans before unsubsidized."
+  ],
+  [
+   70.4,
+   "Then borrow only the gap. You can lower a loan now and add it back later."
+  ],
+  [
+   80.8,
+   "Aid isn't automatic. File the FAFSA or Dream Act every year, and don't miss the Cal Grant deadline: March second."
+  ],
+  [
+   89.9,
+   "Gift aid is free, work-study is earned, loans are owed. Today, label every line of your offer."
+  ]
+ ],
+ "credit": [
+  [
+   0.4,
+   "Your first statement: you owe a thousand dollars, and the minimum is just twenty-eight."
+  ],
+  [
+   7.9,
+   "Three words first: APR, minimum payment, and grace period."
+  ],
+  [
+   13.2,
+   "Here's the statement. Four lines matter most."
+  ],
+  [
+   17.3,
+   "Pay the full balance by the due date, and you pay no interest."
+  ],
+  [
+   21.7,
+   "The minimum keeps you on time, not out of debt."
+  ],
+  [
+   25.5,
+   "The APR hits anything you carry."
+  ],
+  [
+   28.7,
+   "Minimum only? Almost six years to pay off."
+  ],
+  [
+   33.2,
+   "Same thousand dollars. Minimum payments cost about eight hundred in interest. A hundred a month costs about a hundred and eighteen."
+  ],
+  [
+   42.8,
+   "Your credit score comes down to two habits."
+  ],
+  [
+   47.1,
+   "Pay on time, every time. One late payment can stay on your report for seven years."
+  ],
+  [
+   53.1,
+   "And use a small slice of your limit. Stay under thirty percent."
+  ],
+  [
+   61.0,
+   "Set it up once."
+  ],
+  [
+   62.6,
+   "Autopay the full statement balance, not the minimum. Then add a due-date reminder and a balance alert."
+  ],
+  [
+   71.1,
+   "Can't pay in full one month? Pay as much as you can, never less than the minimum."
+  ],
+  [
+   79.9,
+   "Pay in full, pay on time. Today, turn on autopay for your full balance."
+  ]
+ ],
+ "paycheck": [
+  [
+   0.4,
+   "Thirty hours at seventeen forty is five hundred twenty-two dollars. So why did your bank get less?"
+  ],
+  [
+   7.9,
+   "Three words first: gross pay, deductions, and net pay."
+  ],
+  [
+   12.8,
+   "Day one: four forms."
+  ],
+  [
+   14.0,
+   "The W-4 and DE 4 set your tax withholding, the I-9 proves you can work, and direct deposit sends your pay."
+  ],
+  [
+   21.5,
+   "Single, one job? Two steps."
+  ],
+  [
+   24.7,
+   "Gross pay is simple: hours times rate."
+  ],
+  [
+   29.2,
+   "Thirty hours at seventeen forty, California's 2027 minimum wage."
+  ],
+  [
+   35.9,
+   "Then come the deductions."
+  ],
+  [
+   38.4,
+   "Social Security, six point two percent."
+  ],
+  [
+   42.4,
+   "Medicare, one point four five."
+  ],
+  [
+   46.4,
+   "And California SDI, one point four percent."
+  ],
+  [
+   50.4,
+   "Income tax? Zero. Here's why."
+  ],
+  [
+   57.9,
+   "Payroll pretends every check lasts all year. That's under the standard deduction, so no income tax is held back."
+  ],
+  [
+   66.6,
+   "Now, the same hours at a UC campus job."
+  ],
+  [
+   69.6,
+   "UC student jobs skip Social Security and Medicare while you're enrolled at least half-time, and they skip SDI too. That's forty-seven dollars more."
+  ],
+  [
+   81.0,
+   "Check every stub. Hours, your rate, overtime. And keep them all until tax time."
+  ],
+  [
+   88.1,
+   "Work for tips? A new federal deduction covers up to twenty-five thousand."
+  ],
+  [
+   93.8,
+   "Budget from net pay, not hours times rate. Today, find your last stub and check it."
+  ]
+ ],
+ "taxes": [
+  [
+   0.4,
+   "Your W-2 just arrived. You earned six thousand dollars, and two hundred forty was held back for taxes."
+  ],
+  [
+   7.9,
+   "Three words first: W-2, standard deduction, and refund."
+  ],
+  [
+   13.2,
+   "Start by gathering your forms."
+  ],
+  [
+   15.4,
+   "Your W-2: box one is what you earned, box two is the tax already paid."
+  ],
+  [
+   22.4,
+   "Your 1098-T from UCSC shows tuition and grants."
+  ],
+  [
+   25.8,
+   "And a 1099 from your bank, if it paid you interest."
+  ],
+  [
+   30.8,
+   "Why does it come back?"
+  ],
+  [
+   32.6,
+   "Six thousand in wages, minus your standard deduction, leaves zero to tax. So the two forty comes back."
+  ],
+  [
+   38.8,
+   "If you file."
+  ],
+  [
+   42.0,
+   "Next: are you a dependent?"
+  ],
+  [
+   44.6,
+   "Under twenty-four, full-time, and your parents pay most of your support? They can probably claim you. Check this box."
+  ],
+  [
+   50.6,
+   "The education credit usually goes on their return."
+  ],
+  [
+   57.4,
+   "Never pay to file."
+  ],
+  [
+   59.6,
+   "IRS Free File, CalFile for California, or a free VITA site. Pick direct deposit, and file by April fifteenth."
+  ],
+  [
+   72.9,
+   "Filing usually pays you. Today, make a folder for your W-2s and your 1098-T."
+  ]
+ ],
+ "banking": [
+  [
+   0.4,
+   "A six dollar coffee just cost you thirty-three. Your balance was four ten, and overdraft coverage was on."
+  ],
+  [
+   7.9,
+   "Three words first: checking, savings, and APY."
+  ],
+  [
+   13.2,
+   "Two accounts, two jobs."
+  ],
+  [
+   15.0,
+   "Spend from checking. Save where your debit card can't reach."
+  ],
+  [
+   19.6,
+   "Then let an automatic transfer do the saving for you."
+  ],
+  [
+   29.0,
+   "Where you save matters."
+  ],
+  [
+   30.8,
+   "A thousand dollars in an average account earns about six dollars a year. High-yield: about forty."
+  ],
+  [
+   40.0,
+   "Three switches save you money."
+  ],
+  [
+   42.6,
+   "Overdraft coverage: off. The purchase is just declined, with no fee."
+  ],
+  [
+   48.4,
+   "A low-balance alert: on, so you can move money in time."
+  ],
+  [
+   53.2,
+   "And a paycheck alert, so you know when money lands."
+  ],
+  [
+   59.2,
+   "Keep it safe. Look for the FDIC or NCUA sticker: insured up to two hundred fifty thousand."
+  ],
+  [
+   66.2,
+   "A bank texts you to move money? Hang up, and call the number on your card."
+  ],
+  [
+   72.7,
+   "Fees are optional. Today, open your bank app and turn on a low-balance alert."
+  ]
+ ],
+ "budget": [
+  [
+   0.4,
+   "Almost fifty-nine hundred dollars just landed. It has to last eleven weeks, and rent takes thirty-one fifty."
+  ],
+  [
+   7.9,
+   "Three words first: fixed costs, flexible spending, and a buffer."
+  ],
+  [
+   13.2,
+   "Start with what actually lands."
+  ],
+  [
+   15.8,
+   "Aid pays your UCSC bill first. What's left comes to you, about once a quarter."
+  ],
+  [
+   26.8,
+   "Fixed costs come first."
+  ],
+  [
+   29.4,
+   "Rent first. It's the biggest and least flexible."
+  ],
+  [
+   33.6,
+   "Then every bill with a set amount: phone, insurance, subscriptions, books."
+  ],
+  [
+   40.4,
+   "Then a two hundred dollar buffer for surprises."
+  ],
+  [
+   44.8,
+   "Now, one number."
+  ],
+  [
+   46.6,
+   "What's left, over eleven weeks, is a hundred eighty-eight a week."
+  ],
+  [
+   50.4,
+   "Spend under it, and the extra rolls over."
+  ],
+  [
+   55.0,
+   "Give every dollar a job: groceries, eating out, getting around, fun, and everything else."
+  ],
+  [
+   62.6,
+   "Groceries tight? CalFresh can add up to three hundred six a month."
+  ],
+  [
+   69.2,
+   "Now, autopilot."
+  ],
+  [
+   70.8,
+   "Park the refund in savings. Move a hundred eighty-eight to checking every Monday. Check in on Sunday."
+  ],
+  [
+   81.1,
+   "Fixed costs first, then one number. Today, find your refund and work out your weekly number."
+  ]
+ ],
+ "rent1": [
+  [
+   0.4,
+   "Twelve fifty a month. But you'll need about twenty-eight hundred before you get the keys."
+  ],
+  [
+   7.9,
+   "Three words first: security deposit, lease, and guarantor."
+  ],
+  [
+   13.2,
+   "First, can you qualify?"
+  ],
+  [
+   17.0,
+   "Many landlords want income of three times the rent."
+  ],
+  [
+   20.0,
+   "Few students earn that, so a guarantor often signs."
+  ],
+  [
+   23.8,
+   "They pay if you can't, so talk it through first."
+  ],
+  [
+   28.6,
+   "Now, move-in math."
+  ],
+  [
+   30.6,
+   "First month's rent, the deposit, insurance, and moving costs."
+  ],
+  [
+   35.4,
+   "In California, most deposits are capped at one month's rent."
+  ],
+  [
+   40.4,
+   "Have your documents ready: ID, proof of income, your guarantor, and references."
+  ],
+  [
+   48.4,
+   "And never pay before you've seen the place and the lease. No wires, gift cards, or crypto."
+  ],
+  [
+   56.6,
+   "Read the whole lease, then sign. If it was promised, it goes in writing."
+  ],
+  [
+   67.2,
+   "On move-in day, photograph everything, with the date. It protects your deposit."
+  ],
+  [
+   80.7,
+   "Plan for about twice the rent in cash. Today, add up your move-in cash before you apply."
+  ]
+ ],
+ "rent2": [
+  [
+   0.4,
+   "Twelve pages, due back today. Most people skim and sign. Read these parts first."
+  ],
+  [
+   7.9,
+   "Three words first: term, joint liability, and sublet."
+  ],
+  [
+   13.2,
+   "First, the money parts."
+  ],
+  [
+   15.0,
+   "Rent: how much, when, and when late fees start."
+  ],
+  [
+   18.6,
+   "Your deposit comes back within twenty-one days."
+  ],
+  [
+   22.2,
+   "And utilities: ask current tenants what the bills ran last winter."
+  ],
+  [
+   27.4,
+   "Next, the time parts."
+  ],
+  [
+   30.4,
+   "A twelve-month lease means twelve months of rent, even over summer."
+  ],
+  [
+   34.4,
+   "Leave early, and you may owe rent until it's re-rented."
+  ],
+  [
+   38.8,
+   "Then, the living parts."
+  ],
+  [
+   41.2,
+   "Put repair requests in writing, with photos."
+  ],
+  [
+   44.8,
+   "Entry needs twenty-four hours' written notice."
+  ],
+  [
+   48.4,
+   "And if you might sublet over summer, get consent in writing."
+  ],
+  [
+   53.0,
+   "Watch for this: jointly and severally liable."
+  ],
+  [
+   56.0,
+   "Four roommates split forty-two hundred. If one moves out, the other three cover the whole rent."
+  ],
+  [
+   64.6,
+   "So before you sign, ask five questions, by email, so the answers are in writing."
+  ],
+  [
+   80.3,
+   "Read it before it's binding. Today, ask for the full lease two days before signing."
+  ]
+ ],
+ "rent3": [
+  [
+   0.4,
+   "It's in the lease: the deposit is non-refundable. But in California, that clause doesn't hold up."
+  ],
+  [
+   7.9,
+   "Three words first: void clause, habitability, and retaliation."
+  ],
+  [
+   13.4,
+   "Red flag, ask, or OK?"
+  ],
+  [
+   16.2,
+   "Entry any time? Red flag. Your landlord needs to give written notice first."
+  ],
+  [
+   20.4,
+   "A late fee after the fifth?"
+  ],
+  [
+   23.2,
+   "That's OK. A clear date and a set fee."
+  ],
+  [
+   27.4,
+   "Tenant pays for all repairs?"
+  ],
+  [
+   30.2,
+   "Red flag. Keeping the place livable is the landlord's job."
+  ],
+  [
+   34.4,
+   "Wear and tear from the deposit?"
+  ],
+  [
+   37.2,
+   "Red flag. Normal wear and tear isn't damage."
+  ],
+  [
+   41.4,
+   "No subletting without written consent?"
+  ],
+  [
+   44.2,
+   "Common and legal. Ask now if you'll need it."
+  ],
+  [
+   48.4,
+   "A deposit of two months' rent?"
+  ],
+  [
+   51.2,
+   "Ask. Most landlords can charge one month at most."
+  ],
+  [
+   55.6,
+   "Four numbers to know."
+  ],
+  [
+   57.6,
+   "One month: the most deposit for most landlords. Twenty-one days to get it back. Twenty-four hours' notice to enter. And receipts over a hundred twenty-five."
+  ],
+  [
+   67.6,
+   "Not sure about a clause? Tenant Sanctuary and UCSC Community Rentals help for free."
+  ],
+  [
+   80.5,
+   "Signing doesn't make it legal. Today, scan your lease for these six clauses."
+  ]
+ ]
+}
