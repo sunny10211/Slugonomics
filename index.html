@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slugonomics: practice the money decisions of college"><meta property="og:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slugonomics: practice the money decisions of college"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slugonomics: practice the money decisions of college"><meta name="twitter:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/">
 <title>Slugonomics: practice the money decisions of college</title>
@@ -491,6 +493,43 @@ table.cmp td:nth-child(2){color:var(--muted)}
 .savedcalc small{color:var(--muted);font-size:.88rem}
 .savedcalc .btn.sm{padding:8px 12px;font-size:.86rem}
 @media (max-width:520px){.savedcalc{flex-wrap:wrap}.savedcalc>span{flex-basis:calc(100% - 40px)}}
+/* legal pages: privacy + terms */
+.legal .pagehead{max-width:820px}
+.legal .eyebrow{color:var(--sea);font-weight:700;font-size:.95rem}
+.legal .upd{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.9rem;font-weight:600;color:var(--text);width:max-content;max-width:100%}
+.legal .upd .ic{width:18px;height:18px;color:var(--good)}
+.lgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+.ltoc{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line);padding-left:2px}
+.ltoc a{display:block;padding:7px 12px;color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.3;border-radius:0 8px 8px 0}
+.ltoc a:hover{color:var(--ink);background:var(--sunk)}
+.lbody{max-width:740px}
+.lsec{padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.lsec:first-child{padding-top:0}
+.lsec h2{font-size:clamp(1.3rem,2.2vw,1.6rem);margin-bottom:12px}
+.lsec p,.lsec li{color:var(--text);font-size:1rem;line-height:1.65;max-width:68ch}
+.lsec p+p,.lsec ul+p,.lsec p+ul{margin-top:12px}
+.lsec ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.lsec a{color:var(--sea);font-weight:600;text-underline-offset:3px}
+.lsec b{color:var(--ink)}
+.pctl{margin:0 0 34px;padding:26px 28px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(16,37,31,.45);scroll-margin-top:90px}
+.pctl>h2{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin-bottom:6px}
+.pctl>h2 .ic{color:var(--good)}
+.pctl>p{color:var(--muted);font-size:.98rem}
+.pcrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.pcrow:first-of-type{margin-top:16px}
+.pcrow h3{font-size:1.02rem;margin-bottom:2px}
+.pcrow p{color:var(--muted);font-size:.94rem}
+.pcrow .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pcstate{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.pcstate.on{background:var(--good-bg);color:var(--good)}
+.pcstate.off{background:var(--sunk);color:var(--muted)}
+.pcid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pcid code{font:600 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;padding:5px 10px;border-radius:8px;background:var(--sunk);color:var(--ink);word-break:break-all}
+.btn.danger{background:var(--bad);color:#fff}
+:root[data-theme="dark"] .btn.danger{color:#1a0a07}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.danger{color:#1a0a07}}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr;gap:24px}.ltoc{position:static;flex-direction:row;flex-wrap:wrap;border-left:0;padding:0 0 14px;gap:6px;border-bottom:1px solid var(--line)}.ltoc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem}}
+@media (max-width:600px){.pctl{padding:22px 18px}.pcrow{grid-template-columns:1fr}.pcrow .acts{justify-content:flex-start}}
 /* sources */
 .srcp .pagehead{max-width:820px}
 .srcp h1{max-width:16ch}
@@ -783,7 +822,7 @@ footer a{color:var(--band-text)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px 72px;padding-bottom:44px;border-bottom:1px solid var(--on-band)}
 .fbrand .brand{margin-bottom:18px}
 .fbrand p{max-width:46ch;line-height:1.6}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .fcols h2{margin:0 0 16px;font:700 .76rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff}
 :root[lang="ko"] .fcols h2,:root[lang="zh-CN"] .fcols h2{letter-spacing:.04em;font-size:.86rem}
 .fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -797,7 +836,7 @@ footer a{color:var(--band-text)}
 .totop:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 footer .sharetoggle .linkbtn{color:var(--band-text)}
 @media (max-width:860px){.fgrid,.fnotes{grid-template-columns:1fr}}
-@media (max-width:520px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:last-child{grid-column:1 / -1}footer{padding-top:56px}}
+@media (max-width:520px){.fcols{grid-template-columns:1fr 1fr}footer{padding-top:56px}}
 
 /* inner pages: same depth and radius as home */
 .tool{border-color:var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
@@ -854,6 +893,7 @@ footer .sharetoggle .linkbtn{color:var(--band-text)}
 <script src="assets/share.js"></script>
 <script src="assets/campus-updates.js"></script>
 <script src="assets/paths-i18n.js"></script>
+<script src="assets/legal.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -1227,11 +1267,13 @@ function applyChrome(){
  const lp=$('#langslot');if(lp&&!$('#langsel')){lp.innerHTML=langPicker();$('#langsel').onchange=e=>{LANG=e.target.value;store.set('lang',LANG);render();};}
  const ll=$('.langlbl');if(ll)ll.textContent=t('lang');const ls=$('#langsel');if(ls){ls.value=LANG;ls.setAttribute('aria-label',t('lang')+' / Language');}
  const f=k=>{const el=$('#'+k);if(el)el.innerHTML=t(k);};['foot1','foot_copy','foot2','foot3'].forEach(f);
+ {const f3=$('#foot3');if(f3)f3.insertAdjacentHTML('beforeend',` <a href="#privacy">${t('foot_priv')}</a>`);}
  const fn=$('#footnav');if(fn){fn.setAttribute('aria-label',t('foot_nav'));
   const col=(h,items)=>`<div><h2>${t(h)}</h2><ul>${items.map(([href,k])=>`<li><a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}>${t(k)}</a></li>`).join('')}</ul></div>`;
   fn.innerHTML=col('fcol_learn',[['#paths','nav_paths'],['#tools','nav_tools'],['#play','nav_play'],['#videos','nav_videos']])
    +col('fcol_help',[['#resources','nav_resources'],['#checkup','checkup2'],['#plan','nav_plan']])
-   +col('fcol_project',[['#why','nav_why'],['#sources','nav_sources'],[CONTACT_URL,'contact']]);}
+   +col('fcol_project',[['#why','nav_why'],['#sources','nav_sources'],[CONTACT_URL,'contact']])
+   +col('foot_legal',[['#privacy','nav_privacy'],['#terms','nav_terms']]);}
  const tt=$('#totop');if(tt){tt.textContent=t('top_link')+' ↑';tt.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
  const nc=$('#navcta');if(nc)nc.textContent=t('cta_start');
  if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));
@@ -2487,6 +2529,96 @@ V.sources=()=>{
  </div>`;};
 function bindSources(){$$('.srcjump a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
 
+/* ==================== privacy policy + terms ====================
+   Text lives in assets/legal.js (all four languages). The privacy page also holds the
+   controls that let a visitor withdraw consent, find their anonymous code and erase local data. */
+Object.assign(STR,{
+ nav_privacy:['Privacy','Privacidad','개인정보','隐私'],
+ nav_terms:['Terms of use','Términos de uso','이용약관','使用条款'],
+ lg_eye_p:['Privacy policy','Política de privacidad','개인정보 처리방침','隐私政策'],
+ lg_h_p:['Your money stays yours. So does your data.','Tu dinero es tuyo. Tus datos también.','내 돈은 내 것, 내 데이터도 내 것.','你的钱是你的，你的数据也是。'],
+ lg_p_p:['Slugonomics is built to work without knowing who you are. Here is exactly what is saved, where, and how to switch any of it off.','Slugonomics está hecho para funcionar sin saber quién eres. Aquí está exactamente qué se guarda, dónde y cómo desactivarlo.','Slugonomics는 내가 누구인지 몰라도 작동하도록 만들어졌어요. 무엇이 어디에 저장되는지, 어떻게 끌 수 있는지 정확히 알려 드려요.','Slugonomics 的设计是不需要知道你是谁也能使用。下面清楚说明保存了什么、存在哪里，以及如何关闭。'],
+ lg_eye_t:['Terms of use','Términos de uso','이용약관','使用条款'],
+ lg_h_t:['The ground rules','Las reglas básicas','기본 규칙','基本规则'],
+ lg_p_t:['Plain-language terms for using Slugonomics. The most important one: this is education, not financial advice.','Términos en lenguaje sencillo para usar Slugonomics. El más importante: esto es educación, no asesoría financiera.','Slugonomics 이용 약관을 쉬운 말로 정리했어요. 가장 중요한 점: 이곳은 교육이지 금융 자문이 아니에요.','用通俗的语言说明使用 Slugonomics 的条款。最重要的一条：这里是教育内容，不是理财建议。'],
+ lg_upd:[d=>`Last updated ${d}`,d=>`Última actualización: ${d}`,d=>`최종 업데이트: ${d}`,d=>`最后更新：${d}`],
+ lg_toc:['On this page','En esta página','이 페이지 내용','本页内容'],
+ lg_en:['If a translation differs from the English version, the English version applies.','Si una traducción difiere de la versión en inglés, se aplica la versión en inglés.','번역본과 영어 원문이 다를 경우 영어 원문이 우선해요.','如译文与英文版本不一致，以英文版本为准。'],
+ lg_contact_li:['Sungjun on LinkedIn','Sungjun en LinkedIn','LinkedIn의 Sungjun','Sungjun 的 LinkedIn'],
+ pc_h:['Your privacy controls','Tus controles de privacidad','내 개인정보 설정','你的隐私设置'],
+ pc_p:['These settings apply to this browser on this device.','Estos ajustes aplican a este navegador en este dispositivo.','이 설정은 이 기기의 이 브라우저에 적용돼요.','这些设置适用于此设备上的此浏览器。'],
+ pc_share:['Anonymous result sharing','Compartir resultados anónimos','익명 결과 공유','匿名分享结果'],
+ pc_on:['On','Activado','켜짐','已开启'],pc_off:['Off','Desactivado','꺼짐','已关闭'],
+ pc_share_na:['Result sharing isn\'t switched on for this site yet, so no results are sent from any device.','El compartir resultados aún no está activado en este sitio, así que no se envía nada desde ningún dispositivo.','이 사이트에서는 아직 결과 공유가 켜져 있지 않아서 어떤 기기에서도 결과가 전송되지 않아요.','本站尚未开启结果分享，因此任何设备都不会发送结果。'],
+ pc_share_on:[d=>`Your anonymous quiz answers and ratings are shared${d?` (you said yes on ${d})`:''}. Turn it off and nothing more is sent.`,d=>`Tus respuestas y calificaciones anónimas se comparten${d?` (dijiste que sí el ${d})`:''}. Desactívalo y no se enviará nada más.`,d=>`익명 퀴즈 답과 평가가 공유되고 있어요${d?`(${d}에 동의함)`:''}. 끄면 더 이상 아무것도 전송되지 않아요.`,d=>`你的匿名测验答案和评分正在分享${d?`（你于 ${d} 同意）`:''}。关闭后将不再发送任何内容。`],
+ pc_share_off:['Nothing is sent from this browser. Turn it on only if you are 13 or older and want to help show whether Slugonomics works.','No se envía nada desde este navegador. Actívalo solo si tienes 13 años o más y quieres ayudar a mostrar si Slugonomics funciona.','이 브라우저에서는 아무것도 전송되지 않아요. 만 13세 이상이고 Slugonomics의 효과를 보여 주는 데 돕고 싶을 때만 켜세요.','此浏览器不会发送任何内容。只有在你年满 13 岁并愿意帮助证明 Slugonomics 有效时才开启。'],
+ pc_gpc:['Your browser sends Global Privacy Control or Do Not Track, so we will never ask and never count your visits.','Tu navegador envía Global Privacy Control o Do Not Track, así que nunca te preguntaremos ni contaremos tus visitas.','브라우저가 Global Privacy Control 또는 Do Not Track 신호를 보내고 있어서, 공유를 묻지 않고 방문 수도 집계하지 않아요.','你的浏览器发送了 Global Privacy Control 或 Do Not Track 信号，因此我们永远不会询问，也不会统计你的访问。'],
+ pc_turn_on:['Turn on','Activar','켜기','开启'],pc_turn_off:['Turn off','Desactivar','끄기','关闭'],
+ pc_ids:['Your anonymous code','Tu código anónimo','내 익명 코드','你的匿名代码'],
+ pc_ids_p:['Send this code to ask us to show or delete the results shared from this browser.','Envíanos este código para pedir ver o borrar los resultados compartidos desde este navegador.','이 브라우저에서 공유한 결과를 보거나 삭제하려면 이 코드를 보내 주세요.','发送此代码即可要求查看或删除从此浏览器分享的结果。'],
+ pc_ids_none:['Nothing has been shared from this browser, so there is nothing to delete on our side.','No se ha compartido nada desde este navegador, así que no hay nada que borrar de nuestro lado.','이 브라우저에서 공유한 것이 없어서 저희 쪽에서 지울 것도 없어요.','此浏览器从未分享过任何内容，所以我们这边没有需要删除的数据。'],
+ pc_copy:['Copy','Copiar','복사','复制'],pc_copied:['Copied','Copiado','복사됨','已复制'],
+ pc_local:['Data saved in this browser','Datos guardados en este navegador','이 브라우저에 저장된 데이터','保存在此浏览器中的数据'],
+ pc_local_p:['Erase your plan, progress, settings, game saves and sharing choice from this browser.','Borra tu plan, avance, ajustes, partidas y tu elección sobre compartir de este navegador.','이 브라우저에서 내 계획, 진행 상황, 설정, 게임 저장, 공유 선택을 지워요.','从此浏览器中删除你的计划、进度、设置、游戏存档和分享选择。'],
+ pc_erase:['Erase my data','Borrar mis datos','내 데이터 지우기','删除我的数据'],
+ pc_erase_q:['This can\'t be undone. Erase everything?','No se puede deshacer. ¿Borrar todo?','되돌릴 수 없어요. 모두 지울까요?','此操作无法撤销。确定全部删除吗？'],
+ pc_erase_yes:['Yes, erase','Sí, borrar','네, 지우기','是的，删除'],pc_cancel:['Cancel','Cancelar','취소','取消'],
+ pc_erased:[n=>`Erased ${n} saved item${n===1?'':'s'} from this browser.`,n=>`Se borraron ${n} elementos de este navegador.`,n=>`이 브라우저에서 ${n}개 항목을 지웠어요.`,n=>`已从此浏览器删除 ${n} 项数据。`],
+ pc_counts:['Page counts','Conteo de visitas','방문 수 집계','访问统计'],
+ pc_counts_on:['On, with GoatCounter: no cookies, no tracking across sites, no IP addresses stored.','Activado, con GoatCounter: sin cookies, sin rastreo entre sitios y sin guardar direcciones IP.','켜짐(GoatCounter): 쿠키 없음, 사이트 간 추적 없음, IP 주소 저장 안 함.','已开启（GoatCounter）：无 Cookie、不跨站跟踪、不保存 IP 地址。'],
+ pc_counts_off:['Off. Nothing about your visit is counted.','Desactivado. No se cuenta nada de tu visita.','꺼짐. 방문 정보를 전혀 집계하지 않아요.','已关闭。不会统计你的任何访问信息。'],
+ foot_legal:['Legal','Legal','법적 고지','法律信息'],
+ foot_priv:['Read the privacy policy','Lee la política de privacidad','개인정보 처리방침 보기','阅读隐私政策']
+});
+function contactLink(){const e=(window.SLUGO_CONFIG||{}).contactEmail;
+ return e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:`<a href="${CONTACT_URL}" target="_blank" rel="noopener">${t('lg_contact_li')}</a>`;}
+function legalView(kind){
+ const L=window.LEGAL||{privacy:[],terms:[]},secs=L[kind]||[],P=kind==='privacy';
+ const txt=o=>(o[LANG]||o.en).replace(/\{contact\}/g,contactLink());
+ return `<div class="wrap page legal">
+ <div class="pagehead"><div class="eyebrow">${t(P?'lg_eye_p':'lg_eye_t')}</div><h1>${t(P?'lg_h_p':'lg_h_t')}</h1><p>${t(P?'lg_p_p':'lg_p_t')}</p><span class="upd">${icon('check')}${t('lg_upd',fmtDate(L.updated))}</span></div>
+ <div class="lgrid">
+  <nav class="ltoc" aria-label="${t('lg_toc')}">${P?`<a href="#privacy" data-jump="privacy-controls">${t('pc_h')}</a>`:''}${secs.map(s=>`<a href="#${kind}" data-jump="lg-${s.id}">${esc(tx(s.h))}</a>`).join('')}</nav>
+  <div class="lbody">
+   ${P?`<section class="pctl" id="privacy-controls" aria-labelledby="pc-h"><h2 id="pc-h">${icon('lock')}${t('pc_h')}</h2><p>${t('pc_p')}</p><div id="pcmount"></div></section>`:''}
+   ${secs.map(s=>`<section class="lsec" id="lg-${s.id}" aria-labelledby="lg-${s.id}-h"><h2 id="lg-${s.id}-h">${esc(tx(s.h))}</h2>${txt(s.b)}</section>`).join('')}
+   ${LANG!=='en'?`<p class="note" style="margin-top:24px">${t('lg_en')}</p>`:''}
+  </div>
+ </div>
+ </div>`;}
+V.privacy=()=>legalView('privacy');
+V.terms=()=>legalView('terms');
+function paintPrivacyControls(){
+ const m=$('#pcmount');if(!m)return;
+ const SS=window.SlugShare,st=SS?SS.status():{enabled:false,consent:null,gpc:false,counts:false},ids=SS?SS.ids():[];
+ const on=st.enabled&&st.consent==='yes',when=st.when?fmtDate(st.when.slice(0,10)):'';
+ const state=b=>`<span class="pcstate ${b?'on':'off'}">${t(b?'pc_on':'pc_off')}</span>`;
+ m.innerHTML=`<div class="pcrow"><div>${state(on)}<h3>${t('pc_share')}</h3><p>${!st.enabled?t('pc_share_na'):on?t('pc_share_on',when):t('pc_share_off')}${st.gpc?` ${t('pc_gpc')}`:''}</p></div>
+  <div class="acts">${st.enabled?`<button type="button" class="btn ${on?'line':'slug'} sm" id="pc-share" aria-pressed="${on}">${t(on?'pc_turn_off':'pc_turn_on')}</button>`:''}</div></div>
+ <div class="pcrow"><div><h3>${t('pc_ids')}</h3><p>${ids.length?t('pc_ids_p'):t('pc_ids_none')}</p>${ids.length?`<div class="pcid">${ids.map(i=>`<code>${esc(i)}</code>`).join('')}</div>`:''}</div>
+  <div class="acts">${ids.length?`<button type="button" class="btn line sm" id="pc-copy">${t('pc_copy')}</button>`:''}</div></div>
+ <div class="pcrow"><div>${state(st.counts)}<h3>${t('pc_counts')}</h3><p>${t(st.counts?'pc_counts_on':'pc_counts_off')}</p></div><div class="acts"></div></div>
+ <div class="pcrow" id="pc-local"><div><h3>${t('pc_local')}</h3><p id="pc-local-p">${t('pc_local_p')}</p></div>
+  <div class="acts" id="pc-local-acts"><button type="button" class="btn line sm" id="pc-erase">${t('pc_erase')}</button></div></div>`;
+ const sb=$('#pc-share');if(sb)sb.onclick=()=>{SS.setConsent(on?'no':'yes');if(!on)SS.flush();paintPrivacyControls();SS.mountToggle($('#sharetoggle'));$('#pc-share').focus();};
+ const cb=$('#pc-copy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText(ids.join(', '));cb.textContent=t('pc_copied');}catch(e){const r=document.createRange();r.selectNodeContents($('.pcid'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}};
+ const eb=$('#pc-erase');if(eb)eb.onclick=()=>{
+  $('#pc-local-p').textContent=t('pc_erase_q');
+  $('#pc-local-acts').innerHTML=`<button type="button" class="btn danger sm" id="pc-erase-yes">${t('pc_erase_yes')}</button><button type="button" class="btn line sm" id="pc-erase-no">${t('pc_cancel')}</button>`;
+  $('#pc-erase-no').onclick=()=>{paintPrivacyControls();$('#pc-erase').focus();};
+  $('#pc-erase-yes').onclick=()=>{let n=0;
+   if(SS)n=SS.clearLocal();else{try{Object.keys(localStorage).forEach(k=>{if(/^(slugo:|slugShare\.|slug[A-Z]|sc[A-Z])/.test(k)){localStorage.removeItem(k);n++;}});}catch(e){}}
+   S={paths:{},plan:[],checkup:null};updCount();if(SS)SS.mountToggle($('#sharetoggle'));
+   paintPrivacyControls();toast(t('pc_erased',n));$('#pc-erase').focus();};
+  $('#pc-erase-yes').focus();};
+}
+function bindLegal(){
+ const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
+ $$('.ltoc a[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.jump);});
+ $$('.lsec a[href^="#privacy-controls"]').forEach(a=>a.onclick=e=>{e.preventDefault();go('privacy-controls');});
+ paintPrivacyControls();
+}
+
 function render(){
  applyChrome();
  const hfull=(location.hash||'#home').slice(1)||'home',[h,hq]=hfull.split('?');
@@ -2505,6 +2637,7 @@ function render(){
  if(h==='resources'||nav==='resources')bindHelp();
  if(h==='plan')bindPlan();
  if(h==='sources')bindSources();
+ if(h==='privacy'||h==='terms')bindLegal();
  if(after)after();
  updCount();fitNav();
 }

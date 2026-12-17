@@ -39,3 +39,18 @@ Only your account can read.
 - Open `results.html` on the site, sign in with your owner account → your row shows up.
 - `results.html?demo` previews the page with sample data any time.
 - Students can switch sharing on or off from the site footer.
+
+## 6. Privacy promises you must keep
+The Privacy Policy (`index.html#privacy`, text in `assets/legal.js`) makes these promises. Keep them, or change the policy first.
+- **Contact:** set `contactEmail` in `assets/config.js` to a project inbox you check (not a personal address). Until then the policy shows the LinkedIn link.
+- **Deletion requests within 30 days:** a student sends their anonymous code from the Privacy page.
+  Firebase console → **Firestore → Data → results** → filter `anon == <code>` → delete each row. Reply when done.
+- **Delete results after three years at most.** Put a yearly reminder on your calendar.
+- **Report totals only**, never individual rows or comments that could identify someone.
+- **Anything new to collect?** Update `assets/legal.js` and bump `LEGAL.updated` *before* shipping it, and ask for consent again
+  (change the `slugShare.consent` key name in `assets/share.js` so everyone is asked fresh).
+
+## 7. Extra hardening (optional, recommended once results are on)
+- Firebase console → **App Check** → register the web app with reCAPTCHA Enterprise and enforce it for Firestore, so only your site can write rows. (Add `https://www.google.com` and `https://www.gstatic.com` to the Content-Security-Policy `script-src` and `frame-src` in each page if you do.)
+- Google Cloud console → **APIs & Services → Credentials** → your browser API key → *Application restrictions: Websites* → `https://sunny10211.github.io/*`.
+- Turn on **two-step verification** for the Google account that owns the Firebase project and for GitHub.

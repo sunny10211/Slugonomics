@@ -8,5 +8,10 @@ window.SLUGO_CONFIG = {
 
   // GoatCounter site code for privacy-friendly page counts (no cookies)
   // e.g. "slugonomics" if your dashboard is slugonomics.goatcounter.com
-  goatcounterCode: ""
+  goatcounterCode: "",
+
+  // Contact email shown on the Privacy Policy and Terms (for questions and
+  // deletion requests). Use a project inbox, not a personal one, e.g.
+  // "slugonomics.help@gmail.com". Empty = the LinkedIn link is shown instead.
+  contactEmail: ""
 };
