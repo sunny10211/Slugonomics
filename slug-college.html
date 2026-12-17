@@ -1,8 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slug College · Slugonomics"><meta property="og:description" content="Four years at UCSC, month by month. Rent, aid, jobs and surprise bills, and how small choices add up by graduation."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/slug-college.html"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-college.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slug College · Slugonomics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slug College · Slugonomics"><meta name="twitter:description" content="Four years at UCSC, month by month. Rent, aid, jobs and surprise bills, and how small choices add up by graduation."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-college.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/slug-college.html"><meta name="description" content="Four years at UCSC, month by month. Rent, aid, jobs and surprise bills, and how small choices add up by graduation."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Slug College · Slugonomics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/fonts/games/life.css">
 <style>
 /* Layout: a phone-first life journal. Header card (who you are now), stat gauges, a year-by-year diary;
    a fixed dock at the bottom with five sections and the big Age button. UCSC blue and gold, redwood green for good news. */
@@ -1269,7 +1268,7 @@ const OOS_FEES=UCSC_FEES+NONRES_TUITION; // $56,709 a year for out-of-state stud
 const PELL_MAX=7395;            // federal Pell Grant maximum, 2026-27 (unchanged)       // campus housing $15,120 + food $6,837 for the 9-month year (same budget)
 const SHIP_Q=1403;              // UC SHIP undergraduate premium per quarter, fall/winter/spring 2026-27 (UCSC Student Health): $4,209 a year
 const LOAN_RATE=0.0652, CARD_APR=0.2499, TAX=0.08;
-const LOAN_FEE=0.01;            // federal Direct Loan origination fee (statutory 1%)
+const LOAN_FEE=0.01057;         // federal Direct Loan origination fee, loans first disbursed Oct 1 2020 – Oct 1 2027 (FSA GENERAL-26-28)
 const LOAN_LIMITS=[5500,6500,7500,7500]; // dependent undergraduate annual Direct Loan limits by year (CRS, July 2026)
 /* CalFresh, FFY2027 (Oct 2026-Sep 2027): max $306/month for 1 person, $25 minimum, $217 standard deduction,
    $769 max shelter deduction (USDA). California gross income limit $2,660/month for 1 person, 200% of poverty
@@ -1661,7 +1660,7 @@ function monthStart(){
   if(hold)say("Your financial aid is on hold until your cumulative GPA is back above 2.0. Tuition is still due.","k-bad");
   else if((C.fafsaCut||1)<1&&F.grants)say(`Because you filed your FAFSA late, your grants are about ${$(F.grants/3*0.15)} smaller this quarter.`,"k-bad");
   C.cash+=g+l*(1-LOAN_FEE)-fees-F.books;C.debt.stu+=l;C.spent.aid+=g;C.spent.borrowed+=l;C.spent.tuition+=fees;C.spent.books+=F.books;
-  add(inc,"Grants & scholarships",g);add(inc,"Student loans (after 1% fee)",l*(1-LOAN_FEE));add(out,"Tuition & fees",fees);add(out,"Books & supplies",F.books);
+  add(inc,"Grants & scholarships",g);add(inc,"Student loans (after 1.057% fee)",l*(1-LOAN_FEE));add(out,"Tuition & fees",fees);add(out,"Books & supplies",F.books);
   if(F.famQ){C.cash+=F.famQ;if(F.plus)C.spent.plus=(C.spent.plus||0)+F.famQ;add(inc,F.plus?"Parent PLUS loan (your family's debt)":"Family paid toward tuition",F.famQ);}
   if(C.ins==="ship"){C.cash-=SHIP_Q;C.spent.health+=SHIP_Q;add(out,"UC SHIP health insurance",SHIP_Q);}
   if(C.greek){C.cash-=GREEK_DUES;C.spent.fun+=GREEK_DUES;add(out,`${greekWord()[0].toUpperCase()+greekWord().slice(1)} dues`,GREEK_DUES);}
@@ -1676,7 +1675,7 @@ function monthStart(){
  if(C.flags.repay&&pr(0.35)){C.cash+=C.flags.repay;add(inc,"Roommate paid you back",C.flags.repay);say(`Your roommate paid you back ${$(C.flags.repay)}.`,"k-good");C.flags.repay=0;}
  if(isSummer()&&C.summer==="intern"&&C.career.intern&&C.career.intern.bay){C.cash-=300;C.spent.other+=300;add(out,"Highway 17 commute to your internship",300);}
  // extra loan requested last month
- if(C.pendingLoan>0){const a=C.pendingLoan;C.pendingLoan=0;C.cash+=a*(1-LOAN_FEE);C.debt.stu+=a;C.spent.borrowed+=a;add(inc,"Additional student loan (after 1% fee)",a*(1-LOAN_FEE));say(`Your additional ${$(a)} student loan arrived (${$(a*(1-LOAN_FEE))} after the 1% fee).`);teach("loaninterest");}
+ if(C.pendingLoan>0){const a=C.pendingLoan;C.pendingLoan=0;C.cash+=a*(1-LOAN_FEE);C.debt.stu+=a;C.spent.borrowed+=a;add(inc,"Additional student loan (after 1.057% fee)",a*(1-LOAN_FEE));say(`Your additional ${$(a)} student loan arrived (${$(a*(1-LOAN_FEE))} after the 1% fee).`);teach("loaninterest");}
  // housing
  const rent=rentNow();if(rent){C.cash-=rent;C.spent.housing+=rent;add(out,C.home==="campus"?"Campus housing & meals":`Rent: ${HOMES[C.home].s}`,rent);}
  if(C.home!=="campus"&&C.home!=="family"&&isSummer()&&rent&&!C.flags.summerRentSaid){C.flags.summerRentSaid=1;teach("summer");}
@@ -1756,7 +1755,7 @@ function loanPanel(){
   ${C.pendingLoan?`<p class="hint good">${$(C.pendingLoan)} more is on its way and arrives next month.</p>`:""}
   ${!inSchool()?`<p class="hint">Student loans are tied to the school year. You can request more starting in September.</p>`
   :room>=250?`<label class="field" for="loanamt"><span class="kv small"><span>Request more</span><b class="mono" id="loanv">${$(start)}</b></span><input type="range" id="loanamt" min="250" max="${Math.floor(room/250)*250}" step="250" value="${start}"></label>
-   <p class="hint" id="loancost">Arrives next month as ${$(start*(1-LOAN_FEE))} after the 1% fee. Adds about <b>${$(cost.mo)} a month for 10 years</b> after graduation, about ${$(cost.total)} in total.</p>
+   <p class="hint" id="loancost">Arrives next month as ${$(start*(1-LOAN_FEE))} after the 1.057% fee. Adds about <b>${$(cost.mo)} a month for 10 years</b> after graduation, about ${$(cost.total)} in total.</p>
    <button class="btn sm" id="loango">Request loan</button>`
   :`<p class="hint">You've reached this year's federal limit for dependent students. Next year's limit is higher.</p>`}
   <p class="hint">Loans cost ${(LOAN_RATE*100).toFixed(2)}% a year, far less than a credit card at 25%. Borrow only what you need: every dollar comes back with interest.</p></section>`;
@@ -2223,7 +2222,7 @@ function bind(){
  const pc=document.getElementById("paycard");if(pc)pc.oninput=()=>{document.getElementById("paycardv").textContent=$(+pc.value);};
  q("[data-bud]",r=>{r.oninput=()=>{C.fin[r.dataset.bud]=+r.value;budRefresh();};r.onchange=()=>{save();document.querySelectorAll("[data-preset]").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false");});toast("Budget saved. It starts next month.");};});
  q("[data-preset]",b=>b.onclick=()=>{const p=PRESETS[b.dataset.preset][C.home==="campus"?"camp":"off"];Object.assign(C.fin,p);save();toast(`${PRESETS[b.dataset.preset].n} plan saved. It starts next month.`);render();});
- const la=document.getElementById("loanamt");if(la)la.oninput=()=>{const a=+la.value,k=loanCost(a);document.getElementById("loanv").textContent=$(a);document.getElementById("loancost").innerHTML=`Arrives next month as ${$(a*(1-LOAN_FEE))} after the 1% fee. Adds about <b>${$(k.mo)} a month for 10 years</b> after graduation, about ${$(k.total)} in total.`;};
+ const la=document.getElementById("loanamt");if(la)la.oninput=()=>{const a=+la.value,k=loanCost(a);document.getElementById("loanv").textContent=$(a);document.getElementById("loancost").innerHTML=`Arrives next month as ${$(a*(1-LOAN_FEE))} after the 1.057% fee. Adds about <b>${$(k.mo)} a month for 10 years</b> after graduation, about ${$(k.total)} in total.`;};
  on("loango",()=>{const a=Math.min(+document.getElementById("loanamt").value,loanRoom());if(a<250)return;const y=yearOf(C.m);C.pendingLoan+=a;C.extraLoans[y]=(C.extraLoans[y]||0)+a;say(`You asked Financial Aid for ${$(a)} more in student loans. It arrives next month.`);save();toast(`Requested ${$(a)}. It arrives next month.`);render();});
  on("paycardgo",()=>{const a=Math.min(+document.getElementById("paycard").value,C.cash,C.debt.card);if(a<=0)return;C.cash-=a;C.debt.card-=a;if(C.debt.card<1)C.debt.card=0;say(`You paid ${$(a)} toward your credit card.`,"k-good");save();toast(`Paid ${$(a)}`);render();});
  // create

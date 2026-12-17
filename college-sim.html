@@ -1,8 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slug College · Workshop week"><meta property="og:description" content="A 15-minute Slug College session for classes and clubs: one week of UCSC money choices with a before-and-after check."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/college-sim.html"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/workshop.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slug College · Workshop week"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slug College · Workshop week"><meta name="twitter:description" content="A 15-minute Slug College session for classes and clubs: one week of UCSC money choices with a before-and-after check."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/workshop.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/college-sim.html"><meta name="description" content="A 15-minute Slug College session for classes and clubs: one week of UCSC money choices with a before-and-after check."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Slug College · Workshop week</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts/games/workshop.css">
 <style>
 /* Layout: a game console. Sticky status rail, week ribbon, an illustrated scene banner (canvas: redwoods, fog, Monterey Bay), then the decision or document below. UCSC blue + gold. */
 :root{
@@ -410,7 +409,7 @@ function tieredYears(b){return b<=25000?10:b<=50000?15:b<=100000?20:25;}
 const ARCH={
  dorm:{id:"dorm",label:"Dorm life",who:"2nd-year · Porter College residence hall",money:520,gap:600,meals:5,prior:5500,
    bullets:["Meal plan covers most food","Dining hall job, 8 hrs/wk","Phone + subscriptions to pay"],
-   job:{name:"Campus Dining (sample)",campus:true,hours:8,last:{hours:16,gross:288,fed:9,state:0,sdi:3.46}},
+   job:{name:"Campus Dining (sample)",campus:true,hours:8,last:{hours:16,gross:288,fed:9,state:0,sdi:0}},
    w2:{wages:6240,fed:180,ss:0,state:42,employer:"Campus Dining (sample)"},
    payday:275, bills:[{id:"phone",n:"Phone bill",a:58,lateFee:15},{id:"laundry",n:"Laundry card reload",a:20,lateFee:0,noLate:true}],
    thuDoc:"phone"},
@@ -885,7 +884,7 @@ function docDef(key){
    <tr><td>Gross pay</td><td class="n">${$c(L.gross)}</td><td class="n">${$c(L.gross*5)}</td></tr>
    <tr><td>Federal income tax</td><td class="n">−${$c(L.fed)}</td><td class="n">−${$c(L.fed*5)}</td></tr>
    <tr><td>CA state income tax</td><td class="n">−${$c(L.state)}</td><td class="n">−${$c(L.state*5)}</td></tr>
-   <tr><td>CA SDI (state disability)</td><td class="n">−${$c(L.sdi)}</td><td class="n">−${$c(L.sdi*5)}</td></tr>
+   <tr><td>CA SDI (state disability)${A.job.campus?" (UC doesn't participate)":""}</td><td class="n">−${$c(L.sdi)}</td><td class="n">−${$c(L.sdi*5)}</td></tr>
    <tr><td>Social Security${A.job.campus?" (student exempt)":""}</td><td class="n">−${$c(ss)}</td><td class="n">−${$c(ss*5)}</td></tr>
    <tr><td>Medicare${A.job.campus?" (student exempt)":""}</td><td class="n">−${$c(med)}</td><td class="n">−${$c(med*5)}</td></tr>
    <tr class="tot"><td>Net pay (direct deposit)</td><td class="n">${$c(net)}</td><td class="n">${$c(net*5)}</td></tr></table></div></div>`,
@@ -1710,7 +1709,7 @@ const MODULES=[
    key:["Know your servicer and log in before your first bill","Even $25 extra a month shortens repayment","Loan forgiveness scams are common; free help exists"],
    q:{q:"Someone offers to lower your federal loan payments for a $300 fee. Best move?",o:["Pay it, it's worth it","Use the free options through your servicer and studentaid.gov","Stop paying until they call back","Take a private loan to pay the fee"],a:1,ex:"Everything those companies offer can be done free through your servicer."},lab:"loan",terms:[]}]},
  {id:"pay",n:"Paychecks & taxes",icon:"receipt",d:"Gross vs. net pay, withholding, W-2s and filing for free.",lessons:[
-  {id:"p1",t:"Gross pay vs. net pay",body:`<p><b>Gross pay</b> is hours × rate. <b>Net pay</b> is what reaches your bank after withholding: federal and state income tax, CA SDI and usually FICA (Social Security and Medicare).</p><p>Students working for their own school while enrolled at least half-time are usually exempt from FICA, so campus jobs often take home a little more per hour.</p><p>Always budget with net pay.</p>`,
+  {id:"p1",t:"Gross pay vs. net pay",body:`<p><b>Gross pay</b> is hours × rate. <b>Net pay</b> is what reaches your bank after withholding: federal and state income tax, CA SDI and usually FICA (Social Security and Medicare).</p><p>Students working for their own school while enrolled at least half-time are usually exempt from FICA. UC also doesn't take part in CA SDI, so UC campus jobs often take home a little more per hour.</p><p>Always budget with net pay.</p>`,
    viz:()=>stackViz([{l:"Take-home (net)",v:343.56,c:SAGE,f:"$343.56"},{l:"Social Security + Medicare",v:30.29,c:SKY,f:"$30.29"},{l:"Federal tax",v:14,c:NAVY,f:"$14.00"},{l:"CA tax + SDI",v:8.15,c:GOLDC,f:"$8.15"}],0,"A $396 paycheck from an off-campus job."),
    key:["Check hours and rate on every stub","YTD totals help you estimate taxes","FICA = 6.2% Social Security + 1.45% Medicare"],
    q:{q:"You earn $18/hr for 20 hours. Which number should your budget use?",o:["$360 gross","Your net pay after withholding","$360 minus 50%","Your YTD total"],a:1,ex:"Budget with what actually arrives."},terms:["Gross pay","Net pay","Withholding","FICA","YTD"]},
