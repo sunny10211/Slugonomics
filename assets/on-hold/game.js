@@ -1,10 +1,10 @@
 /* On Hold · game UI
-   Screens: hub (all calls) → brief (your file) → call → debrief.
+   Screens: hub (title and Recents list), brief (your paperwork), call, debrief (receipt).
    Progress is kept only on this device (localStorage "slugo:onhold:v1"). */
 (function () {
   "use strict";
   var CALLS = window.ON_HOLD_CALLS || [];
-  var FACE = window.OnHoldFace, ENGINE = window.OnHold, LIVE = window.OnHoldLive;
+  var FACE = window.OnHoldFace, SCENE = window.OnHoldScene, ENGINE = window.OnHold, LIVE = window.OnHoldLive;
   var app = document.getElementById("app");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var KEY = "slugo:onhold:v1", SKEY = "slugo:onhold:sound";
@@ -17,7 +17,33 @@
   function byId(id) { for (var i = 0; i < CALLS.length; i++) if (CALLS[i].id === id) return CALLS[i]; return null; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { best: {} }; } catch (e) { return { best: {} }; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* private mode: progress just isn't kept */ } }
-  function face(spec, cls) { return '<div class="pf ' + (cls || "") + '">' + FACE.svg(spec.char.look, spec.char.name) + "</div>"; }
+  function face(spec, cls) { return '<span class="pf ' + (cls || "") + '">' + FACE.svg(spec.char.look, "") + "</span>"; }
+  var ICON = {
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    hang: '<path d="M10.7 13.3a16 16 0 0 1-2.4-3.1l1.3-1.3a2 2 0 0 0 .5-2.1 11 11 0 0 1-.7-2.7A2 2 0 0 0 7.4 2.4h-3a2 2 0 0 0-2 2.2 19.8 19.8 0 0 0 3.1 8.6"/><path d="M22 2 2 22"/>',
+    send: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+    on: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    off: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+    bulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    dot: '<circle cx="12" cy="12" r="4"/>',
+    back: '<path d="m15 18-6-6 6-6"/>',
+    plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+    minus: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5"/><path d="M12 6.5V8"/><path d="M12 16v1.5"/>',
+    flag: '<path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/>',
+    msg: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    share: '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'
+  };
+  function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
+  // each call's wall colour carries over to the brief and the result
+  function orgName(spec) { return spec.char.org.replace(/\s*\(.*\)$/, ""); }
+  var WALL = { landlord: "#D9C6A6", bank: "#C3D2DB", card: "#33455B", aid: "#CFD4C5", job: "#C29C74", scam: "#1C222B" };
+  var NIGHT = { card: true, scam: true };
+  var STAKE = { landlord: "$75 fee", bank: "$70 in fees", card: "28.99% APR", aid: "Aid review", job: "$18/hr offer", scam: "Unknown" };
+  var UNKNOWN = '<span class="pf"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#8E9894"/><circle cx="60" cy="50" r="20" fill="#E6EAE8"/><path d="M22 120c2-26 18-38 38-38s36 12 38 38z" fill="#E6EAE8"/></svg></span>';
   function countUp(el, to, ms) {
     if (reduce || !ms) { el.textContent = money(to); return; }
     var from = parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10) || 0, t0 = performance.now();
@@ -52,83 +78,70 @@
       hangup: function () { this.stop(); [0, 0.22, 0.44].forEach(function (s) { tone([480, 620], s, 0.14, 0.04); }); }
     };
   })();
-  function soundBtn(btn) {
-    function paint() { btn.setAttribute("aria-pressed", Sound.on ? "true" : "false"); btn.innerHTML = (Sound.on ? "🔊" : "🔇") + " <span>Sound " + (Sound.on ? "on" : "off") + "</span>"; }
+  function soundBtn(btn, short) {
+    function paint() { btn.setAttribute("aria-pressed", Sound.on ? "true" : "false"); btn.setAttribute("aria-label", "Sound " + (Sound.on ? "on" : "off")); btn.innerHTML = ic(Sound.on ? "on" : "off") + (short ? "" : "<span>Sound " + (Sound.on ? "on" : "off") + "</span>"); }
     btn.addEventListener("click", function () { Sound.toggle(); paint(); }); paint();
   }
   soundBtn(document.getElementById("soundTop"));
 
-  function topSteps(n) {
-    var el = document.getElementById("topSteps");
-    if (!n) { el.innerHTML = ""; el.removeAttribute("aria-label"); return; }
-    el.setAttribute("aria-label", "Call " + n + " of " + CALLS.length);
-    el.innerHTML = "<span>Call " + n + " of " + CALLS.length + "</span>" + CALLS.map(function (c) { return '<i class="' + (c.n <= n ? "on" : "") + '"></i>'; }).join("");
-  }
-
-  /* ---------------- hub ---------------- */
+  /* ---------------- hub: the title screen, with the calls as a phone's Recents list ---------------- */
   function hub() {
-    topSteps(0);
-    var d = load(), total = 0, played = 0, possible = 0;
-    CALLS.forEach(function (c) { possible += c.max; if (d.best[c.id]) { played++; total += d.best[c.id].won; } });
+    var d = load(), total = 0, played = 0;
+    CALLS.forEach(function (c) { if (d.best[c.id]) { played++; total += d.best[c.id].won; } });
     var next = CALLS.filter(function (c) { return !d.best[c.id]; })[0] || CALLS[0];
-    var heroFace = CALLS[0];
     var live = LIVE && LIVE.enabled();
-    var el = h('<main class="hub">' +
-      '<section class="hero"><div class="in"><div>' +
-        '<p class="tag">A Slugonomics game · ' + CALLS.length + ' calls</p>' +
-        '<h1>On Hold <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>' +
-        '<p class="sub">The money calls nobody teaches you to make. <b>Use your own words.</b> Every character has a rulebook you can\'t see, and real dollars on the line.</p>' +
-        '<div class="stats"><div class="stat"><b id="statWon">$0</b><span>won or kept so far</span></div><div class="stat"><b>' + played + ' / ' + CALLS.length + '</b><span>calls made</span></div><div class="stat"><b>' + money(possible) + '</b><span>on the line</span></div></div>' +
-        '<div class="go"><a class="btn slug" href="#' + next.id + '">' + (played ? "Next call: " + esc(next.title) : "Start with call 1") + '</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff40" href="#calls">See all calls</a></div>' +
-      '</div>' +
-      '<div class="phone" aria-hidden="true"><span class="cid">Westside Rentals</span>' + face(heroFace) + '<span class="nm">' + esc(heroFace.char.name) + '</span><span class="og">' + esc(heroFace.char.role) + '</span>' +
-        '<div class="btns"><span class="no"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></i>Decline</span><span class="yes"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Answer</span></div></div>' +
-      '</div></section>' +
-      '<div class="wrap"><section class="sect" id="calls"><div class="hd"><h2>Your calls</h2><p>Start anywhere. Each call takes 3 to 5 minutes, and you can replay any of them to beat your score.</p></div><div class="calls"></div></section>' +
-      '<section class="sect"><div class="hd"><h2>How it works</h2></div><div class="steps3">' +
-        '<div><b>01</b><h3>Read your file</h3><p>A lease, a statement, an offer. Everything you can use is in there.</p></div>' +
-        '<div><b>02</b><h3>Make the call</h3><p>Type what you\'d really say. There are no answers to pick from, and patience runs out.</p></div>' +
-        '<div><b>03</b><h3>See the rulebook</h3><p>After you hang up, see what they were allowed to give you and the exact words that get it.</p></div>' +
-      '</div></section>' +
-      '<p class="modebar">' + (live
-        ? '<span>🟢</span><span><b>Live characters.</b> The people you call are played by AI, so they answer anything you say. What you type is sent to our AI provider to write their replies and is not stored by Slugonomics. Please don\'t type real personal details.</span>'
-        : '<span>📝</span><span><b>Scripted characters.</b> In this version, each character follows a written script that reacts to what you say. Nothing you type leaves your device. Your scores are saved only on this device.</span>') + '</p>' +
-      '</div></main>');
-    var grid = el.querySelector(".calls");
-    CALLS.forEach(function (c) {
+    var rows = CALLS.map(function (c) {
       var b = d.best[c.id];
-      var card = h('<button class="callcard' + (c.inbound ? " inbound" : "") + '" type="button">' +
-        '<div class="top2">' + face(c) + '<div class="who2"><span class="n">' + (c.inbound ? "INCOMING" : "CALL 0" + c.n) + '</span><b>' + esc(c.char.name) + '</b><small>' + esc(c.char.org) + '</small></div></div>' +
-        '<h3>' + esc(c.title) + '</h3><p>' + esc(c.tagline) + '</p>' +
-        '<div class="foot2"><span class="stake">' + esc(c.stakeLabel) + '</span>' +
-        (b ? '<span class="status"><span class="gr">' + b.grade + '</span>Best: ' + money(b.won) + '</span>' : '<span class="status new">New</span>') + '</div></button>');
-      card.addEventListener("click", function () { location.hash = c.id; });
-      grid.appendChild(card);
-    });
+      var right = b ? '<strong class="num">' + money(b.won) + '<span class="grade" aria-label="grade ' + b.grade + '">' + b.grade + "</span></strong>" + esc(c.title)
+                    : "<strong>" + esc(STAKE[c.id] || "") + "</strong>" + esc(c.title);
+      var who = c.inbound ? "<b>" + esc(orgName(c)) + "</b><small>Incoming call</small>" : "<b>" + esc(c.char.name) + "</b><small>" + esc(c.char.org) + "</small>";
+      return '<li><button type="button" data-id="' + c.id + '"' + (c.inbound && !b ? ' class="miss"' : "") + ">" + (c.inbound ? UNKNOWN : face(c)) + "<span>" + who + '</span><span class="rt">' + right + "</span></button></li>";
+    }).join("");
+    var el = h('<main class="hub">' +
+      '<section class="title"><div class="intro">' +
+        "<h1>On Hold</h1>" +
+        '<p class="sub">Six money calls nobody teaches you to make: a late fee, an overdraft, a high interest rate, an aid appeal, a job offer and a scammer. Say it in your own words and find out what the other side was allowed to give you.</p>' +
+        '<a class="btn primary" href="#' + next.id + '">' + ic("phone") + (played ? (played === CALLS.length ? "Play again" : "Next call: " + esc(next.title)) : "Make your first call") + "</a>" +
+        (played ? '<p class="tally">You\'ve made ' + played + " of " + CALLS.length + ' calls and won back <b class="num" id="statWon">$0</b>.</p>' : "") +
+      "</div>" +
+      '<div class="device"><div class="screen"><div class="sbar" aria-hidden="true"><span>9:41</span><span>5G</span></div><h2 id="calls">Recents</h2><ol class="recents">' + rows + "</ol></div></div>" +
+      "</section>" +
+      '<section class="hubnote">' +
+        "<div><h2>No answers to pick from</h2><p>You type what you'd really say. Being specific and calm gets further than being long or angry.</p></div>" +
+        "<div><h2>Everyone has a rulebook</h2><p>The landlord, the bank and the boss can all say yes to something. You only find out what after you hang up.</p></div>" +
+        "<div><h2>" + (live ? "Live characters" : "Nothing leaves your phone") + "</h2><p>" + (live
+          ? "The people you call are played by AI, so they answer anything you say. What you type goes to our AI provider to write their replies. Please don't type real personal details."
+          : "In this version the characters follow a written script that reacts to what you say. Your words and scores stay on this device.") + "</p></div>" +
+      "</section></main>");
+    [].forEach.call(el.querySelectorAll(".recents button"), function (b) { b.addEventListener("click", function () { location.hash = b.getAttribute("data-id"); }); });
     swap(el);
-    countUp(el.querySelector("#statWon"), total, 900);
+    var sw = el.querySelector("#statWon"); if (sw) countUp(sw, total, 900);
   }
 
-  /* ---------------- brief ---------------- */
+  /* ---------------- brief: your paperwork on the desk ---------------- */
+  function sheet(f) {
+    var note = /note|text from/i.test(f.h[0]);
+    var body;
+    if (f.rows) {
+      body = "<table>" + f.rows.map(function (r) {
+        var parts = String(r[0]).split(" · "), date = parts.length > 1 ? parts.shift() : "", memo = parts.join(" ");
+        return '<tr class="' + (r[2] || "") + '">' + (date ? '<td class="d">' + esc(date) + "</td>" : "") + '<td class="m"' + (date ? "" : ' colspan="2"') + ">" + esc(memo) + '</td><td class="a">' + esc(r[1]) + "</td></tr>";
+      }).join("") + "</table>";
+    } else body = f.html;
+    return '<article class="sheet' + (note ? " note" : "") + '"><header><b>' + esc(f.h[0].replace(/ · /g, ", ")) + "</b><span>" + esc(String(f.h[1]).replace(/^··/, "Account ending ")) + "</span></header>" + body + "</article>";
+  }
   function brief(spec) {
-    topSteps(spec.n);
-    var docs = spec.file.map(function (f) {
-      var body = f.rows ? f.rows.map(function (r) { return '<div class="row ' + (r[2] || "") + '"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join("") : f.html;
-      return '<div class="doc ' + f.cls + '"><h4><span>' + esc(f.h[0]) + '</span><span>' + esc(f.h[1]) + '</span></h4>' + body + '</div>';
-    }).join("");
     var live = LIVE && LIVE.enabled();
-    var el = h('<main class="brief">' +
-      '<section><p class="tag">On Hold · ' + (spec.inbound ? "Incoming" : "Call " + spec.n) + ' · ' + esc(spec.title) + '</p>' +
-        '<h1>' + spec.headline + '</h1><p class="lead">' + esc(spec.lead) + '</p>' +
-        '<ul class="how">' + (spec.inbound
-          ? '<li><b>1</b><div><strong>Answer, or don\'t.</strong> It\'s your phone.</div></li><li><b>2</b><div><strong>Talk like you would.</strong> Type what you\'d really say.</div></li><li><b>3</b><div><strong>See what was really going on.</strong> After the call, you\'ll see the playbook.</div></li>'
-          : '<li><b>1</b><div><strong>Read your file.</strong> Everything you can use is on the right.</div></li><li><b>2</b><div><strong>Make the call.</strong> Type what you\'d actually say. ' + esc(spec.char.first) + '\'s patience drops a little every time you talk, so make each line count.</div></li><li><b>3</b><div><strong>See what was possible.</strong> After you hang up, you\'ll see what ' + esc(spec.char.first) + ' was allowed to give you.</div></li>') + '</ul>' +
-        '<div class="go"><button class="btn slug" id="dial"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>' + (spec.inbound ? "Pick up your phone" : "Call " + esc(spec.char.first)) + '</button><a class="btn ghost" href="#">All calls</a></div>' +
-        '<p class="fine">' + (live ? "Live: " + esc(spec.char.first) + " is played by AI. What you type is sent to our AI provider to write the replies. Don't type real personal details." : "Scripted: " + esc(spec.char.first) + " follows a written script that reacts to what you say. Nothing you type leaves your device.") + ' Names, places and amounts are made up.</p>' +
-      '</section>' +
-      '<section class="file" aria-label="Your file"><span class="stamp">' + esc(spec.stamp) + '</span>' + docs +
-        '<div class="doc person">' + face(spec) + '<div><b>' + esc(spec.char.name) + '</b><small>' + esc(spec.char.role) + ', ' + esc(spec.char.org) + '. ' + esc(spec.char.blurb) + (spec.record ? ' You: <b style="display:inline;font-size:inherit">' + esc(spec.record) + '</b>' : "") + '</small></div></div>' +
-      '</section></main>');
+    var el = h('<main class="brief" style="--wall:' + WALL[spec.id] + '">' +
+      '<section class="words"><a class="link" href="#">' + ic("back") + "All calls</a>" +
+        "<h1>" + spec.headline + '</h1><p class="lead">' + esc(spec.lead) + "</p>" +
+        '<p class="goal">' + ic("flag") + "<span>" + spec.goal + "</span></p>" +
+        '<div class="go"><button class="btn primary" id="dial">' + ic("phone") + (spec.inbound ? "Pick up your phone" : "Call " + esc(spec.char.first)) + "</button></div>" +
+        '<p class="fine">' + (live ? esc(spec.char.first) + " is played by AI in this version. What you type is sent to our AI provider to write the replies, so don't type real personal details." : esc(spec.char.first) + "'s replies come from a written script that reacts to what you say. Nothing you type leaves your device.") + " " + (spec.inbound ? "Read what's on your screen first." : "Read your paperwork first: everything you can use is on the desk.") + "</p>" +
+      "</section>" +
+      '<section class="desk" aria-label="Your paperwork">' + spec.file.map(sheet).join("") +
+        '<article class="sheet contact">' + (spec.inbound ? UNKNOWN : face(spec)) + "<div><b>" + esc(spec.inbound ? orgName(spec) : spec.char.name) + "</b><small>" + (spec.inbound ? "Caller ID says it's your bank." : esc(spec.char.role) + ", " + esc(spec.char.org) + ". " + esc(spec.char.blurb)) + (spec.record ? " You: " + esc(String(spec.record).replace(/\.+$/, "")) + "." : "") + "</small></div></article>" +
+      "</section></main>");
     el.querySelector("#dial").addEventListener("click", function () { startCall(spec); });
     swap(el);
   }
@@ -140,53 +153,52 @@
     var useLive = !!(LIVE && LIVE.enabled());
     var scam = spec.mode === "scam";
     var busy = false, t0 = 0, clockT = null;
-    var call = h('<div class="call ringing" role="dialog" aria-modal="true" aria-label="Call with ' + esc(spec.char.name) + '">' +
-      '<aside class="side"><div class="bar"><i></i>On Hold · ' + (spec.inbound ? "Incoming" : "Call " + spec.n + " of " + CALLS.length) + '</div>' +
-        '<div class="who"><div class="ring">' + face(spec) + '<span class="mood" id="mood">' + (spec.inbound ? "Incoming…" : "Calling…") + '</span></div>' +
-          '<h2>' + esc(spec.char.name) + '</h2><p>' + esc(spec.char.role) + ' · ' + esc(spec.char.org) + '</p><div class="clock" id="clock">● ' + (spec.inbound ? "Incoming call" : "Calling…") + '</div></div>' +
-        '<div class="meters">' +
-          '<div class="meter"><div class="lab"><span>' + (scam ? "Pressure" : esc(spec.char.first) + "'s patience") + '</span><b id="m1t"></b></div><div class="track"><span id="m1"></span></div></div>' +
-          '<div class="meter"><div class="lab"><span>' + (scam ? "Your money" : "Your case") + '</span><b id="m2t"></b></div><div class="track"><span id="m2"></span></div></div>' +
-          '<div class="note"><b>Tip</b>' + (scam ? "Not every caller is who caller ID says." : "Talk like you would on a real call. Short and specific beats long and emotional.") + '</div>' +
-        '</div></aside>' +
-      '<section class="main"><div class="sms" id="sms" role="status"></div>' +
-        '<div class="goal"><h3>' + spec.goal + '</h3><div class="won"><b id="wonAmt">' + (scam ? money(spec.max) : "$0") + '</b><span>' + esc(WON_WORD[spec.id] || "won back") + '</span></div></div>' +
+    var shownName = spec.inbound ? orgName(spec) : spec.char.name;
+    var call = h('<div class="call ringing" role="dialog" aria-modal="true" aria-label="Call with ' + esc(shownName) + '">' +
+      '<section class="stage' + (spec.inbound ? " dim" : "") + '"><div class="pic">' + SCENE.svg(spec) + '</div>' +
+        '<div class="plate"><div class="row"><h2 id="who">' + esc(shownName) + '</h2><span class="clock num" id="clock">' + (spec.inbound ? "Incoming" : "Calling") + "</span></div>" +
+          "<p>" + (spec.inbound ? "Caller ID" : esc(spec.char.role) + ", " + esc(spec.char.org)) + "</p>" +
+          '<div class="gauge"><div class="lab"><span>' + (scam ? "Pressure on you" : "Patience") + '</span><b id="m1t"></b></div><div class="track"><span id="m1"></span></div></div>' +
+        "</div></section>" +
+      '<section class="talk"><div class="sms" id="sms" role="status"></div>' +
+        '<div class="head"><h3>' + spec.goal + '</h3><div class="won"><b class="num" id="wonAmt">' + (scam ? money(spec.max) : "$0") + "</b><span>" + esc(WON_WORD[spec.id] || "won back") + "</span></div>" +
+          '<div class="case"><div class="lab"><span>' + (scam ? "Your money" : "Your case") + '</span><b id="m2t"></b></div><div class="track"><span id="m2"></span></div></div></div>' +
         '<div class="log" id="log" aria-live="polite" aria-label="Call transcript"></div>' +
-        '<form class="say" id="say"><label class="sr" for="line">What you say</label><textarea id="line" rows="1" placeholder="Say it in your own words…" autocomplete="off" disabled></textarea>' +
-          '<button class="send" id="send" aria-label="Send" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>' +
-        '<div class="tools"><span style="display:flex;gap:14px;align-items:center"><button type="button" id="hint" disabled>Stuck? <span class="long">Get a </span>coach tip</button><span class="live' + (useLive ? " on" : "") + '" id="modeTag">' + (useLive ? "● Live AI" : "Scripted") + '</span></span><span style="display:flex;gap:10px;align-items:center"><button type="button" class="sound" id="soundCall"></button><button type="button" class="hang" id="hang">Hang up</button></span></div>' +
-      '</section></div>');
+        '<form class="say" id="say"><label class="sr" for="line">What you say</label><textarea id="line" rows="1" placeholder="Say it in your own words" autocomplete="off" disabled></textarea>' +
+          '<button class="send" id="send" aria-label="Send" disabled>' + ic("send") + "</button></form>" +
+        '<div class="tools"><div class="l"><button type="button" class="iconbtn" id="hint" disabled>' + ic("bulb") + '<span>Hint<span class="hint-long"> (costs 3 points)</span></span></button><span class="mode' + (useLive ? " live" : "") + '" id="modeTag">' + (useLive ? "Live AI" : "Scripted") + "</span></div>" +
+          '<div class="r"><button type="button" class="iconbtn" id="soundCall"></button><button type="button" class="hang" id="hang">' + ic("hang") + "Hang up</button></div></div>" +
+      "</section></div>");
     document.body.appendChild(call);
     document.body.style.overflow = "hidden";
-    soundBtn(call.querySelector("#soundCall"));
+    soundBtn(call.querySelector("#soundCall"), true);
     requestAnimationFrame(function () { call.classList.add("show"); });
     var log = call.querySelector("#log"), line = call.querySelector("#line"), send = call.querySelector("#send"), hintB = call.querySelector("#hint"), hang = call.querySelector("#hang");
-    var pf = call.querySelector(".ring .pf");
+    var stage = call.querySelector(".stage");
 
-    function add(cls, html) { var m = h('<div class="msg ' + cls + '">' + html + '</div>'); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+    function add(cls, html) { var m = h('<div class="msg ' + cls + '">' + html + "</div>"); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
     function meters(st) {
       var m1 = call.querySelector("#m1"), m2 = call.querySelector("#m2");
       if (scam) {
         var p = Math.round(st.meter2 * 100);
-        m1.style.width = Math.max(4, p) + "%"; m1.style.background = p > 66 ? "#E0614A" : p > 33 ? "#F0BC57" : "#6CCB98";
+        m1.style.width = Math.max(4, p) + "%"; m1.style.background = p > 66 ? "#F2937F" : p > 33 ? "#F0BC57" : "#71CC9B";
         call.querySelector("#m1t").textContent = st.meter2Txt;
-        m2.style.width = st.lost ? "4%" : "100%"; m2.style.background = st.lost ? "#E0614A" : "#6CCB98";
+        m2.style.width = st.lost ? "4%" : "100%"; m2.style.background = st.lost ? "var(--bad)" : "var(--good)";
         call.querySelector("#m2t").textContent = st.lost ? "Gone" : money(spec.max) + " safe";
       } else {
         m1.style.width = Math.max(3, st.patience) + "%";
-        m1.style.background = st.patience >= 55 ? "linear-gradient(90deg,#2E7D4F,#6CCB98)" : st.patience >= 30 ? "linear-gradient(90deg,#B98C00,#F4C21B)" : "linear-gradient(90deg,#A4432A,#E0614A)";
-        call.querySelector("#m1t").textContent = st.patience + "%";
-        m2.style.width = Math.max(4, Math.round(st.meter2 * 100)) + "%"; m2.style.background = "var(--slug)";
+        m1.style.background = st.patience >= 55 ? "#71CC9B" : st.patience >= 30 ? "#F0BC57" : "#F2937F";
+        call.querySelector("#m1t").textContent = st.mood || (st.patience + "%");
+        m2.style.width = Math.max(4, Math.round(st.meter2 * 100)) + "%";
         call.querySelector("#m2t").textContent = st.meter2Txt;
       }
-      var mood = call.querySelector("#mood"); mood.textContent = st.mood; mood.className = "mood " + (st.moodTone || "");
-      FACE.set(pf, st.face, st.moodTone === "warm");
+      FACE.set(stage, st.face, st.moodTone === "warm");
       var w = call.querySelector("#wonAmt"); var target = scam ? (st.lost ? 0 : spec.max) : st.won;
       if (parseInt(w.textContent.replace(/[^0-9]/g, ""), 10) !== target) countUp(w, target, 700);
     }
-    function clock() { var s = Math.floor((Date.now() - t0) / 1000); call.querySelector("#clock").textContent = "● " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " on the line"; }
+    function clock() { var s = Math.floor((Date.now() - t0) / 1000), c = call.querySelector("#clock"); c.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); c.className = "clock num live"; }
     function enable(on) { line.disabled = !on; send.disabled = !on || !line.value.trim(); hintB.disabled = !on; if (on) line.focus(); }
-    function typing() { return add("them", '<span class="dots" aria-label="' + esc(spec.char.first) + ' is typing"><i></i><i></i><i></i></span>'); }
+    function typing() { return add("them", '<span class="dots" aria-label="' + esc(spec.char.first) + ' is talking"><i></i><i></i><i></i></span>'); }
 
     async function say(replies, events, code) {
       for (var i = 0; i < replies.length; i++) {
@@ -198,19 +210,19 @@
       for (var j = 0; j < (events || []).length; j++) {
         var e = events[j];
         await wait(260);
-        add("sys" + (e.bad ? " bad" : ""), (e.bad ? "✕ " : "✦ ") + esc(e.text));
+        add("ev" + (e.win ? " win" : e.bad ? " bad" : ""), ic(e.win ? "coin" : e.bad ? "minus" : "plus") + "<span>" + esc(e.text) + "</span>");
         if (e.win) Sound.win(); else if (e.bad) Sound.bad();
       }
     }
     function showSms(code) {
       var s = call.querySelector("#sms");
-      s.innerHTML = '<small><span>💬 Messages · Bayline Bank</span><span>now</span></small><p><span>Your Bayline sign-in code is </span><b>' + esc(code) + '</b><span>. Don\'t share this code with anyone. We will never call you to ask for it.</span></p>';
+      s.innerHTML = '<span class="app">' + ic("msg") + '</span><div><small><span>Bayline Bank</span><span>now</span></small><p><span>Your Bayline sign-in code is </span><b>' + esc(code) + "</b><span>. Don't share this code with anyone. We will never call you to ask for it.</span></p></div>";
       s.classList.add("show"); Sound.sms();
       setTimeout(function () { s.classList.add("mini"); }, reduce ? 4000 : 7000);
     }
 
     async function pickup() {
-      call.classList.remove("ringing"); Sound.pickup();
+      call.classList.remove("ringing"); stage.classList.remove("dim"); Sound.pickup();
       t0 = Date.now(); clockT = setInterval(clock, 1000); clock();
       var first = eng.open();
       meters(first.state);
@@ -219,18 +231,16 @@
       enable(true);
     }
 
-    // ringing
     if (spec.inbound) {
       Sound.ringtone();
-      var inc = h('<div class="incoming"><button class="no" type="button"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></i>Decline</button><button class="yes" type="button"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Answer</button></div>');
-      call.querySelector(".main").appendChild(inc);
-      call.querySelector(".say").style.visibility = "hidden"; call.querySelector(".tools").style.visibility = "hidden";
+      var inc = h('<div class="incoming"><p>Incoming call</p><h3>' + esc(orgName(spec)) + "</h3><p>" + "(800) 555-0142" + '</p><div class="btns"><button class="no" type="button"><i>' + ic("hang") + '</i>Decline</button><button class="yes" type="button"><i>' + ic("phone") + "</i>Answer</button></div></div>");
+      call.querySelector(".talk").appendChild(inc);
       inc.querySelector(".yes").focus();
-      inc.querySelector(".yes").addEventListener("click", function () { inc.remove(); call.querySelector(".say").style.visibility = ""; call.querySelector(".tools").style.visibility = ""; pickup(); });
+      inc.querySelector(".yes").addEventListener("click", function () { inc.remove(); pickup(); });
       inc.querySelector(".no").addEventListener("click", function () { Sound.stop(); var st = eng.decline(); finish(st); });
     } else {
       Sound.ringback();
-      var st0 = eng.state(); meters(st0); call.querySelector("#mood").textContent = "Calling…";
+      meters(eng.state()); call.querySelector("#m1t").textContent = "";
       wait(2300).then(pickup);
     }
 
@@ -248,8 +258,8 @@
           out = eng.respond(text, ai);
         } catch (err) {
           useLive = false;
-          var tag = call.querySelector("#modeTag"); tag.textContent = "Scripted"; tag.className = "live";
-          add("sys", "The live character isn't available right now, so this call continues with the script.");
+          var tag = call.querySelector("#modeTag"); tag.textContent = "Scripted"; tag.className = "mode";
+          add("end", "The live character isn't available right now, so this call continues with the script.");
         }
       }
       if (!out) out = eng.respond(text);
@@ -261,14 +271,14 @@
       if (out.state.ended) { await wait(900); finish(out.state); }
       else enable(true);
     });
-    hintB.addEventListener("click", function () { add("coach", "<b>Coach:</b> " + esc(eng.hint())); meters(eng.state()); line.focus(); });
+    hintB.addEventListener("click", function () { add("coach", "<b>Hint:</b> " + esc(eng.hint())); meters(eng.state()); line.focus(); });
     hang.addEventListener("click", function () { if (busy) return; Sound.stop(); finish(eng.hangUp()); });
 
     var done = false;
     function finish(st) {
       if (done) return; done = true;
       clearInterval(clockT); Sound.hangup();
-      add("sys" + (st.lost ? " bad" : ""), "Call ended");
+      add("end", "Call ended");
       enable(false);
       setTimeout(function () {
         call.classList.remove("show");
@@ -277,26 +287,25 @@
     }
   }
 
-  /* ---------------- debrief ---------------- */
-  function debrief(spec, st, transcript) {
-    topSteps(spec.n);
+  /* ---------------- debrief: a receipt for the call, then what was really going on ---------------- */
+  function debrief(spec, st) {
     var d = load(), prev = d.best[spec.id];
     var won = spec.mode === "scam" ? (st.lost ? 0 : spec.max) : st.won;
     var isBest = !prev || st.score > prev.score;
     if (isBest) { d.best[spec.id] = { won: won, score: st.score, grade: st.grade }; save(d); }
+    var first = spec.char.first;
 
     var title, lead;
     if (spec.mode === "scam") {
       title = st.lost ? "He got in." : st.endReason === "callback" ? "Scam stopped." : st.endReason === "declined" ? "You let it ring." : st.endReason === "gaveup" ? "He gave up." : "You hung up. Smart.";
-      lead = st.lost ? "Your $1,340 is gone. In real life, call your bank right away using the number on your card, and report it." : "Your $1,340 is safe. Kevin was never from your bank.";
+      lead = st.lost ? "Your $1,340 is gone. In real life, call your bank right away using the number on your card, and report it." : "Your $1,340 is safe. " + first + " was never from your bank.";
     } else {
       var O = spec.outcomes;
       title = st.deal === "full" ? O.full.title : st.deal === "partial" ? O.partial.title : O.none.title;
-      var dot = function (x) { return /[.!?]$/.test(x) ? x : x + "."; };
-      lead = st.deal === "full" ? "That's the best result possible on this call." : st.deal === "partial" ? "You got part of it. The full deal was possible." : "Nothing changed this time. The rulebook below shows what was possible.";
-      if (st.endReason === "hostile") lead = spec.char.first + " ended the call. Getting heated closed the door.";
-      if (st.endReason === "timeout") lead += " " + spec.char.first + " ran out of patience before you finished.";
-      lead += " " + spec.char.first + "'s opinion of you: " + st.opinion + ".";
+      lead = st.deal === "full" ? "That's the best result this call allowed." : st.deal === "partial" ? "You got part of it. The full deal was possible." : "Nothing changed this time. Below is what " + first + " could have done.";
+      if (st.endReason === "hostile") lead = first + " ended the call. Getting heated closed the door.";
+      if (st.endReason === "timeout") lead += " " + first + " ran out of patience before you finished.";
+      lead += " " + ({ Good: "You left " + first + " on good terms.", Okay: first + " was fine with how it went.", Strained: first + " was glad to get off the phone." }[st.opinion] || "");
     }
 
     var labels = spec.debrief.labels, keys;
@@ -305,41 +314,56 @@
     var moves = keys.map(function (k) {
       var lab = labels[k]; if (!lab) return "";
       var used = st.hits[k];
-      return '<li class="' + (used ? "y" : "n") + '"><span class="ic">' + (used ? "✓" : "○") + '</span><div><strong>' + esc(lab[0]) + '</strong>' + (used && st.quotes[k] ? "<q>" + esc(st.quotes[k]) + "</q>" : "<small>" + esc(lab[1]) + "</small>") + '</div></li>';
+      return '<li class="' + (used ? "y" : "n") + '">' + ic(used ? "check" : "dot") + "<div><strong>" + esc(lab[0]) + "</strong>" + (used && st.quotes[k] ? "<q>" + esc(st.quotes[k]) + "</q>" : "<small>" + esc(lab[1]) + "</small>") + "</div></li>";
     }).join("");
-    if (spec.mode === "scam" && (st.endReason === "hangup" || st.endReason === "declined")) moves += '<li class="y"><span class="ic">✓</span><div><strong>' + esc(labels.hangup[0]) + '</strong><small>' + esc(labels.hangup[1]) + '</small></div></li>';
-    if (st.lost) moves += '<li class="x"><span class="ic">✕</span><div><strong>' + esc(spec.lostEv[st.lostHow]) + '</strong>' + (st.quotes.shareCode || st.quotes.shareInfo || st.quotes.agree ? "<q>" + esc(st.quotes.shareCode || st.quotes.shareInfo || st.quotes.agree) + "</q>" : "") + '</div></li>';
-    (st.bad || []).forEach(function (b) { moves += '<li class="x"><span class="ic">✕</span><div><strong>This cost you</strong><q>' + esc(b) + '</q></div></li>'; });
-    if (st.hints) moves += '<li class="n"><span class="ic">?</span><div><strong>Coach tips used: ' + st.hints + '</strong><small>Each tip costs 3 points.</small></div></li>';
+    if (spec.mode === "scam" && (st.endReason === "hangup" || st.endReason === "declined")) moves += '<li class="y">' + ic("check") + "<div><strong>" + esc(labels.hangup[0]) + "</strong><small>" + esc(labels.hangup[1]) + "</small></div></li>";
+    if (st.lost) moves += '<li class="x">' + ic("x") + "<div><strong>" + esc(spec.lostEv[st.lostHow]) + "</strong>" + (st.quotes.shareCode || st.quotes.shareInfo || st.quotes.agree ? "<q>" + esc(st.quotes.shareCode || st.quotes.shareInfo || st.quotes.agree) + "</q>" : "") + "</div></li>";
+    (st.bad || []).forEach(function (b) { moves += '<li class="x">' + ic("x") + "<div><strong>This cost you</strong><q>" + esc(b) + "</q></div></li>"; });
+    if (st.hints) moves += '<li class="n">' + ic("bulb") + "<div><strong>Hints used: " + st.hints + "</strong><small>Each hint costs 3 points.</small></div></li>";
+
+    var now = new Date(), stamp = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + "  " + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var gradeCol = { A: "#1F7048", B: "#1E5A7A", C: "#8A5B00", D: "#A3361F", F: "#A3361F" }[st.grade] || "#1F7048";
+    var receipt = '<div class="receipt" aria-label="Call receipt"><p class="org">' + esc(spec.inbound ? "Your phone" : orgName(spec)) + '</p><p class="sub">' + esc(stamp) + "</p>" +
+      '<div class="ln"><span>Call with</span><span>' + esc(spec.inbound ? "Unknown" : spec.char.name) + "</span></div>" +
+      '<div class="ln"><span>At stake</span><span>' + esc(spec.stakeLabel) + "</span></div>" +
+      '<div class="ln"><span>Hints</span><span>' + (st.hints || 0) + "</span></div>" +
+      '<div class="ln"><span>Score</span><span>' + st.score + "/100</span></div>" +
+      (prev && !isBest ? '<div class="ln"><span>Your best</span><span>' + prev.score + "/100</span></div>" : "") +
+      '<hr><div class="tot"><span>' + esc(WON_WORD[spec.id] || "won back") + '</span><b class="num" id="dAmt">$0</b></div><hr>' +
+      '<div class="bars" aria-hidden="true"></div><p class="thanks">Thank you for calling</p>' +
+      '<div class="stamp" style="--st:' + gradeCol + '" aria-label="Grade ' + st.grade + '"><span><small>GRADE</small><b>' + st.grade + "</b>" + (isBest && prev ? "<small>NEW BEST</small>" : "") + "</span></div></div>";
 
     var idx = CALLS.indexOf(spec), nextSpec = CALLS[(idx + 1) % CALLS.length];
     var el = h('<main class="debrief" tabindex="-1">' +
-      '<section class="result"><div><p class="tag">' + (spec.inbound ? "Incoming" : "Call " + spec.n) + ' · ' + esc(spec.title) + ' · Debrief</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' +
-        '<div class="big"><span class="grade" aria-label="Grade ' + st.grade + '">' + st.grade + '</span><b id="dAmt">$0</b><span>' + esc(WON_WORD[spec.id] || "won back") + ' · score ' + st.score + (isBest && prev ? " · new best!" : prev ? " · best " + prev.score : "") + '</span>' +
-          '<div class="shareRow"><button type="button" id="share">Share result</button><button type="button" id="again">Call again</button></div></div>' +
-      '</section>' +
-      '<div class="cols"><section class="card"><h2>' + (spec.mode === "scam" ? "What was really going on" : "What " + esc(spec.char.first) + " was allowed to do") + '</h2><p>' + (spec.mode === "scam" ? "The playbook behind the call." : "Every character has a rulebook you can't see during the call.") + '</p>' +
-        '<div class="rule">' + spec.debrief.rule + '</div><ul class="moves">' + moves + '</ul></section>' +
-        '<section class="card"><h2>' + (spec.mode === "scam" ? "Say this next time" : "Say this on a real call") + '</h2><p>' + (spec.mode === "scam" ? "Two lines that end any scam call." : "A script you can use on the real thing.") + '</p>' +
-          '<div class="script">' + spec.debrief.script.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div><button class="copy" type="button" id="copy">Copy script</button>' +
-          '<h2 style="margin-top:28px">Know this</h2><div class="facts">' + spec.debrief.facts.map(function (f) { return "<p>" + f + "</p>"; }).join("") + '</div><p class="asof">' + spec.debrief.asof + '</p></section></div>' +
-      '<section class="card" style="margin-top:28px"><h2>Free help</h2><ul class="help">' + spec.debrief.help.map(function (x) { return '<li><a href="' + x[1] + '" rel="noopener">' + esc(x[0]) + '</a><small>' + esc(x[2]) + '</small></li>'; }).join("") + '</ul></section>' +
-      '<section class="next"><div><h3>Next: ' + esc(nextSpec.title) + '</h3><p>' + esc(nextSpec.tagline) + '</p></div><div class="acts"><a class="btn slug" href="#' + nextSpec.id + '">' + (nextSpec.inbound ? "Pick up" : "Call " + esc(nextSpec.char.first)) + '</a><a class="btn ghost" href="#">All calls</a></div></section>' +
-      '</main>');
+      '<section class="verdict' + (NIGHT[spec.id] ? " night" : "") + '" style="--wall:' + WALL[spec.id] + '">' + receipt +
+        '<div class="words"><h1>' + esc(title) + "</h1><p>" + esc(lead) + "</p>" +
+          '<div class="acts"><a class="btn primary" href="#' + nextSpec.id + '">' + ic("phone") + "Next call</a><button class=\"btn quiet\" type=\"button\" id=\"again\">" + (spec.inbound ? "Take the call again" : "Call " + esc(first) + " again") + "</button></div>" +
+          '<p class="share"><button class="link" type="button" id="share">' + ic("share") + "Share your result</button></p></div>" +
+      "</section>" +
+      '<div class="learn">' +
+        "<section><h2>" + (spec.mode === "scam" ? "What was really going on" : "What " + esc(first) + " was allowed to do") + '</h2><p class="intro">' + (spec.mode === "scam" ? "The playbook behind the call." : "The rulebook you couldn't see during the call.") + "</p>" +
+          '<div class="memo">' + spec.debrief.rule + '</div><h2>How you played it</h2><ul class="moves">' + moves + "</ul></section>" +
+        "<section><h2>" + (spec.mode === "scam" ? "Say this next time" : "Say this on a real call") + '</h2><p class="intro">' + (spec.mode === "scam" ? "Two lines that end any scam call." : "A script you can use on the real thing.") + "</p>" +
+          '<div class="script">' + spec.debrief.script.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div><button class="link copy" type="button" id="copy">' + ic("copy") + "Copy the script</button>" +
+          '<h2 style="margin-top:32px">Know this</h2><div class="facts">' + spec.debrief.facts.map(function (f) { return "<p>" + f + "</p>"; }).join("") + '</div><p class="asof">' + spec.debrief.asof + "</p></section>" +
+        '<section class="wide"><h2>Free help</h2><p class="intro">People who will make this call with you, or for you.</p><ul class="help">' + spec.debrief.help.map(function (x) { return '<li><a href="' + x[1] + '" rel="noopener">' + esc(x[0]) + "</a><small>" + esc(x[2]) + "</small></li>"; }).join("") + "</ul></section>" +
+      "</div>" +
+      '<section class="nextup"><div class="who">' + (nextSpec.inbound ? UNKNOWN : face(nextSpec)) + "<div><h2>" + esc(nextSpec.title) + "</h2><p>" + esc(nextSpec.tagline) + '</p></div></div><div class="go" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="#' + nextSpec.id + '">' + (nextSpec.inbound ? "Pick up" : "Call " + esc(nextSpec.char.first)) + '</a><a class="btn quiet" href="#">All calls</a></div></section>' +
+      "</main>");
     swap(el);
     window.scrollTo(0, 0); el.focus({ preventScroll: true });
     countUp(el.querySelector("#dAmt"), won, 1100);
     el.querySelector("#again").addEventListener("click", function () { startCall(spec); });
     el.querySelector("#copy").addEventListener("click", function (e) {
-      var txt = spec.debrief.script.join("\n");
-      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { e.target.textContent = "Copied"; }, function () { e.target.textContent = "Select and copy the text above"; });
+      var btn = e.currentTarget, txt = spec.debrief.script.join("\n");
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { btn.lastChild.textContent = "Copied"; }, function () { btn.lastChild.textContent = "Select the text above to copy it"; });
     });
     el.querySelector("#share").addEventListener("click", function (e) {
       var url = location.href.split("#")[0] + "#" + spec.id;
-      var text = "On Hold · " + spec.title + ": I got a " + st.grade + " and " + money(won) + " " + (WON_WORD[spec.id] || "won back") + ". Can you beat it?";
-      var btn = e.target;
-      function copy() { if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { btn.textContent = "Link copied"; }, function () {}); }
-      if (navigator.share) navigator.share({ title: "On Hold · Slugonomics", text: text, url: url }).catch(function (err) { if (!err || err.name !== "AbortError") copy(); });
+      var text = "On Hold, " + spec.title + ": I got " + (st.grade === "A" || st.grade === "F" ? "an " : "a ") + st.grade + " and " + money(won) + " " + (WON_WORD[spec.id] || "won back") + ". Can you beat it?";
+      var btn = e.currentTarget;
+      function copy() { if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { btn.lastChild.textContent = "Link copied"; }, function () {}); }
+      if (navigator.share) navigator.share({ title: "On Hold", text: text, url: url }).catch(function (err) { if (!err || err.name !== "AbortError") copy(); });
       else copy();
     });
   }
