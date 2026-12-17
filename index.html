@@ -855,6 +855,18 @@ h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.02;letter-spacing:-.035em}
 .founder .marks{display:flex}.founder .marks .mark+.mark{margin-left:-18px}
 .abf2{margin-top:72px;padding-top:72px;border-top:1px solid color-mix(in srgb,var(--band-text) 14%,transparent)}
 @media (max-width:760px){.abf2{margin-top:48px;padding-top:48px}}
+.abfmain .abmono{width:300px;border-radius:40px}
+.abpill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--slug);color:var(--slug-ink);font-size:.85rem;letter-spacing:.02em}
+.abfmain h2{font-size:clamp(2.6rem,5.4vw,4.2rem)}
+.abfmain .abfp{font-size:1.2rem;line-height:1.6}
+.abtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.abtiles li{flex-direction:column;gap:10px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--band-text) 6%,transparent);border:1px solid color-mix(in srgb,var(--band-text) 12%,transparent);font-size:.95rem;line-height:1.4}
+.abf2{gap:24px 40px}
+.abf2 .abmono{width:150px;border-radius:28px}
+.abf2 h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.abf2 .abfp{font-size:1rem;margin-bottom:0;color:var(--band-muted)!important}
+@media (max-width:900px){.abtiles{grid-template-columns:1fr}.abtiles li{flex-direction:row}}
+@media (max-width:760px){.abfmain .abmono{width:180px;border-radius:30px}.abf2 .abmono{width:110px;border-radius:22px}}
 .founder h3{font-size:1.6rem;color:#fff}
 .founder p{color:var(--band-muted);margin-top:8px}
 @media (max-width:760px){.founder{grid-template-columns:1fr;padding:28px 24px}}
@@ -1256,10 +1268,11 @@ const STR={
   ['globe',['For every student','Para cada estudiante','모든 학생을 위해','为每一位学生'],['The site works in English, Spanish, Korean and Simplified Chinese, on a phone or a laptop.','El sitio funciona en inglés, español, coreano y chino simplificado, en el teléfono o la computadora.','영어, 스페인어, 한국어, 중국어 간체로, 휴대폰과 노트북 어디서든 쓸 수 있어요.','网站支持英语、西班牙语、韩语和简体中文，手机和电脑都能用。']]],
  ab_cmp_h:['How we compare','Cómo nos comparamos','다른 플랫폼과 비교','与其他平台的比较'],
  ab_cmp_p:['iGrad and similar platforms are licensed by hundreds of universities. Here is where Slugonomics takes a different approach.','iGrad y plataformas similares tienen licencia en cientos de universidades. Aquí está en qué Slugonomics es diferente.','iGrad 같은 플랫폼은 수백 개 대학이 라이선스로 써요. Slugonomics가 다르게 접근하는 지점은 이래요.','iGrad 等平台被数百所大学采用。以下是 Slugonomics 的不同之处。'],
- ab_f_role:['Co-founder','Cofundador','공동 창업자','联合创始人'],
+ ab_f_role:['Founder & CEO','Fundador y CEO','창업자 겸 CEO','创始人兼 CEO'],
+ ab_f_role2:['Founder','Fundador','창업자','创始人'],
  founders_p:['Two UC Santa Cruz Business Economics students. Slugonomics is shaped by interviews with UCSC students about the money decisions they actually face.','Dos estudiantes de Business Economics en UC Santa Cruz. Slugonomics se basa en entrevistas con estudiantes de UCSC sobre las decisiones de dinero que realmente enfrentan.','UC Santa Cruz 경영경제학(Business Economics)을 공부하는 두 학생이에요. Slugonomics는 UCSC 학생들이 실제로 겪는 돈 문제에 대한 인터뷰를 바탕으로 만들어졌어요.','两位 UC Santa Cruz 商业经济学（Business Economics）专业学生。Slugonomics 的内容来自对 UCSC 学生的访谈，聚焦他们真正面对的理财决定。'],
  dutch_p:['UC Santa Cruz Business Economics student and one of the original minds behind Slugonomics. Dutch steers the project\'s strategy and campus partnerships and co-designs the game experience, keeping the platform grounded in what UCSC students need.','Estudiante de Business Economics en UC Santa Cruz y una de las mentes originales detrás de Slugonomics. Dutch dirige la estrategia del proyecto y las alianzas en el campus, y codiseña la experiencia de los juegos, para que la plataforma se base en lo que los estudiantes de UCSC necesitan.','UC Santa Cruz 경영경제학(Business Economics) 학생이자 Slugonomics를 처음 함께 구상한 사람이에요. Dutch는 프로젝트 전략과 캠퍼스 파트너십을 이끌고 게임 경험을 함께 설계하며, 플랫폼이 UCSC 학생들에게 실제로 필요한 것에 집중하도록 해요.','UC Santa Cruz 商业经济学（Business Economics）专业学生，也是 Slugonomics 最初的构想者之一。Dutch 负责项目战略和校园合作，并共同设计游戏体验，让平台始终立足于 UCSC 学生的真实需求。'],
- ab_f_facts:[['UC Santa Cruz, Business Economics','UC Santa Cruz, Business Economics','UC Santa Cruz 경영경제학','UC Santa Cruz 商业经济学'],['Financial accounting analyst since 2023','Analista de contabilidad financiera desde 2023','2023년부터 재무회계 분석가','2023 年起任财务会计分析师'],['Designs and builds every decision, calculator, video and game on the site','Diseña y construye cada decisión, calculadora, video y juego del sitio','사이트의 모든 결정 가이드, 계산기, 영상, 게임을 기획하고 만들어요','设计并打造网站上的每一个决定、计算器、视频和游戏']],
+ ab_f_facts:[['UC Santa Cruz, Business Economics','UC Santa Cruz, Business Economics','UC Santa Cruz 경영경제학','UC Santa Cruz 商业经济学'],['Financial accounting analyst since 2023','Analista de contabilidad financiera desde 2023','2023년부터 재무회계 분석가','2023 年起任财务会计分析师'],['Leads the product: builds the site\'s decisions, calculators and videos','Dirige el producto: construye las decisiones, calculadoras y videos del sitio','제품을 이끌며 사이트의 결정 가이드, 계산기, 영상을 만들어요','负责产品，打造网站上的决定、计算器和视频']],
  ab_tl_h:['How it grew','Cómo creció','지금까지의 발자취','成长历程'],
  ab_tl:[['2026-11-12',['Launched with decision walkthroughs, calculators and the Slug Life simulator','Lanzamiento con guías de decisión, calculadoras y el simulador Slug Life','결정 가이드, 계산기, Slug Life 시뮬레이터로 출시','上线：决策演练、计算器和 Slug Life 模拟游戏']],
   ['2026-11-18',['Added Slug College, a simulator built around four years at UCSC','Se agregó Slug College, un simulador sobre cuatro años en UCSC','UCSC 4년을 담은 시뮬레이터 Slug College 추가','新增 Slug College：以在 UCSC 的四年为主线的模拟游戏']],
@@ -2357,20 +2370,20 @@ V.why=()=>{
   </tbody></table></div>
  </div></section>
 
- <section class="band abfband"><div class="wrap abfounder">
+ <section class="band abfband"><div class="wrap abfounder abfmain">
   <div class="abmono photo">${FOUNDER_IMG}</div>
   <div>
-   <p class="abrole">${t('ab_f_role')}</p>
+   <p class="abrole"><span class="abpill">${t('ab_f_role')}</span></p>
    <h2>Sungjun Lee</h2>
    <p class="abfp">${t('founder_p')}</p>
-   <ul class="abfacts">${STR.ab_f_facts.map(f=>`<li>${icon('check','ic')}<span>${row4(f)}</span></li>`).join('')}</ul>
+   <ul class="abfacts abtiles">${STR.ab_f_facts.map(f=>`<li>${icon('check','ic')}<span>${row4(f)}</span></li>`).join('')}</ul>
    <a class="btn slug" href="https://www.linkedin.com/in/sungjun-lee-572283340" target="_blank" rel="noopener">${t('contact')} ${icon('arrow','ic')}</a>
   </div>
  </div>
  <div class="wrap abfounder abf2">
   <div class="abmono photo">${DUTCH_IMG}</div>
   <div>
-   <p class="abrole">${t('ab_f_role')}</p>
+   <p class="abrole">${t('ab_f_role2')}</p>
    <h2>Dutch Turner</h2>
    <p class="abfp">${t('dutch_p')}</p>
   </div>
