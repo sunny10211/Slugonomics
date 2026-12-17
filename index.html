@@ -855,18 +855,17 @@ h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.02;letter-spacing:-.035em}
 .founder .marks{display:flex}.founder .marks .mark+.mark{margin-left:-18px}
 .abf2{margin-top:72px;padding-top:72px;border-top:1px solid color-mix(in srgb,var(--band-text) 14%,transparent)}
 @media (max-width:760px){.abf2{margin-top:48px;padding-top:48px}}
-.abfmain .abmono{width:300px;border-radius:40px}
-.abpill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--slug);color:var(--slug-ink);font-size:.85rem;letter-spacing:.02em}
-.abfmain h2{font-size:clamp(2.6rem,5.4vw,4.2rem)}
-.abfmain .abfp{font-size:1.2rem;line-height:1.6}
+.abfounder.abfmain,.abfounder.abf2{grid-template-columns:260px minmax(0,1fr);gap:32px 64px}
+.abfmain .abmono,.abf2 .abmono{width:260px;border-radius:36px}
+.abpill{display:inline-block;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--slug) 16%,transparent);color:var(--slug);border:1px solid color-mix(in srgb,var(--slug) 45%,transparent);font-size:.82rem;letter-spacing:.02em}
+.abfmain h2,.abf2 h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.abfmain .abfp,.abf2 .abfp{font-size:1.12rem;line-height:1.65;max-width:62ch}
 .abtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .abtiles li{flex-direction:column;gap:10px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--band-text) 6%,transparent);border:1px solid color-mix(in srgb,var(--band-text) 12%,transparent);font-size:.95rem;line-height:1.4}
-.abf2{gap:24px 40px}
-.abf2 .abmono{width:150px;border-radius:28px}
-.abf2 h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
-.abf2 .abfp{font-size:1rem;margin-bottom:0;color:var(--band-muted)!important}
+.abf2{grid-template-columns:minmax(0,1fr) 260px!important}
+.abf2>.abmono{order:2}
 @media (max-width:900px){.abtiles{grid-template-columns:1fr}.abtiles li{flex-direction:row}}
-@media (max-width:760px){.abfmain .abmono{width:180px;border-radius:30px}.abf2 .abmono{width:110px;border-radius:22px}}
+@media (max-width:760px){.abfounder.abfmain,.abfounder.abf2{grid-template-columns:1fr!important}.abf2>.abmono{order:0}.abfmain .abmono,.abf2 .abmono{width:170px;border-radius:28px}}
 .founder h3{font-size:1.6rem;color:#fff}
 .founder p{color:var(--band-muted);margin-top:8px}
 @media (max-width:760px){.founder{grid-template-columns:1fr;padding:28px 24px}}
@@ -1055,7 +1054,7 @@ const STR={
  p5t:['Private by default','Privado desde el inicio','기본은 개인정보 보호','默认保护隐私'],
  p5d:['No sign-up. Progress, plans and real budgets stay in the student\'s own browser. Sharing quiz results is opt-in and anonymous.','Sin registro. El progreso, los planes y los presupuestos reales se quedan en el navegador de cada estudiante. Compartir resultados es opcional y anónimo.','가입이 필요 없어요. 진행 상황, 계획, 실제 예산은 학생 본인의 브라우저에만 저장돼요. 퀴즈 결과 공유는 선택이며 익명이에요.','无需注册。进度、计划和真实预算都只保存在学生自己的浏览器中。分享测验结果完全自愿且匿名。'],
  founder_h:['Made by Sungjun Lee and Dutch Turner','Creado por Sungjun Lee y Dutch Turner','Sungjun Lee와 Dutch Turner가 만들었어요','由 Sungjun Lee 和 Dutch Turner 创建'],
- founder_p:['A UC Santa Cruz Business Economics student who has worked as a financial accounting analyst since 2023. Slugonomics is shaped by interviews with UCSC students about the money decisions they actually face.','Estudiante de Business Economics en UC Santa Cruz que trabaja como analista de contabilidad financiera desde 2023. Slugonomics se basa en entrevistas con estudiantes de UCSC sobre las decisiones de dinero que realmente enfrentan.','UC Santa Cruz에서 경영경제학(Business Economics)을 전공하며 2023년부터 재무회계 분석가로 일하고 있어요. Slugonomics는 UCSC 학생들이 실제로 겪는 돈 문제에 대한 인터뷰를 바탕으로 만들어졌어요.','UC Santa Cruz 商业经济学（Business Economics）专业学生，自 2023 年起担任财务会计分析师。Slugonomics 的内容来自对 UCSC 学生的访谈，聚焦他们真正面对的理财决定。'],
+ founder_p:['Sungjun started Slugonomics to give UCSC students the money guide nobody hands them: rent, student loans, a first credit card and a first paycheck. A Business Economics student who has worked as a financial accounting analyst since 2023, Sungjun leads the product and turns interviews with UCSC students into the decisions, calculators and videos on this site.','Sungjun creó Slugonomics para dar a los estudiantes de UCSC la guía de dinero que nadie les entrega: renta, préstamos estudiantiles, una primera tarjeta de crédito y un primer cheque de pago. Estudiante de Business Economics que trabaja como analista de contabilidad financiera desde 2023, Sungjun dirige el producto y convierte entrevistas con estudiantes de UCSC en las decisiones, calculadoras y videos de este sitio.','Sungjun은 아무도 알려 주지 않는 돈 가이드를 UCSC 학생들에게 주려고 Slugonomics를 시작했어요. 월세, 학자금 대출, 첫 신용카드, 첫 월급까지요. 경영경제학(Business Economics)을 공부하며 2023년부터 재무회계 분석가로 일해 온 Sungjun은 제품을 이끌고, UCSC 학생 인터뷰를 이 사이트의 결정 가이드, 계산기, 영상으로 만들어요.','Sungjun 创立 Slugonomics，是想给 UCSC 学生一份没人会主动给的理财指南：房租、学生贷款、第一张信用卡和第一份薪水。作为自 2023 年起担任财务会计分析师的商业经济学（Business Economics）学生，Sungjun 负责产品，把对 UCSC 学生的访谈变成本站的决定、计算器和视频。'],
  contact:['Contact Sungjun','Contactar a Sungjun','Sungjun에게 연락하기','联系 Sungjun'],
 
  /* games */
@@ -1269,6 +1268,7 @@ const STR={
  ab_cmp_h:['How we compare','Cómo nos comparamos','다른 플랫폼과 비교','与其他平台的比较'],
  ab_cmp_p:['iGrad and similar platforms are licensed by hundreds of universities. Here is where Slugonomics takes a different approach.','iGrad y plataformas similares tienen licencia en cientos de universidades. Aquí está en qué Slugonomics es diferente.','iGrad 같은 플랫폼은 수백 개 대학이 라이선스로 써요. Slugonomics가 다르게 접근하는 지점은 이래요.','iGrad 等平台被数百所大学采用。以下是 Slugonomics 的不同之处。'],
  ab_f_role:['Founder & CEO','Fundador y CEO','창업자 겸 CEO','创始人兼 CEO'],
+ dutch_facts:[['UC Santa Cruz, Business Economics','UC Santa Cruz, Business Economics','UC Santa Cruz 경영경제학','UC Santa Cruz 商业经济学'],['Leads strategy and campus partnerships','Dirige la estrategia y las alianzas en el campus','전략과 캠퍼스 파트너십을 이끌어요','负责战略与校园合作'],['Co-designs the games','Codiseña los juegos','게임을 함께 설계해요','共同设计游戏']],
  ab_f_role2:['Founder','Fundador','창업자','创始人'],
  founders_p:['Two UC Santa Cruz Business Economics students. Slugonomics is shaped by interviews with UCSC students about the money decisions they actually face.','Dos estudiantes de Business Economics en UC Santa Cruz. Slugonomics se basa en entrevistas con estudiantes de UCSC sobre las decisiones de dinero que realmente enfrentan.','UC Santa Cruz 경영경제학(Business Economics)을 공부하는 두 학생이에요. Slugonomics는 UCSC 학생들이 실제로 겪는 돈 문제에 대한 인터뷰를 바탕으로 만들어졌어요.','两位 UC Santa Cruz 商业经济学（Business Economics）专业学生。Slugonomics 的内容来自对 UCSC 学生的访谈，聚焦他们真正面对的理财决定。'],
  dutch_p:['UC Santa Cruz Business Economics student and one of the original minds behind Slugonomics. Dutch steers the project\'s strategy and campus partnerships and co-designs the game experience, keeping the platform grounded in what UCSC students need.','Estudiante de Business Economics en UC Santa Cruz y una de las mentes originales detrás de Slugonomics. Dutch dirige la estrategia del proyecto y las alianzas en el campus, y codiseña la experiencia de los juegos, para que la plataforma se base en lo que los estudiantes de UCSC necesitan.','UC Santa Cruz 경영경제학(Business Economics) 학생이자 Slugonomics를 처음 함께 구상한 사람이에요. Dutch는 프로젝트 전략과 캠퍼스 파트너십을 이끌고 게임 경험을 함께 설계하며, 플랫폼이 UCSC 학생들에게 실제로 필요한 것에 집중하도록 해요.','UC Santa Cruz 商业经济学（Business Economics）专业学生，也是 Slugonomics 最初的构想者之一。Dutch 负责项目战略和校园合作，并共同设计游戏体验，让平台始终立足于 UCSC 学生的真实需求。'],
@@ -2383,9 +2383,10 @@ V.why=()=>{
  <div class="wrap abfounder abf2">
   <div class="abmono photo">${DUTCH_IMG}</div>
   <div>
-   <p class="abrole">${t('ab_f_role2')}</p>
+   <p class="abrole"><span class="abpill">${t('ab_f_role2')}</span></p>
    <h2>Dutch Turner</h2>
    <p class="abfp">${t('dutch_p')}</p>
+   <ul class="abfacts abtiles">${STR.dutch_facts.map(f=>`<li>${icon('check','ic')}<span>${row4(f)}</span></li>`).join('')}</ul>
   </div>
  </div></section>
 
