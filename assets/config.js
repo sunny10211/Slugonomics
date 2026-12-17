@@ -13,5 +13,5 @@ window.SLUGO_CONFIG = {
   // Contact email shown on the Privacy Policy and Terms (for questions and
   // deletion requests). Use a project inbox, not a personal one, e.g.
   // "slugonomics.help@gmail.com". Empty = the LinkedIn link is shown instead.
-  contactEmail: ""
+  contactEmail: "slugonomics@gmail.com"
 };
