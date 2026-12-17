@@ -6,32 +6,31 @@
 Reads video/vo/<lang>.json: {ep: [[cue_seconds, text], ...]}. Each line starts at
 its cue (when the matching visual appears) or just after the previous line ends,
 whichever is later. A line that would run into the next chapter is re-voiced up to
-12% faster. Writes video/out/<ep>-<lang>.voice.wav (the narration track) and
+up to 12% faster (pitch-preserving stretch). Writes video/out/<ep>-<lang>.voice.wav (the narration track) and
 video/out/<ep>-<lang>.voice.json (the schedule), which audio.py mixes under.
 
 Auth: the environment's network secret for api.elevenlabs.io adds the key, or
 set ELEVENLABS_API_KEY. Voice and model: ELEVENLABS_VOICE_ID, ELEVENLABS_MODEL.
 Audio is cached in video/vo/cache/ by text + voice + settings (not committed).
 """
-import hashlib, json, os, subprocess, sys, urllib.request, wave
+import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 VOICE = os.environ.get('ELEVENLABS_VOICE_ID', 'EXAVITQu4vr4xnSDxMaL')
-MODEL = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
+MODEL = os.environ.get('ELEVENLABS_MODEL', 'eleven_v4')
 GAP = 0.22          # breath between lines
 MAX_SPEED = 1.12
 CHAPTER_SLACK = 0.6  # a line may spill this far into the next chapter
 
 
-def settings(speed):
-    return {'stability': 0.55, 'similarity_boost': 0.75, 'style': 0.2,
-            'use_speaker_boost': True, 'speed': round(speed, 2)}
+def settings():
+    return {'stability': 0.5, 'similarity_boost': 0.75}
 
 
-def synth(text, prev, nxt, speed):
-    body = {'text': text, 'model_id': MODEL, 'voice_settings': settings(speed),
+def synth(text, prev, nxt, speed=1.0):
+    body = {'text': text, 'model_id': MODEL, 'voice_settings': settings(),
             'previous_text': prev or None, 'next_text': nxt or None, 'seed': 7}
     key = hashlib.sha1(json.dumps([VOICE, body], sort_keys=True).encode()).hexdigest()[:16]
     cache = os.path.join(HERE, 'vo', 'cache'); os.makedirs(cache, exist_ok=True)
@@ -42,10 +41,18 @@ def synth(text, prev, nxt, speed):
             data=json.dumps(body).encode(), method='POST',
             headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg',
                      **({'xi-api-key': os.environ['ELEVENLABS_API_KEY']} if os.environ.get('ELEVENLABS_API_KEY') else {})})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            data = r.read()
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                break
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors='replace')[:300]
+                if attempt == 3 or e.code not in (401, 429, 500, 502, 503): sys.exit(f'ElevenLabs {e.code}: {msg}')
+                print(f'  retry after {e.code}: {msg}', file=sys.stderr); time.sleep(8 * (attempt + 1))
         open(mp3, 'wb').write(data)
-    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
+    # eleven_v4 ignores the speed setting, so tighten with a pitch-preserving time stretch
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-af', f'atempo={speed:.3f}', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(pcm, '<i2').astype(np.float32) / 32768
     # trim leading/trailing silence so cues land on the first syllable
