@@ -1990,7 +1990,7 @@ const VIDEOS=[
  {n:5,s:'money',ep:2,src:'assets/videos/money101-credit.mp4',poster:'assets/videos/money101-credit.webp',len:'1:42',title:'Your first credit card',
   desc:'How a card really works, how to read the statement, and how to build credit for $0.',
   learn:['Why paying the full balance means no interest','The real cost of minimum payments','The two things that drive your credit score']},
- {n:6,s:'money',ep:3,src:'assets/videos/money101-paycheck.mp4',poster:'assets/videos/money101-paycheck.webp',len:'1:40',title:'Your first paycheck',
+ {n:6,s:'money',ep:3,src:'assets/videos/money101-paycheck-2027-{lang}.mp4',poster:'assets/videos/money101-paycheck-2027-{lang}.webp',i18n:true,len:'1:40',title:'Your first paycheck',
   desc:'From hours worked to money in your account: every line of a paystub explained.',
   learn:['Gross vs. net pay','Social Security, Medicare and CA SDI','The FICA break for UC campus jobs','The new deduction for tips']},
  {n:7,s:'money',ep:4,src:'assets/videos/money101-taxes.mp4',poster:'assets/videos/money101-taxes.webp',len:'1:41',title:'Filing taxes as a student',
@@ -2007,8 +2007,10 @@ const VSERIES=[
  {id:'money',h:'vs_money',p:'vs_money_p',rel:[['path','aid'],['path','quarter'],['tool','budget']]},
  {id:'rent',h:'vid_series',p:'vid_series_p',rel:[['path','lease'],['tool','rent'],['help','landlord']]}
 ];
+/* videos with i18n:true are rendered in en/es/ko/zh; {lang} picks the file */
+const vlang=u=>u.replace('{lang}',LANG);
 const vidCard=v=>`<article class="vid" id="video-${v.n}" tabindex="-1">
-  <video controls preload="none" playsinline poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video>
+  <video controls preload="none" playsinline poster="${vlang(v.poster)}"><source src="${vlang(v.src)}" type="video/mp4"></video>
   <div class="vb"><div class="ep"><span>${LANG==='zh'?t('vid_ep')+' '+v.ep+' 集':t('vid_ep')+' '+v.ep}</span><span>${v.len}</span></div>
   <h3>${v.title}</h3><p>${v.desc}</p>
   <div class="ep" style="margin-top:6px"><span>${t('vid_learn')}</span></div>
@@ -2036,7 +2038,7 @@ const REL={
 };
 const GAMEN={'slug-life':'Slug Life','slug-college':'Slug College'};
 function relItem([k,id]){
- if(k==='video'){const v=VIDEOS.find(x=>x.n===id);return {href:'#video-'+id,ic:'play',kind:t('rk_video')+' · '+v.len,title:v.title,en:true};}
+ if(k==='video'){const v=VIDEOS.find(x=>x.n===id);return {href:'#video-'+id,ic:'play',kind:t('rk_video')+' · '+v.len,title:v.title,en:!v.i18n};}
  if(k==='path')return {href:'#'+id,ic:PICON[id],kind:t('rk_path')+' · '+pathTime(PATH[id]),title:pathTitle(id)};
  if(k==='tool')return {href:'#'+id,ic:TICON[id],kind:t('rk_tool'),title:TOOLS[id].name};
  if(k==='game')return {href:id+'.html',ic:'play',kind:t('rk_game'),title:GAMEN[id],en:true};
