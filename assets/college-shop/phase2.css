@@ -1,0 +1,115 @@
+/* Slug College Phase 2 (Dec 2026 playtest): one-screen start, the pre-check offered in-game with no grade,
+   a five-button bottom bar, a slimmer phone header, three columns on desktop and a yearbook graduation page.
+   Palette: night #0E1A2B, cream #FBF7EF, card #EFE7DA, line #E2D8C8, banana #FDC700, redwood #1E3B33. */
+
+/* ---------- one-screen start ---------- */
+.qs h2{margin:0 0 4px;font-size:22px}
+.qs .field{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.qs .field input,.qs .field select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2,#fff);color:var(--ink)}
+.qs .field input:focus-visible,.qs .field select:focus-visible{outline:3px solid #FDC700;outline-offset:2px}
+.qs .err{color:var(--coral);font-weight:700;margin:8px 0 0}
+.qsgo-wrap{display:grid;gap:10px;margin-top:16px}
+.qsgo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;width:100%;min-height:64px;padding:14px 16px;border-radius:14px;
+ border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.qsgo b{font-size:17px}
+.qsgo span{font-size:14px;color:var(--muted);line-height:1.35}
+.qsgo.gold{background:#FDC700;border-color:#FDC700;color:#14110A}
+.qsgo.gold span{color:#3A3000}
+.qsgo:hover{border-color:#FDC700}
+.qsgo:focus-visible{outline:3px solid #FDC700;outline-offset:3px}
+.qscustom{display:block;margin:14px auto 4px;font-size:15px}
+@media (min-width:640px){.qsgo-wrap{grid-template-columns:1fr 1fr}}
+
+/* ---------- pre-check offer, budget levers ---------- */
+.precard{display:flex;flex-direction:column;gap:10px;border:1.5px solid #FDC700;background:#FFF9E3}
+.precard p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.precard .btns{margin:0}
+.levers{margin-top:12px;padding:12px 14px;border-radius:12px;background:#F8EBCB;color:#4A3300}
+.levers ul{margin:6px 0 0;padding-left:18px}
+.levers li{margin:4px 0}
+
+/* ---------- five-button bottom bar ---------- */
+.dock .in{grid-template-columns:repeat(2,minmax(0,1fr)) 76px repeat(2,minmax(0,1fr))!important}
+
+/* ---------- Do: Activities / School / People ---------- */
+.doseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line)}
+.doseg button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.doseg button.on{background:#0E1A2B;color:#FBF7EF}
+.doseg button:focus-visible{outline:3px solid #FDC700;outline-offset:1px}
+
+/* ---------- slimmer phone header ---------- */
+@media (max-width:1099px){
+ body.p2game .who{padding:8px 12px 8px 8px;border-radius:16px}
+ body.p2game .who h1{font-size:19px}
+ body.p2game .who .sub .q{display:none}
+ body.p2game .gauges.strip{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:8px 2px 6px;border-radius:16px}
+ body.p2game .gauges.strip .g{padding:0 5px}
+ body.p2game .gauges.strip .top b{font-size:16px!important}
+ body.p2game .gauges.strip .top{font-size:11px}
+ body.p2game .gauges.strip .gl{display:none}
+ body.p2game .gauges.strip .gs{display:inline}
+ body.p2game .prog{padding:8px 12px;border-radius:14px}
+ body.p2game .prog .pt{font-size:13px}
+}
+
+/* ---------- desktop: rail · story · you ---------- */
+@media (min-width:1100px){
+ body.p2wide .wrap{max-width:1180px}
+ .p2grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+ .p2main{display:flex;flex-direction:column;gap:14px;min-width:0}
+ .p2side{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+ .p2side .gauges.strip{grid-template-columns:1fr!important;padding:6px 14px}
+ .p2side .gauges.strip .g{padding:8px 0}
+ .p2side .gauges.strip .g+.g{border-left:0;border-top:1px solid var(--line)}
+ .p2side .gauges.strip .top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+ .p2side .p2room{margin:0}
+}
+
+/* ---------- graduation yearbook ---------- */
+.yb{background:#FBF7EF;color:#0E1A2B;border-radius:22px;border:1.5px solid #E2D8C8;padding:18px;display:flex;flex-direction:column;gap:16px;
+ box-shadow:0 0 0 6px #0E1A2B,0 18px 40px -22px rgba(14,26,43,.6);margin:6px}
+.yb-top{display:flex;justify-content:space-between;gap:10px;font-family:"Silkscreen","Figtree",monospace;font-size:12px;letter-spacing:.04em;color:#1E3B33}
+.yb-body{display:grid;grid-template-columns:1fr;gap:14px}
+.yb-photo{background:#EFE7DA;border-radius:16px;display:grid;place-items:center;padding:12px;aspect-ratio:4/3}
+.yb-photo svg{width:88%;height:auto;max-height:100%}
+.yb h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(34px,8vw,52px);line-height:1;margin:0}
+.yb-major{margin:6px 0 0;color:#3D4A52;font-weight:600}
+.yb-ml{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:19px;color:#1E3B33}
+.yb-score{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.yb-score b{font-family:"Fraunces",Georgia,serif;font-size:64px;line-height:1}
+.yb-score>span{font-size:20px;color:#3D4A52;font-weight:600}
+.yb-stars{margin-left:auto;font-size:30px!important;color:#C99A00!important;letter-spacing:2px}
+.yb-stars i{font-style:normal;color:#E2D8C8}
+.yb-vs{margin:6px 0 0;font-weight:650;color:#3D4A52}
+.yb-vs.up{color:#1F5A3A}.yb-vs.dn{color:#8E2A22}
+.yb-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.yb-parts>div{position:relative;background:#EFE7DA;border-radius:12px;padding:10px 12px 14px;display:flex;justify-content:space-between;align-items:baseline;overflow:hidden}
+.yb-parts span{font-size:14px;color:#3D4A52;font-weight:600}
+.yb-parts b{font-size:20px}.yb-parts small{font-size:13px;color:#5A6670}
+.yb-parts i{position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:#1E3B33}
+.yb-badges h2{font-family:"Silkscreen","Figtree",monospace;font-size:12px;letter-spacing:.06em;margin:0 0 8px;color:#1E3B33;font-weight:700}
+.yb-badges ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.yb-badges li{padding:8px 12px 8px 30px;border-radius:999px;background:#1E3B33;color:#FBF7EF;font-weight:650;font-size:14px;position:relative}
+.yb-badges li::before{content:"";position:absolute;left:11px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#FDC700}
+.yb-pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yb-pol figure{margin:0;background:#fff;border:1px solid #E2D8C8;padding:10px 10px 12px;border-radius:6px;box-shadow:0 6px 14px -10px rgba(14,26,43,.5)}
+.yb-pol figure:nth-child(1){transform:rotate(-1.4deg)}.yb-pol figure:nth-child(3){transform:rotate(1.2deg)}
+.yb-pol figcaption{display:flex;flex-direction:column;gap:2px}
+.yb-pol small{font-size:12px;color:#5A6670;font-weight:600}
+.yb-pol b{font-size:15px;line-height:1.2}
+.yb-pol span{font-size:13px;color:#3D4A52}
+.yb-btns{margin:0}
+@media (max-width:520px){.yb-pol{grid-template-columns:1fr}.yb-pol figure{transform:none!important}}
+@media (min-width:720px){.yb-body{grid-template-columns:300px 1fr;align-items:center}}
+details.ledger{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:4px 14px}
+details.ledger>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--ink)}
+details.ledger[open]{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
+@media (prefers-reduced-motion:reduce){.yb-pol figure{transform:none!important}}
+@media (max-width:440px){.yb-top .yb-uc{display:none}}
+
+/* ---------- Phase 3: daily run, real-dates calendar ---------- */
+.p3daily{display:block;margin:10px auto 0;font-size:15px}
+.p3dailycard p{margin:4px 0 10px}
+.p3cal ul{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.p3cal li{font-size:14.5px;line-height:1.35}
+.p3cal li b{display:inline-block;min-width:54px;color:#1B5566}

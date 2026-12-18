@@ -1,0 +1,93 @@
+/* Slug College: campus life (Dec 2026). Three action slots, midterms, job board, groceries, roommates,
+   real-place labels in the shop. Uses the game's own variables from game-v3.css. */
+
+/* ---------- three actions: numbered slots that fill with what you did ---------- */
+.cl-bar{display:block}
+.cl-acts{display:grid;gap:8px;width:100%}
+.cl-head{font-size:13px;color:var(--muted)}
+.cl-head b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cl-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cl-slot{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:12px;font-size:13px;line-height:1.2;min-width:0}
+.cl-slot.open{border:2px dashed color-mix(in srgb,var(--gold) 70%,var(--line));background:color-mix(in srgb,var(--gold) 10%,var(--surface));color:var(--ink)}
+.cl-slot.used{background:var(--surface-2);border:2px solid var(--line);color:var(--muted)}
+.cl-n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;font-size:12px;background:var(--gold);color:var(--gold-ink,#231B00)}
+.cl-slot.used .cl-n{background:var(--line);color:var(--muted)}
+.cl-t{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cl-slot.used .cl-t{text-decoration:line-through;text-decoration-thickness:1px}
+.cl-done{font-size:13px;font-weight:700;color:var(--ink)}
+@media (max-width:420px){.cl-slot{padding:6px 7px;font-size:12px;gap:6px}.cl-n{width:20px;height:20px}}
+
+/* ---------- midterm ---------- */
+.cl-exam{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:2px solid color-mix(in srgb,var(--sea) 45%,var(--line))}
+.cl-exam.done{border-color:var(--line)}
+.cl-exam b{display:block;font-size:15px}
+.cl-examic svg{width:44px;height:44px;display:block}
+.cl-sheet{max-width:640px}
+.cl-qs{margin:12px 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:14px}
+.cl-qs>li{counter-increment:q;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.cl-q{margin:0 0 10px;font-weight:600;line-height:1.45}
+.cl-q::before{content:counter(q) ". ";color:var(--muted)}
+.cl-q .code{margin:8px 0 0}
+.cl-opts{display:grid;gap:6px}
+.cl-opt{text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.cl-opt.on{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 10%,var(--surface));font-weight:700}
+.cl-opt:focus-visible,.cl-in input:focus-visible,.cl-g:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cl-in{display:flex;align-items:center;gap:6px}
+.cl-in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.cl-pre,.cl-unit{font-weight:700;color:var(--muted)}
+.cl-qs.done li.ok{border-color:color-mix(in srgb,var(--good) 50%,var(--line))}
+.cl-qs.done li.no{border-color:color-mix(in srgb,var(--coral) 50%,var(--line))}
+.cl-a{margin:0 0 6px}
+.cl-why{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.cl-score{font-size:15px;font-weight:600}
+.cl-score.good{color:var(--good)}.cl-score.bad{color:#9B2B1C}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- job board ---------- */
+.cl-ws{display:grid;gap:6px;padding:12px 14px;border-radius:14px;margin:4px 0 12px;border:1.5px solid var(--line);background:var(--surface-2)}
+.cl-ws.yes{border-color:color-mix(in srgb,var(--sea) 40%,var(--line));background:color-mix(in srgb,var(--sea) 7%,var(--surface))}
+.cl-wsbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.cl-wsbar i{display:block;height:100%;background:var(--sea)}
+.cl-myjob{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin-bottom:6px}
+.cl-myjob .big{margin:0}
+.cl-jobart{width:100%;height:auto;display:block;border-radius:10px}
+.cl-jf{margin:4px 0 10px}
+.cl-board{display:grid;gap:10px}
+@media (min-width:760px){.cl-board{grid-template-columns:1fr 1fr}}
+.cl-job{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.cl-job.locked{opacity:.78}
+.cl-jb{display:grid;gap:6px;min-width:0;align-content:start}
+.cl-jt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cl-jt b{font-size:15px;margin-right:2px}
+.cl-tag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.cl-tag.ws{background:#DCEBF6;color:#123F5E}
+.cl-tag.either{background:#E4F1E4;color:#1F5130}
+.cl-tag.reg{background:#EFE9DE;color:#5A4630}
+.cl-tag.on{background:#003C6C;color:#FDC700}
+.cl-tag.off{background:#F3E1D6;color:#7A3420}
+.cl-jd{margin:0;display:grid;gap:2px;font-size:13px}
+.cl-jd div{display:grid;grid-template-columns:78px 1fr;gap:6px}
+.cl-jd dt{color:var(--muted)}.cl-jd dd{margin:0}
+.cl-fx{margin:0;color:var(--muted)}
+.cl-job .btn{justify-self:start}
+@media (max-width:420px){.cl-job{grid-template-columns:1fr}.cl-job .cl-jobart{max-width:160px}}
+
+/* ---------- groceries ---------- */
+.cl-gl{display:grid;gap:8px}
+@media (min-width:760px){.cl-gl{grid-template-columns:1fr 1fr}}
+.cl-g{display:grid;gap:3px;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.cl-g.on{border-color:var(--kelp,#2E6B4F);background:color-mix(in srgb,var(--kelp,#2E6B4F) 8%,var(--surface))}
+.cl-gp{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- roommates ---------- */
+.cl-rmr{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+.cl-rmr .btns{margin-top:4px}
+
+/* ---------- shop: groups and real-place labels ---------- */
+.sh-group{margin:18px 2px 2px;font-size:16px}
+.sh-street.one{grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.sh-street.one{grid-template-columns:minmax(0,420px)}}
+.sh-real{margin:8px 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;background:#E6EEF6;color:#123F5E}
+.sh-real b{margin-right:4px}
+.sh-real.fake{background:#F3EDE4;color:#5A4630}
+.sh-est{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:1px 6px;margin-left:4px;border-radius:99px;background:#FFF1C9;color:#6B4E00;vertical-align:middle}

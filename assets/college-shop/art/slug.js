@@ -167,7 +167,7 @@ function slug(o={}){
  const base=B[2],shade=SA.mix(B[3],"#2E2A4A",.12),spot=B[4],light=SA.lt(base,.4);
  const mood=o.mood||"happy",tips=tipsFor(mood);
  const g=uid("g"),st=`--slug-base:${base};--slug-light:${light};--slug-shade:${shade};--slug-spot:${spot}`;
- const part=(set,k,arg)=>{const w=W[k];if(!w||!set[w.art])return "";return styled(w.color||"#888",set[w.art](arg),"slug/"+k);};
+ const part=(set,k,arg)=>{const w=W[k];if(!w||!set[w.art])return "";return styled(w.color||"#888",set[w.art](arg,w),"slug/"+k);};
  const held=W.held&&W.held.art;
  const stalks=BASES.map(([a,b],i)=>{const[c,d]=tips[i],mx=(a+c)/2+(i?6:-6),my=(b+d)/2+6,P=`M${a},${b} Q${mx},${my} ${c},${d}`;
   return `<path d="${P}" class="s-ss" stroke-width="9" stroke-linecap="round" fill="none" transform="translate(1.8 .6)"/><path d="${P}" class="s-sb" stroke-width="8.5" stroke-linecap="round" fill="none" transform="translate(-.6 0)"/><path d="M${a-2.4},${b-2} Q${mx-2.4},${my-2} ${c-2.4},${d+7}" class="s-sl" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/>`;}).join("");
@@ -197,9 +197,9 @@ function slug(o={}){
  return `<svg viewBox="-12 -8 280 204" ${w?`width="${w}" height="${Math.round(w*204/280)}"`:""} class="slug sc" role="img" aria-label="${esc(o.label||"Your slug")}" style="${st}">`+
   layer("slug/shadow",contact(130,held==="skate"?193:180,124,9)+`<path d="M20,179.5 L226,179.5" stroke="#2A2540" stroke-opacity=".1" stroke-width="4" stroke-linecap="round"/>`)+
   (held==="surfboard"||held==="skate"?part(HELD,"held"):"")+
-  `<g ${held==="skate"?`transform="translate(0 -7)"`:sag}>`+
+  `<g ${held==="skate"?`transform="translate(0 -7)"`:W.shoes?`transform="translate(0 -5)"`:sag}>`+
   layer("slug/body",body)+layer("slug/mantle",mantle)+layer("slug/face",face)+
-  part(TOPS,"top")+part(BAGS,"bag")+part(NECK,"neck")+part(HATS,"hat")+
+  part(SA.BOTTOMS||{},"bottom")+part(TOPS,"top")+part(SA.SHOES||{},"shoes")+part(BAGS,"bag")+part(NECK,"neck")+(W.hat?`<g transform="translate(217 92) scale(${W.hat.art==="headphones"?1.12:1.32}) translate(-217 -92)">${part(HATS,"hat")}</g>`:"")+
   layer("slug/stalks",stalks)+layer("slug/eyes",eyes)+part(GLASSES,"glasses",tips)+
   `</g></svg>`;
 }

@@ -39,13 +39,24 @@ const lamp=(x,y)=>`<path d="M${x},${y} l0,-4 l6,0" stroke="#3E4652" stroke-width
 const pot=(x,c="#C4663A")=>`${contact(x+8,104,10,2.4)}<path d="M${x},96 l3,8 h10 l3,-8 Z" fill="${c}"/><path d="M${x+8},96 l8,0 l-3,8 h-5 Z" fill="${dk(c,.2)}"/><path d="M${x+8},96 C${x+2},86 ${x+4},80 ${x+8},78 C${x+12},80 ${x+14},86 ${x+8},96" fill="#3F7A57"/><path d="M${x+8},96 C${x},90 ${x-2},84 ${x+1},82 C${x+5},84 ${x+7},90 ${x+8},96" fill="#4E8E57"/><path d="M${x+8},96 C${x+16},90 ${x+18},84 ${x+15},82 C${x+11},84 ${x+9},90 ${x+8},96" fill="#2F6A4A"/>`;
 const aframe=(x,lines)=>`${contact(x+9,104,11,2.4)}<path d="M${x},104 L${x+5},80 L${x+13},80 L${x+18},104" fill="#6E4A30"/><rect x="${x+3}" y="82" width="12" height="19" fill="#2E3A36" transform="skewX(-2)"/>`+lines.map((t,i)=>`<text x="${x+9}" y="${88+i*5}" font-family="${BODY}" font-size="3.6" font-weight="600" fill="#F4EEE4" text-anchor="middle">${esc(t)}</text>`).join("");
 
+/* real places: a plain facade with the business name only (no logos), the street number over the door */
+function placeFront(name,num,wall,trim,awn,goods,o={}){
+ return (o.tex?wallTex[o.tex](wall):`<rect x="0" y="0" width="160" height="104" fill="${wall}"/>`)+`<rect x="0" y="0" width="160" height="6" fill="${dk(trim,.1)}"/>`+
+  sign(22,12,116,17,trim,"#FBF8F2",name,{fs:name.length>16?7.4:9.4,fit:name.length>16,rx:3})+
+  awning(14,88,38,awn,{stripe:o.stripe||"#FBF8F2",n:6})+shopWindow(18,56,80,42,trim,goods.map((g,i)=>ic(g[0],g[1],20+i*26,62,28,g[2])).join(""),{glass2:o.glass2||"#FFF1D6"})+
+  door(110,54,trim,dk(trim,.3),{open:1})+`<rect x="111" y="44" width="24" height="7" rx="1" fill="#FBF8F2"/><text x="123" y="49.4" font-family="${BODY}" font-size="5" font-weight="750" fill="#1E3B33" text-anchor="middle">${esc(num)}</text>`+sidewalk;
+}
 const FRONTS={
+ pmh:()=>placeFront("Pizza My Heart","1116","#F1E3CF","#A8322A","#C9463A",[["slice",""],["slice",""],["pizza",""]],{tex:"stucco"}),
+ vallarta:()=>placeFront("Taqueria Vallarta","1221","#F3E0B5","#2F7A45","#D9473B",[["burrito",""],["taco",""],["taco",""]],{tex:"stucco",stripe:"#F4EEE4"}),
+ verve:()=>placeFront("Verve Coffee Roasters","1540","#E7E2DA","#2B2F45","#5E646E",[["latte",""],["drip",""],["croissant",""]],{stripe:"#E7E2DA"}),
+ books:()=>placeFront("Bookshop Santa Cruz","1520","#C98B6E","#22677A","#2F8F9D",[["books","#C4663A"],["books","#8DB58F"],["books","#B9A3E3"]],{tex:"brick"}),
  campus:()=>wallTex.stucco("#E6E9EE")+`<rect x="0" y="0" width="160" height="10" fill="#003C6C"/><rect x="0" y="10" width="160" height="2" fill="#FDC700"/>`+
-  sign(36,16,88,15,"#003C6C","#FDC700","Campus Store",{fs:9})+`<path d="M44,23.5 l-5,0 M116,23.5 l5,0" stroke="#FDC700" stroke-width="1"/>`+
-  awning(12,92,38,"#003C6C",{stripe:false})+shopWindow(16,56,84,42,"#E6E9EE",ic("hoodie","#003C6C",18,58,34,"slughoodie")+ic("cap","#FDC700",52,66,26)+ic("backpack","#22395B",74,66,26))+
+  sign(36,16,88,15,"#003C6C","#FDC700","Bay Tree Campus Store",{fs:7,fit:1})+
+  awning(12,92,38,"#003C6C",{stripe:false})+shopWindow(16,56,84,42,"#E6E9EE",ic("hoodie","#003C6C",18,58,34,"slughoodie")+ic("cap","#FDC700",52,66,26)+ic("beanie","#003C6C",74,66,26))+
   door(114,54,"#C9D1DB","#003C6C",{open:1})+lamp(108,46)+sidewalk+`<path d="M4,104 l0,-10 m4,10 l0,-10 m4,10 l0,-10" stroke="#9AA6B2" stroke-width="1.4"/>`,
  thrift:()=>wallTex.siding("#EAD8BC")+`<rect x="0" y="0" width="160" height="6" fill="#7A5230"/>`+
-  `<path d="M30,12 L130,12 L126,32 L34,32 Z" fill="#7FA584"/><path d="M30,12 L130,12 L129,16 L31,16 Z" fill="#fff" opacity=".2"/><text x="80" y="26.4" font-family="${DISPLAY}" font-size="11" font-weight="700" fill="#FBF8F2" text-anchor="middle">Second Tide</text><text x="80" y="30.4" font-family="${BODY}" font-size="3.4" font-weight="700" fill="#E9E1D3" text-anchor="middle">thrift and swap</text>`+
+  `<path d="M30,12 L130,12 L126,32 L34,32 Z" fill="#7FA584"/><path d="M30,12 L130,12 L129,16 L31,16 Z" fill="#fff" opacity=".2"/><text x="80" y="26.4" font-family="${DISPLAY}" font-size="11" font-weight="700" fill="#FBF8F2" text-anchor="middle">Goodwill</text><text x="80" y="30.4" font-family="${BODY}" font-size="3.4" font-weight="700" fill="#E9E1D3" text-anchor="middle">donated goods</text>`+
   awning(14,88,38,"#7FA584")+shopWindow(18,56,80,42,"#7A5230",`<rect x="22" y="60" width="72" height="1.6" fill="#8C8F96"/>`+ic("flannel","#C4663A",20,60,28)+ic("denim","#4C78A8",44,60,28)+ic("cardigan","#D9A21F",68,60,28),{glass2:"#FCEBD2"})+
   door(110,54,"#7A5230","#9C6E48")+pot(140)+sidewalk+`<rect x="100" y="98" width="8" height="6" fill="#C9A577"/><rect x="98" y="96" width="12" height="2.4" fill="#B98A5A"/>`,
  fogline:()=>`<rect x="0" y="0" width="160" height="104" fill="#DCE7E0"/><path d="M0,36 L24,14 L40,26 L62,4 L92,30 L114,12 L140,28 L160,18 L160,104 L0,104 Z" fill="#B9CFC2"/>`+
@@ -100,12 +111,16 @@ const FRONTS={
 
 /* a store's inside: back wall, racks or shelves, a counter and the shopkeeper slug. 360 x 170 */
 const INSIDE={
- campus:{wall:"#E6E9EE",trim:"#003C6C",keeper:"sky",goods:[["hoodie","#003C6C","slughoodie"],["tee","#FDC700","campustee"],["cap","#22395B"],["backpack","#2E6B4F"]],rack:"shelf"},
+ campus:{wall:"#E6E9EE",trim:"#003C6C",keeper:"sky",goods:[["zip","#003C6C","ucscfullzip"],["tee","#003C6C","slugtee"],["cap","#003C6C","ballcap"],["crew","#8F98A3","ucsccrew"]],rack:"shelf"},
  thrift:{wall:"#EAD8BC",trim:"#7A5230",keeper:"peach",goods:[["flannel","#C4663A"],["denim","#4C78A8"],["cardigan","#D9A21F"],["blazer","#9AA6B2","thriftblazer"],["tee","#2B2F45","bandtee"]],rack:"rail"},
  fogline:{wall:"#C49A6C",trim:"#2E4A3A",keeper:"mint",goods:[["rain","#2E6B4F"],["fleece","#EFE4CF"],["puffer","#D9A21F"],["sunhat","#7C7F3A"]],rack:"rail"},
  kelp:{wall:"#EFE6F4",trim:"#5E4790",keeper:"lilac",goods:[["blazer","#22395B"],["sweater","#B9A3E3"],["bomber","#7A3E6A"],["minibag","#F49AC1"]],rack:"rail"},
  nest:{wall:"#F3DCCF",trim:"#8A4F3A",keeper:"banana",goods:[["floorlamp","#F0A58C"],["plant","#C4663A"],["rug","#B9A3E3"],["candle","#B9A3E3"],["mirror","#D9A21F"]],rack:"shelf"},
  market:{wall:"#DCE5EA",trim:"#4C78A8",keeper:"lime",goods:[["guitar","#C4663A"],["fridge","#D7DEE5"],["chair","#2B2F45"],["record","#7A5230"]],rack:"shelf"},
+ pmh:{wall:"#F1E3CF",trim:"#A8322A",keeper:"peach",goods:[["slice",""],["pizza",""],["slice",""]],rack:"shelf"},
+ vallarta:{wall:"#F3E0B5",trim:"#2F7A45",keeper:"lime",goods:[["burrito",""],["taco",""],["taco",""]],rack:"shelf"},
+ verve:{wall:"#E7E2DA",trim:"#2B2F45",keeper:"midnight",goods:[["latte",""],["drip",""],["croissant",""]],rack:"shelf"},
+ books:{wall:"#EAD8BC",trim:"#22677A",keeper:"sky",goods:[["books","#C4663A"],["books","#8DB58F"],["books","#B9A3E3"],["books","#22677A"]],rack:"shelf"},
  treats:{wall:"#F6E4D2",trim:"#B9472F",keeper:"lemon",goods:[["boba",""],["latte",""],["burrito",""],["icecream","#F49AC1"],["acai",""]],rack:"shelf"},
  wheels:{wall:"#E9EEF1",trim:"#22262F",keeper:"midnight",goods:[["bike","#2E6B4F","newbike"],["ebike","#2B2F45"],["scooter","#2B2F45"],["lock","#2B2F45"]],rack:"shelf"},
  dropzy:{wall:"#F7DDE8",trim:"#F49AC1",keeper:"peach",goods:[["crop","#F49AC1"],["mesh","#2B2F45"],["bucket","#B9A3E3"],["shades","#8EC1F0"]],rack:"shelf"},
@@ -133,7 +148,7 @@ function storefront(k){
 /* small round badge for a store (used in lists and the diary) */
 function storeArt(k){
  const D=window.SHOPDATA,st=D.STORES[k]||{},c=st.color||"#888";
- const pick={campus:["hoodie","#003C6C","slughoodie"],thrift:["cardigan","#D9A21F"],dropzy:["crop","#F49AC1"],fogline:["rain","#2E6B4F"],kelp:["blazer","#5E4790"],nest:["floorlamp","#F0A58C"],market:["guitar","#C4663A"],tech:["laptop","#4F6377"],treats:["boba",""],wheels:["bike","#D9473B","newbike"]}[k]||["tote",c];
+ const pick={campus:["hoodie","#003C6C","slughoodie"],thrift:["cardigan","#D9A21F"],dropzy:["crop","#F49AC1"],fogline:["rain","#2E6B4F"],kelp:["blazer","#5E4790"],nest:["floorlamp","#F0A58C"],market:["guitar","#C4663A"],tech:["laptop","#4F6377"],treats:["boba",""],pmh:["slice",""],vallarta:["burrito",""],verve:["latte",""],books:["books","#22677A"],wheels:["bike","#D9473B","newbike"]}[k]||["tote",c];
  return `<svg viewBox="0 0 100 100" aria-hidden="true" class="sc"><circle cx="50" cy="50" r="48" fill="${c}" opacity=".16"/>${ic(pick[0],pick[1]||c,14,12,72,pick[2])}</svg>`;
 }
 Object.assign(SA,{storefront,storeArt,FRONTS,interior,INSIDE});

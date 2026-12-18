@@ -6,7 +6,7 @@
 (function(){
 if(typeof render!=="function")return;
 const SA=window.__SA,A=window.SHOPART;
-const FRONT=["profile","picker","create","check"];
+const FRONT=["start","profile","picker","create","check"];
 const isFront=()=>FRONT.includes(UI.screen)||!C;
 const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
