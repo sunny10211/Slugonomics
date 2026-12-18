@@ -106,3 +106,10 @@ details.ledger>summary{cursor:pointer;min-height:48px;display:flex;align-items:c
 details.ledger[open]{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
 @media (prefers-reduced-motion:reduce){.yb-pol figure{transform:none!important}}
 @media (max-width:440px){.yb-top .yb-uc{display:none}}
+
+/* ---------- Phase 3: daily run, real-dates calendar ---------- */
+.p3daily{display:block;margin:10px auto 0;font-size:15px}
+.p3dailycard p{margin:4px 0 10px}
+.p3cal ul{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.p3cal li{font-size:14.5px;line-height:1.35}
+.p3cal li b{display:inline-block;min-width:54px;color:#1B5566}

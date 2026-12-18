@@ -1802,13 +1802,23 @@ function monthStart(){
  if(C.autoSave>0&&C.cash>=C.autoSave+100){moveMoney(C.autoSave);add(out,"Moved to savings (automatic)",C.autoSave);}
  // shortfall goes on the card
  if(C.cash<0&&sav()>0){const t=Math.min(sav(),-C.cash);moveMoney(-t);add(inc,"Overdraft transfer from savings",t);say(`Your checking account ran short, so ${$(t)} moved over from savings to cover it.`);teachHard("overdraft");}
- if(C.cash<0){const short=-C.cash,had=C.card;C.cash=0;C.debt.card+=short;C.card=true;C.flags.everShort=(C.flags.everShort||0)+1;
+ if(C.cash<0){const short=-C.cash,had=C.card;C.cash=0;C.flags.everShort=(C.flags.everShort||0)+1;
   if(!C.worst||short>C.worst.amt)C.worst={m:C.m,amt:short};
-  say(`You came up ${$(short)} short this month. It went on ${had?"your":"a new"} credit card at 25% APR.${loanRoom()>=250?` You can still borrow up to ${$(loanRoom())} in student loans this year at ${(LOAN_RATE*100).toFixed(2)}%. See the Money tab.`:""}`,"k-bad");fx({happy:-5,stress:6});}
+  /* a card stops at its limit: past it, the rest comes from this year's unused federal loan (cheaper than the card) */
+  const over=Math.max(0,C.debt.card+short-C.credit.limit);let onCard=short,lent=0;
+  if(over>0&&loanRoom()>=250){const y=yearOf(C.m);lent=Math.min(loanRoom(),Math.ceil(over/(1-LOAN_FEE)/250)*250);C.extraLoans[y]=(C.extraLoans[y]||0)+lent;addLoan(lent);C.spent.borrowed+=lent;
+   const net=lent*(1-LOAN_FEE);add(inc,"Emergency student loan (after 1.057% fee)",net);onCard=Math.max(0,short-net);C.cash=Math.max(0,net-short);teachHard("loaninterest");}
+  if(onCard>0){C.debt.card+=onCard;C.card=true;}
+  say(lent?`You came up ${$(short)} short this month and your card was near its ${$(C.credit.limit)} limit, so you asked Financial Aid for ${$(lent)} more of this year's student loan to cover the rest${onCard>0?`, and ${$(onCard)} went on your card`:""}.`
+   :`You came up ${$(short)} short this month. It went on ${had?"your":"a new"} credit card at 25% APR.${loanRoom()>=250?` You can still borrow up to ${$(loanRoom())} in student loans this year at ${(LOAN_RATE*100).toFixed(2)}%. See the Money tab.`:""}`,"k-bad");fx({happy:-5,stress:6});}
  if(C.card||C.debt.stu>0)C.credit.months++;
  C.lastMoney={inc,out,m:C.m};
  // card statement and FAFSA come before the month's main event
- if(C.stmtDue>=1&&C.debt.card>=1)C.queue.push({k:"statement"});
+ if(C.stmtDue>=1&&C.debt.card>=1){
+  /* with autopay on, the full statement only interrupts every third month or when the balance jumps; other months it's one diary line */
+  const ls=C.flags.stmtShown,quiet=C.autoPaid&&ls&&C.m-ls.m<3&&C.debt.card<ls.bal+150;
+  if(quiet)say(`Card bill: you owe ${$(C.debt.card)}. Autopay paid the ${$(C.autoPaid.amt)} minimum. Pay more any time in the Money tab.`);
+  else{C.flags.stmtShown={m:C.m,bal:Math.round(C.debt.card)};C.queue.push({k:"statement"});}}
  if(C.calfresh&&C.cfMonth!=null&&C.m>C.cfMonth&&(C.m-C.cfMonth)%6===0)C.queue.push({k:"sar7"});
  if(mi===1&&yearOf(C.m)<4)C.queue.push({k:"fafsa"});
  // this month's main event
@@ -2602,6 +2612,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
-<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script><script src="assets/college-shop/phase2.js"></script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script><script src="assets/college-shop/phase2.js"></script><script src="assets/campus-updates.js"></script><script src="assets/college-shop/phase3.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>

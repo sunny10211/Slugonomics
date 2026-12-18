@@ -138,7 +138,9 @@ function postMonth(){
  // thrift stock rotates
  rollThrift();
 }
-function rollThrift(){const s=S();if(s.thrift.m===C.m)return;const pool=D.ITEMS.filter(i=>i.store==="thrift"&&!owned().some(o=>o.id===i.id));s.thrift={m:C.m,ids:pool.sort(()=>R()-.5).slice(0,6).map(i=>i.id)};}
+function rollThrift(){const s=S();if(s.thrift.m===C.m)return;const pool=D.ITEMS.filter(i=>i.store==="thrift"&&!owned().some(o=>o.id===i.id));/* one roll from the game, then a fixed shuffle, so the size of the pool never shifts later rolls (keeps daily runs repeatable) */
+ let t=Math.floor(R()*4294967296);const rnd=()=>{t=(t+0x6D2B79F5)|0;let x=Math.imul(t^t>>>15,t|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296;};
+ const sh=pool.map(i=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);s.thrift={m:C.m,ids:sh.slice(0,6).map(i=>i.id)};}
 
 /* ---------- cars ---------- */
 function carQuote(c,down,insK,addons){
