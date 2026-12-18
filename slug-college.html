@@ -546,7 +546,7 @@ p.cfrow{display:block}
 .grade div{display:flex;flex-direction:column}
 .grade div b{font-size:22px}
 </style>
-<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css">
+<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css">
 <header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
@@ -1348,6 +1348,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*M
 const $=m=>(m<0?"−$":"$")+Math.round(Math.abs(m)).toLocaleString("en-US");
 const $k=m=>{const a=Math.abs(m),s=m<0?"−$":"$";return a>=1e4?s+Math.round(a/1e3)+"k":s+Math.round(a).toLocaleString("en-US")};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* painted icon for an emoji key when the art is loaded; the emoji itself otherwise */
+const IC=(e,s=24)=>{const a=window.SHOPART;const k=String(e).replace(/\uFE0F/g,"");const h=a&&a.actIcon?(a.actIcon(e,s)||a.actIcon(k,s)):"";return h?`<span class="ico" aria-hidden="true">${h}</span>`:esc(e);};
 const pmt=(P,r,n)=>P<=0?0:P*r/(1-Math.pow(1+r,-n));
 const sign=v=>(v>0?"+":"")+v;
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -1613,8 +1615,8 @@ function realForm(){
   <label class="field" for="r-major"><span class="kicker">Major</span><select id="r-major"><option value="">Undeclared</option>${Object.entries(MAJORS).map(([k,M])=>`<option value="${k}" ${v.major===k?"selected":""}>${esc(M.n)}</option>`).join("")}</select></label></div>
  <div class="rgrp"><h3>🏠 Where you live</h3><div class="seg">${Object.entries(HOMES).map(([k,h])=>chip("home",k,h.n,v.home===k)).join("")}</div>
   <label class="rbf" for="rf-rent"><span><b>Rent or housing</b> <span class="muted small">per month</span><small>${H.hint}</small></span><span class="rbin"><span aria-hidden="true">$</span><input id="rf-rent" inputmode="decimal" type="number" min="0" step="any" data-rf="rent" value="${v.rent!=null&&v.rent!==""?esc(String(v.rent)):""}" placeholder="${H.ph}"></span></label></div>
- ${RGROUPS.map(g=>`<div class="rgrp"><h3>${g.ic} ${g.t}</h3>${g.f.map(num).join("")}</div>`).join("")}
- <div class="rgrp rsum" aria-live="polite"><h3>📊 Your typical month</h3><div id="r-sum">${realSummary(v)}</div></div>`;
+ ${RGROUPS.map(g=>`<div class="rgrp"><h3>${IC(g.ic)} ${g.t}</h3>${g.f.map(num).join("")}</div>`).join("")}
+ <div class="rgrp rsum" aria-live="polite"><h3>${IC("📊")} Your typical month</h3><div id="r-sum">${realSummary(v)}</div></div>`;
 }
 function bindRealForm(){
  document.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{const v=rbGet();const k=b.dataset.rk;v[k]=k==="uyear"?+b.dataset.rv:b.dataset.rv;lsSet(rbKey(),v);render();});
@@ -1798,7 +1800,7 @@ function loanCost(a){const yrs=Math.max(0,(47-C.m)/12)+0.5,grown=a*(1+LOAN_RATE*
 function loanPanel(){
  const y=yearOf(C.m),lim=LOAN_LIMITS[y-1],took=C.fin.loans+(C.extraLoans[y]||0),room=loanRoom(),start=Math.min(room,Math.max(250,Math.round(room/2/250)*250));
  const cost=loanCost(start);
- return `<section class="panel"><div class="ph"><h3>🎓 Student loans</h3><span class="mono ${C.debt.stu>1?"bad":""}">${C.debt.stu>1?"−"+$(C.debt.stu):"$0"}</span></div>
+ return `<section class="panel"><div class="ph"><h3>${IC("🎓")} Student loans</h3><span class="mono ${C.debt.stu>1?"bad":""}">${C.debt.stu>1?"−"+$(C.debt.stu):"$0"}</span></div>
   ${C.debt.stu>1?`<div class="kv small"><span>Subsidized <span class="muted">(no interest in school)</span></span><span>${$(C.debt.sub||0)}</span></div><div class="kv small"><span>Unsubsidized</span><span>${$(C.debt.unsub||0)}</span></div><div class="kv small"><span>Interest built up on unsubsidized</span><span class="bad">${$(C.debt.uint||0)}</span></div>`:""}
   <div class="kv small"><span>Borrowed for year ${y}</span><span>${$(took)} of ${$(lim)}</span></div>
   ${C.pendingLoan?`<p class="hint good">${$(C.pendingLoan)} more is on its way and arrives next month.</p>`:""}
@@ -1961,7 +1963,7 @@ function diary(){
  ${!UI.showAll&&L.length>8?`<button class="more" id="showall">Show all ${L.length} months</button>`:""}</section>`;
 }
 function lifeTab(){
- return header()+progress()+pips(`<button class="nb" data-open="notebook">📒 Lessons <b>${C.lessons.length}/${Object.keys(LESSONS).length}</b></button>`)+diary();
+ return header()+progress()+pips(`<button class="nb" data-open="notebook">${IC("📒",20)} Lessons <b>${C.lessons.length}/${Object.keys(LESSONS).length}</b></button>`)+diary();
 }
 
 /* ======================= SCHOOL ======================= */
@@ -1969,7 +1971,7 @@ function schoolTab(){
  HANDLERS={};
  const g=cumGpa(),diff=C.major?MAJORS[C.major].diff:1;
  let h=header()+pips()+tabHead("School","Study sessions this quarter set your grade when the quarter ends.");
- h+=`<section class="panel"><div class="ph"><h3>🎓 UC Santa Cruz</h3><span class="mono">${g?g.toFixed(2):"—"} GPA</span></div>
+ h+=`<section class="panel"><div class="ph"><h3>${IC("🎓")} UC Santa Cruz</h3><span class="mono">${g?g.toFixed(2):"—"} GPA</span></div>
   <p class="big">${esc(C.college)} College</p>${C.aidHold?`<p class="alert">Your financial aid is on hold until your cumulative GPA is back above 2.0.</p>`:C.plan?`<p class="alert">You're on an academic plan. Next quarter's GPA has to be 2.0 or better to keep your aid.</p>`:C.notice?`<p class="alert">Academic notice: your GPA is below 2.0. Another low quarter puts your aid at risk.</p>`:""}<p class="muted small">${C.major?esc(MAJORS[C.major].n)+(diff>=1.15?" · demanding":diff<=0.9?" · lighter load":""):"Undeclared · you'll declare in year 2"}</p>
   ${inSchool()?`<div class="kv"><span>Study sessions this ${qOf(C.m).toLowerCase()} quarter</span><span>${Math.round(C.effort*10)/10}</span></div>${meter(Math.min(100,C.effort/6*100),tone(Math.min(100,C.effort/6*100)),"Study effort")}
   <p class="hint">About 6 sessions a quarter is a strong effort. High stress, long work hours and low health pull grades down.</p>
@@ -1992,7 +1994,7 @@ function moneyTab(){
   ${C.debt.stu?`<div class="kv small"><span>Student loans at ${(LOAN_RATE*100).toFixed(2)}%</span><span class="bad">−${$(C.debt.stu)}</span></div>`:""}</section>`;
  h+=bankPanel();
  const tin=M.inc.reduce((s,x)=>s+x[1],0),tout=M.out.reduce((s,x)=>s+x[1],0);
- h+=`<section class="panel"><div class="ph"><h3>📊 ${MONTHS[moOf(C.m)]}</h3><span class="mono ${tin-tout<0?"bad":"good"}">${tin-tout<0?"−":"+"}${$(Math.abs(tin-tout))}</span></div>
+ h+=`<section class="panel"><div class="ph"><h3>${IC("📊")} ${MONTHS[moOf(C.m)]}</h3><span class="mono ${tin-tout<0?"bad":"good"}">${tin-tout<0?"−":"+"}${$(Math.abs(tin-tout))}</span></div>
   <div class="blist">${M.inc.map(x=>`<div class="bl"><span>${esc(x[0])}</span><span class="mono good">+${$(x[1])}</span></div>`).join("")}${M.out.map(x=>`<div class="bl"><span>${esc(x[0])}${x[0]==="Tuition & fees"?`<small class="muted" style="display:block;font-size:12px">${C.fin.fees>=OOS_FEES?`California residents pay ${$(UCSC_FEES/3)} a quarter`:`Out-of-state students pay ${$(OOS_FEES/3)} a quarter`}</small>`:""}</span><span class="mono">−${$(x[1])}</span></div>`).join("")}</div>
   <p class="hint">${[0,4,7].includes(moOf(C.m))?"Aid month: this money has to last the whole quarter.":isSummer()?"Summer: no aid until September.":"No aid this month. You're living on what's left from the start of the quarter."}</p></section>`;
  h+=budgetPanel();
@@ -2030,7 +2032,7 @@ function budEffects(){const F=C.fin,fl=foodFloor(),t=[];
 function budgetPanel(){
  const F=C.fin,side=C.home==="campus"?"camp":"off",left=typicalMonth();
  const preset=Object.entries(PRESETS).find(([,p])=>Object.entries(p[side]).every(([k,v])=>F[k]===v));
- return `<section class="panel"><div class="ph"><h3>🧾 Your spending plan</h3><span class="mono ${left<0?"bad":"good"}" id="bud-left">${left<0?"−":"+"}${$(Math.abs(left))}</span></div>
+ return `<section class="panel"><div class="ph"><h3>${IC("🧾")} Your spending plan</h3><span class="mono ${left<0?"bad":"good"}" id="bud-left">${left<0?"−":"+"}${$(Math.abs(left))}</span></div>
   <p class="hint">The number above is what a typical school month leaves you with. Changes start next month.</p>
   <div class="seg">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip ${preset&&preset[0]===k?"on":""}" data-preset="${k}" aria-pressed="${!!(preset&&preset[0]===k)}">${p.n}</button>`).join("")}</div>
   ${Object.entries(BUD).map(([k,b])=>{const[mn,mx]=b[side];return `<label class="field" for="bud-${k}"><span class="kv small"><span>${b.l}</span><b class="mono" id="budv-${k}">${$(F[k])}/mo</b></span><input type="range" id="bud-${k}" data-bud="${k}" min="${mn}" max="${mx}" step="10" value="${clamp(F[k],mn,mx)}"></label>${k==="food"?calfreshRow():""}`;}).join("")}
@@ -2070,15 +2072,15 @@ function doTab(){
  h+=`<div class="seg cats">${CATS.map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-cat="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div>`;
  h+=`<section class="tiles">${ACTS.filter(a=>f==="all"||a.cat===f).map(a=>{const locked=a.lock?a.lock():"",broke=a.cost&&C.cash<a.cost;
   return `<button class="tile ${locked?"locked":""}" data-h="${reg(()=>{if(locked)return;doAct(a);})}" ${locked||C.energy<1||broke?'aria-disabled="true"':""}>
-   <span class="ti" aria-hidden="true">${a.ic}</span><span class="tn">${esc(a.n)}</span>
-   <span class="tfx">${locked?chip("🔒 "+locked,"","lockc"):a.pv.map(([l,v])=>chip(l,typeof v==="number"?sign(v):v,typeof v==="number"?((l==="Stress"?v<0:v>0)?"up":"dn"):"")).join("")}${!locked&&a.cost?chip(`−${$(a.cost)}`,"",broke?"dn":"cost"):""}</span></button>`;}).join("")}</section>`;
+   <span class="ti" aria-hidden="true">${IC(a.ic,40)}</span><span class="tn">${esc(a.n)}</span>
+   <span class="tfx">${locked?chip(IC("🔒",16)+" "+locked,"","lockc"):a.pv.map(([l,v])=>chip(l,typeof v==="number"?sign(v):v,typeof v==="number"?((l==="Stress"?v<0:v>0)?"up":"dn"):"")).join("")}${!locked&&a.cost?chip(`−${$(a.cost)}`,"",broke?"dn":"cost"):""}</span></button>`;}).join("")}</section>`;
  return h;
 }
 function boardTab(){
  const best=lsGet(bestKey(),0),k=best?lbRank(best,PROF?PROF.id:"guest"):null;
  return header()+tabHead("Leaderboard","Each student's best graduation score. Checking doesn't use an action.")+
  `<section class="panel lbme"><div><span class="kicker">Your best</span><p class="lbbig">${best||"—"}<span>/100</span></p></div><div class="lbr"><span class="kicker">Your rank</span><p class="lbbig" data-myrank>${k?`#${k.rank}<span> of ${k.of}</span>`:"—"}</p></div></section>
- <section class="panel"><h3>🏆 Top Slugs</h3><div data-lb>${lbHtml()}</div></section>`;
+ <section class="panel"><h3>${IC("🏆")} Top Slugs</h3><div data-lb>${lbHtml()}</div></section>`;
 }
 
 /* ======================= GRADUATION SUMMARY ======================= */
@@ -2103,10 +2105,10 @@ function summary(){
  return `<section class="hero" style="min-height:230px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">Class of ${YEAR0+4} · ${esc(C.college)} College</span><h1>${esc(C.name)}</h1><p>Fiat slug! You made it through UC Santa Cruz.</p></div></section>
  <section class="panel"><p class="headline">${esc(headline)}</p></section>
  <section class="panel score"><span class="kicker">College score</span><p class="sc">${P.total}<span>/100</span></p><p class="stars" aria-label="${st} of 3 stars">${"★".repeat(st)}${"☆".repeat(3-st)}</p><p class="hint">${C.newBest?"New personal best!":`Your best: ${best}. Beat it next run.`}</p>
-  <div class="goals"><div class="goal ok"><span>💰</span><span>Finances <b class="mono">${P.fin}/25</b></span></div><div class="goal ok"><span>😊</span><span>Wellbeing <b class="mono">${P.well}/25</b></span></div><div class="goal ok"><span>🎓</span><span>Academics <b class="mono">${P.acad}/25</b></span></div><div class="goal ok"><span>📒</span><span>Money lessons <b class="mono">${P.less}/25</b></span></div></div>
+  <div class="goals"><div class="goal ok"><span>${IC("💰",22)}</span><span>Finances <b class="mono">${P.fin}/25</b></span></div><div class="goal ok"><span>${IC("😊",22)}</span><span>Wellbeing <b class="mono">${P.well}/25</b></span></div><div class="goal ok"><span>${IC("🎓",22)}</span><span>Academics <b class="mono">${P.acad}/25</b></span></div><div class="goal ok"><span>${IC("📒",22)}</span><span>Money lessons <b class="mono">${P.less}/25</b></span></div></div>
   <p class="lbrank">🏆 Leaderboard rank <b data-lbrank>${(k=>`#${k.rank} of ${k.of}`)(lbRank(P.total,PROF?PROF.id:"guest"))}</b></p></section>
- ${canPost()?`<section class="panel"><h3>🎓 What did you learn?</h3><p>Take the same ${STUDY_Q.length} questions you answered before and see how your score changes.</p><button class="btn gold" data-h="${reg(()=>{UI.check={phase:"post",i:-1,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Take the after-check</button></section>`:""}
- <section class="panel"><h3>💰 Money</h3>
+ ${canPost()?`<section class="panel"><h3>${IC("🎓")} What did you learn?</h3><p>Take the same ${STUDY_Q.length} questions you answered before and see how your score changes.</p><button class="btn gold" data-h="${reg(()=>{UI.check={phase:"post",i:-1,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Take the after-check</button></section>`:""}
+ <section class="panel"><h3>${IC("💰")} Money</h3>
   <div class="rbtot"><div><small>Net worth</small><b class="mono ${nw<0?"bad":"good"}">${$k(nw)}</b></div><div><small>Savings</small><b class="mono">${$k(C.cash+sav())}</b></div><div><small>Total debt</small><b class="mono ${debt>1?"bad":""}">${$k(debt)}</b></div></div>
   ${C.debt.stu>1?`<div class="kv"><span>Student loans</span><span class="bad">${$(C.debt.stu)}</span></div><p class="hint">Payments start after a 6-month grace period: about <b>${$(pay)} a month for 10 years</b> at ${(LOAN_RATE*100).toFixed(2)}%.</p>`:""}
   ${C.spent.plus?`<div class="kv small"><span>Your family borrowed (Parent PLUS loans)</span><span class="bad">${$(C.spent.plus)}</span></div><p class="hint">Parent PLUS loans are your family's debt, at 9.07% for 2026–27. They don't show in your net worth, but someone is paying them back.</p>`:""}
@@ -2120,12 +2122,12 @@ function summary(){
   <div class="kv"><span>Average stress</span><span>${Math.round(P.avgStress)}</span></div>${lineChart("stress","Stress","var(--coral)")}
   ${bestM?`<div class="kv small"><span>Best month</span><span>${MONTHS[moOf(bestM.m)].slice(0,3)} · year ${yearOf(bestM.m)}</span></div><div class="kv small"><span>Hardest month</span><span>${MONTHS[moOf(worstM.m)].slice(0,3)} · year ${yearOf(worstM.m)}</span></div>`:""}
   <div class="kv small"><span>Close friends at graduation</span><span>${friends}</span></div></section>
- <section class="panel"><h3>🎓 School</h3><div class="kv"><span>Final GPA</span><span>${g.toFixed(2)}</span></div><div class="kv small"><span>Major</span><span>${C.major?esc(MAJORS[C.major].n):"Undeclared"}</span></div><div class="kv small"><span>Club meetings</span><span>${C.flags.club||0}</span></div><div class="kv small"><span>Summers worked</span><span>${C.flags.workedSummer?"Yes":"No"}</span></div>
+ <section class="panel"><h3>${IC("🎓")} School</h3><div class="kv"><span>Final GPA</span><span>${g.toFixed(2)}</span></div><div class="kv small"><span>Major</span><span>${C.major?esc(MAJORS[C.major].n):"Undeclared"}</span></div><div class="kv small"><span>Club meetings</span><span>${C.flags.club||0}</span></div><div class="kv small"><span>Summers worked</span><span>${C.flags.workedSummer?"Yes":"No"}</span></div>
   <div class="kv small"><span>Internships</span><span>${C.career.didIntern||0}</span></div>${C.career.research?`<div class="kv small"><span>Research</span><span>Yes</span></div>`:""}${C.career.leader?`<div class="kv small"><span>Club president</span><span>Yes</span></div>`:""}${C.ra?`<div class="kv small"><span>Resident Assistant</span><span>Yes</span></div>`:""}</section>
  <section class="panel"><h3>💼 What's next</h3>${C.career.accepted&&C.career.offer?`<p class="big">${esc(C.career.offer.co)}</p><div class="kv"><span>Starting salary</span><span>${$(C.career.offer.salary)}</span></div>${C.debt.stu>1?`<div class="kv small"><span>Loan payment as a share of take-home pay</span><span class="${pay/(C.career.offer.salary/12*0.76)>0.1?"bad":"good"}">${Math.round(pay/(C.career.offer.salary/12*0.76)*100)}%</span></div><p class="hint">A common guideline: keep total student loans below your first-year salary, and loan payments under about 10% of take-home pay.</p>`:""}`:C.career.gradIn?`<p class="big">Graduate school this fall</p>`:`<p class="big">Still looking for a full-time job</p><p class="hint">Loan payments start in about six months, job or not.</p>`}</section>
  ${turns.length?`<section class="panel"><h3>Choices that mattered</h3>${turns.slice(0,3).map(([b,s])=>`<div class="turn"><b>${b}</b><span>${esc(s)}</span></div>`).join("")}</section>`:""}
- <section class="panel"><h3>🏆 Top Slugs</h3><div data-lb>${lbHtml()}</div></section>
- <div class="btns"><button class="btn gold" id="newrun">Start college again</button><button class="btn ghost" data-open="notebook">📒 Review lessons</button></div>
+ <section class="panel"><h3>${IC("🏆")} Top Slugs</h3><div data-lb>${lbHtml()}</div></section>
+ <div class="btns"><button class="btn gold" id="newrun">Start college again</button><button class="btn ghost" data-open="notebook">${IC("📒",20)} Review lessons</button></div>
  ${diary()}`;
 }
 
@@ -2134,7 +2136,7 @@ const SLUG_SVG=`<svg class="slug" viewBox="0 0 120 80" aria-hidden="true"><path 
 function boardLocal(){
  const rows=PROFILES.map(p=>({p,b:lsGet("scBest_"+p.id,0)})).filter(r=>r.b>0).sort((a,b)=>b.b-a.b).slice(0,8);
  if(!rows.length)return"";
- return `<section class="panel"><h3>🏆 Best runs on this device</h3>${rows.map((r,i)=>`<div class="kv"><span>${i+1}. ${r.p.emoji} ${esc(r.p.name)} <span class="small muted">· ${esc(r.p.college)}</span></span><span>${r.b}</span></div>`).join("")}</section>`;
+ return `<section class="panel"><h3>${IC("🏆")} Best runs on this device</h3>${rows.map((r,i)=>`<div class="kv"><span>${i+1}. ${r.p.emoji} ${esc(r.p.name)} <span class="small muted">· ${esc(r.p.college)}</span></span><span>${r.b}</span></div>`).join("")}</section>`;
 }
 function createScreen(){
  const c=UI.create,best=lsGet(bestKey(),0),real=(c.mode||"real")==="real";
@@ -2148,17 +2150,17 @@ function createScreen(){
   <div class="field"><span class="kicker">Gender</span><div class="seg">${[["woman","Woman"],["man","Man"],["nonbinary","Nonbinary"]].map(([k,l])=>`<button class="chip ${c.gender===k?"on":""}" data-cg="${k}" aria-pressed="${c.gender===k}">${l}</button>`).join("")}</div></div>
   <div class="field"><span class="kicker">Health insurance</span><div class="seg"><button class="chip ${(c.ins||"ship")==="ship"?"on":""}" data-ci="ship" aria-pressed="${(c.ins||"ship")==="ship"}">UC SHIP<small>${$(SHIP_Q)} a quarter</small></button><button class="chip ${c.ins==="family"?"on":""}" data-ci="family" aria-pressed="${c.ins==="family"}">Stay on my family's plan<small>$0, waiver needed</small></button><button class="chip ${c.ins==="medi"?"on":""}" data-ci="medi" aria-pressed="${c.ins==="medi"}">Medi-Cal<small>$0, low income only</small></button></div><span class="hint">UCSC enrolls every student in UC SHIP and bills ${$(SHIP_Q*3)} a year unless you waive it with a family plan that covers care in Santa Cruz.${real?"":" Financial aid counts UC SHIP as a school cost, so aid offers include more when you're enrolled."}</span></div>
   <div class="field"><span class="kicker">Hometown</span><div class="seg">${Object.entries(CITY_LABEL).map(([k,n])=>`<button class="chip ${c.city===k?"on":""}" data-cc="${k}" aria-pressed="${c.city===k}">${n}</button>`).join("")}</div>${c.city==="outofstate"?`<span class="hint">Out-of-state students pay ${$(OOS_FEES)} a year in tuition and fees, ${$(NONRES_TUITION)} more than California residents, and don't qualify for Cal Grants or UC grants.</span>`:""}</div>
-  ${real?`<p class="note">🔒 Your numbers stay on this device and are never posted.</p>${realForm()}`
+  ${real?`<p class="note">${IC("🔒",18)} Your numbers stay on this device and are never posted.</p>${realForm()}`
   :`<div class="field"><span class="kicker">Family money</span><div class="seg">${[["random","Random"],["low","Struggling"],["mid","Getting by"],["high","Comfortable"]].map(([k,l])=>`<button class="chip ${c.wealth===k?"on":""}" data-cw="${k}" aria-pressed="${c.wealth===k}">${l}</button>`).join("")}</div><span class="hint">Struggling families get more grant aid. Comfortable families help pay.</span></div>`}
   <button class="btn gold big" id="c-go">${real?"Start with my numbers":"Start first year"}</button></section>
- <section class="how"><div><b>📅 48 months</b><span>September of year 1 to the summer after graduation.</span></div><div><b>📒 Money lessons</b><span>Real concepts unlock as they happen to you.</span></div><div><b>⭐ College score</b><span>${best?`Your best so far: ${best}/100.`:"Finances, wellbeing, grades and lessons, out of 100."}</span></div></section>
+ <section class="how"><div><b>${IC("📅",22)} 48 months</b><span>September of year 1 to the summer after graduation.</span></div><div><b>${IC("📒",22)} Money lessons</b><span>Real concepts unlock as they happen to you.</span></div><div><b>⭐ College score</b><span>${best?`Your best so far: ${best}/100.`:"Finances, wellbeing, grades and lessons, out of 100."}</span></div></section>
  ${boardLocal()}
  <footer>A student-made game. Not affiliated with UC Santa Cruz or any business named. Places are used as the setting. Education, not financial advice. <button class="more" data-open="about" style="padding:0;font-size:12px">About &amp; sources</button> · <a href="index.html#privacy">Privacy</a> · <a href="index.html#terms">Terms</a></footer>`;
 }
 function dock(){
  if(!C||C.done||["create","profile","picker","check"].includes(UI.screen))return"";
  const b=(t,e,l)=>`<button data-tab="${t}" class="${UI.tab===t?"on":""}" aria-current="${UI.tab===t?"page":"false"}"><span class="e" aria-hidden="true">${window.SHOPART?SHOPART.uiIcon(t):e}</span>${l}</button>`;
- return `<div class="in">${b("life","📖","Diary")}${b("school","🎓","School")}${b("money","💰","Money")}<button class="age ${C.energy?"":"pulse"}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month"><b>+1</b>Month</button>${b("people","❤️","People")}${b("do","✨","Activities")}${window.SHOP&&SHOP.on()?b("shop","🛍️","Shop"):b("board","🏆","Ranks")}</div>`;
+ return `<div class="in">${b("life","📖","Diary")}${b("school","🎓","School")}${b("money","💰","Money")}<button class="age ${C.energy?"":"pulse"} ${window.SHOPART&&SHOPART.calendar?"calbtn":""}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month, to ${MONTHS[(C.m+1)%12]}">${window.SHOPART&&SHOPART.calendar?SHOPART.calendar(MONTHS[C.m%12].slice(0,3),MONTHS[(C.m+1)%12].slice(0,3),{w:54})+"<span>Next month</span>":"<b>+1</b>Month"}</button>${b("people","❤️","People")}${b("do","✨","Activities")}${window.SHOP&&SHOP.on()?b("shop","🛍️","Shop"):b("board","🏆","Ranks")}</div>`;
 }
 
 /* ======================= SHEETS ======================= */
@@ -2174,9 +2176,9 @@ function sheet(){
    ${o.chips&&o.chips.length?`<div class="tfx big">${o.chips.map(c=>chip(c.l,c.money?(c.v>0?"+":"−")+$(Math.abs(c.v)):sign(c.v),c.good?"up":"dn")).join("")}</div>`:""}
    ${o.why?`<div class="why"><b>Why it matters</b><p>${esc(o.why)}</p></div>`:""}<button class="btn" id="cont">Continue</button>`,false,o.title);}
  if(S.kind==="lesson"){const L=LESSONS[S.id];
-  return wrap(`<span class="where">New money lesson · ${C.lessons.length} of ${Object.keys(LESSONS).length}</span><div class="lcard"><span class="lic" aria-hidden="true">${L.ic}</span><h2>${esc(L.t)}</h2><p>${esc(L.c)}</p><p class="tipl">💡 ${esc(L.tip)}</p></div><button class="btn gold" id="cont">Got it</button>`,false,L.t);}
+  return wrap(`<span class="where">New money lesson · ${C.lessons.length} of ${Object.keys(LESSONS).length}</span><div class="lcard"><span class="lic" aria-hidden="true">${IC(L.ic,56)}</span><h2>${esc(L.t)}</h2><p>${esc(L.c)}</p><p class="tipl">${IC("💡",20)} ${esc(L.tip)}</p></div><button class="btn gold" id="cont">Got it</button>`,false,L.t);}
  if(S.kind==="notebook"){const all=Object.entries(LESSONS);
-  return wrap(`<h2>Money lessons</h2><p class="muted small">${C?C.lessons.length:0} of ${all.length} unlocked. Lessons unlock when the moment happens in college.</p><div class="nbook">${all.map(([k,L])=>C&&C.lessons.includes(k)?`<details class="nbc"><summary><span aria-hidden="true">${L.ic}</span> ${esc(L.t)}</summary><p>${esc(L.c)}</p><p class="tipl">💡 ${esc(L.tip)}</p></details>`:`<div class="nbc locked"><span aria-hidden="true">🔒</span> Locked</div>`).join("")}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Money lessons");}
+  return wrap(`<h2>Money lessons</h2><p class="muted small">${C?C.lessons.length:0} of ${all.length} unlocked. Lessons unlock when the moment happens in college.</p><div class="nbook">${all.map(([k,L])=>C&&C.lessons.includes(k)?`<details class="nbc"><summary><span aria-hidden="true">${IC(L.ic,26)}</span> ${esc(L.t)}</summary><p>${esc(L.c)}</p><p class="tipl">${IC("💡",20)} ${esc(L.tip)}</p></details>`:`<div class="nbc locked"><span aria-hidden="true">${IC("🔒",26)}</span> Locked</div>`).join("")}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Money lessons");}
  if(S.kind==="howto"){const off=lsGet("scWelcomeOff",false);return wrap(`<span class="where">Welcome to Slug College</span><h2>How to play</h2>
   <p class="lead">Live four years at UC Santa Cruz, one month at a time. Every choice about money, classes, work and friends changes where you stand at graduation.</p>
   <h3 class="hsec">Each month</h3>
@@ -2201,9 +2203,9 @@ function sheet(){
  if(S.kind==="restart")return wrap(`<span class="where">Restart</span><h2>Start over?</h2><p>${esc(C.name)}'s run (${esc(when(C.m))}) will end here and can't be recovered.</p>
   <div class="btns"><button class="btn" id="r-go">Restart</button><button class="btn ghost" id="r-cancel">Keep playing</button></div>`,false,"Restart");
  if(S.kind==="confirm")return wrap(`<h2>Are you sure?</h2><p>${esc(S.text)}</p><div class="btns"><button class="btn" id="yes">Yes</button><button class="btn ghost" id="closesheet">Cancel</button></div>`,true,"Confirm");
- if(S.kind==="menu")return wrap(`<h2>Menu</h2><div class="opts"><button class="opt" data-open="study"><span><span class="t">📊 Learning results</span><span class="s">Before vs. after scores and survey</span></span></button><button class="opt" data-open="board"><span><span class="t">🏆 Leaderboard</span><span class="s">Best graduation scores</span></span></button><button class="opt" data-open="notebook"><span><span class="t">📒 Money lessons</span></span></button><button class="opt" data-restart><span><span class="t">↺ Restart</span><span class="s">This run ends here</span></span></button><button class="opt" id="pf-edit"><span><span class="t">${PROF?PROF.emoji:"👤"} Edit my profile</span><span class="s">${PROF?esc(PROF.name)+" · "+esc(PROF.college)+" College":""}</span></span></button><button class="opt" id="pf-switch"><span><span class="t">🔁 Switch student</span><span class="s">Your run is saved</span></span></button><button class="opt" data-open="howto"><span><span class="t">❓ How to play</span></span></button><button class="opt" id="bigtext"><span><span class="t">🔠 Larger text</span><span class="s">${document.documentElement.dataset.size==="lg"?"On":"Off"}</span></span></button><button class="opt" data-open="about"><span><span class="t">About &amp; sources</span></span></button></div><button class="btn ghost" id="closesheet">Close</button>`,true,"Menu");
+ if(S.kind==="menu")return wrap(`<h2>Menu</h2><div class="opts"><button class="opt" data-open="study"><span><span class="t">${IC("📊",20)} Learning results</span><span class="s">Before vs. after scores and survey</span></span></button><button class="opt" data-open="board"><span><span class="t">🏆 Leaderboard</span><span class="s">Best graduation scores</span></span></button><button class="opt" data-open="notebook"><span><span class="t">📒 Money lessons</span></span></button><button class="opt" data-restart><span><span class="t">↺ Restart</span><span class="s">This run ends here</span></span></button><button class="opt" id="pf-edit"><span><span class="t">${PROF?PROF.emoji:"👤"} Edit my profile</span><span class="s">${PROF?esc(PROF.name)+" · "+esc(PROF.college)+" College":""}</span></span></button><button class="opt" id="pf-switch"><span><span class="t">🔁 Switch student</span><span class="s">Your run is saved</span></span></button><button class="opt" data-open="howto"><span><span class="t">❓ How to play</span></span></button><button class="opt" id="bigtext"><span><span class="t">🔠 Larger text</span><span class="s">${document.documentElement.dataset.size==="lg"?"On":"Off"}</span></span></button><button class="opt" data-open="about"><span><span class="t">About &amp; sources</span></span></button></div><button class="btn ghost" id="closesheet">Close</button>`,true,"Menu");
  if(S.kind==="study"){setTimeout(loadStudyAll,0);return wrap(`<h2>📊 Learning results</h2><p class="muted small">Students answer the same ${STUDY_Q.length} questions before their first run and after graduating.</p><div data-study>${studyHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Learning results");}
- if(S.kind==="board")return wrap(`<h2>🏆 Top Slugs</h2><p class="muted small">Each student's best graduation score.</p><div data-lb>${lbHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Leaderboard");
+ if(S.kind==="board")return wrap(`<h2>${IC("🏆",28)} Top Slugs</h2><p class="muted small">Each student's best graduation score.</p><div data-lb>${lbHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Leaderboard");
  if(S.kind==="about")return wrap(`<h2>About Slug College</h2>
   <p class="credit-about">Created by <b>Sungjun Lee</b>, UC Santa Cruz.</p>
   <p>A college simulator set at UC Santa Cruz. Each month the bills come due, something happens, and you decide what to do with two actions. Money uses rough local numbers so the choices feel real.</p>
@@ -2449,7 +2451,10 @@ function bind(){
  const q=(s,f)=>document.querySelectorAll(s).forEach(f),on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
  q("[data-tab]",b=>b.onclick=()=>{const t=b.dataset.tab;UI.tab=UI.tab===t&&t!=="life"?"life":t;UI.sheet=null;render();window.scrollTo(0,0);});
  q("[data-h]",b=>b.onclick=()=>{if(b.getAttribute("aria-disabled")==="true"){if(C&&C.energy<1)toast("No actions left. Tap +1 Month to continue.");return;}const f=HANDLERS[b.dataset.h];if(f)f();});
- on("ageup",()=>{if(C.pending){UI.sheet={kind:"event"};render();return;}nextMonth();UI.tab="life";if(C.done){render();window.scrollTo(0,0);return;}advance();window.scrollTo(0,0);});
+ on("ageup",e=>{if(C.pending){UI.sheet={kind:"event"};render();return;}const btn=e&&e.currentTarget;
+  /* the calendar page tears off first, then the month turns (instant with reduced motion) */
+  if(btn&&btn.classList.contains("calbtn")&&!btn.classList.contains("tear")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){btn.classList.add("tear");setTimeout(()=>btn.click(),320);return;}
+  nextMonth();UI.tab="life";if(C.done){render();window.scrollTo(0,0);return;}advance();window.scrollTo(0,0);});
  q("[data-ev]",b=>b.onclick=()=>{if(b.getAttribute("aria-disabled")==="true")return;resolveEvent(+b.dataset.ev);render();});
  on("cont",advance);
  on("closesheet",()=>{UI.sheet=null;render();});
@@ -2521,6 +2526,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
-<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art.js"></script><script src="assets/college-shop/shop.js"></script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>

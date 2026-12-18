@@ -20,6 +20,12 @@ const has=fx=>on()&&owned().some(o=>{const i=it(o.id);return i&&i.fx===fx&&!o.br
 const hasRoom=fx=>on()&&owned().some(o=>{const i=it(o.id);return i&&i.fx===fx&&o.placed;});
 const activeFx=fx=>{const i0=ITEMS_FX[fx];return i0?i0():has(fx);};
 const ITEMS_FX={study:()=>hasRoom("study"),fridge:()=>hasRoom("fridge"),coffee:()=>hasRoom("coffee"),chair:()=>hasRoom("chair"),sleep:()=>hasRoom("sleep"),tidy:()=>hasRoom("tidy"),guitar:()=>hasRoom("guitar")};
+function roomMood(){const st=C.st||{};return st.stress>65?"stressed":st.health<35?"sleepy":st.happy>=60?"happy":"ok";}
+function roomDetails(){const d=[],mo=C.m%12,school=mo<=9;
+ if(C.cash<250)d.push("ramen");if(school&&mo>=1&&mo<=6)d.push("fafsa");if(school)d.push("textbooks");
+ if((C.st&&C.st.stress>55)||(C.fin&&C.fin.hours>15))d.push("laundry");if(has("rain"))d.push("raincoat");
+ if(people("friend").some(p=>p.bond>=60)&&mo===0)d.push("pizza");return d;}
+function roomArt(extra){const s=S();return A.room(Object.assign({home:homeKey(),month:C.m,mood:roomMood(),details:roomDetails(),items:owned().filter(o=>o.placed).map(o=>({art:it(o.id).art,slot:it(o.id).slot,color:col(o.color),uid:o.uid})),look:s.look,wear:wearItems(),car:carArt()},extra||{}));}
 function carArt(){const c=S().car;return c?D.CARS.find(x=>x.id===c.id)||null:null;}
 function homeKey(){return C.home==="campus"?"campus":C.home==="family"?"family":C.home==="own"?"own":"shared";}
 function slotsFree(slot){const cap=D.SPACE[homeKey()].slots[slot]||0;const used=owned().filter(o=>o.placed&&it(o.id).slot===slot).length;return cap-used;}
@@ -206,7 +212,7 @@ function stage(cls=""){const s=S();return `<div class="sh-stage ${cls}">${A.slug
 function wearItems(){const s=S(),w={};Object.entries(s.wear).forEach(([k,u])=>{const o=owned().find(x=>x.uid===u);if(o)w[k]={art:it(o.id).art,color:col(o.color)};});return w;}
 function roomCard(){
  const s=S(),cap=spaceCap(),used=spaceUsed(),cf=comfort(),sm=styleMatch();
- return `<section class="panel sh-roomcard"><div class="sh-roomsvg">${A.room({home:homeKey(),items:owned().filter(o=>o.placed).map(o=>({art:it(o.id).art,slot:it(o.id).slot,color:col(o.color),uid:o.uid})),look:s.look,wear:wearItems(),car:carArt()})}</div>
+ return `<section class="panel sh-roomcard"><div class="sh-roomsvg">${roomArt(UI.shop&&UI.shop.v==="room"?{edit:true,caps:D.SPACE[homeKey()].slots}:null)}</div>
  <div class="sh-roomrow"><div><b>${esc(D.SPACE[homeKey()].n)}</b><span class="sh-meta"><span>${used} of ${cap} spots used</span>${cf?`<span>Comfort +${cf}</span>`:""}${sm?`<span>${esc(styleName(sm))} style</span>`:""}</span></div>
  <div class="btns"><button class="btn sm ghost" data-h="${reg(()=>{UI.tab="shop";UI.shop={v:"room"};render();window.scrollTo(0,0);})}">Decorate</button><button class="btn sm" data-h="${reg(()=>{UI.tab="shop";UI.shop={v:"home"};render();window.scrollTo(0,0);})}">Shop</button></div></div></section>`;
 }
@@ -356,7 +362,7 @@ function summaryCard(){
  if(!on())return"";const s=S(),list=owned().filter(o=>o.paid>0);
  const jp=s.stats.spent>0?s.stats.joy/s.stats.spent*100:0;
  const best=list.slice().sort((a,b)=>(it(b.id).joy/b.paid)-(it(a.id).joy/a.paid))[0];
- return `<section class="panel"><h3>Your stuff</h3><div class="sh-roomsvg">${A.room({home:homeKey(),items:owned().filter(o=>o.placed).map(o=>({art:it(o.id).art,slot:it(o.id).slot,color:col(o.color)})),look:s.look,wear:wearItems(),car:carArt()})}</div>
+ return `<section class="panel"><h3>Your stuff</h3><div class="sh-roomsvg">${roomArt({month:C.m})}</div>
  <div class="kv"><span>Spent in the shop over four years</span><span>${money(Math.round(s.stats.spent))}</span></div><div class="kv"><span>Got back by selling</span><span>${money(Math.round(s.stats.resale))}</span></div>
  <div class="kv"><span>Joy per $100 spent</span><span>${jp?jp.toFixed(1):"—"}</span></div>${best?`<div class="kv"><span>Best buy for the money</span><span>${esc(it(best.id).n)}</span></div>`:""}
  <p class="hint">Your score already counts this: happiness raises well-being, and spending lowers net worth. The best lives here weren't the most expensive ones.</p></section>`;
@@ -371,7 +377,7 @@ const _ms=monthStart;monthStart=function(){preMonth();_ms();postMonth();};
 const _mv=moveTo;moveTo=function(){const r=_mv.apply(this,arguments);afterMove();return r;};
 const _sheet=sheet;sheet=function(){const S0=UI.sheet;if(S0&&on()&&String(S0.kind).indexOf("shop_")===0){const inner=sheetHtml(S0);if(inner)return `<div class="ov" id="ov"><div class="sheet sh-sheet" role="dialog" aria-label="${esc(S0.kind==="shop_car"?"Buy a car":"Buy")}">${inner}</div></div>`;}return _sheet();};
 const _life=lifeTab;lifeTab=function(){const h=_life();if(!on())return h;const i=h.indexOf('<section class="diary');return i>0?h.slice(0,i)+roomCard()+h.slice(i):h+roomCard();};
-const _sum=summary;summary=function(){const h=_sum();if(!on())return h;const k='<section class="panel"><h3>🏆 Top Slugs</h3>',i=h.indexOf(k);return i>0?h.slice(0,i)+summaryCard()+h.slice(i):h+summaryCard();};
+const _sum=summary;summary=function(){const h=_sum();if(!on())return h;const k='<section class="panel"><h3>'+IC("🏆")+' Top Slugs</h3>',i=h.indexOf(k);return i>0?h.slice(0,i)+summaryCard()+h.slice(i):h+summaryCard();};
 const _rt=roomieTick;roomieTick=function(){if(!on())return _rt();const r=people("roommate")[0];if(!r||!r.traits)return _rt();const t=r.traits,keep={...t};if(activeFx("sleep")&&t.sched==="night")t.sched="early";if(activeFx("tidy")&&t.tidy==="messy"&&pr(.5))t.tidy="neat";_rt();r.traits=keep;};
 const _io=internOdds;internOdds=function(sc){return Math.min(.85,_io(sc)+(on()&&has("interview")?.05*(sc||1):0));};
 const _fs=fixState;fixState=function(){_fs();if(C&&!C.real)init();};

@@ -1,0 +1,77 @@
+/* Slug College, Fog and Redwood (art pass, Dec 2026). Loaded last, so it wins over theme.css and shop.css.
+   Palette: Fog #F4EEE4, Canopy #1E3B33, Redwood #8A3D2A, Banana Slug #FDC700 (fills only), Pacific #22677A, UCSC Navy #003C6C.
+   Light only: the game's mood comes from the room's month light, not a dark mode. */
+@font-face{font-family:"Fraunces";src:url(../fonts/games/fraunces-soft-var-latin.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2212}
+@font-face{font-family:"Fraunces";src:url(../fonts/games/fraunces-soft-var-latin-ext.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+
+:root,:root[data-theme],:root[data-theme="dark"]{color-scheme:light;
+ --bg:#F4EEE4;--surface:#FBF8F2;--surface-2:#EFE7DA;--ink:#1E3B33;--muted:#4A5A55;--line:#E2D8C8;
+ --kelp:#1E3B33;--kelp-ink:#FBF8F2;--gold:#FDC700;--gold-ink:#1E3B33;--sea:#22677A;--coral:#A3322A;--good:#2F6A4A;--warn:#8A5A00;
+ --hp:#C0392B;--joy:#C98A00;--iq:#22677A;--soc:#2F6A4A;
+ --pink:#F2C7C0;--mint:#D3E8D6;--sky:#D6E6EC;
+ --display:"Fraunces",Georgia,serif;
+ --shadow:0 1px 0 rgba(30,59,51,.04);--shadow-soft:0 10px 26px -18px rgba(30,59,51,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light;
+ --bg:#F4EEE4;--surface:#FBF8F2;--surface-2:#EFE7DA;--ink:#1E3B33;--muted:#4A5A55;--line:#E2D8C8;
+ --kelp:#1E3B33;--kelp-ink:#FBF8F2;--gold:#FDC700;--gold-ink:#1E3B33;--sea:#22677A;--coral:#A3322A;--good:#2F6A4A;--warn:#8A5A00;
+ --hp:#C0392B;--joy:#C98A00;--iq:#22677A;--soc:#2F6A4A;--pink:#F2C7C0;--mint:#D3E8D6;--sky:#D6E6EC}}
+body{background:var(--bg)!important;color:var(--ink)}
+
+/* type: Fraunces, soft and a little wonky, for headings and big numbers */
+h1,h2,h3,.thead h2,.sheet h2,.cash b,.dock .age b,.sh-sn,.lcard h2{font-family:var(--display);font-weight:650;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:0}
+h2{line-height:1.1}
+.cash b{font-weight:700;font-size:28px}
+
+/* painted icons that replaced emoji */
+.ico{display:inline-flex;vertical-align:-.3em;margin-right:2px}
+.ico svg{display:block}
+h3 .ico svg{width:24px;height:24px}
+.ti .ico{margin:0}.ti .ico svg{width:44px;height:44px}
+.lic .ico svg{width:64px;height:64px}
+.tipl .ico{vertical-align:-.35em}
+
+/* the player's slug as the avatar: a head crop that clips */
+.ava.slughead,.sh-mehead{overflow:hidden;background:#FFF3C7;border-radius:20px}
+.ava.slughead svg,.sh-mehead svg{width:100%;height:100%;margin:0;display:block}
+svg.sh-head{overflow:hidden}
+
+/* buttons: canopy primary, never a bright "buy" against a gray "cancel" */
+.btn{border-radius:12px}
+.btn.gold{color:#1E3B33}
+
+/* panels: paper, a hairline, no glow */
+.panel,.who,.prog,.gauges.strip{background:var(--surface);border-color:var(--line)}
+.sh-roomsvg{background:linear-gradient(#EFE7DA,#F4EEE4);border-radius:18px}
+
+/* dock with the tear-off calendar as Next month */
+.dock{background:var(--surface);border-top-color:var(--line)}
+.dock button.on{color:var(--ink);background:#FFF3C7}
+.dock .age.calbtn{background:none;box-shadow:none;height:auto;margin-top:-30px;gap:0;color:var(--ink);font-size:11.5px;font-weight:700}
+.dock .in{grid-template-columns:repeat(3,minmax(0,1fr)) 84px repeat(3,minmax(0,1fr))}
+.dock .age.calbtn span{white-space:nowrap;font-size:11.5px;overflow:visible}
+.dock .age.calbtn{overflow:visible;padding:0}
+.dock .age.calbtn svg{width:54px;height:54px;display:block;overflow:visible}
+.dock .age.calbtn .sc-cal-page{transform-origin:32px 10px;transition:transform .3s ease-in,opacity .3s ease-in}
+.dock .age.calbtn.tear .sc-cal-page{transform:rotate(-14deg) translate(-6px,26px);opacity:0}
+.dock .age.calbtn.pulse svg{animation:calnudge 2.4s ease-in-out infinite}
+@keyframes calnudge{0%,86%,100%{transform:none}90%{transform:rotate(-5deg)}95%{transform:rotate(4deg)}}
+.dock .age.calbtn[aria-disabled="true"]{opacity:.55}
+
+@media (prefers-reduced-motion:reduce){
+ .dock .age.calbtn .sc-cal-page{transition:none}
+ .dock .age.calbtn.pulse svg{animation:none}
+}
+.dock button{font-size:11px;letter-spacing:-.01em}
+
+/* desktop: the dock becomes a left rail, the calendar sits at its foot */
+@media (min-width:1100px){
+ body{padding-left:156px!important}
+ .wrap,.sitebar{max-width:760px}
+ .dock{left:0!important;right:auto!important;top:0!important;bottom:0!important;width:156px;border-radius:0!important;border-top:0!important;border-right:1px solid var(--line);box-shadow:none!important;margin:0!important;padding:0!important;transform:none!important}
+ .dock .in{display:flex!important;flex-direction:column;height:100%;max-width:none;padding:22px 10px 18px;gap:4px;align-items:stretch}
+ .dock button{flex-direction:row!important;justify-content:flex-start;gap:12px;min-height:48px;padding:0 12px!important;font-size:15px!important;font-weight:650;border-radius:12px}
+ .dock button .e svg{width:24px;height:24px}
+ .dock .age.calbtn{order:99;margin-top:auto!important;flex-direction:column!important;justify-content:center;align-items:center;font-size:14px!important;padding:8px 0!important}
+ .dock .age.calbtn svg{width:76px;height:76px}
+ .dock .age.calbtn span{font-size:14px}
+}
