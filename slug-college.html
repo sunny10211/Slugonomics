@@ -2218,7 +2218,7 @@ function sheet(){
  if(S.kind==="study"){setTimeout(loadStudyAll,0);return wrap(`<h2>📊 Learning results</h2><p class="muted small">Students answer the same ${STUDY_Q.length} questions before their first run and after graduating.</p><div data-study>${studyHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Learning results");}
  if(S.kind==="board")return wrap(`<h2>${IC("🏆",28)} Top Slugs</h2><p class="muted small">Each student's best graduation score.</p><div data-lb>${lbHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Leaderboard");
  if(S.kind==="about")return wrap(`<h2>About Slug College</h2>
-  <p class="credit-about">Created by <b>Sungjun Lee</b>, UC Santa Cruz.</p>
+  <p class="credit-about">Created by <b>Sungjun Lee &amp; Dutch Turner</b>, UC Santa Cruz.</p>
   <p>A college simulator set at UC Santa Cruz. Each month the bills come due, something happens, and you decide what to do with two actions. Money uses rough local numbers so the choices feel real.</p>
   <h3>Where the numbers come from</h3><ul class="small facts">
   <li>UCSC 2026–27 budget for entering California residents (UCSC Financial Aid): tuition and fees $17,439; campus housing $15,120 and food $6,837; books $1,212; personal $2,727. the student health plan is a separate choice</li>
@@ -2446,7 +2446,7 @@ function render(){
  else if(!C||UI.screen==="create")app.innerHTML=createScreen();
  else if(C.done)app.innerHTML=summary();
  else app.innerHTML=({life:lifeTab,school:schoolTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab,shop:(window.SHOP&&SHOP.on()?window.shopTab:lifeTab)}[UI.tab]||lifeTab)();
- app.insertAdjacentHTML("beforeend",`<p class="credit">Slug College · Created by <b>Sungjun Lee</b> · © ${YEAR0}</p>`);
+ app.insertAdjacentHTML("beforeend",`<p class="credit">Slug College · Created by <b>Sungjun Lee &amp; Dutch Turner</b> · © ${YEAR0}</p>`);
  document.getElementById("dock").innerHTML=dock();
  document.getElementById("sheet").innerHTML=sheet();
  bind();bindProfile();
