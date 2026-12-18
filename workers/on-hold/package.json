@@ -1,0 +1,16 @@
+{
+  "name": "slugonomics-on-hold",
+  "private": true,
+  "type": "module",
+  "description": "Live AI characters for the On Hold game. Off until deployed with an API key.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}
