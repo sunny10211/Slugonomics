@@ -2041,7 +2041,7 @@ function sheet(){
  if(S.kind==="study"){setTimeout(loadStudyAll,0);return wrap(`<h2>📊 Learning results</h2><p class="muted small">Students answer the same ${STUDY_Q.length} questions before and after their first life.</p><div data-study>${studyHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Learning results");}
  if(S.kind==="board")return wrap(`<h2>🏆 Top Slugs</h2><p class="muted small">Each student's best life score. Finish a life to post yours.</p><div data-lb>${lbHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Leaderboard");
  if(S.kind==="about")return wrap(`<h2>About Slug Life</h2>
-  <p class="credit-about">Created by <b>Sungjun Lee</b>, UC Santa Cruz.</p>
+  <p class="credit-about">Created by <b>Sungjun Lee &amp; Dutch Turner</b>, UC Santa Cruz.</p>
   <p>A life simulator set in Santa Cruz County, made by UCSC students. Each year you age up, life happens, and you decide what to do with three actions. Money, school and careers use rough local numbers so the choices feel real.</p>
   <h3>Where the numbers come from</h3><ul class="small facts">
   <li>Minimum wage $16.90/hr: California, 2026</li><li>UCSC tuition and fees $17,439 a year for entering California residents, plus $21,957 for campus housing and food (UCSC Financial Aid 2026–27 budget)</li>
@@ -2072,7 +2072,7 @@ function render(){
  else if(!G||UI.screen==="create")app.innerHTML=createScreen();
  else if(!G.alive)app.innerHTML=obituary();
  else app.innerHTML=({life:lifeTab,path:pathTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab}[UI.tab]||lifeTab)();
- app.insertAdjacentHTML("beforeend",`<p class="credit">Slug Life · Created by <b>Sungjun Lee</b> · © ${YEAR0}</p>`);
+ app.insertAdjacentHTML("beforeend",`<p class="credit">Slug Life · Created by <b>Sungjun Lee &amp; Dutch Turner</b> · © ${YEAR0}</p>`);
  document.getElementById("dock").innerHTML=dock();
  document.getElementById("sheet").innerHTML=sheet();
  bind();bindProfile();bindReal();
