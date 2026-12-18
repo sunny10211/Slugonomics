@@ -12,7 +12,7 @@ let UIDN=0;
 function S(){return C.shop;}
 function init(){
  if(!C||C.real)return;
- if(!C.shop)C.shop={look:{body:"banana",eyes:"round",mouth:"smile",blush:true,spots:true},owned:[],wear:{},wish:[],car:null,storage:false,stats:{spent:0,joy:0,treats:{},resale:0,funBuys:[]},dz:{visits:0,lastVisitM:-1,bought:0,revealed:false},thrift:{m:-1,ids:[]},coupon:null,nid:1};
+ if(!C.shop)C.shop={look:Object.assign({body:"banana",eyes:"round",mouth:"smile",blush:true,spots:true},typeof PROF!=="undefined"&&PROF&&PROF.look||{}),owned:[],wear:{},wish:[],car:null,storage:false,stats:{spent:0,joy:0,treats:{},resale:0,funBuys:[]},dz:{visits:0,lastVisitM:-1,bought:0,revealed:false},thrift:{m:-1,ids:[]},coupon:null,nid:1};
  const s=C.shop;s.wear=s.wear||{};s.wish=s.wish||[];s.stats=s.stats||{spent:0,joy:0,treats:{},resale:0,funBuys:[]};
 }
 const owned=()=>S().owned.filter(o=>!o.gone);

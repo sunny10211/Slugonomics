@@ -546,7 +546,7 @@ p.cfrow{display:block}
 .grade div{display:flex;flex-direction:column}
 .grade div b{font-size:22px}
 </style>
-<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css">
+<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css"><link rel="stylesheet" href="assets/college-shop/retro.css">
 <header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
@@ -1380,6 +1380,16 @@ const bestKey=()=>"scBest_"+(PROF?PROF.id:"guest");
 function saveProfiles(){lsSet("scProfiles",PROFILES);lsSet("scActive",PROF?PROF.id:"");}
 function newPF(){return{id:"",name:"",college:"",major:"undeclared",year:"",emoji:"🐌",color:COLORS[0]};}
 function useProfile(p){PROF=p;saveProfiles();C=lsGet(gameKey(),null);fixState();UI.create={...UI.create,name:""};UI.screen="create";UI.tab="life";UI.sheet=null;}
+/* Make your slug (idea from Slug Freshman by Dutch Turner): pick a color, eyes and a mouth.
+   The look is saved with the profile and becomes your slug in the game. */
+const SLUG_OPTS=()=>{const D=window.SHOPDATA;return D?[["body","Color",D.BODY.map(b=>[b[0],b[1],b[2]])],["eyes","Eyes",D.EYES],["mouth","Mouth",D.MOUTH]]:[];};
+const pfLook=f=>Object.assign({body:"banana",eyes:"round",mouth:"smile"},f&&f.look||{});
+function slugMaker(f){
+ const O=SLUG_OPTS();if(!O.length)return"";const lk=pfLook(f);
+ return `<div class="field"><span class="kicker">Make your slug</span><div class="slugmaker"><div class="smprev"><canvas class="pxslug" data-pxlook='${esc(JSON.stringify(lk))}' data-pxw="200" role="img" aria-label="Your slug"></canvas></div><div class="smrows">${O.map(([k,lab,opts])=>{const i=Math.max(0,opts.findIndex(o=>o[0]===lk[k])),o=opts[i];
+  return `<div class="smrow"><span class="kicker">${lab}</span><div class="cyc"><button class="cb" data-slk="${k}" data-sld="-1" aria-label="Previous ${lab.toLowerCase()}">◀</button><span class="cv" aria-live="polite">${o[2]?`<i class="dot" style="background:${o[2]}"></i>`:""}<b>${esc(o[1])}</b><small>${i+1} of ${opts.length}</small></span><button class="cb" data-slk="${k}" data-sld="1" aria-label="Next ${lab.toLowerCase()}">▶</button></div></div>`;}).join("")}</div></div></div>`;
+}
+function pfAvatar(p){return window.SHOPART?`<span class="pfa pfslug">${SHOPART.head({look:pfLook(p),label:(p&&p.name)||"Slug"})}</span>`:`<span class="pfa" style="background:${p.color}">${p.emoji}</span>`;}
 function profileForm(){
  const f=UI.pf;
  return `<section class="hero" style="min-height:190px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#F2C230">${f.id?"Edit your profile":"Step 1 of 2 · Your profile"}</span><h1>Slug <span>College</span></h1><p>Tell us who's playing. Your profile keeps your saved run, best score and learning check separate from other students on this device.</p></div></section>
@@ -1388,9 +1398,8 @@ function profileForm(){
   <div class="field"><span class="kicker">Your UCSC college <b class="bad">*</b></span><div class="colgrid">${UCSC_COLLEGES.map(c=>`<button class="colb ${f.college===c?"on":""}" data-pfc="${esc(c)}" aria-pressed="${f.college===c}">${esc(c)}</button>`).join("")}</div><span class="hint">Your character lives in your college.</span></div>
   <div class="field"><span class="kicker">Major</span><div class="seg">${[["undeclared","Undeclared"],...Object.entries(MAJORS).map(([k,m])=>[k,m.n])].map(([k,l])=>`<button class="chip ${f.major===k?"on":""}" data-pfm="${k}" aria-pressed="${f.major===k}">${esc(l)}</button>`).join("")}</div></div>
   <div class="field"><span class="kicker">Year</span><div class="seg">${YEARS.map(y=>`<button class="chip ${f.year===y?"on":""}" data-pfy="${esc(y)}" aria-pressed="${f.year===y}">${y}</button>`).join("")}</div></div>
-  <div class="field"><span class="kicker">Your icon</span><div class="seg">${AVATARS.map(a=>`<button class="swatch ${f.emoji===a?"on":""}" data-pfe="${a}" aria-pressed="${f.emoji===a}" aria-label="Icon ${a}">${a}</button>`).join("")}</div>
-   <div class="seg">${COLORS.map(c=>`<button class="swatch ${f.color===c?"on":""}" data-pfk="${c}" aria-pressed="${f.color===c}" aria-label="Color" style="background:${c}"></button>`).join("")}</div></div>
-  <div class="pfprev"><span class="pfa" style="background:${f.color}">${f.emoji}</span><span><b>${esc(f.name||"Your name")}</b><span class="small muted">${f.college?esc(f.college)+" College":"Pick your college"}${f.year?" · "+esc(f.year):""}</span></span></div>
+  ${slugMaker(f)}
+  <div class="pfprev">${pfAvatar(f)}<span><b>${esc(f.name||"Your name")}</b><span class="small muted">${f.college?esc(f.college)+" College":"Pick your college"}${f.year?" · "+esc(f.year):""}</span></span></div>
   <p class="hint" id="pf-err" role="alert">${UI.pfErr||""}</p>
   <div class="btns"><button class="btn gold" id="pf-save">${f.id?"Save changes":"Save and continue"}</button>${f.id||PROFILES.length?`<button class="btn ghost" id="pf-cancel">Cancel</button>`:""}${f.id?`<button class="btn ghost" id="pf-del">Delete profile</button>`:""}</div>
   <p class="hint">Your profile is saved in this browser. When you graduate, the leaderboard shows your first name, last initial, college and score.</p></section>`;
@@ -1400,7 +1409,7 @@ function profilePicker(){
  <section class="panel"><div class="pphead"><h2>Choose your profile</h2><button class="btn sm ${UI.pfManage?"":"ghost"}" id="pf-manage" aria-pressed="${!!UI.pfManage}">${UI.pfManage?"Done":"Manage"}</button></div>
  <button class="btn gold" id="pf-new">+ Add a student</button>
  ${UI.pfManage?`<p class="hint">Tap 🗑 to delete a student. This removes their saved run and best score from this device.</p>`:""}
- <div class="opts">${PROFILES.map(p=>`<div class="pprow"><button class="opt" data-pick="${p.id}"><span class="pfrow"><span class="pfa" style="background:${p.color}">${p.emoji}</span><span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.college)} College${p.year?" · "+esc(p.year):""} · best ${lsGet("scBest_"+p.id,0)||"—"}</span></span></span><span class="tag">Play →</span></button>${UI.pfManage?`<button class="pdel" data-pdel="${p.id}" aria-label="Delete ${esc(p.name)}">🗑</button>`:""}</div>`).join("")}</div></section>`;
+ <div class="opts">${PROFILES.map(p=>`<div class="pprow"><button class="opt" data-pick="${p.id}"><span class="pfrow">${pfAvatar(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.college)} College${p.year?" · "+esc(p.year):""} · best ${lsGet("scBest_"+p.id,0)||"—"}</span></span></span><span class="tag">Play →</span></button>${UI.pfManage?`<button class="pdel" data-pdel="${p.id}" aria-label="Delete ${esc(p.name)}">🗑</button>`:""}</div>`).join("")}</div></section>`;
 }
 function deleteProfiles(ids){
  PROFILES=PROFILES.filter(p=>!ids.includes(p.id));
@@ -1412,7 +1421,7 @@ function deleteProfiles(ids){
 }
 function profileChip(){
  if(!PROF)return"";
- return `<section class="pfcard"><span class="pfa" style="background:${PROF.color}">${PROF.emoji}</span><span style="min-width:0"><b>${esc(PROF.name)}</b><span class="small muted">${esc(PROF.college)} College${PROF.major&&MAJORS[PROF.major]?" · "+esc(MAJORS[PROF.major].n):""}${PROF.year?" · "+esc(PROF.year):""}</span></span><span class="btns"><button class="btn sm ghost" id="pf-edit">Edit</button>${PROFILES.length>1?`<button class="btn sm ghost" id="pf-switch">Switch</button>`:""}</span></section>`;
+ return `<section class="pfcard">${pfAvatar(PROF)}<span style="min-width:0"><b>${esc(PROF.name)}</b><span class="small muted">${esc(PROF.college)} College${PROF.major&&MAJORS[PROF.major]?" · "+esc(MAJORS[PROF.major].n):""}${PROF.year?" · "+esc(PROF.year):""}</span></span><span class="btns"><button class="btn sm ghost" id="pf-edit">Edit</button>${PROFILES.length>1?`<button class="btn sm ghost" id="pf-switch">Switch</button>`:""}</span></section>`;
 }
 function bindProfile(){
  const q=(s,f)=>document.querySelectorAll(s).forEach(f),on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
@@ -1421,6 +1430,8 @@ function bindProfile(){
  q("[data-pfm]",b=>b.onclick=()=>{UI.pf.major=b.dataset.pfm;render();});
  q("[data-pfy]",b=>b.onclick=()=>{UI.pf.year=b.dataset.pfy;render();});
  q("[data-pfe]",b=>b.onclick=()=>{UI.pf.emoji=b.dataset.pfe;render();});
+ q("[data-slk]",b=>b.onclick=()=>{const k=b.dataset.slk,O=SLUG_OPTS().find(o=>o[0]===k);if(!O)return;const lk=pfLook(UI.pf),opts=O[2],i=Math.max(0,opts.findIndex(o=>o[0]===lk[k]));lk[k]=opts[(i+(+b.dataset.sld)+opts.length)%opts.length][0];UI.pf.look=lk;
+  if(k==="body"){const bd=SHOPDATA.BODY.find(x=>x[0]===lk.body);if(bd)UI.pf.color=bd[2];}render();const nb=document.querySelector(`[data-slk="${k}"][data-sld="${b.dataset.sld}"]`);if(nb)nb.focus();});
  q("[data-pfk]",b=>b.onclick=()=>{UI.pf.color=b.dataset.pfk;render();});
  on("pf-save",()=>{const f=UI.pf;f.name=f.name.trim();
   if(!f.name){UI.pfErr="Add your name to continue.";render();document.getElementById("pf-name").focus();return;}
@@ -2526,6 +2537,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
-<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>

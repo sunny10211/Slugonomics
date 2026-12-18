@@ -1,0 +1,73 @@
+/* Slug College retro front page (profile, welcome back, quick check, start college).
+   Pixel scene, frame and slug idea from Slug Freshman by Dutch Turner. Only applies while body has .front-retro. */
+@font-face{font-family:"Silkscreen";src:url(../fonts/games/silkscreen-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url(../fonts/games/silkscreen-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+
+body.front-retro{
+ --bg:#0E1A2B;--surface:#16243A;--surface-2:#1D2F4B;--ink:#EEF3F8;--muted:#B4C2D3;--line:#34507A;
+ --kelp:#FDC700;--kelp-ink:#14110A;--gold:#FDC700;--gold-ink:#14110A;--sea:#8EC1F0;--coral:#FF9B85;--good:#8FDDA8;--warn:#F2C26B;
+ --px:"Silkscreen","Figtree",monospace;
+ background:#0E1A2B!important;color:var(--ink)}
+body.front-retro .sitebar a,body.front-retro .sitebar button{font-family:var(--px);font-size:12px;letter-spacing:.04em;color:#FDC700;background:none;border:0;box-shadow:none}
+
+/* hero: the pixel redwood sunset with your slug crawling across */
+body.front-retro .hero{border-radius:0;min-height:270px;background:url(retro/scene-outdoor-wide.png) center bottom/cover no-repeat #1B2A44;image-rendering:pixelated;
+ box-shadow:0 0 0 3px #0A1220,0 0 0 6px #FDC700,0 0 0 9px #0A1220;margin:6px}
+body.front-retro .hero #heroc,body.front-retro .hero>.in>svg.slug,body.front-retro .hero .slug{display:none}
+body.front-retro .hero .in{background:linear-gradient(180deg,rgba(10,18,32,0) 0%,rgba(10,18,32,.55) 38%,rgba(10,18,32,.92) 100%);padding-top:84px}
+body.front-retro .hero h1{font-family:var(--px);font-weight:700;font-size:clamp(34px,9vw,54px);line-height:1;letter-spacing:.01em;color:#F4F1E6;text-shadow:3px 3px 0 #0A1220}
+body.front-retro .hero h1 span{color:#FDC700}
+body.front-retro .hero .kicker{font-family:var(--px);font-size:12px!important;letter-spacing:.04em;color:#FDC700!important}
+body.front-retro .hero p{color:#E3EAF3;text-shadow:1px 1px 0 #0A1220}
+.rt-scene{position:absolute;left:0;right:0;top:0;height:78px;z-index:1;pointer-events:none;overflow:hidden}
+.rt-crawler{position:absolute;bottom:-6px;left:-100px;image-rendering:pixelated;animation:rt-crawl 48s linear -14s infinite,rt-bob 1.2s steps(2) infinite}
+.rt-trail{position:absolute;left:0;bottom:4px;height:5px;width:0;background:repeating-linear-gradient(90deg,rgba(214,236,255,.75) 0 6px,rgba(214,236,255,.35) 6px 12px);animation:rt-trail 48s linear -14s infinite}
+@keyframes rt-crawl{from{left:-100px}to{left:calc(100% + 10px)}}
+@keyframes rt-trail{from{width:0}to{width:calc(100% + 60px)}}
+@keyframes rt-bob{0%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.rt-still .rt-crawler{animation:none;left:58%}
+.rt-still .rt-trail{animation:none;width:60%}
+@media (prefers-reduced-motion:reduce){.rt-crawler{animation:none;left:58%}.rt-trail{animation:none;width:60%}}
+
+/* panels in a pixel frame */
+body.front-retro .panel,body.front-retro .pfcard{border:12px solid transparent;border-image:url(retro/frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;background:#16243A;border-radius:0;box-shadow:none;color:var(--ink)}
+body.front-retro .panel h2{font-family:var(--px);font-weight:700;font-size:22px;letter-spacing:.01em;color:#F4F1E6}
+body.front-retro .kicker{font-family:var(--px);font-weight:400;font-size:12px;letter-spacing:.04em;color:#C9D5E3;text-transform:none}
+body.front-retro .hint,body.front-retro .small.muted,body.front-retro .muted{color:var(--muted)}
+body.front-retro input{background:#0E1A2B;color:#EEF3F8;border:2px solid #34507A;border-radius:0}
+body.front-retro input::placeholder{color:#8293A8}
+
+/* square, chunky buttons; the picked one is gold with a pixel cursor */
+body.front-retro .chip,body.front-retro .colb,body.front-retro .mode,body.front-retro .opt,body.front-retro .btn{border-radius:0!important;box-shadow:none}
+body.front-retro .chip,body.front-retro .colb,body.front-retro .mode,body.front-retro .opt,body.front-retro .btn.ghost{background:#1D2F4B;border:2px solid #34507A;color:#EEF3F8}
+body.front-retro .chip.on,body.front-retro .colb.on,body.front-retro .mode.on{border-color:#FDC700;color:#FDC700;background:#1D2F4B;position:relative}
+body.front-retro .colb.on::before,body.front-retro .mode.on::before{content:"";position:absolute;left:8px;top:50%;width:11px;height:17px;transform:translateY(-50%);background:url(retro/cursor.png) 0 0/11px 17px;image-rendering:pixelated}
+body.front-retro .mode.on::before{top:18px;transform:none}
+body.front-retro .btn.gold,body.front-retro .btn:not(.ghost){background:#FDC700;color:#14110A;border:0;box-shadow:0 4px 0 #9A7300}
+body.front-retro .btn.gold:active,body.front-retro .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0 1px 0 #9A7300}
+body.front-retro .mode small,body.front-retro .opt .s{color:#B4C2D3}
+body.front-retro .opt .tag{font-family:var(--px);color:#FDC700}
+body.front-retro .chip:focus-visible,body.front-retro .colb:focus-visible,body.front-retro .btn:focus-visible,body.front-retro .cb:focus-visible,body.front-retro .mode:focus-visible,body.front-retro .opt:focus-visible{outline:3px solid #8EC1F0;outline-offset:2px}
+body.front-retro a{color:#FDC700}
+
+/* make your slug */
+.slugmaker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.smprev{background:url(retro/scene-outdoor-wide.png) center bottom/cover;image-rendering:pixelated;width:212px;height:170px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-shadow:0 0 0 2px #0A1220,0 0 0 4px #34507A}
+.smprev canvas{image-rendering:pixelated;display:block}
+.smrows{display:flex;flex-direction:column;gap:10px}
+.smrow .kicker{display:block;margin-bottom:4px}
+.cyc{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:#0E1A2B;border:2px solid #34507A;min-height:52px}
+.cyc .cb{all:unset;cursor:pointer;display:grid;place-items:center;height:48px;color:#FDC700;font-size:16px}
+.cyc .cv{text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.cyc .cv b{font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.cyc .cv small{font-size:12px;color:#B4C2D3}
+.cyc .dot{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;box-shadow:0 0 0 2px #0A1220}
+.cyc .cv{flex-direction:column}
+@media (max-width:560px){.slugmaker{grid-template-columns:1fr}.smprev{width:100%}}
+
+/* profile avatars: your slug's head */
+.pfa.pfslug{background:#FFF3C7;overflow:hidden;padding:0}
+.pfa.pfslug svg{width:100%;height:100%;display:block}
+body.front-retro .pfa{border-radius:0;box-shadow:0 0 0 2px #0A1220,0 0 0 4px #FDC700}
+body.front-retro .credit{color:#8293A8}
+body.front-retro .credit b{color:#C9D5E3}
