@@ -124,7 +124,7 @@ if(window.SHOPART&&SHOPART.room){
   if(!o||o.edit||!o.details||typeof C==="undefined"||!C||C.done)return s;
   let add="";
   /* on the left wall, facing you: local x runs along the wall, y runs down */
-  const wall=(u,z,inner)=>{const x=180-u*16,y=120+u*8-z*11;return `<g transform="matrix(1.6 -0.8 0 1.1 ${x.toFixed(1)} ${y.toFixed(1)})">${inner}</g>`;};
+  const wall=(u,z,inner)=>{const x=180-u*16,y=120+u*8-z*11;return `<g transform="matrix(2.6 -1.3 0 1.8 ${x.toFixed(1)} ${y.toFixed(1)})">${inner}</g>`;};
   const late=(C.credit.lateM||[]).some(m=>C.m-m<=3);
   if(late)add+=`<g data-layer="room/detail-pastdue">${wall(8.6,3.6,`<rect x="0" y="0" width="13" height="9" rx=".6" fill="#FFFDF8" stroke="#C9BBA6" stroke-width=".4"/><path d="M0 0 6.5 5 13 0" fill="none" stroke="#C9BBA6" stroke-width=".4"/><rect x="1.5" y="6" width="10" height="2.2" fill="#A3322A"/><circle cx="6.5" cy="-.4" r=".9" fill="#A3322A"/>`)}</g>`;
   const cs=typeof creditScore==="function"?creditScore():null;
@@ -171,7 +171,7 @@ const _startScreen=typeof startScreen==="function"?startScreen:null;
 if(_startScreen){startScreen=function(){return _startScreen.apply(this,arguments).replace(/<button class="more qscustom"/,m=>dailyBtn()+m);};}
 const _create=createScreen;
 createScreen=function(){const h=_create.apply(this,arguments);if(!PROF)return h;
- const i=h.lastIndexOf("<footer");const card=`<section class="panel p3dailycard"><b>Daily run</b><p class="hint">A random first-year with the same events as everyone playing today, ${dayLabel(today())}.${lsGet("scDaily_"+today(),0)?` Your best today: ${lsGet("scDaily_"+today(),0)}.`:""}</p>${dailyBtn().replace("more p3daily","btn sm ghost p3daily").replace(/Today's daily run: same events for everyone today( · your best \d+)?/,"Play today's daily run")}</section>`;
+ const sc=h.search(/>\s*Start college\s*</),i=sc>0?h.lastIndexOf("<section",sc):h.lastIndexOf("<footer");const card=`<section class="panel p3dailycard"><b>Daily run</b><p class="hint">A random first-year with the same events as everyone playing today, ${dayLabel(today())}.${lsGet("scDaily_"+today(),0)?` Your best today: ${lsGet("scDaily_"+today(),0)}.`:""}</p>${dailyBtn().replace("more p3daily","btn sm ghost p3daily").replace(/Today's daily run: same events for everyone today( · your best \d+)?/,"Play today's daily run")}</section>`;
  return i>0?h.slice(0,i)+card+h.slice(i):h+card;};
 const _summary=summary;
 summary=function(){let h=_summary.apply(this,arguments);if(!C||!C.done)return h;
