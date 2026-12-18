@@ -512,11 +512,41 @@ body{background:radial-gradient(600px 400px at 0% 0%,color-mix(in srgb,var(--gol
 .turn b{font-size:15px}.turn span{font-size:14px;color:var(--muted)}
 .prev{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
 /* back to the Slugonomics site */
-.sitebar{max-width:640px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.sitebar{max-width:640px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px}
+.sitebar .brand{font-family:var(--display);font-size:24px;letter-spacing:.01em;color:var(--kelp)}
+.sitebar .all{font-size:16px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface)}
+.sitebar .all::before{content:"\2190  "}
 .sitebar a{color:var(--kelp);text-decoration:none}
 .sitebar a:hover{text-decoration:underline}
+
+/* play-test updates */
+.hero .in{background:linear-gradient(180deg,rgba(8,26,20,0) 0%,rgba(8,26,20,.35) 40%,rgba(8,26,20,.78) 100%);margin:0;padding-top:48px;width:100%}
+.hero p{color:#E6F0EA;font-size:17px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.hero .kicker{font-size:13px}
+.cash b{font-size:22px;line-height:1.15}
+.cash small{display:block;font-size:13px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.cash span{font-size:12px;font-weight:700;color:var(--ink)}
+.nwp .nw{font-size:48px}
+.rbtot b{font-size:21px}.rbtot small{font-size:13px}
+.acct2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.acct2>div{background:var(--surface-2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.acct2 small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.acct2 b{font-size:22px}
+.jbh{margin:14px 0 6px;font-size:15px}
+.jobs{display:flex;flex-direction:column;gap:8px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.job .jt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.job .btn{flex:none}
+.job .jlock{color:var(--muted);font-weight:700;margin-top:2px}
+pre.code{font-family:var(--mono);font-size:14px;line-height:1.5;background:#0E2B22;color:#E6F0EA;padding:12px 14px;border-radius:12px;overflow-x:auto;margin:8px 0 0;white-space:pre}
+.cfrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin:-2px 0 12px;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
+p.cfrow{display:block}
+.grade{display:flex;align-items:center;gap:16px;margin:8px 0 12px}
+.grade .gl{font-family:var(--display);font-size:64px;line-height:1;width:84px;height:84px;display:grid;place-items:center;border-radius:22px;background:var(--surface-2)}
+.grade div{display:flex;flex-direction:column}
+.grade div b{font-size:22px}
 </style>
-<div class="sitebar"><a href="index.html#play">← Slugonomics simulators</a></div>
+<header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
 <div id="sheet"></div>
@@ -738,7 +768,7 @@ const ACTS=[
  {cat:"money",id:"mealprep",ic:"🥘",n:"Meal-prep for the month",pv:[["Money","+$80"],["Health",1]],why:"Cooking in batches costs far less per meal than eating out or buying snacks.",go(){C.cash+=80;fx({health:1});return"You meal-prepped and spent about $80 less on food this month.";}},
  {cat:"money",id:"shift",ic:"⏱️",n:"Pick up extra shifts",ok:()=>C.fin.hours>0,lock:()=>C.fin.hours>0?"":"Needs a job",pv:[["Money","+10 hrs pay"],["Stress",5]],why:"More hours means more money now and less time for studying. Watch your stress during finals.",go(){const p=Math.round(C.fin.wage*10*0.92);C.cash+=p;C.spent.earned+=p;fx({stress:5});return`You worked 10 extra hours and made ${$(p)}.`;}},
  {cat:"money",id:"calfresh",ic:"🥕",n:"Apply for CalFresh",ok:()=>!C.calfresh,lock:()=>C.calfresh?"You get CalFresh":"",pv:[["Groceries","up to $306/mo"]],why:"CalFresh is food money, not a loan. You never pay it back.",go(){return applyCalfresh();}},
- {cat:"money",id:"campusjob",ic:"🍽️",n:"Apply for a campus job",ok:()=>C.fin.hours===0&&inSchool(),lock:()=>C.fin.hours>0?"You have a job":!inSchool()?"School year only":"",pv:[["Job","maybe"],["Pay","$18.50/hr"]],why:"A campus job works around your classes. About 10 hours a week adds roughly $700 a month.",go(){const odds=clamp(0.55+(C.st.social-50)/250+(C.flags.workedSummer?0.12:0),0.25,0.9);if(pr(odds)){C.fin.wage=18.5;C.fin.hours=10;teach("netpay");return{t:`You were hired at ${pick(["UCSC Dining","McHenry Library","the Bay Tree Bookstore","the East Field House front desk"])}, about 10 hours a week.`,k:"k-good"};}return{t:"They filled the spots before you. No job this time.",k:"k-bad",why:`Your odds were ${Math.round(odds*100)}%. Past work experience and a higher social stat both help.`};}}
+ {cat:"money",id:"campusjob",ic:"🍽️",n:"Apply for a campus job",ok:()=>C.fin.hours===0&&inSchool(),lock:()=>C.fin.hours>0?"You have a job":!inSchool()?"School year only":"",pv:[["Job","maybe"],["Pay","$18.50/hr"]],why:"A campus job works around your classes. About 10 hours a week adds roughly $700 a month. More jobs are on the job board in the School tab.",go(){const odds=clamp(0.55+(C.st.social-50)/250+(C.flags.workedSummer?0.12:0),0.25,0.9);if(pr(odds)){takeJob("dining");teach("netpay");return{t:`You were hired at ${pick(["UCSC Dining","McHenry Library","the Bay Tree Bookstore","the East Field House front desk"])}, about 10 hours a week.`,k:"k-good"};}return{t:"They filled the spots before you. No job this time.",k:"k-bad",why:`Your odds were ${Math.round(odds*100)}%. Past work experience and a higher social stat both help.`};}}
 ];
 
 /* Money lessons that unlock in college */
@@ -782,7 +812,7 @@ const SALARY={cs:105000,cmpm:80000,marine:52000,envs:58000,bme:68000,psych:48000
 const COMPANIES={cs:["a Scotts Valley software company","a Bay Area tech startup"],cmpm:["a Bay Area game studio","a Santa Cruz app studio"],marine:["a Monterey Bay research lab","a marine conservation nonprofit"],envs:["Santa Cruz County planning","a coastal conservation group"],bme:["a Silicon Valley finance firm","a Santa Cruz accounting firm"],psych:["a county mental health program","a UX research team"],mcd:["a biotech lab in South San Francisco","a hospital research program"],film:["a Santa Cruz video agency","a Bay Area media company"],politics:["a state legislator's office","a San Jose law firm"],art:["a local design studio","a museum in San Francisco"],edu:["a tutoring nonprofit","Pajaro Valley Unified"]};
 const coFor=()=>pick(COMPANIES[C.major]||["a local company","a Bay Area startup"]);
 const roomieNow=()=>people("roommate")[0]||people("friend")[0];
-function internOdds(scale=1){const k=C.career,g=cumGpa()||3;return clamp((0.15+(g-2.5)*0.25+k.exp*0.06+(C.flags.clubMajor?0.08:0)+(k.leader?0.06:0)+(k.early?0.1:0)+(k.prep?0.1:0))*scale,0.05,0.85);}
+function internOdds(scale=1){const k=C.career,g=cumGpa()||3;return clamp((0.15+(g-2.5)*0.25+k.exp*0.06+(C.flags.clubMajor?0.08:0)+(k.leader?0.06:0)+(k.early?0.1:0)+(k.prep?0.1:0)+(k.skill||0))*scale,0.05,0.85);}
 function jobOdds(){const k=C.career,g=cumGpa()||3;return clamp(0.25+(g-2.5)*0.2+k.exp*0.06+(k.leader?0.05:0)+(k.prep4?0.12:0)+(k.fair?0.05:0)+(k.didIntern?0.1:0),0.1,0.92);}
 const salaryFor=()=>Math.round((SALARY[C.major]||50000)*(0.92+R()*0.16)/1000)*1000;
 
@@ -797,10 +827,10 @@ Object.assign(EV,{
    choices:[
     {l:"Photograph everything and fill out the checklist",s:"Twenty minutes now",go(){C.flags.photos=true;teach("deposit");fx({stress:-2});return{t:"You photographed every wall, floor and appliance and returned the checklist.",k:"k-good",why:"Move-in photos are your proof when it's time to get your deposit back."};}},
     {l:"Skip it, the place looks fine",s:"Unpack instead",go(){C.flags.photos=false;teach("deposit");return{t:"You skipped the checklist and started unpacking.",why:"Without move-in photos, it's your word against the landlord's when you move out."};}}]};},
- sick:()=>{const ship=C.ins==="ship";return{title:"Sick during finals week",where:"Fall finals",
-   text:`You wake up with a fever three days before your first final.${ship?" UC SHIP covers visits to the Student Health Center.":" Your family's plan covers a doctor in town, with a $60 copay."}`,
+ sick:()=>{const ship=insOf().visit===0;return{title:"Sick during finals week",where:"Fall finals",
+   text:`You wake up with a fever three days before your first final.${C.ins==="ship"?" UC SHIP covers visits to the Student Health Center.":C.ins==="medi"?" Medi-Cal covers a clinic in town with no copay.":" Your family's plan covers a doctor in town, with a $60 copay."}`,
    choices:[
-    {l:ship?"Go to the Student Health Center":"See a doctor in town",s:ship?"Covered":"$60 copay",tag:ship?"":"−$60",go(){if(!ship){C.cash-=60;C.spent.health+=60;}fx({health:10,stress:-3});return{t:"You got checked out and treated. You studied in bed and made it through finals.",why:"Insurance matters most at the worst moments. Knowing what your plan covers saves time and money."};}},
+    {l:C.ins==="ship"?"Go to the Student Health Center":"See a doctor in town",s:ship?"Covered":"$60 copay",tag:ship?"":"−$60",go(){if(!ship){C.cash-=60;C.spent.health+=60;}fx({health:10,stress:-3});return{t:"You got checked out and treated. You studied in bed and made it through finals.",why:"Insurance matters most at the worst moments. Knowing what your plan covers saves time and money."};}},
     {l:"Push through without seeing anyone",s:"Free, but risky",go(){fx({health:-8,stress:6});C.effort-=1;return{t:"You took finals with a fever. It didn't go well.",k:"k-bad",why:"Skipping care to save money can cost more in grades and health."};}},
     {l:"Ask your professor for an incomplete",s:"Finish the work next quarter",go(){fx({stress:-6,health:4});C.effort+=0.5;C.flags.incomplete=true;return{t:"Your professor gave you an incomplete. You'll finish the final next quarter.",why:"Incompletes protect your GPA when something serious happens, but the work still has to get done."};}}]};},
  ra:()=>{const g=cumGpa()||3,odds=clamp(0.35+(g-2.8)*0.3+(C.st.social-50)/200,0.1,0.8);return{title:"RA applications are open",where:`${C.college} College · residential life`,
@@ -895,7 +925,7 @@ Object.assign(EV,{
    choices:[{l:"File with your insurance",s:"$500 deductible, premium goes up",tag:"−$500",go(){C.cash-=500;C.spent.other+=500;C.fin.transit+=40;teach("deductible");fx({stress:6});return{t:"You filed a claim and paid your $500 deductible. Your insurance went up about $40 a month.",why:"Deductibles and premium increases are the real cost of an accident. Keep at least your deductible saved."};}},
     {l:"Pay for the damage yourself",s:"About $1,400, no premium increase",tag:"−$1,400",go(){C.cash-=1400;C.spent.other+=1400;teach("deductible");fx({stress:6});return{t:"You paid $1,400 out of pocket to keep it off your insurance.",why:"Paying small claims yourself can avoid years of higher premiums, if you have the savings."};}}]};
   return{title:"Bike crash on High Street",where:"Coming down from campus",text:"You hit a pothole on the way down from campus and went over your handlebars. Your wrist hurts and your wheel is bent.",
-   choices:[{l:"Go to urgent care",s:C.ins==="ship"?"Covered by UC SHIP at the health center, $200 for the bike":"$150 copay, $200 for the bike",go(){const c=(C.ins==="ship"?0:150)+200;C.cash-=c;C.spent.health+=c-200;C.spent.other+=200;fx({health:4,stress:4});teach("deductible");return`You got your wrist checked (just a sprain) and fixed your bike for ${$(c)} total.`;}},
+   choices:[{l:"Go to urgent care",s:insOf().urgent?`${$(insOf().urgent)} copay, $200 for the bike`:`Covered by ${insOf().short}, $200 for the bike`,go(){const c=insOf().urgent+200;C.cash-=c;C.spent.health+=c-200;C.spent.other+=200;fx({health:4,stress:4});teach("deductible");return`You got your wrist checked (just a sprain) and fixed your bike for ${$(c)} total.`;}},
     {l:"Walk it off",s:"$200 for the bike",go(){C.cash-=200;C.spent.other+=200;fx({health:-8});return{t:"You skipped the doctor. Your wrist hurt for weeks.",why:"Skipping care to save money can make injuries worse."};}}]};},
  concert:()=>({title:"Concert tickets just dropped",where:"Ticket app · 10 a.m.",text:"Your favorite artist announced a show in the Bay Area. Tickets are $180 now and will resell for twice that once they sell out.",
    choices:[{l:"Buy now",s:"$180",ok:()=>C.cash>=180,tag:"−$180",go(){C.cash-=180;C.spent.fun+=180;fx({happy:10,social:4});return"You got tickets. The show was incredible.";}},
@@ -967,7 +997,7 @@ Object.assign(EV,{
     {l:"Ask about a signing bonus",s:"Some employers offer one",go(){C.career.started=true;if(pr(0.35)){C.cash+=2000;return{t:"They gave you a $2,000 signing bonus to cover your move.",k:"k-good"};}C.cash-=reloc?0:1500;return"No signing bonus, but it was worth asking.";}}]};},
  grace:()=>{const pay=pmt(C.debt.stu,LOAN_RATE/12,120);return{title:"Your loan grace period has started",where:"Email from your loan servicer",text:C.debt.stu>1?`You owe ${$(C.debt.stu)} in student loans. Payments of about ${$(pay)} a month start in about six months.`:"You graduated without student loans. Your loan servicer has nothing to say to you.",
    choices:C.debt.stu>1?[{l:"Set up autopay and budget for it now",s:"Many servicers lower your rate a little for autopay",go(){teach("grace");C.flags.loanPlan="autopay";return{t:"You set up autopay and built your loan payment into your budget.",k:"k-good",why:"Planning before the first bill is the easiest way to never miss a payment."};}},
-    {l:"Start paying extra early",s:"Pay down interest during the grace period",go(){teach("grace");const a=Math.min(500,Math.max(0,C.cash-500));C.cash-=a;C.debt.stu-=a;C.flags.loanPlan="extra";return{t:`You paid ${$(a)} toward your loans during the grace period.`,k:"k-good",why:"Paying during the grace period chips away at interest before it's added to your balance."};}},
+    {l:"Start paying extra early",s:"Pay down interest during the grace period",go(){teach("grace");const a=Math.min(500,Math.max(0,C.cash-500));C.cash-=a;payLoan(a);C.flags.loanPlan="extra";return{t:`You paid ${$(a)} toward your loans during the grace period.`,k:"k-good",why:"Paying during the grace period chips away at interest before it's added to your balance."};}},
     {l:"Deal with it when the bill comes",s:"",go(){teach("grace");C.flags.loanPlan="later";return{t:"You decided to deal with loans when the first bill arrives.",why:"Missing payments hurts your credit and adds fees. Budgeting for them now is much easier."};}}]
    :[{l:"Celebrate",s:"",go(){teach("grace");fx({happy:5});return"You graduated debt-free from student loans.";}}]};}
 });
@@ -1485,9 +1515,9 @@ function checkScreen(){
  const n=STUDY_Q.length;
  if(K.i<0){const pre=K.phase==="pre";
   return `<section class="hero" style="min-height:170px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">${pre?"Before you play":"After graduation"}</span><h1>Quick <span>check</span></h1><p>${n} questions, about a minute.</p></div></section>
-  <section class="panel"><h2>${pre?"What do you already know?":"What did you learn?"}</h2><p>${pre?"This isn't graded. Answer what you think now, and you'll take the same questions after you graduate to see what stuck.":"Same questions as before. This time you'll see the right answer after each one."}</p>
+  <section class="panel"><h2>${pre?"What do you already know?":"What did you learn?"}</h2><p>${pre?"This one is graded. You'll get a score and a letter grade, and the game skips the lesson pop-ups for topics you already know. You'll take the same questions after you graduate to see how much you improved.":"Same questions as before. This time you'll see the right answer after each one."}</p>
   <div class="btns"><button class="btn gold" data-h="${reg(()=>{UI.check={...K,i:0,ans:[]};render();window.scrollTo(0,0);})}">Start</button><button class="btn ghost" data-h="${reg(()=>{if(pre){const s=stGet();s.skipPre=true;lsSet(stKey(PROF.id),s);}UI.screen=pre?"create":"game";render();})}">${pre?"Skip for now":"Not now"}</button></div></section>`;}
- if(K.i>=n)return K.phase==="post"&&!K.surveyDone?surveyScreen(K):checkResults(K);
+ if(K.i>=n)return K.phase==="pre"?preResults():K.phase==="post"&&!K.surveyDone?surveyScreen(K):checkResults(K);
  const Q=STUDY_Q[K.i],picked=K.ans[K.i],show=K.phase==="post"&&picked!=null;
  return `<section class="panel chk"><div class="chkbar" aria-hidden="true"><i style="width:${Math.round(K.i/n*100)}%"></i></div><span class="kicker">Question ${K.i+1} of ${n}</span><h2>${esc(Q.q)}</h2>
   <div class="opts">${Q.o.map((o,j)=>`<button class="opt ${show?(j===Q.a?"right":j===picked?"wrong":""):""}" ${show?'aria-disabled="true"':""} data-h="${reg(()=>{if(show)return;K.ans[K.i]=j;if(K.phase==="pre"){K.i++;if(K.i>=n)finishCheck(K);}UI.check=K;render();})}"><span><span class="t">${esc(o)}</span></span>${show&&j===Q.a?'<span class="tag">✓</span>':""}</button>`).join("")}</div>
@@ -1496,8 +1526,18 @@ function checkScreen(){
 function finishCheck(K){
  const s=stGet();const score=K.ans.filter((a,i)=>a===STUDY_Q[i].a).length;
  s[K.phase]={score,of:STUDY_Q.length,ans:K.ans.slice(),t:Date.now()};stPut(s);
- if(K.phase==="pre"){UI.check=null;UI.screen="create";toast("Thanks! Now start your first year.");}
+ if(K.phase==="pre"){UI.check={phase:"pre",i:STUDY_Q.length,ans:K.ans.slice()};}
 }
+const letter=p=>p>=0.9?"A":p>=0.8?"B":p>=0.7?"C":p>=0.6?"D":"F";
+function preResults(){
+ const s=stGet(),pre=s.pre||{score:0,ans:[]},n=STUDY_Q.length,p=pre.score/n;
+ return `<section class="panel score"><span class="kicker">Your starting grade</span>
+  <div class="grade"><b class="gl ${p>=0.7?"good":p<0.6?"bad":""}">${letter(p)}</b><div><b class="mono">${pre.score} of ${n}</b><span class="muted">${Math.round(p*100)}% correct</span></div></div>
+  <p>${p>=0.8?"You already know a lot. The game will skip lesson pop-ups for the topics you got right and focus on the rest.":p>=0.6?"A solid start. The topics you missed will come up as you play.":"Most students start here. Every topic you missed will come up in your four years, right when it matters."}</p>
+  <div class="goals">${STUDY_Q.map((q,i)=>{const ok=pre.ans[i]===q.a;return `<div class="goal ${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✓":"·"}</span><span>${esc(LESSONS[q.l].t)} <span class="muted small">${ok?"you know this":"you'll learn this"}</span></span></div>`;}).join("")}</div>
+  <button class="btn gold" data-h="${reg(()=>{UI.check=null;UI.screen="create";render();window.scrollTo(0,0);})}">Start college</button></section>`;
+}
+function knownLessons(){const s=PROF?stGet():{};const pre=s&&s.pre;if(!pre||!pre.ans)return[];return STUDY_Q.filter((q,i)=>pre.ans[i]===q.a).map(q=>q.l);}
 function surveyScreen(K){
  K.sv=K.sv||{learn:0,rec:0,change:""};
  const scale=(k,lab)=>`<div class="svq"><p><b>${lab}</b></p><div class="seg">${[1,2,3,4,5].map(v=>`<button class="chip ${K.sv[k]===v?"on":""}" aria-pressed="${K.sv[k]===v}" data-h="${reg(()=>{K.sv[k]=v;const t=document.getElementById("sv-change");if(t)K.sv.change=t.value;render();})}">${v}</button>`).join("")}</div><p class="hint svl"><span>${k==="learn"?"Nothing new":"Not likely"}</span><span>${k==="learn"?"A lot":"Very likely"}</span></p></div>`;
@@ -1611,35 +1651,37 @@ function newRun(o){
   major:real?(MAJORS[real.major]?real.major:null):(PROF&&MAJORS[PROF.major]?PROF.major:null),
   college:PROF&&PROF.college?PROF.college:pick(UCSC_COLLEGES),
   st:{health:ri(70,90),happy:ri(62,80),social:ri(40,65),stress:ri(15,30)},
-  cash,debt:{card,stu},card:card>0,fin,home,rent,summer:null,ins:o.ins||"ship",credit:{limit:1500,months:0,onTime:0,late:0},extraLoans:{},pendingLoan:0,career:{exp:0,perf:50},ra:false,postHome:null,greek:false,bnpl:[],nextHome:null,notice:false,plan:false,aidHold:false,calfresh:0,lastInterest:0,
+  cash,sav:0,job:null,debt:{card,stu,sub:0,unsub:stu,uint:0},card:card>0,fin,home,rent,summer:null,ins:o.ins||"ship",credit:{limit:1500,months:0,onTime:0,late:0},extraLoans:{},pendingLoan:0,career:{exp:0,perf:50},ra:false,postHome:null,greek:false,bnpl:[],nextHome:null,notice:false,plan:false,aidHold:false,calfresh:0,lastInterest:0,
   spent:{tuition:0,housing:0,food:0,fun:0,books:0,other:0,health:0,interest:0,earned:0,aid:0,borrowed:0},
   people:[],lessons:[],log:[{m:startM,lines:[]}],hist:[],worst:null,flags:{},pending:null,queue:[],lastMoney:null,done:false,score:null};
  const mo=person("mother",{gender:"woman"}),fa=person("father",{gender:"man"});C.people.push(mo,fa);
+ if(!real&&C.fin.hours>0)C.job="dining";
+ if(C.ins==="medi"&&!mediOk()){C.ins="ship";say("Your family's income is over the Medi-Cal limit, so you stayed on UC SHIP.");}
  const say1=real?`You're ${C.name}, starting year ${yearOf(startM)} at UC Santa Cruz in ${C.college} College, with your real numbers.`
   :`You're ${C.name}, a first-year at UC Santa Cruz. You just moved into ${C.college} College.`;
  say(say1,"k-big");
- if(C.home==="campus"&&yearOf(startM)===1){const rm=person("roommate",{gender:gender==="nonbinary"?pick(["woman","man"]):gender});C.people.push(rm);say(`Your roommate is ${rm.name}.`);}
+ if(C.home==="campus"&&yearOf(startM)===1){const rm=person("roommate",{gender:gender==="nonbinary"?pick(["woman","man"]):gender});rm.traits=randTraits();C.people.push(rm);say(`Your roommate is ${rm.name}.`);}
  if(C.city==="outofstate")say(real?`As an out-of-state student, your tuition and fees are ${$(C.fin.fees)} a year.`:`You're from out of state, so tuition and fees are ${$(OOS_FEES)} a year. You don't qualify for Cal Grants or UC grants, so your family${wealth==="low"?" took out Parent PLUS loans to cover most of it":" is paying most of it"}.`,"k-bad");
  if(!real)say(`Your family is ${WEALTH[wealth].n.toLowerCase()} financially. You have ${$(C.cash)} saved${WEALTH[wealth].hours?` and a campus job lined up for about ${WEALTH[wealth].hours} hours a week`:""}.`);
  if(C.major)say(`You're planning to major in ${MAJORS[C.major].n}.`);
- say(C.ins==="ship"?`You're enrolled in UC SHIP, the student health plan, for ${$(SHIP_Q)} a quarter.`:"You waived UC SHIP and stayed on your family's health plan.");
+ say(C.ins==="ship"?`You're enrolled in UC SHIP, the student health plan, for ${$(SHIP_Q)} a quarter.`:C.ins==="medi"?"You waived UC SHIP and use Medi-Cal in Santa Cruz County.":"You waived UC SHIP and stayed on your family's health plan.");
  monthStart();
  UI.tab="life";UI.showAll=false;UI.sheet=null;
  save();
 }
 
 /* older saves from earlier builds */
-function fixState(){if(!C)return;C.career=C.career||{exp:0,perf:50};C.bnpl=C.bnpl||[];C.extraLoans=C.extraLoans||{};C.pendingLoan=C.pendingLoan||0;C.credit=C.credit||{limit:1500,months:0,onTime:0,late:0};C.ins=C.ins||"ship";C.spent.health=C.spent.health||0;C.calfresh=C.calfresh||0;C.lastInterest=C.lastInterest||0;}
+function fixState(){if(!C)return;C.career=C.career||{exp:0,perf:50};C.bnpl=C.bnpl||[];C.extraLoans=C.extraLoans||{};C.pendingLoan=C.pendingLoan||0;C.credit=C.credit||{limit:1500,months:0,onTime:0,late:0};C.ins=C.ins||"ship";C.spent.health=C.spent.health||0;C.calfresh=C.calfresh||0;C.lastInterest=C.lastInterest||0;C.sav=C.sav||0;fixLoans();if(C.job===undefined)C.job=C.fin.hours>0?"dining":null;}
 
 /* ======================= LOG ======================= */
 const cur=()=>C.log[C.log.length-1];
 function say(t,k=""){if(t)cur().lines.push({t,k});}
 const fx=o=>{for(const k in o){if(k in C.st)C.st[k]=clamp(C.st[k]+o[k]);else if(k==="cash")C.cash+=o[k];}};
-function teach(id){if(!C||!LESSONS[id]||C.lessons.includes(id))return;C.lessons.push(id);UIQ.lessons.push(id);}
+function teach(id){if(!C||!LESSONS[id]||C.lessons.includes(id))return;C.lessons.push(id);if(!knownLessons().includes(id))UIQ.lessons.push(id);}
 function save(){lsSet(gameKey(),C);}
 
 /* ======================= DERIVED ======================= */
-const netWorth=()=>C.cash-C.debt.card-C.debt.stu;
+const netWorth=()=>C.cash+(C.sav||0)-C.debt.card-C.debt.stu;
 const cumGpa=()=>C.gpas.length?C.gpas.reduce((a,b)=>a+b.g,0)/C.gpas.length:0;
 const jobHours=()=>{if(inSchool())return C.fin.hours;return C.summer==="intern"?40:C.summer==="work"?30:C.summer==="home"?0:C.fin.hours;};
 const jobWage=()=>{if(!inSchool()&&C.summer==="intern")return C.career.intern?C.career.intern.wage:0;return !inSchool()&&C.summer==="work"?Math.max(C.fin.wage,18.5):C.fin.wage;};
@@ -1660,8 +1702,8 @@ function monthStart(){
   const hold=C.aidHold,g=hold?0:F.grants/3*(C.fafsaCut||1),l=hold?0:F.loans/3,fees=F.fees/3;
   if(hold)say("Your financial aid is on hold until your cumulative GPA is back above 2.0. Tuition is still due.","k-bad");
   else if((C.fafsaCut||1)<1&&F.grants)say(`Because you filed your FAFSA late, your grants are about ${$(F.grants/3*0.15)} smaller this quarter.`,"k-bad");
-  C.cash+=g+l*(1-LOAN_FEE)-fees-F.books;C.debt.stu+=l;C.spent.aid+=g;C.spent.borrowed+=l;C.spent.tuition+=fees;C.spent.books+=F.books;
-  add(inc,"Grants & scholarships",g);add(inc,"Student loans (after 1.057% fee)",l*(1-LOAN_FEE));add(out,"Tuition & fees",fees);add(out,"Books & supplies",F.books);
+  C.cash+=g+l*(1-LOAN_FEE)-fees-F.books;const LS=addLoan(l);C.spent.aid+=g;C.spent.borrowed+=l;C.spent.tuition+=fees;C.spent.books+=F.books;
+  add(inc,"Grants & scholarships",g);if(LS.sub)add(inc,"Subsidized loan (after 1.057% fee)",LS.sub*(1-LOAN_FEE));if(LS.unsub)add(inc,"Unsubsidized loan (after 1.057% fee)",LS.unsub*(1-LOAN_FEE));add(out,"Tuition & fees",fees);add(out,"Books & supplies",F.books);
   if(F.famQ){C.cash+=F.famQ;if(F.plus)C.spent.plus=(C.spent.plus||0)+F.famQ;add(inc,F.plus?"Parent PLUS loan (your family's debt)":"Family paid toward tuition",F.famQ);}
   if(C.ins==="ship"){C.cash-=SHIP_Q;C.spent.health+=SHIP_Q;add(out,"UC SHIP health insurance",SHIP_Q);}
   if(C.greek){C.cash-=GREEK_DUES;C.spent.fun+=GREEK_DUES;add(out,`${greekWord()[0].toUpperCase()+greekWord().slice(1)} dues`,GREEK_DUES);}
@@ -1676,7 +1718,7 @@ function monthStart(){
  if(C.flags.repay&&pr(0.35)){C.cash+=C.flags.repay;add(inc,"Roommate paid you back",C.flags.repay);say(`Your roommate paid you back ${$(C.flags.repay)}.`,"k-good");C.flags.repay=0;}
  if(isSummer()&&C.summer==="intern"&&C.career.intern&&C.career.intern.bay){C.cash-=300;C.spent.other+=300;add(out,"Highway 17 commute to your internship",300);}
  // extra loan requested last month
- if(C.pendingLoan>0){const a=C.pendingLoan;C.pendingLoan=0;C.cash+=a*(1-LOAN_FEE);C.debt.stu+=a;C.spent.borrowed+=a;add(inc,"Additional student loan (after 1.057% fee)",a*(1-LOAN_FEE));say(`Your additional ${$(a)} student loan arrived (${$(a*(1-LOAN_FEE))} after the 1% fee).`);teach("loaninterest");}
+ if(C.pendingLoan>0){const a=C.pendingLoan;C.pendingLoan=0;C.cash+=a*(1-LOAN_FEE);addLoan(a);C.spent.borrowed+=a;add(inc,"Additional student loan (after 1.057% fee)",a*(1-LOAN_FEE));say(`Your additional ${$(a)} student loan arrived (${$(a*(1-LOAN_FEE))} after the 1% fee).`);teach("loaninterest");}
  // housing
  const rent=rentNow();if(rent){C.cash-=rent;C.spent.housing+=rent;add(out,C.home==="campus"?"Campus housing & meals":`Rent: ${HOMES[C.home].s}`,rent);}
  if(C.home!=="campus"&&C.home!=="family"&&isSummer()&&rent&&!C.flags.summerRentSaid){C.flags.summerRentSaid=1;teach("summer");}
@@ -1693,11 +1735,15 @@ function monthStart(){
  // CalFresh benefits (spent on groceries)
  if(C.calfresh>0){const b=Math.min(C.calfresh,food);C.cash+=b;C.spent.cf=(C.spent.cf||0)+b;add(inc,"CalFresh food benefits",b);}
  // job
- const h=jobHours();if(h>0){const gross=jobWage()*h*WEEKS,net=gross*(1-TAX);C.cash+=net;C.spent.earned+=net;add(inc,`Paycheck (${h} hrs/week, after tax)`,net);teach("netpay");}
+ const h=jobHours();if(h>0){const gross=jobWage()*h*WEEKS,jt=inSchool()||C.summer==="keep"?jobTax():TAX,net=gross*(1-jt);if(jt===0&&jobNow()&&jobNow().gig){C.flags.gigOwe=(C.flags.gigOwe||0)+Math.round(gross*0.1413);teach("taxes");}C.cash+=net;C.spent.earned+=net;add(inc,`Paycheck (${h} hrs/week, after tax)`,net);teach("netpay");}
  // interest
  C.lastInterest=0;if(C.debt.card>0){const i=C.debt.card*CARD_APR/12;C.debt.card+=i;C.spent.interest+=i;C.lastInterest=i;add(out,"Credit card interest",i);}
- if(C.debt.stu>0){C.debt.stu+=C.debt.stu*LOAN_RATE/12*0.5;} // about half of a typical loan mix accrues in school
+ loanInterest(); // only unsubsidized loans build interest in school
+ // savings interest and automatic savings
+ if(sav()>0){const si=sav()*SAVE_APY/12;C.sav+=si;C.spent.sint=(C.spent.sint||0)+si;}
+ if(C.autoSave>0&&C.cash>=C.autoSave+100){moveMoney(C.autoSave);add(out,"Moved to savings (automatic)",C.autoSave);}
  // shortfall goes on the card
+ if(C.cash<0&&sav()>0){const t=Math.min(sav(),-C.cash);moveMoney(-t);add(inc,"Overdraft transfer from savings",t);say(`Your checking account ran short, so ${$(t)} moved over from savings to cover it.`);teach("overdraft");}
  if(C.cash<0){const short=-C.cash,had=C.card;C.cash=0;C.debt.card+=short;C.card=true;C.flags.everShort=(C.flags.everShort||0)+1;
   if(!C.worst||short>C.worst.amt)C.worst={m:C.m,amt:short};
   say(`You came up ${$(short)} short this month. It went on ${had?"your":"a new"} credit card at 25% APR.${loanRoom()>=250?` You can still borrow up to ${$(loanRoom())} in student loans this year at ${(LOAN_RATE*100).toFixed(2)}%. See the Money tab.`:""}`,"k-bad");fx({happy:-5,stress:6});}
@@ -1752,6 +1798,7 @@ function loanPanel(){
  const y=yearOf(C.m),lim=LOAN_LIMITS[y-1],took=C.fin.loans+(C.extraLoans[y]||0),room=loanRoom(),start=Math.min(room,Math.max(250,Math.round(room/2/250)*250));
  const cost=loanCost(start);
  return `<section class="panel"><div class="ph"><h3>🎓 Student loans</h3><span class="mono ${C.debt.stu>1?"bad":""}">${C.debt.stu>1?"−"+$(C.debt.stu):"$0"}</span></div>
+  ${C.debt.stu>1?`<div class="kv small"><span>Subsidized <span class="muted">(no interest in school)</span></span><span>${$(C.debt.sub||0)}</span></div><div class="kv small"><span>Unsubsidized</span><span>${$(C.debt.unsub||0)}</span></div><div class="kv small"><span>Interest built up on unsubsidized</span><span class="bad">${$(C.debt.uint||0)}</span></div>`:""}
   <div class="kv small"><span>Borrowed for year ${y}</span><span>${$(took)} of ${$(lim)}</span></div>
   ${C.pendingLoan?`<p class="hint good">${$(C.pendingLoan)} more is on its way and arrives next month.</p>`:""}
   ${!inSchool()?`<p class="hint">Student loans are tied to the school year. You can request more starting in September.</p>`
@@ -1815,9 +1862,10 @@ function endMonth(){
  C.st.happy=clamp(Math.round(C.st.happy*0.75+target*0.25+ri(-3,3)));
  C.st.health=clamp(C.st.health+(C.st.stress>70?-2:ri(-1,1))-(F.food<fl&&!atHome()?2:0));
  C.st.social=clamp(C.st.social-1+(C.greek?2:0));
- if(jobHours()>0)C.career.exp+=0.08;
- if(C.st.health<45&&pr(0.3)){const cost=C.ins==="ship"?0:60;C.cash-=cost;C.spent.health+=cost;fx({stress:3});
-  say(C.ins==="ship"?"You got sick and went to the Student Health Center. UC SHIP covered the visit.":`You got sick and saw a doctor in town. Your family's plan left you a ${$(cost)} copay.`,"k-bad");}
+ if(jobHours()>0)C.career.exp+=0.08+(inSchool()&&jobNow()&&jobNow().exp||0);
+ roomieTick();
+ if(C.st.health<45&&pr(0.3)){const cost=insOf().visit;C.cash-=cost;C.spent.health+=cost;fx({stress:3});
+  say(C.ins==="ship"?"You got sick and went to the Student Health Center. UC SHIP covered the visit.":C.ins==="medi"?"You got sick and saw a Medi-Cal clinic in town. There was no copay.":`You got sick and saw a doctor in town. Your family's plan left you a ${$(cost)} copay.`,"k-bad");}
  for(const p of C.people)if(p.alive)p.bond=clamp(p.bond-(p.rel==="friend"?2:1));
  C.hist.push({m:C.m,happy:C.st.happy,health:C.st.health,stress:C.st.stress,nw:Math.round(netWorth())});
 }
@@ -1891,7 +1939,7 @@ function header(){
  const g=cumGpa(),st=C.st;
  return `<section class="who"><button class="avbtn" id="menu" aria-label="Menu"><span class="ava">${esc(C.name[0]||"?")}<small>Y${yearOf(C.m)}</small></span></button>
   <div style="min-width:0"><h1>${esc(C.name)}</h1><p class="sub">${esc(when(C.m))}</p></div>
-  <button class="cash" data-tab="money"><span>Bank</span><b>${$(C.cash)}</b></button><button class="rbtn" data-restart aria-label="Restart" title="Restart">↺</button></section>
+  <button class="cash" data-tab="money"><span>Net worth</span><b class="${netWorth()<0?"bad":""}">${$(netWorth())}</b><small>Checking ${$(C.cash)}</small></button><button class="rbtn" data-restart aria-label="Restart" title="Restart">↺</button></section>
  <section class="gauges g5">${[["health","Health","❤️","--hp",st.health],["happy","Happiness","😊","--joy",st.happy],["stress","Stress","😣","--coral",st.stress],["social","Social","🤝","--soc",st.social],["gpa","GPA","🎓","--iq",g?g/4*100:0]].map(([k,l,e,c,v])=>{const bad=k==="stress"?v>65:k!=="gpa"&&v<35,txt=k==="gpa"?(g?g.toFixed(2):"—"):Math.round(v),col=k==="stress"?(v>65?"var(--coral)":v>=40?"var(--gold)":"var(--good)"):bad?"var(--coral)":`var(${c})`;return `<div class="g ${bad?"low":""}" style="--c:${k==="stress"?col:`var(${c})`}"><div class="top"><span><span class="ge" aria-hidden="true">${e} </span><span class="gl">${l}</span><span class="gs">${l==="Happiness"?"Happy":l}</span></span><b>${txt}</b></div>${meter(v,col,l)}${bad?`<span class="lowtxt">${k==="stress"?"High":"Low"}</span>`:""}</div>`;}).join("")}</section>`;
 }
 function progress(){
@@ -1927,8 +1975,8 @@ function schoolTab(){
   <div class="btns"><button class="btn sm" data-h="${reg(()=>doAct(ACTS[0]))}" ${C.energy<1?'aria-disabled="true"':""}>Study · 1 action</button><button class="btn sm ghost" data-h="${reg(()=>doAct(ACTS[2]))}" ${C.energy<1?'aria-disabled="true"':""}>Office hours · 1 action</button></div>`
   :`<p class="hint">It's summer. Classes start again in September.</p>`}</section>`;
  if(C.gpas.length)h+=`<section class="panel"><h3>Grades by quarter</h3>${C.gpas.map(q=>`<div class="kv"><span>Year ${q.y} · ${q.q}</span><span class="${q.g>=3.5?"good":q.g<2.3?"bad":""}">${q.g.toFixed(2)}</span></div>`).join("")}<div class="kv tot"><span>Cumulative</span><span>${g.toFixed(2)}</span></div></section>`;
- h+=`<section class="panel"><h3>💼 Work</h3>${C.fin.hours>0?`<p class="big">${C.fin.hours} hours a week at ${$(C.fin.wage)}/hr</p><p class="hint">About ${$(C.fin.wage*C.fin.hours*WEEKS*(1-TAX))} a month after tax. Over 20 hours a week starts to cost you GPA.</p>`:`<p class="hint">No job right now. You can apply for a campus job in Activities.</p>`}
-  ${isSummer()?`<p class="hint">Summer: ${C.summer==="work"?"working a restaurant job, about 30 hours a week":C.summer==="keep"?"keeping your school-year job":"at home, no summer income"}.</p>`:""}</section>`;
+ h+=jobsPanel();
+ if(isSummer())h+=`<p class="hint">Summer: ${C.summer==="work"?"working a restaurant job, about 30 hours a week":C.summer==="keep"?"keeping your school-year job":C.summer==="intern"?"at your internship":"at home, no summer income"}.</p>`;
  return h;
 }
 
@@ -1938,18 +1986,17 @@ function moneyTab(){
  const nw=netWorth(),M=C.lastMoney||{inc:[],out:[]},F=C.fin;
  let h=header()+pips()+tabHead("Money","Aid comes once a quarter. Bills come every month.");
  h+=`<section class="panel nwp"><span class="kicker">Net worth</span><p class="nw ${nw<0?"bad":""}">${$(nw)}</p>
-  <div class="kv small"><span>Bank</span><span class="good">${$(C.cash)}</span></div>
+  <div class="kv small"><span>Checking</span><span class="good">${$(C.cash)}</span></div><div class="kv small"><span>Savings</span><span class="good">${$(sav())}</span></div>
   ${C.debt.card?`<div class="kv small"><span>Credit card at 25% APR</span><span class="bad">−${$(C.debt.card)}</span></div>`:""}
   ${C.debt.stu?`<div class="kv small"><span>Student loans at ${(LOAN_RATE*100).toFixed(2)}%</span><span class="bad">−${$(C.debt.stu)}</span></div>`:""}</section>`;
+ h+=bankPanel();
  const tin=M.inc.reduce((s,x)=>s+x[1],0),tout=M.out.reduce((s,x)=>s+x[1],0);
  h+=`<section class="panel"><div class="ph"><h3>📊 ${MONTHS[moOf(C.m)]}</h3><span class="mono ${tin-tout<0?"bad":"good"}">${tin-tout<0?"−":"+"}${$(Math.abs(tin-tout))}</span></div>
   <div class="blist">${M.inc.map(x=>`<div class="bl"><span>${esc(x[0])}</span><span class="mono good">+${$(x[1])}</span></div>`).join("")}${M.out.map(x=>`<div class="bl"><span>${esc(x[0])}${x[0]==="Tuition & fees"?`<small class="muted" style="display:block;font-size:12px">${C.fin.fees>=OOS_FEES?`California residents pay ${$(UCSC_FEES/3)} a quarter`:`Out-of-state students pay ${$(OOS_FEES/3)} a quarter`}</small>`:""}</span><span class="mono">−${$(x[1])}</span></div>`).join("")}</div>
   <p class="hint">${[0,4,7].includes(moOf(C.m))?"Aid month: this money has to last the whole quarter.":isSummer()?"Summer: no aid until September.":"No aid this month. You're living on what's left from the start of the quarter."}</p></section>`;
  h+=budgetPanel();
  h+=loanPanel();
- h+=`<section class="panel"><div class="ph"><h3>🩺 Health insurance</h3><span class="mono">${C.ins==="ship"?$(SHIP_Q)+"/quarter":"$0"}</span></div>
-  <div class="seg"><button class="chip ${C.ins==="ship"?"on":""}" data-ins="ship" aria-pressed="${C.ins==="ship"}">UC SHIP<small>${$(SHIP_Q)} a quarter</small></button><button class="chip ${C.ins==="family"?"on":""}" data-ins="family" aria-pressed="${C.ins==="family"}">Family plan<small>$0 if it qualifies</small></button></div>
-  <p class="hint">${C.ins==="ship"?"Student Health Center visits are covered. Every student is enrolled and billed automatically unless they waive it.":"To waive UC SHIP, your family's plan has to cover regular care in Santa Cruz, and you have to file a waiver every year. Doctor visits in town cost a copay."} Changes start next quarter.</p></section>`;
+ h+=insPanel();
  const cs=creditScore();
  h+=`<section class="panel"><div class="ph"><h3>📈 Credit score</h3><span class="mono big2 ${cs&&cs<620?"bad":cs&&cs>=740?"good":""}">${cs||"None yet"}</span></div>
   ${cs?meter((cs-300)/5.5,cs>=740?"var(--good)":cs>=640?"var(--gold)":"var(--coral)","Credit score")+`<p class="small">${creditBand(cs)}</p>`:""}
@@ -1971,9 +2018,9 @@ function moneyTab(){
 
 /* ======================= SPENDING PLAN ======================= */
 const foodFloor=()=>C.home==="campus"?30:300;
-const BUD={food:{l:"Groceries",camp:[0,400],off:[150,900]},fun:{l:"Eating out & fun",camp:[0,500],off:[0,500]},other:{l:"Clothes, subscriptions & personal",camp:[50,600],off:[50,600]}};
+const BUD={food:{l:"Groceries",camp:[0,1200],off:[150,2000]},fun:{l:"Eating out & fun",camp:[0,2000],off:[0,2000]},other:{l:"Clothes, subscriptions & personal",camp:[50,2000],off:[50,2000]}};
 const PRESETS={frugal:{n:"Frugal",camp:{food:30,fun:40,other:120},off:{food:320,fun:40,other:120}},balanced:{n:"Balanced",camp:{food:60,fun:120,other:200},off:{food:450,fun:120,other:200}},comfy:{n:"Comfortable",camp:{food:120,fun:250,other:320},off:{food:600,fun:250,other:320}}};
-function typicalMonth(){const F=C.fin,inc=(F.grants+F.loans)/9+F.family+F.wage*F.hours*WEEKS*(1-TAX),out=F.fees/9+C.rent+F.food+F.utils+F.transit+F.fun+F.other+F.books/3+(C.ins==="ship"?SHIP_Q/3:0);return inc-out;}
+function typicalMonth(){const F=C.fin,inc=(F.grants+F.loans)/9+F.family+F.wage*F.hours*WEEKS*(1-jobTax())+(C.calfresh||0),out=F.fees/9+C.rent+F.food+F.utils+F.transit+F.fun+F.other+F.books/3+(C.ins==="ship"?SHIP_Q/3:0);return inc-out;}
 function budEffects(){const F=C.fin,fl=foodFloor(),t=[];
  if(F.fun<60)t.push("Almost no fun money: happiness drifts down each month.");else if(F.fun<100)t.push("Tight fun money: happiness slips a little.");else if(F.fun>=200)t.push("Generous fun money: a small happiness boost.");
  if(F.food<fl)t.push(`Groceries under ${$(fl)}: health drops each month.`);
@@ -1985,7 +2032,7 @@ function budgetPanel(){
  return `<section class="panel"><div class="ph"><h3>🧾 Your spending plan</h3><span class="mono ${left<0?"bad":"good"}" id="bud-left">${left<0?"−":"+"}${$(Math.abs(left))}</span></div>
   <p class="hint">The number above is what a typical school month leaves you with. Changes start next month.</p>
   <div class="seg">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip ${preset&&preset[0]===k?"on":""}" data-preset="${k}" aria-pressed="${!!(preset&&preset[0]===k)}">${p.n}</button>`).join("")}</div>
-  ${Object.entries(BUD).map(([k,b])=>{const[mn,mx]=b[side];return `<label class="field" for="bud-${k}"><span class="kv small"><span>${b.l}</span><b class="mono" id="budv-${k}">${$(F[k])}/mo</b></span><input type="range" id="bud-${k}" data-bud="${k}" min="${mn}" max="${mx}" step="10" value="${clamp(F[k],mn,mx)}"></label>`;}).join("")}
+  ${Object.entries(BUD).map(([k,b])=>{const[mn,mx]=b[side];return `<label class="field" for="bud-${k}"><span class="kv small"><span>${b.l}</span><b class="mono" id="budv-${k}">${$(F[k])}/mo</b></span><input type="range" id="bud-${k}" data-bud="${k}" min="${mn}" max="${mx}" step="10" value="${clamp(F[k],mn,mx)}"></label>${k==="food"?calfreshRow():""}`;}).join("")}
   <div class="kv small"><span>Housing${C.home==="campus"?" & meals (school months)":""}</span><span>${$(C.rent)}</span></div>
   <div class="kv small"><span>Utilities & phone</span><span>${$(F.utils)}</span></div><div class="kv small"><span>Transportation</span><span>${$(F.transit)}</span></div>
   <p class="fc ${/drops|down|less/.test(budEffects())?"bad":"good"}" id="bud-eff">${budEffects()}</p></section>`;
@@ -2001,8 +2048,9 @@ function peopleTab(){
  let h=header()+pips()+tabHead("People","Friendships fade unless you show up. Close friends lift your happiness.");
  for(const[g,rels]of[["Friends",["roommate","friend"]],["Family",["mother","father"]]]){const list=people(rels);if(!list.length)continue;
   h+=`<section class="panel"><h3>${g}</h3><div class="pgrid">${list.map(p=>{const lab=p.bond>=70?"Close":p.bond>=40?"Okay":"Distant";return `<div class="pc"><div class="pav" style="background:${COLORS[p.name.length%5]}">${esc(p.name[0])}</div>
-   <div class="pi"><b>${esc(p.name)}</b><span class="small muted">${REL[p.rel]}</span>${meter(p.bond,tone(p.bond),"Relationship")}<span class="small ${p.bond<40?"bad":p.bond>=70?"good":"muted"}">${lab}</span></div>
-   <div class="pb"><button class="btn sm" data-h="${reg(()=>spend(`Time with ${p.name}`,()=>{p.bond=clamp(p.bond+ri(8,14));fx({happy:3,social:p.rel==="friend"||p.rel==="roommate"?3:0,stress:-2});return{t:`You spent time with ${p.name}.`,why:"Relationships fade every month you ignore them. Two close friends raise your happiness."};}))}" ${C.energy<1?'aria-disabled="true"':""}>Spend time</button></div></div>`;}).join("")}</div></section>`;}
+   <div class="pi"><b>${esc(p.name)}</b><span class="small muted">${esc(relLabel(p))}${p.traits?` · ${p.traits.tidy==="messy"?"messy":"neat"}, ${p.traits.sched==="night"?"night owl":"early bird"}, ${p.traits.vibe}`:""}</span>${meter(p.bond,tone(p.bond),"Relationship")}<span class="small ${p.bond<40?"bad":p.bond>=70?"good":"muted"}">${lab}</span></div>
+   <div class="pb">${p.rel!=="friend"?`<button class="btn sm ghost" data-h="${reg(()=>{UI.sheet={kind:"editperson",id:p.id};render();})}">Edit</button>`:""}<button class="btn sm" data-h="${reg(()=>spend(`Time with ${p.name}`,()=>{p.bond=clamp(p.bond+ri(8,14));fx({happy:3,social:p.rel==="friend"||p.rel==="roommate"?3:0,stress:-2});return{t:`You spent time with ${p.name}.`,why:"Relationships fade every month you ignore them. Two close friends raise your happiness."};}))}" ${C.energy<1?'aria-disabled="true"':""}>Spend time</button></div></div>`;}).join("")}</div></section>`;}
+ h+=`<button class="btn sm ghost" data-h="${reg(addFamily)}">Add a family member</button>`;
  const com=[];
  if(C.greek)com.push(`<div class="ph"><span><b>${greekWord()[0].toUpperCase()+greekWord().slice(1)}</b><span class="small muted"> · ${$(GREEK_DUES)} a quarter</span></span><button class="btn sm ghost" data-h="${reg(()=>{UI.sheet={kind:"confirm",text:`Quit your ${greekWord()}? Dues stop next quarter, but you'll see those friends less.`,yes:()=>{C.greek=false;fx({social:-6,happy:-3});say(`You quit your ${greekWord()}.`);}};render();})}">Quit</button></div>`);
  if(C.flags.clubMajor)com.push(`<div class="kv small"><span>${C.major?esc(MAJOR_CLUB[C.major]):"Academic club"}</span><span>member</span></div>`);
@@ -2058,7 +2106,7 @@ function summary(){
   <p class="lbrank">🏆 Leaderboard rank <b data-lbrank>${(k=>`#${k.rank} of ${k.of}`)(lbRank(P.total,PROF?PROF.id:"guest"))}</b></p></section>
  ${canPost()?`<section class="panel"><h3>🎓 What did you learn?</h3><p>Take the same ${STUDY_Q.length} questions you answered before and see how your score changes.</p><button class="btn gold" data-h="${reg(()=>{UI.check={phase:"post",i:-1,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Take the after-check</button></section>`:""}
  <section class="panel"><h3>💰 Money</h3>
-  <div class="rbtot"><div><small>Net worth</small><b class="mono ${nw<0?"bad":"good"}">${$k(nw)}</b></div><div><small>Savings</small><b class="mono">${$k(C.cash)}</b></div><div><small>Total debt</small><b class="mono ${debt>1?"bad":""}">${$k(debt)}</b></div></div>
+  <div class="rbtot"><div><small>Net worth</small><b class="mono ${nw<0?"bad":"good"}">${$k(nw)}</b></div><div><small>Savings</small><b class="mono">${$k(C.cash+sav())}</b></div><div><small>Total debt</small><b class="mono ${debt>1?"bad":""}">${$k(debt)}</b></div></div>
   ${C.debt.stu>1?`<div class="kv"><span>Student loans</span><span class="bad">${$(C.debt.stu)}</span></div><p class="hint">Payments start after a 6-month grace period: about <b>${$(pay)} a month for 10 years</b> at ${(LOAN_RATE*100).toFixed(2)}%.</p>`:""}
   ${C.spent.plus?`<div class="kv small"><span>Your family borrowed (Parent PLUS loans)</span><span class="bad">${$(C.spent.plus)}</span></div><p class="hint">Parent PLUS loans are your family's debt, at 9.07% for 2026–27. They don't show in your net worth, but someone is paying them back.</p>`:""}
   ${C.debt.card>1?`<div class="kv"><span>Credit card</span><span class="bad">${$(C.debt.card)}</span></div>`:""}
@@ -2097,7 +2145,7 @@ function createScreen(){
   <button class="mode ${!real?"on":""}" data-mode="quick" aria-pressed="${!real}"><span class="mi" aria-hidden="true">🎲</span><b>Quick start</b><small>A random first-year moving into the dorms.</small></button></div>
   <label class="field" for="c-name"><span class="kicker">First name</span><div style="display:flex;gap:8px"><input id="c-name" maxlength="18" placeholder="e.g. Sungjun" value="${esc(c.name||(real&&PROF?firstName(PROF.name):""))}"><button class="btn ghost sm" id="c-rand" aria-label="Random name">🎲</button></div></label>
   <div class="field"><span class="kicker">Gender</span><div class="seg">${[["woman","Woman"],["man","Man"],["nonbinary","Nonbinary"]].map(([k,l])=>`<button class="chip ${c.gender===k?"on":""}" data-cg="${k}" aria-pressed="${c.gender===k}">${l}</button>`).join("")}</div></div>
-  <div class="field"><span class="kicker">Health insurance</span><div class="seg"><button class="chip ${(c.ins||"ship")==="ship"?"on":""}" data-ci="ship" aria-pressed="${(c.ins||"ship")==="ship"}">UC SHIP<small>${$(SHIP_Q)} a quarter</small></button><button class="chip ${c.ins==="family"?"on":""}" data-ci="family" aria-pressed="${c.ins==="family"}">Stay on my family's plan<small>$0, waiver needed</small></button></div><span class="hint">UCSC enrolls every student in UC SHIP and bills ${$(SHIP_Q*3)} a year unless you waive it with a family plan that covers care in Santa Cruz.${real?"":" Financial aid counts UC SHIP as a school cost, so aid offers include more when you're enrolled."}</span></div>
+  <div class="field"><span class="kicker">Health insurance</span><div class="seg"><button class="chip ${(c.ins||"ship")==="ship"?"on":""}" data-ci="ship" aria-pressed="${(c.ins||"ship")==="ship"}">UC SHIP<small>${$(SHIP_Q)} a quarter</small></button><button class="chip ${c.ins==="family"?"on":""}" data-ci="family" aria-pressed="${c.ins==="family"}">Stay on my family's plan<small>$0, waiver needed</small></button><button class="chip ${c.ins==="medi"?"on":""}" data-ci="medi" aria-pressed="${c.ins==="medi"}">Medi-Cal<small>$0, low income only</small></button></div><span class="hint">UCSC enrolls every student in UC SHIP and bills ${$(SHIP_Q*3)} a year unless you waive it with a family plan that covers care in Santa Cruz.${real?"":" Financial aid counts UC SHIP as a school cost, so aid offers include more when you're enrolled."}</span></div>
   <div class="field"><span class="kicker">Hometown</span><div class="seg">${Object.entries(CITY_LABEL).map(([k,n])=>`<button class="chip ${c.city===k?"on":""}" data-cc="${k}" aria-pressed="${c.city===k}">${n}</button>`).join("")}</div>${c.city==="outofstate"?`<span class="hint">Out-of-state students pay ${$(OOS_FEES)} a year in tuition and fees, ${$(NONRES_TUITION)} more than California residents, and don't qualify for Cal Grants or UC grants.</span>`:""}</div>
   ${real?`<p class="note">🔒 Your numbers stay on this device and are never posted.</p>${realForm()}`
   :`<div class="field"><span class="kicker">Family money</span><div class="seg">${[["random","Random"],["low","Struggling"],["mid","Getting by"],["high","Comfortable"]].map(([k,l])=>`<button class="chip ${c.wealth===k?"on":""}" data-cw="${k}" aria-pressed="${c.wealth===k}">${l}</button>`).join("")}</div><span class="hint">Struggling families get more grant aid. Comfortable families help pay.</span></div>`}
@@ -2117,8 +2165,9 @@ function sheet(){
  const S=UI.sheet;if(!S)return"";
  const wrap=(inner,closable,label)=>`<div class="ov" ${closable?'id="ov"':""}><div class="sheet" role="dialog" aria-label="${esc(label||"")}">${inner}</div></div>`;
  if(S.kind==="event"&&C&&C.pending){const ev=pendEv();
-  return wrap(`<span class="where">${esc(ev.where||"")} · ${esc(MONTHS[moOf(C.m)])}, year ${yearOf(C.m)}</span>${ev.preview?`<span class="prev">Preview · full event in the next build</span>`:""}<h2>${esc(ev.title)}</h2><p>${esc(ev.text)}</p>
+  return wrap(`<span class="where">${esc(ev.where||"")} · ${esc(MONTHS[moOf(C.m)])}, year ${yearOf(C.m)}</span>${ev.preview?`<span class="prev">Preview · full event in the next build</span>`:""}<h2>${esc(ev.title)}</h2>${ev.code?evText(ev.text):`<p>${esc(ev.text)}</p>`}
    <div class="opts">${ev.choices.map((c,i)=>{const ok=!c.ok||c.ok();return `<button class="opt" data-ev="${i}" ${ok?"":'aria-disabled="true"'}><span><span class="t">${esc(c.l)}</span>${c.s?`<span class="s">${esc(c.s)}</span>`:""}</span>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}</button>`;}).join("")}</div><button class="more rlink" data-restart>↺ Restart</button>`,false,ev.title);}
+ if(S.kind==="editperson"){const p=C.people.find(x=>x.id===S.id);if(p)return wrap(editPersonSheet(p),true,"Edit");}
  if(S.kind==="outcome"&&UI.outcome){const o=UI.outcome;
   return wrap(`<span class="where">What happened</span><h2>${esc(o.title)}</h2>${o.choice?`<p class="muted small">You chose: ${esc(o.choice)}</p>`:""}<p class="outc">${esc(o.text)}</p>
    ${o.chips&&o.chips.length?`<div class="tfx big">${o.chips.map(c=>chip(c.l,c.money?(c.v>0?"+":"−")+$(Math.abs(c.v)):sign(c.v),c.good?"up":"dn")).join("")}</div>`:""}
@@ -2165,7 +2214,7 @@ function sheet(){
   <li>Off-campus rent: shared rooms around $1,350 a month and studios around $2,325 (Santa Cruz averages, 2026)</li>
   <li>Student loans at 6.52%, the 2026–27 undergraduate federal rate; credit cards at about 25% APR</li>
   <li>Minimum wage $16.90/hr (California, 2026); campus jobs estimated at $18.50/hr</li>
-  <li>Taxes are a flat 8% estimate from each paycheck</li><li>Fraternity and sorority dues (about $400 a quarter), travel home, furniture and laptop prices are game estimates</li><li>CalFresh amounts use the federal 2026–27 SNAP figures (up to $306 a month for one person). Benefits only cover groceries in the game, matching EBT rules, and a SAR 7 report is due every six months</li><li>Credit card APR about 25%</li><li>Aid, costs and pay are simplified game estimates, not advice</li></ul>
+  <li>Taxes are a flat 8% estimate from each paycheck. Off-campus jobs also withhold CA SDI (1.3% in 2026); UC campus jobs don't. Gig work withholds nothing, and self-employment tax is 15.3% of 92.35% of earnings (IRS)</li><li>Subsidized loan limits for dependent undergrads: $3,500, $4,500, then $5,500 a year (Federal Student Aid). Subsidized loans don't build interest in school; unsubsidized loans do</li><li>Medi-Cal: adults qualify at or under 138% of the federal poverty level, about $1,836 a month for one person (2026). Savings earn a typical high-yield rate of about 3.5% a year (estimate)</li><li>Fraternity and sorority dues (about $400 a quarter), travel home, furniture and laptop prices are game estimates</li><li>CalFresh amounts use the federal 2026–27 SNAP figures (up to $306 a month for one person). Benefits only cover groceries in the game, matching EBT rules, and a SAR 7 report is due every six months</li><li>Credit card APR about 25%</li><li>Aid, costs and pay are simplified game estimates, not advice</li></ul>
   <p class="small muted">Not affiliated with UC Santa Cruz or any business or place named.</p><button class="btn ghost" id="closesheet">Close</button>`,true,"About");
  return "";
 }
@@ -2176,6 +2225,201 @@ function advance(){
  if(C.pending){UI.sheet={kind:"event"};render();return;}
  UI.sheet=null;render();
 }
+
+/* ======================= PLAY-TEST UPDATES (Dec 2026) =======================
+   Insurance choices, checking + savings, subsidized vs. unsubsidized loans,
+   a job board with employment types, customizable roommates and family, and
+   major skill challenges that raise internship odds. */
+
+Object.assign(LESSONS,{
+ subunsub:{ic:"🎓",t:"Subsidized vs. unsubsidized loans",c:"Subsidized loans are for students with financial need: the government pays the interest while you're in school and for 6 months after. Unsubsidized loans build interest from day one, and it gets added to what you owe.",tip:"Accept subsidized loans first. If you borrow unsubsidized, paying just the interest while in school keeps the balance from growing."},
+ overdraft:{ic:"🏦",t:"Checking, savings and overdrafts",c:"Checking is for spending; savings is for money you aren't touching. When checking runs short, banks either charge an overdraft fee (often around $35) or pull from a linked savings account.",tip:"Link your savings for overdraft protection and set up an automatic transfer on payday."}
+});
+/* ---- Health insurance ---- */
+/* Medi-Cal: $0 premium and no copays for most care. Adults qualify at or under 138% of the federal
+   poverty level, $22,025 a year, about $1,836 a month, for one person (DHCS Medi-Cal eligibility chart, 2026). UC lets students waive
+   UC SHIP with Medi-Cal only if it covers care in Santa Cruz County. */
+const MEDI_LIMIT=1836;
+const INS={
+ ship:{n:"UC SHIP",short:"UC SHIP",q:()=>SHIP_Q,visit:0,urgent:0,note:"Student Health Center visits are covered. Every student is enrolled and billed automatically unless they waive it."},
+ family:{n:"Family plan",short:"your family's plan",q:()=>0,visit:60,urgent:150,note:"To waive UC SHIP, your family's plan has to cover regular care in Santa Cruz, and you file a waiver every year. Visits in town cost a copay."},
+ medi:{n:"Medi-Cal",short:"Medi-Cal",q:()=>0,visit:0,urgent:0,note:"California's free health coverage for people with low income. No premium and no copays for most care. To waive UC SHIP with it, your Medi-Cal has to be in Santa Cruz County."}
+};
+const insOf=()=>INS[C.ins]||INS.ship;
+function mediOk(){const F=C.fin;return F.wage*F.hours*WEEKS+F.family<=MEDI_LIMIT;}
+
+/* ---- Checking and savings ---- */
+const SAVE_APY=0.035; // typical high-yield savings rate, late 2026 (estimate)
+function sav(){return C.sav||0;}
+function moveMoney(amt){ // positive: checking -> savings
+ amt=Math.round(amt);if(!amt)return;
+ if(amt>0){amt=Math.min(amt,Math.max(0,C.cash));C.cash-=amt;C.sav=sav()+amt;}
+ else{amt=Math.min(-amt,sav());C.sav-=amt;C.cash+=amt;}
+}
+
+/* ---- Subsidized vs. unsubsidized loans ----
+   Dependent undergrads can take up to $3,500 / $4,500 / $5,500 / $5,500 a year as subsidized
+   loans if they show financial need; the rest of the yearly limit is unsubsidized (FSA). The
+   government pays subsidized interest in school and during the 6-month grace period. */
+const SUB_LIMITS=[3500,4500,5500,5500];
+function addLoan(a){
+ if(a<=0)return{sub:0,unsub:0};
+ const y=Math.max(1,Math.min(4,yearOf(C.m))),need=C.wealth!=="high"&&!(C.fin.famQ&&!C.fin.plus);
+ C.subYr=C.subYr||{};const room=need?Math.max(0,SUB_LIMITS[y-1]-(C.subYr[y]||0)):0,sub=Math.min(a,room),uns=a-sub;
+ C.subYr[y]=(C.subYr[y]||0)+sub;
+ C.debt.sub=(C.debt.sub||0)+sub;C.debt.unsub=(C.debt.unsub||0)+uns;C.debt.stu+=a;
+ if(sub&&uns)teach("subunsub");else if(uns)teach("loaninterest");
+ return{sub,unsub:uns};
+}
+function loanInterest(){ // monthly: only unsubsidized loans grow while you're in school
+ const u=(C.debt.unsub||0)+(C.debt.uint||0);if(u<=0)return 0;
+ const i=(C.debt.unsub||0)*LOAN_RATE/12;C.debt.uint=(C.debt.uint||0)+i;C.debt.stu+=i;return i;
+}
+function payLoan(a){ // payments go to accrued interest first, then unsubsidized principal
+ a=Math.min(a,C.debt.stu);C.debt.stu-=a;let r=a;
+ const ui=Math.min(r,C.debt.uint||0);C.debt.uint=(C.debt.uint||0)-ui;r-=ui;
+ const uu=Math.min(r,C.debt.unsub||0);C.debt.unsub=(C.debt.unsub||0)-uu;r-=uu;
+ C.debt.sub=Math.max(0,(C.debt.sub||0)-r);
+}
+function fixLoans(){if(C.debt.sub==null&&C.debt.unsub==null){C.debt.sub=0;C.debt.unsub=C.debt.stu;C.debt.uint=0;}}
+
+/* ---- Jobs ---- */
+/* Pay: campus jobs about $18.50/hr (UCSC student jobs); CA minimum wage $16.90 in 2026.
+   Off-campus W-2 jobs also withhold CA SDI (1.3% in 2026); UC campus jobs don't (UC isn't in SDI).
+   Gig apps withhold nothing: self-employment tax is 15.3% on 92.35% of net earnings. */
+const JOBS={
+ dining:{n:"Dining hall crew",where:"UCSC Dining",type:"Campus job (W-2)",wage:18.5,hours:10,flex:"Shifts fit around classes",why:"Campus jobs schedule around your classes and finals.",odds:()=>0.75},
+ workstudy:{n:"Library assistant (Work-Study)",where:"McHenry Library",type:"Federal Work-Study (W-2)",wage:18.5,hours:10,flex:"Quiet, can study on slow shifts",why:"Work-Study is part of your aid offer. Those earnings don't count against your aid next year.",req:()=>C.wealth==="high"?"Needs Work-Study in your aid offer":"",odds:()=>0.85,study:0.15},
+ tutor:{n:"Peer tutor",where:"Learning Support Services",type:"Campus job (W-2)",wage:20,hours:6,flex:"A few hours, great for your résumé",why:"Tutoring pays more than most campus jobs and counts as experience.",req:()=>cumGpa()&&cumGpa()<3.3?"Needs a 3.3 GPA":!C.gpas.length?"Needs one quarter of grades":"",odds:()=>0.6,exp:0.12},
+ research:{n:"Research assistant",where:"A lab in your major",type:"Campus job (W-2)",wage:19,hours:8,flex:"Real work in your field",why:"Research experience is one of the strongest things you can put on an internship application.",req:()=>yearOf(C.m)<2?"Year 2 and up":!C.major?"Declare a major first":cumGpa()<3?"Needs a 3.0 GPA":"",odds:()=>clamp(0.3+(cumGpa()-3)*0.4+(C.career.skill||0)*0.8,0.15,0.8),exp:0.25},
+ retail:{n:"Sales associate",where:"A shop on Pacific Ave",type:"Off-campus part-time (W-2)",wage:18,hours:14,flex:"Weekend shifts, less flexible at finals",why:"Off-campus jobs often give more hours, but they don't plan around your exams.",odds:()=>0.8,stress:2,sdi:0.013},
+ gig:{n:"Food delivery driver",where:"Delivery app",type:"Gig work (1099)",wage:22,hours:12,flex:"Work whenever you want",why:"Gig apps pay per delivery and take no taxes out. Set aside about 15% for taxes, and gas comes out of your pocket.",req:()=>!C.flags.car&&!C.flags.bike?"":"",odds:()=>0.95,gig:true}
+};
+const wg=v=>"$"+(+v).toFixed(2);
+const jobNow=()=>C.job?JOBS[C.job]:null;
+function jobTax(){const J=jobNow();return J&&J.gig?0:TAX+(J&&J.sdi||0);}
+function takeJob(id){const J=JOBS[id];C.job=id;C.fin.wage=J.wage;C.fin.hours=J.hours;}
+function applyJob(id){
+ const J=JOBS[id];
+ return spend(`Apply: ${J.n}`,()=>{
+  if(pr(J.odds())){takeJob(id);if(J.gig)teach("taxes");return{t:`You got the job: ${J.n} at ${J.where}, ${J.hours} hours a week at ${$(J.wage)}/hr.`,k:"k-good",why:J.why};}
+  C.career.exp+=0.05;return{t:`You applied to be a ${J.n.toLowerCase()}, but they hired someone else.`,why:"Most people apply to several jobs before they get one. Each application and interview is practice."};});
+}
+function jobsPanel(){
+ const J=jobNow(),ins=inSchool();
+ let h=`<section class="panel"><div class="ph"><h3>Work</h3>${J||C.fin.hours?`<span class="mono">${wg(C.fin.wage)}/hr</span>`:""}</div>`;
+ if(C.fin.hours>0){const gross=C.fin.wage*C.fin.hours*WEEKS,net=gross*(1-jobTax());
+  h+=`<p class="big">${esc(J?J.n:"Campus job")}</p><p class="muted small">${esc(J?J.where+" · "+J.type:"Campus job (W-2)")}</p>
+  <div class="kv small"><span>Hours a week</span><span>${C.fin.hours}</span></div>
+  <div class="kv small"><span>Monthly pay before tax</span><span>${$(gross)}</span></div>
+  <div class="kv small"><span>${J&&J.gig?"Taxes taken out (none; you owe them in April)":"After tax"+(J&&J.sdi?" and SDI":"")}</span><span class="good">${$(net)}</span></div>
+  ${J&&J.gig?`<p class="hint">Gig apps send a 1099 and withhold nothing. You'll owe about ${$(gross*0.1413)} a month in self-employment tax when you file.</p>`:""}
+  <p class="hint">Over 20 hours a week starts to cost you GPA.</p>
+  <button class="btn sm ghost" data-h="${reg(()=>{UI.sheet={kind:"confirm",text:"Quit your job? Your paychecks stop next month.",yes:()=>{say(`You left your job${J?" as a "+J.n.toLowerCase():""}.`);C.job=null;C.fin.hours=0;}};render();})}">Quit job</button>`;}
+ else h+=`<p class="hint">No job right now. Pick one from the board below.</p>`;
+ h+=`<h4 class="jbh">Job board</h4><p class="hint">Applying uses one action. ${C.fin.hours>0?"If you get a new job, it replaces your current one.":""}</p><div class="jobs">${Object.entries(JOBS).filter(([k])=>k!==C.job).map(([k,j])=>{const lock=j.req?j.req():"",need=!ins&&!j.gig?"School year only":"",why=lock||need;
+  return `<div class="job"><div class="jt"><b>${esc(j.n)}</b><span class="small muted">${esc(j.where)} · ${esc(j.type)}</span><span class="small">${wg(j.wage)}/hr · ${j.hours} hrs/week · ${esc(j.flex)}</span>${why?`<span class="small jlock">${esc(why)}</span>`:""}</div>
+  ${why?"":`<button class="btn sm" data-h="${reg(()=>applyJob(k))}" ${C.energy<1?'aria-disabled="true"':""}>${C.fin.hours>0?"Switch":"Apply"}</button>`}</div>`;}).join("")}</div></section>`;
+ const odds=Math.round(internOdds()*100),k=C.career;
+ h+=`<section class="panel"><div class="ph"><h3>Internships and opportunities</h3><span class="mono">${odds}%</span></div>
+  <p class="hint">Your odds of landing a summer internship right now. Applications open in the spring.</p>
+  ${meter(odds,tone(odds),"Internship odds")}
+  <ul class="facts"><li>GPA: ${cumGpa()?cumGpa().toFixed(2):"no grades yet"} ${cumGpa()>=3.3?"(strong)":""}</li>
+  <li>Work experience: ${k.exp>=1.5?"solid":k.exp>=0.5?"some":"little so far"}</li>
+  <li>Major club: ${C.flags.clubMajor?"member":"not yet"}</li>
+  <li>${C.major&&CHAL[C.major]?`Skills challenge boost: +${Math.round((k.skill||0)*100)}% (up to +15%)`:"Skills challenges unlock when you declare a listed major"}</li></ul>
+  <p class="hint">Raise your odds with grades, a job or research in your field, a major club, and the skills challenge in Activities.</p></section>`;
+ return h;
+}
+
+/* ---- Major skills challenges ---- */
+const CHAL={
+ cs:{n:"Coding challenge",qs:[
+  {q:"What does this print?\n\nnums = [3, 1, 2]\nnums.sort()\nprint(nums[0])",o:["3","1","2","An error"],a:1,why:"sort() puts the list in order, [1, 2, 3], so the first item is 1."},
+  {q:"A function should return the largest number in a list. Which line has the bug?\n\n1  def biggest(xs):\n2      best = 0\n3      for x in xs:\n4          if x > best: best = x\n5      return best",o:["Line 2","Line 3","Line 4","Line 5"],a:0,why:"Starting at 0 fails when every number is negative. Start with best = xs[0] instead."},
+  {q:"You need to check if a name is in a list of 1 million names, many times. Which is fastest?",o:["Loop through the list each time","Sort the list each time, then search","Put the names in a set once, then check","Reverse the list first"],a:2,why:"A set (hash table) checks membership in about constant time. This is a classic interview question."},
+  {q:"Two Sum: find two numbers in [2, 7, 11, 15] that add to 9. What is the best-known approach?",o:["Check every pair: O(n²)","Use a hash map of numbers seen so far: O(n)","Sort and guess","It can't be done"],a:1,why:"For each number, look up 9 minus it in a hash map. One pass, O(n)."},
+  {q:"What does git commit do?",o:["Uploads your code to GitHub","Saves a snapshot of staged changes in your local history","Deletes old files","Merges branches"],a:1,why:"commit saves locally. push is what sends it to GitHub."},
+  {q:"How many times does this loop run?\n\nfor i in range(2, 10, 3):\n    print(i)",o:["2","3","4","8"],a:1,why:"It prints 2, 5 and 8, then stops before 10."}]},
+ bme:{n:"Accounting and Excel challenge",qs:[
+  {q:"A café sells $12,000 this month. Ingredients cost $4,000 and rent and wages are $6,500. What is the net income?",o:["$12,000","$8,000","$1,500","−$500"],a:2,why:"$12,000 − $4,000 − $6,500 = $1,500. Revenue minus all expenses."},
+  {q:"On a balance sheet, which is true?",o:["Assets = Liabilities + Equity","Revenue = Assets − Expenses","Cash = Profit","Equity = Revenue"],a:0,why:"The accounting equation always balances: what you own equals what you owe plus what's yours."},
+  {q:"In Excel, cell A1 is 200 and B1 is 15%. Which formula gives the price after a 15% discount?",o:["=A1-B1","=A1*B1","=A1*(1-B1)","=A1/B1"],a:2,why:"200 × (1 − 0.15) = 170. =A1*B1 would give only the discount, $30."},
+  {q:"Gross margin is 40% on a $50 sweatshirt. What did the sweatshirt cost to make?",o:["$20","$30","$40","$10"],a:1,why:"40% of $50 is $20 of margin, so the cost was $30."},
+  {q:"Which Excel function adds only the sales over $100 in column B?",o:["=SUM(B:B)","=SUMIF(B:B,\">100\")","=COUNT(B:B)","=AVERAGE(B:B)"],a:1,why:"SUMIF adds cells that meet a condition. COUNTIF would count them instead."},
+  {q:"A company buys a $10,000 machine that lasts 5 years. Straight-line depreciation per year is:",o:["$10,000","$5,000","$2,000","$500"],a:2,why:"$10,000 ÷ 5 years = $2,000 a year of expense."}]},
+ psych:{n:"Research methods challenge",qs:[
+  {q:"Students who drink more coffee have higher GPAs. What can you conclude?",o:["Coffee raises GPA","The two are correlated, but this doesn't show cause","Good grades cause coffee drinking","Nothing at all"],a:1,why:"Correlation isn't causation. A third factor, like study time, could explain both."},
+  {q:"To test whether a study app improves recall, the best design is:",o:["Ask friends if it helped","Randomly assign students to use it or not, then test both","Compare people who chose it to people who didn't","Use it yourself for a week"],a:1,why:"Random assignment is what lets an experiment show cause and effect."},
+  {q:"A survey asks: \"Don't you agree the dining hall is too expensive?\" What's the problem?",o:["It's too short","It's a leading question","It's anonymous","Nothing"],a:1,why:"Leading questions push people toward an answer. Ask neutrally: \"How do you rate dining hall prices?\""},
+  {q:"The p-value of a result is 0.03. With the usual 0.05 cutoff, the result is:",o:["Not significant","Statistically significant","Proven true","A measurement error"],a:1,why:"0.03 is under 0.05, so it's significant by convention. That's not the same as proven or important."},
+  {q:"Before running a study with people, a UCSC researcher needs approval from:",o:["The dean","The IRB (Institutional Review Board)","The students' parents","No one"],a:1,why:"The IRB reviews research with human participants to protect them."}]},
+ marine:{n:"Field science challenge",qs:[
+  {q:"Your tide chart says low tide is −1.2 ft at 6:40 a.m. What does that mean for a tidepool survey?",o:["Bad timing, water is high","A very low tide: great for reaching more pools","Tides don't matter","Go at noon instead"],a:1,why:"Negative tides expose more of the intertidal zone. Plan surveys around them."},
+  {q:"You count 18 sea stars in 6 random 1 m² quadrats. What's the estimated density?",o:["18 per m²","3 per m²","6 per m²","108 per m²"],a:1,why:"18 ÷ 6 quadrats = 3 sea stars per square meter."},
+  {q:"Kelp forests off Santa Cruz shrank partly because urchins exploded after which predator declined?",o:["Sea otters' prey","Sunflower sea stars","Great white sharks","Sea lions"],a:1,why:"Sea star wasting disease wiped out sunflower stars, which eat urchins. Urchins then grazed the kelp."},
+  {q:"Which is the dependent variable? \"Does water temperature affect how fast mussels grow?\"",o:["Water temperature","Mussel growth rate","The tank","The number of mussels"],a:1,why:"Growth is what you measure. Temperature is what you change."},
+  {q:"Before collecting animals for research in California, you usually need:",o:["Nothing","A Scientific Collecting Permit from CDFW","A fishing license only","A UCSC ID"],a:1,why:"California Fish and Wildlife issues scientific collecting permits."}]},
+ film:{n:"Production challenge",qs:[
+  {q:"Your short film has a $1,200 budget. Gear rental is $450 and locations are $300. How much is left for food and crew?",o:["$450","$750","$900","$1,650"],a:0,why:"$1,200 − $450 − $300 = $450. Feeding your crew is the budget line people forget."},
+  {q:"What's the 180-degree rule?",o:["Shoot in 180 frames","Keep the camera on one side of the action so directions stay consistent","Turn the camera upside down","Use a 180mm lens"],a:1,why:"Crossing the line flips who looks left or right and confuses viewers."},
+  {q:"You're shooting at 24 fps. The usual shutter speed for natural motion blur is:",o:["1/24","1/48 or 1/50","1/1000","1 second"],a:1,why:"The 180-degree shutter rule: double the frame rate."},
+  {q:"A song you love is perfect for your film festival entry. What do you need?",o:["Nothing if you credit the artist","Sync and master licenses, or a royalty-free track","Just buy it on iTunes","Use 30 seconds or less"],a:1,why:"Credit isn't permission. Festivals require cleared music rights."},
+  {q:"What does a shot list help you do?",o:["Edit faster later","Plan every setup so the shoot day runs on time","Write the script","Pick actors"],a:1,why:"Shoot days cost money by the hour. A shot list keeps you on schedule."}]}
+};
+function startChallenge(){
+ const P=CHAL[C.major];const qs=P.qs.map((_,i)=>i).sort(()=>R()-.5).slice(0,3);
+ C.chal={qs,i:0,right:0};C.flags.chalQ=qOf(C.m)+yearOf(C.m);C.queue.unshift({k:"challenge"});
+ return{t:`You sat down for the ${P.n.toLowerCase()}: 3 questions, the kind interviewers ask.`,why:"Practicing real tasks in your field makes you a stronger internship candidate."};
+}
+EV.challenge=()=>{const P=CHAL[C.major],K=C.chal,Q=P.qs[K.qs[K.i]];
+ return{title:`${P.n} · ${K.i+1} of 3`,where:MAJORS[C.major].n,text:Q.q,code:true,choices:Q.o.map((o,j)=>({l:o,s:"",go(){const ok=j===Q.a;if(ok)K.right++;K.i++;
+  if(K.i<3){C.queue.unshift({k:"challenge"});return{t:ok?"Correct.":`Not quite. The answer is: ${Q.o[Q.a]}`,k:ok?"k-good":"",why:Q.why};}
+  const gain=[0,0.03,0.06,0.1][K.right];C.career.skill=Math.min(0.15,(C.career.skill||0)+gain);C.career.exp+=K.right*0.1;C.chal=null;
+  return{t:`${ok?"Correct.":`Not quite. The answer is: ${Q.o[Q.a]}.`} You got ${K.right} of 3. ${gain?`Your internship odds went up.`:"Try again next quarter."}`,k:K.right>=2?"k-good":"",why:Q.why};}}))};};
+ACTS.push({cat:"campus",id:"challenge",ic:"🧠",n:"Major skills challenge",ok:()=>!!(C.major&&CHAL[C.major])&&C.flags.chalQ!==qOf(C.m)+yearOf(C.m),lock:()=>!C.major?"Declare a major first":!CHAL[C.major]?"Not available for your major yet":C.flags.chalQ===qOf(C.m)+yearOf(C.m)?"Once a quarter":"",pv:[["Internship odds","↑"]],why:"Three short questions from your field. Good answers raise your internship odds.",go(){return startChallenge();}});
+
+/* ---- Money tab panels ---- */
+function bankPanel(){
+ const step=50,mx=Math.max(0,Math.floor(C.cash/step)*step),back=Math.floor(sav()/step)*step;
+ return `<section class="panel"><div class="ph"><h3>Checking and savings</h3><span class="mono">${(SAVE_APY*100).toFixed(1)}% APY</span></div>
+  <div class="acct2"><div><small>Checking</small><b class="mono">${$(C.cash)}</b><span class="small muted">Bills and spending come out here</span></div><div><small>Savings</small><b class="mono good">${$(sav())}</b><span class="small muted">Earns about ${$(sav()*SAVE_APY/12)} a month</span></div></div>
+  ${mx>=step?`<label class="field" for="tosav"><span class="kv small"><span>Move to savings</span><b class="mono" id="tosavv">${$(Math.min(mx,500))}</b></span><input type="range" id="tosav" min="${step}" max="${mx}" step="${step}" value="${Math.min(mx,500)}" oninput="document.getElementById('tosavv').textContent='$'+(+this.value).toLocaleString()"></label>`:""}
+  <div class="btns">${mx>=step?`<button class="btn sm" data-h="${reg(()=>{const v=+document.getElementById("tosav").value;moveMoney(v);teach("overdraft");save();toast(`Moved ${$(v)} to savings`);render();})}">Move to savings</button>`:""}${back>=step?`<button class="btn sm ghost" data-h="${reg(()=>{moveMoney(-back);save();toast(`Moved ${$(back)} to checking`);render();})}">Move it all back</button>`:""}</div>
+  <div class="field"><span class="kicker">Automatic transfer each month</span><div class="seg">${[0,50,100,200].map(v=>`<button class="chip ${(C.autoSave||0)===v?"on":""}" aria-pressed="${(C.autoSave||0)===v}" data-h="${reg(()=>{C.autoSave=v;save();render();})}">${v?$(v):"Off"}</button>`).join("")}</div></div>
+  <p class="hint">Savings is linked to checking: if checking runs short, savings covers it before anything goes on a card. Money you can't see is easier not to spend.</p></section>`;
+}
+function insPanel(){
+ const I=insOf(),q=I.q();
+ return `<section class="panel"><div class="ph"><h3>Health insurance</h3><span class="mono">${q?$(q)+"/quarter":"$0"}</span></div>
+  <div class="seg">${Object.entries(INS).map(([k,v])=>{const no=k==="medi"&&!mediOk();return `<button class="chip ${C.ins===k?"on":""}" data-ins="${k}" aria-pressed="${C.ins===k}" ${no?'aria-disabled="true"':""}>${v.n}<small>${k==="ship"?$(SHIP_Q)+" a quarter":k==="family"?"$0, $60 visits":no?"income too high":"$0, no copays"}</small></button>`;}).join("")}</div>
+  <div class="kv small"><span>Doctor visit</span><span>${I.visit?$(I.visit)+" copay":"Covered"}</span></div><div class="kv small"><span>Urgent care</span><span>${I.urgent?$(I.urgent)+" copay":"Covered"}</span></div>
+  <p class="hint">${I.note} Changes start next quarter.</p></section>`;
+}
+function calfreshRow(){
+ if(C.calfresh>0)return `<p class="cfrow good">CalFresh (SNAP) puts ${$(C.calfresh)} a month on your EBT card for groceries.</p>`;
+ return `<div class="cfrow"><span>CalFresh (California's SNAP) can pay for groceries if your income is low.</span><button class="btn sm ghost" data-h="${reg(()=>{const b=snap();const r=applyCalfresh();const t=r&&(r.t||r);if(t)say(t,r.k||"");UI.outcome={title:"CalFresh (SNAP)",text:t||"Done.",chips:deltaChips(b),why:r&&r.why};UI.sheet={kind:"outcome"};save();render();})}">Check if I qualify</button></div>`;
+}
+function evText(t){const parts=String(t).split("\n\n");return `<p>${esc(parts[0])}</p>${parts.slice(1).map(p=>`<pre class="code">${esc(p)}</pre>`).join("")}`;}
+/* ---- Roommates and family ---- */
+const TRAITS={tidy:[["neat","Neat"],["messy","Messy"]],sched:[["early","Early bird"],["night","Night owl"]],vibe:[["quiet","Quiet"],["social","Social"]]};
+const FAM_ROLES=["Mom","Dad","Parent","Stepmom","Stepdad","Grandma","Grandpa","Aunt","Uncle","Guardian","Older sibling"];
+function randTraits(){return{tidy:pick(["neat","messy"]),sched:pick(["early","night"]),vibe:pick(["quiet","social"])};}
+const relLabel=p=>p.label||REL[p.rel];
+function roomieTick(){const r=people("roommate")[0];if(!r||!r.traits||C.home==="family")return;const t=r.traits;
+ if(t.tidy==="messy"&&pr(0.25)){fx({stress:2});r.bond=clamp(r.bond-2);}
+ if(t.sched==="night"&&inSchool()&&pr(0.2)){fx({health:-1});}
+ if(t.vibe==="social"&&pr(0.3))fx({social:2,happy:1});}
+function editPersonSheet(p){
+ const fam=p.rel==="mother"||p.rel==="father";
+ return `<span class="where">${fam?"Family":"Roommate"}</span><h2>Edit ${esc(p.name)}</h2>
+ <label class="field" for="pe-name"><span class="kicker">Name</span><input id="pe-name" maxlength="18" value="${esc(p.name)}"></label>
+ ${fam?`<div class="field"><span class="kicker">Who they are</span><div class="seg">${FAM_ROLES.map(r=>`<button class="chip ${relLabel(p)===r?"on":""}" aria-pressed="${relLabel(p)===r}" data-h="${reg(()=>{p.label=r;keepName();render();})}">${r}</button>`).join("")}</div></div>`
+ :Object.entries(TRAITS).map(([k,opts])=>`<div class="field"><span class="kicker">${{tidy:"Cleaning",sched:"Schedule",vibe:"Personality"}[k]}</span><div class="seg">${opts.map(([v,l])=>`<button class="chip ${p.traits&&p.traits[k]===v?"on":""}" aria-pressed="${!!(p.traits&&p.traits[k]===v)}" data-h="${reg(()=>{p.traits=p.traits||randTraits();p.traits[k]=v;keepName();render();})}">${l}</button>`).join("")}</div></div>`).join("")+`<p class="hint">A messy roommate adds stress, a night owl can cost you sleep, and a social one pulls you out more.</p>`}
+ <div class="btns"><button class="btn" data-h="${reg(()=>{keepName();save();UI.sheet=null;render();})}">Save</button>${fam&&people(["mother","father"]).length>1?`<button class="btn ghost" data-h="${reg(()=>{p.alive=false;p.removed=true;save();UI.sheet=null;render();})}">Remove</button>`:""}</div>`;
+ function keepName(){const i=document.getElementById("pe-name");if(i&&i.value.trim())p.name=i.value.trim().slice(0,18);}
+}
+function addFamily(){const p=person("father",{gender:pick(["woman","man"])});p.label="Grandma";C.people.push(p);UI.sheet={kind:"editperson",id:p.id};render();}
 
 /* ======================= RENDER ======================= */
 function render(){
@@ -2235,7 +2479,7 @@ function bind(){
  q("[data-cc]",b=>b.onclick=()=>{UI.create.city=b.dataset.cc;render();});
  q("[data-cw]",b=>b.onclick=()=>{UI.create.wealth=b.dataset.cw;render();});
  q("[data-ci]",b=>b.onclick=()=>{UI.create.ins=b.dataset.ci;render();});
- q("[data-ins]",b=>b.onclick=()=>{const k=b.dataset.ins;if(k!==C.ins){C.ins=k;say(k==="ship"?"You enrolled in UC SHIP starting next quarter.":"You filed a UC SHIP waiver to use your family's plan starting next quarter.");save();toast(k==="ship"?"Switched to UC SHIP next quarter":"Waiver filed for next quarter");}render();});
+ q("[data-ins]",b=>b.onclick=()=>{const k=b.dataset.ins;if(k===C.ins){render();return;}if(k==="medi"&&!mediOk()){toast("Your income is over the Medi-Cal limit");return;}C.ins=k;say(k==="ship"?"You enrolled in UC SHIP starting next quarter.":k==="medi"?"You enrolled in Medi-Cal and filed a UC SHIP waiver for next quarter.":"You filed a UC SHIP waiver to use your family's plan starting next quarter.");save();toast(k==="ship"?"Switched to UC SHIP next quarter":"Waiver filed for next quarter");render();});
  on("c-go",()=>{const real=(UI.create.mode||"real")==="real";const nm=(ni?ni.value:UI.create.name).trim();
   UIQ.lessons=[];PENDEV=null;
   newRun({...UI.create,name:nm||(PROF?firstName(PROF.name):""),real:real?rbGet():null});
