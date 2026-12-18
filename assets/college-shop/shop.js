@@ -70,7 +70,7 @@ function buy(id,color,how,opt={}){
  charge(how,price,i.n);
  const o={uid:"o"+(S().nid++),id,color,m:C.m,list:price,paid:price,glow:i.fade==="lasting"?i.joy*.2:i.joy*.6,how};
  if(i.kind==="room"){if(slotsFree(i.slot)>0)o.placed=true;}
- if(["top","hat","glasses","neck","bag","held"].includes(i.kind)){S().wear[i.kind]=o.uid;}
+ if(WEARK.includes(i.kind)){S().wear[i.kind]=o.uid;}
  S().owned.push(o);S().wish=S().wish.filter(w=>w.id!==id);
  fx({happy:i.joy});S().stats.joy+=i.joy;
  if(i.joy>=3&&!i.fx)S().stats.funBuys.push(C.m);
@@ -82,6 +82,7 @@ function buy(id,color,how,opt={}){
  const hw=how==="card"?" on your credit card":how==="bnpl"?" with Pay in 4":"";
  return{t:`You bought the ${i.n.toLowerCase()} for ${money(price)}${hw}.${roomNote}`,k:"k-good",why:FXWHY[i.fx]||null};
 }
+const WEARK=["top","bottom","shoes","hat","glasses","neck","bag","held"];
 const aOrAn=n=>(/^[aeiouAEIOU]/.test(n)?"an ":"a ")+n.toLowerCase();
 const FXWHY={rain:"It rains a lot in Santa Cruz from December to March. Gear that keeps you healthy pays for itself.",interview:"Looking ready for an interview raises your internship odds. A thrifted blazer works as well as a new one.",study:"A better study setup adds a little to every quarter's grade.",fridge:"Keeping leftovers and groceries cold saves money on food every month.",coffee:"Making coffee at home instead of buying it adds up to real money over a year.",sleep:"Better sleep means better health, especially with a night-owl roommate.",bike:"A bike gets you up the hill faster than the bus and is good for your health.",ebike:"An e-bike makes the hill easy. Lock it well: bikes are the most stolen thing on campus.",renters:"Renters insurance covers your stuff if it's stolen or damaged, minus a deductible.",lock:"A heavy U-lock is the best protection for a bike.",quiet:"Blocking out noise lowers stress in a shared room.",laptop:"A reliable laptop makes studying easier every quarter.",surf:"Surfing at Cowell's is cheap fun once you own a board.",guitar:"Hobbies you own make lasting happiness that doesn't cost more each time."};
 
@@ -211,7 +212,7 @@ STUDY_Q.push(
 
 /* ---------- UI: tabs ---------- */
 function stage(cls=""){const s=S();return `<div class="sh-stage ${cls}">${A.slug({look:s.look,wear:wearItems(),label:`${C.name}'s slug`})}</div>`;}
-function wearItems(){const s=S(),w={};Object.entries(s.wear).forEach(([k,u])=>{const o=owned().find(x=>x.uid===u);if(o)w[k]={art:it(o.id).art,color:col(o.color)};});return w;}
+function wearItems(){const s=S(),w={};Object.entries(s.wear).forEach(([k,u])=>{const o=owned().find(x=>x.uid===u);if(o)w[k]={art:it(o.id).art,color:col(o.color),print:it(o.id).print||""};});return w;}
 function roomCard(){
  const s=S(),cap=spaceCap(),used=spaceUsed(),cf=comfort(),sm=styleMatch();
  return `<section class="panel sh-roomcard"><div class="sh-roomsvg">${roomArt(UI.shop&&UI.shop.v==="room"?{edit:true,caps:D.SPACE[homeKey()].slots}:null)}</div>
@@ -231,7 +232,11 @@ function shopTab(){
  const sm=styleMatch();
  h+=`<section class="panel sh-me"><span class="sh-mehead">${A.head({look:S().look,wear:wearItems(),label:C.name+"'s slug"})}</span><div class="sh-metext"><b>Your look</b><span class="sh-meta">${sm?`<span>${esc(styleName(sm))} style</span>`:`<span>Wear three pieces from one style to make a look</span>`}</span></div><div class="btns"><button class="btn sm ghost" data-h="${reg(()=>go("look"))}">Change look</button><button class="btn sm" data-h="${reg(()=>go("closet"))}">Closet</button></div></section>`;
  if(S().coupon&&S().coupon.m===C.m&&!S().coupon.used)h+=`<p class="sh-coupon">You have a 20% off coupon for one item this month.</p>`;
- h+=`<section class="sh-street" aria-label="Stores">${Object.entries(D.STORES).map(([k,st])=>`<button class="sh-front" data-h="${reg(()=>{UI.shop={v:"store",s:k,f:"all"};render();window.scrollTo(0,0);})}">${A.storefront(k)}<span class="sh-ft"><span class="sh-sn">${esc(st.n)}</span><span class="sh-swh">${esc(st.where)}</span><span class="sh-sl">${esc(st.line)}</span></span></button>`).join("")}</section>`;
+ const front=([k,st])=>`<button class="sh-front" data-h="${reg(()=>{UI.shop={v:"store",s:k,f:"all"};render();window.scrollTo(0,0);})}">${A.storefront(k)}<span class="sh-ft"><span class="sh-sn">${esc(st.n)}</span><span class="sh-swh">${esc(st.where)}</span><span class="sh-sl">${esc(st.line)}</span></span></button>`;
+ const E=Object.entries(D.STORES);
+ h+=`<h3 class="sh-group">On campus</h3><p class="hint">Official UCSC merch only, kept apart from everyday shopping.</p><section class="sh-street one" aria-label="Campus store">${E.filter(([,st])=>st.ucsc).map(front).join("")}</section>`;
+ h+=`<h3 class="sh-group">Real Santa Cruz places</h3><p class="hint">Real businesses and addresses. Prices come from each place's own menu or are marked as estimates. Buying here is simulated.</p><section class="sh-street" aria-label="Real places">${E.filter(([,st])=>st.real&&!st.ucsc).map(front).join("")}</section>`;
+ h+=`<h3 class="sh-group">Made-up stores</h3><p class="hint">Invented names, typical prices. Some of them use the tricks real stores use, so you can practice spotting them.</p><section class="sh-street" aria-label="Made-up stores">${E.filter(([,st])=>!st.real).map(front).join("")}</section>`;
  const W=S().wish;if(W.length)h+=`<section class="panel"><h3>Wishlist</h3>${W.map(w=>{const i=it(w.id),p=w.sale?Math.round(i.price*.8*100)/100:i.price,wait=C.m-w.m;return `<div class="sh-wish"><span class="sh-wi">${A.icon(i,col(w.color))}</span><div><b>${esc(i.n)}</b><span class="sh-meta"><span>${money(p)}${w.sale?", on sale":""}</span><span>Waiting ${wait} month${wait===1?"":"s"}</span></span></div><div class="btns"><button class="btn sm" data-h="${reg(()=>openBuy(w.id,w.color,w.sale))}">Buy</button><button class="btn sm ghost" data-h="${reg(()=>{S().wish=S().wish.filter(x=>x!==w);if(wait>=1){teach("joyfades");say(`You took the ${i.n.toLowerCase()} off your wishlist. You didn't miss it.`);}save();render();})}">Remove</button></div></div>`;}).join("")}</section>`;
  h+=myStuffPanel();
  return h;
@@ -255,7 +260,7 @@ function storePage(k){
  const st=D.STORES[k],f=UI.shop.f||"all";
  let list=D.ITEMS.filter(i=>i.store===k&&!(i.offOnly&&false));
  if(k==="thrift")list=S().thrift.ids.map(it);
- let h=`<div class="thead"><button class="back" data-h="${reg(()=>go("home"))}" aria-label="Back to the shop">←</button><div><h2>${esc(st.n)}</h2><p>${esc(st.where)}</p></div></div><div class="sh-banner">${A.storefront(k)}<p>${esc(st.line)}</p></div>`;
+ let h=`<div class="thead"><button class="back" data-h="${reg(()=>go("home"))}" aria-label="Back to the shop">←</button><div><h2>${esc(st.n)}</h2><p>${esc(st.where)}</p></div></div><div class="sh-banner">${A.storefront(k)}<p>${esc(st.line)}</p></div>${storeNote(st)}`;
  if(k==="dropzy"){const dz=S().dz;if(dz.lastVisitM!==C.m){dz.visits++;dz.lastVisitM=C.m;}const sec=4*60+Math.floor(R()*55);
   if(dz.visits>=2&&dz.bought>=1&&!dz.revealed){dz.revealed=true;teach("fakeurgency");}
   h+=`<div class="sh-flash"><b>FLASH SALE</b> ends in <span class="mono">0${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}</span>${dz.revealed?`<span class="sh-reveal">It said that last time too.</span>`:""}</div><p class="hint">Shipping is $5.99 on orders under $35.</p>`;}
@@ -267,16 +272,21 @@ function storePage(k){
  h+=`<section class="sh-grid">${show.map(i=>itemCard(i,k)).join("")||`<p class="hint">Nothing here right now. Check back next month.</p>`}</section>`;
  return h;
 }
+function storeNote(st){
+ if(st.real)return `<p class="sh-real"><b>${st.ucsc?"Real UCSC store":"Real Santa Cruz place"}</b> ${esc(st.n)}, ${esc(st.where)}${st.where.indexOf("UCSC")<0?", Santa Cruz":""}. ${esc((st.src||"").replace(/([^.])$/,"$1."))} Buying here is simulated: no money leaves the game, and real prices can change.</p>`;
+ if(st.madeup)return `<p class="sh-real fake"><b>Made-up store</b> for practice. The name is invented and prices are typical 2026 prices for items like these.</p>`;
+ return "";
+}
 function itemCard(i,k){
  const c0=i.colors[0],own=owned().some(o=>o.id===i.id&&i.kind!=="treat"),p=priceOf(i);
  const left=k==="dropzy"?1+Math.floor(R()*3):0;
  return `<button class="sh-card" data-h="${reg(()=>openBuy(i.id,c0))}">${own?`<span class="sh-own">Owned</span>`:""}${left?`<span class="sh-left">Only ${left} left</span>`:""}<span class="sh-pic">${A.icon(i,col(c0))}</span><span class="sh-n">${esc(i.n)}</span>
- <span class="sh-p"><span class="sh-tagp">${i.kind==="sub"?money(i.monthly)+"/mo":money(p)}</span>${i.was?` <s>${money(i.was)}</s>`:""}${i.newp?` <span class="sh-newp">${money(i.newp)} new</span>`:""}</span>${i.colors.length>1?`<span class="sh-dots">${i.colors.map(c=>`<i style="background:${col(c)}"></i>`).join("")}</span>`:""}</button>`;
+ <span class="sh-p"><span class="sh-tagp">${i.kind==="sub"?money(i.monthly)+"/mo":money(p)}</span>${i.est?`<span class="sh-est" title="Game estimate, not the store's price">est.</span>`:""}${i.was?` <s>${money(i.was)}</s>`:""}${i.newp?` <span class="sh-newp">${money(i.newp)} new</span>`:""}</span>${i.colors.length>1?`<span class="sh-dots">${i.colors.map(c=>`<i style="background:${col(c)}"></i>`).join("")}</span>`:""}</button>`;
 }
 function openBuy(id,color,sale){UI.sheet={kind:"shop_buy",id,color,how:null,sale:!!sale,ahead:false};render();}
 function carTeaser(){const lock=C.m<12;return `<section class="panel sh-carlot"><div class="ph"><h3>Ocean Street Motors</h3><span class="small muted">Used cars</span></div>${lock?`<p class="hint">Freshmen can't get a UCSC parking permit for most lots, so the car lot opens in year 2.</p>`:`<p class="hint">Three cars, real loan rates for your credit score, and the full monthly cost before you sign.</p><button class="btn sm" data-h="${reg(()=>go("car"))}">See the cars</button>`}</section>`;}
 function closetPage(){
- const s=S(),kinds=[["top","Tops"],["hat","Hats"],["glasses","Glasses"],["neck","Neck"],["bag","Bags"],["held","Carry"]];
+ const s=S(),kinds=[["top","Tops"],["bottom","Pants, shorts and skirts"],["shoes","Shoes"],["hat","Hats"],["glasses","Glasses"],["neck","Neck"],["bag","Bags"],["held","Carry"]];
  let h=`<div class="thead"><button class="back" data-h="${reg(()=>go("home"))}" aria-label="Back to the shop">←</button><div><h2>Closet</h2><p>Tap something to wear it. Three pieces from one style make a look.</p></div></div>`;
  h+=`<section class="panel sh-hero">${stage()}</section>`;
  for(const[k,l]of kinds){const list=owned().filter(o=>it(o.id).kind===k);if(!list.length)continue;
@@ -303,7 +313,7 @@ function roomPage(){
  for(const[sl,l]of[["wall","Wall"],["floor","Floor"],["desk","Desk"]]){const list=room.filter(o=>it(o.id).slot===sl);const free=slotsFree(sl);
   h+=`<section class="panel"><div class="ph"><h3>${l}</h3><span class="small muted">${cap[sl]-free} of ${cap[sl]} used</span></div>${list.length?list.map(o=>{const i=it(o.id);return `<div class="sh-line"><span class="sh-wi">${A.icon(i,col(o.color))}</span><span>${esc(i.n)}${o.stored?` <span class="small muted">(storage unit)</span>`:!o.placed?` <span class="small muted">(boxed)</span>`:""}</span>
   ${o.placed?`<button class="btn sm ghost" data-h="${reg(()=>{o.placed=false;save();render();})}">Put away</button>`:o.stored?"":`<button class="btn sm" ${free>0?"":'aria-disabled="true"'} data-h="${reg(()=>{if(slotsFree(sl)<=0){toast("No free spot. Put something away first.");teach("space");return;}o.placed=true;save();render();})}">Place</button>`}
-  ${resaleOf(o)?`<button class="btn sm ghost" data-h="${reg(()=>sellItem(o))}">Sell ${money(resaleOf(o))}</button>`:""}</div>`;}).join(""):`<p class="hint">Nothing yet. Nest & Nook and Westside Marketplace sell ${l.toLowerCase()} things.</p>`}</section>`;}
+  ${resaleOf(o)?`<button class="btn sm ghost" data-h="${reg(()=>sellItem(o))}">Sell ${money(resaleOf(o))}</button>`:""}</div>`;}).join(""):`<p class="hint">Nothing yet. Nest & Nook, Bookshop Santa Cruz and Westside Marketplace sell ${l.toLowerCase()} things.</p>`}</section>`;}
  return h;
 }
 function carPage(){
@@ -325,11 +335,11 @@ function sheetHtml(S0){
 }
 function buySheet(q){
  const i=it(q.id),color=q.color;let price=priceOf(i);if(q.sale)price=Math.round(i.price*.8*100)/100;
- const wearable=["top","hat","glasses","neck","bag","held"].includes(i.kind);
+ const wearable=WEARK.includes(i.kind);
  const opts=payOptions(i,price);if(!q.how){const f=opts.find(o=>o.ok&&o.k!=="wish");q.how=f?f.k:"wish";}
  const life=i.life?`${i.life} months`:i.fade==="lasting"?"several years":i.kind==="treat"?"right now":"a year or more";
  const uses=i.kind==="top"?(i.life?i.life*4:60):i.kind==="room"?365:i.kind==="treat"?1:40;
- const preview=wearable?`<div class="sh-try">${A.slug({look:S().look,wear:Object.assign(wearItems(),{[i.kind]:{art:i.art,color:col(color)}}),label:"Trying it on"})}</div>`:`<div class="sh-bigpic">${A.icon(i,col(color))}</div>`;
+ const preview=wearable?`<div class="sh-try">${A.slug({look:S().look,wear:Object.assign(wearItems(),{[i.kind]:{art:i.art,color:col(color),print:i.print||""}}),label:"Trying it on"})}</div>`:`<div class="sh-bigpic">${A.icon(i,col(color))}</div>`;
  const fxTag=i.fx&&FXTAG[i.fx]?`<span class="sh-tag">${FXTAG[i.fx]}</span>`:"";
  const room=i.kind==="room"?(slotsFree(i.slot)>0?`<span class="sh-tag">Fits: ${slotsFree(i.slot)} free ${i.slot} spot${slotsFree(i.slot)>1?"s":""}</span>`:`<span class="sh-tag warn">No free ${i.slot} spot in your room</span>`):"";
  let rows=`<div class="kv"><span>${i.kind==="sub"?"Each month":"Today"}</span><b>${i.kind==="sub"?money(i.monthly):money(price)}</b></div>`;
@@ -341,7 +351,7 @@ function buySheet(q){
  const colors=i.colors.length>1?`<div class="field"><span class="kicker">Color</span><div class="seg">${i.colors.map(c=>`<button class="chip sh-colchip ${c===color?"on":""}" aria-pressed="${c===color}" aria-label="${c}" data-h="${reg(()=>{q.color=c;render();})}"><i class="sh-sw" style="background:${col(c)}"></i></button>`).join("")}</div></div>`:"";
  const pay=`<div class="sh-pay">${opts.map(o=>`<button class="sh-opt ${q.how===o.k?"on":""}" aria-pressed="${q.how===o.k}" ${o.ok?"":'aria-disabled="true"'} data-h="${reg(()=>{if(!o.ok){toast(o.d);return;}q.how=o.k;render();})}"><b>${o.n}</b><span>${esc(o.d)}</span></button>`).join("")}</div>`;
  const cta=q.how==="wish"?"Add to wishlist":q.how==="bnpl"?`Pay ${money(Math.round(price/4*100)/100)} today`:i.kind==="sub"?`Start for ${money(i.monthly)}/mo`:`Pay ${money(price)}${q.how==="card"?" on card":""}`;
- return `<span class="where">${esc(D.STORES[i.store].n)}</span><div class="sh-buyhead">${preview}<div><h2>${esc(i.n)}</h2><div class="sh-price">${i.kind==="sub"?money(i.monthly)+"/mo":money(price)}</div>${i.was?`<span class="small muted">"Was" ${money(i.was)}</span> `:""}${i.newp?`<span class="small muted">${money(i.newp)} new</span> `:""}${fxTag}${room}</div></div>
+ return `<span class="where">${esc(D.STORES[i.store].n)}</span><div class="sh-buyhead">${preview}<div><h2>${esc(i.n)}</h2><div class="sh-price">${i.kind==="sub"?money(i.monthly)+"/mo":money(price)}${i.est?` <span class="sh-est">estimate</span>`:""}</div>${i.was?`<span class="small muted">"Was" ${money(i.was)}</span> `:""}${i.newp?`<span class="small muted">${money(i.newp)} new</span> `:""}${fxTag}${room}</div></div>
  ${colors}<div class="sh-costs"><h3>What it really costs</h3>${rows}</div>${coupon}${ship}${market}${i.kind==="sub"?"":pay}
  <div class="btns"><button class="btn gold" data-h="${reg(()=>{const b=snap();const r=buy(i.id,q.color,i.kind==="sub"?"debit":q.how,{ahead:q.ahead});const t=r&&(r.t||r);if(t)say(t,r.k||"");UI.outcome={title:i.n,text:t,chips:deltaChips(b),why:r&&r.why};UI.sheet={kind:"outcome"};save();render();})}">${cta}</button><button class="btn ghost" id="closesheet">Not now</button></div>`;
 }

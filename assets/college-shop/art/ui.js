@@ -101,9 +101,9 @@ const uiIcon=k=>{const d=DOCK[k];return d?`<svg viewBox="0 0 32 32" width="26" h
 function calendar(mon,next,o={}){
  return `<svg viewBox="0 0 64 64" width="${o.w||56}" height="${o.w||56}" class="sc-cal sc" aria-hidden="true">`+
   `<ellipse cx="32" cy="60" rx="22" ry="3" fill="url(#sc-contact)"/><rect x="9" y="12" width="46" height="46" rx="7" fill="#E9E1D3"/>`+
-  `<g class="sc-cal-under"><rect x="9" y="14" width="46" height="42" rx="7" fill="#FBF8F2"/><text x="32" y="44" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="700" fill="#B9AE9D" text-anchor="middle">${esc(next||"")}</text></g>`+
+  `<g class="sc-cal-under"><rect x="9" y="14" width="46" height="42" rx="7" fill="#FBF8F2"/><text x="32" y="44" font-family="Fraunces,Georgia,serif" font-size="13.5" font-weight="700" fill="#B9AE9D" text-anchor="middle">${esc(next||"")}</text></g>`+
   `<g class="sc-cal-page"><rect x="9" y="10" width="46" height="44" rx="7" fill="#FBF8F2"/><rect x="9" y="10" width="46" height="13" rx="7" fill="#D9473B"/><rect x="9" y="17" width="46" height="6" fill="#D9473B"/><rect x="9" y="22.4" width="46" height="1.2" fill="#B33A30"/>`+
-  `<text x="32" y="44.5" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="700" fill="#1E3B33" text-anchor="middle">${esc(mon||"")}</text>`+
+  `<text x="32" y="43.5" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#1E3B33" text-anchor="middle">${esc(mon||"")}</text>`+
   `<path d="M12,52 L52,52" stroke="#E9E1D3" stroke-width="1" stroke-dasharray="2 2"/></g>`+
   `<rect x="18" y="5" width="5" height="11" rx="2.5" fill="#3E4652"/><rect x="41" y="5" width="5" height="11" rx="2.5" fill="#3E4652"/></svg>`;
 }

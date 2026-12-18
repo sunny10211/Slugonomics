@@ -546,7 +546,7 @@ p.cfrow{display:block}
 .grade div{display:flex;flex-direction:column}
 .grade div b{font-size:22px}
 </style>
-<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css"><link rel="stylesheet" href="assets/college-shop/retro.css"><link rel="stylesheet" href="assets/college-shop/phase2.css">
+<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css"><link rel="stylesheet" href="assets/college-shop/retro.css"><link rel="stylesheet" href="assets/college-shop/phase2.css"><link rel="stylesheet" href="assets/college-shop/campus-life.css">
 <header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
@@ -752,10 +752,10 @@ const EV={
    choices:Object.entries(MAJORS).map(([k,M])=>({l:M.n,s:M.diff>=1.15?"Demanding":M.diff<=0.9?"Lighter load":"Moderate",go(){C.major=k;return`You declared a major in ${M.n}.`;}}))})
 };
 
-/* Activities: 2 actions per month. pv = what the player sees before choosing. */
+/* Activities: 3 actions per month, each activity once. pv = what the player sees before choosing. */
 const CATS=[["all","All"],["campus","UCSC"],["local","Santa Cruz"],["health","Health"],["social","People"],["money","Money"]];
 const ACTS=[
- {cat:"campus",id:"study",ic:"📚",n:"Study at McHenry Library",pv:[["GPA","↑"],["Stress",2]],why:"Study sessions this quarter set your grade at the end of the quarter. Six sessions a quarter is a strong effort.",go(){C.effort++;fx({stress:2});return"You put in a long study session at McHenry Library.";}},
+ {cat:"campus",id:"study",ic:"📚",n:"Study at McHenry Library",pv:[["GPA","↑"],["Stress",2]],why:"Study sessions this quarter set your grade at the end of the quarter. Eight sessions a quarter is a strong effort.",go(){C.effort++;fx({stress:2});return"You put in a long study session at McHenry Library.";}},
  {cat:"campus",id:"group",ic:"🧑‍🤝‍🧑",n:"Study group in your college",pv:[["GPA","↑"],["Social",3]],why:"Group study counts toward your grade and builds friendships. It's a little less focused than studying alone.",go(){C.effort+=0.8;fx({social:3});if(pr(0.25))return meetFriend("in your study group");return"You worked through problem sets with your study group.";}},
  {cat:"campus",id:"office",ic:"🙋",n:"Go to office hours",pv:[["GPA","↑"],["Stress",-2]],why:"Office hours are free tutoring from the person writing the exam. Most students never go.",go(){C.effort+=0.9;fx({stress:-2});return"You went to office hours and finally understood the material.";}},
  {cat:"campus",id:"club",ic:"🎪",n:"Go to a club meeting",pv:[["Social",4],["Résumé","↑"]],why:"Clubs build friendships now and give you something to talk about in interviews later.",go(){C.flags.club=(C.flags.club||0)+1;fx({social:4,happy:2});if(pr(0.3))return meetFriend("at a club meeting");return"You went to a club meeting at Quarry Plaza.";}},
@@ -1702,7 +1702,7 @@ function newRun(o){
   home="campus";rent=Math.round(UCSC_HOUSING/9);cash=W.savings;
  }
  C={v:1,name:(o.name||"").trim()||pick(NAMES[gender]),last,gender,city:o.city||"santacruz",wealth,real:!!real,
-  startM,m:startM,energy:2,effort:0,gpas:[],apt:clamp(2.9+gauss()*0.35,2.2,4),
+  startM,m:startM,energy:3,effort:0,gpas:[],apt:clamp(2.9+gauss()*0.35,2.2,4),
   major:real?(MAJORS[real.major]?real.major:null):(PROF&&MAJORS[PROF.major]?PROF.major:null),
   college:PROF&&PROF.college?PROF.college:pick(UCSC_COLLEGES),
   st:{health:ri(70,90),happy:ri(62,80),social:ri(40,65),stress:ri(15,30)},
@@ -1747,7 +1747,7 @@ const atHome=()=>C.home==="family"||(C.home==="campus"&&moOf(C.m)>=9);
 function monthStart(){
  const mi=moOf(C.m),F=C.fin,inc=[],out=[];
  const add=(arr,l,v)=>{if(v>0.5)arr.push([l,Math.round(v)]);};
- C.energy=2;
+ C.energy=3;
  if(mi===0){C.summer=null;C.fafsaCut=C.flags.fafsaMiss?0.85:1;C.flags.fafsaMiss=false;}
  // move off campus after year 1 (quick start)
  if(mi===0&&C.m>0){const nh=C.nextHome;C.nextHome=null;
@@ -1922,7 +1922,7 @@ function endMonth(){
  // quarter grade
  if([3,6,9].includes(mi)){
   const diff=C.major?MAJORS[C.major].diff:1;
-  const g=Math.round(clamp(1.2+C.apt*0.55+Math.min(C.effort,7)*0.17-(C.st.stress>65?0.35:0)-(C.fin.hours>20?0.2:0)-(C.st.health<35?0.2:0)+gauss()*0.22-(diff-1)*0.8,0,4)*100)/100;
+  const g=Math.round(clamp(1.2+C.apt*0.55+Math.min(C.effort,EFF_CAP)*EFF_K-(C.st.stress>65?0.35:0)-(C.fin.hours>20?0.2:0)-(C.st.health<35?0.2:0)+gauss()*0.22-(diff-1)*0.8,0,4)*100)/100;
   C.gpas.push({m:C.m,q:qOf(C.m),y:yearOf(C.m),g});C.effort=0;
   say(`${qOf(C.m)} quarter grades are in: ${g.toFixed(2)} GPA (cumulative ${cumGpa().toFixed(2)}).`,g>=3.5?"k-good":g<2.3?"k-bad":"");
   checkStanding(g);
@@ -1997,7 +1997,7 @@ function scoreParts(){
  const less=Math.round(20*Math.min(1,(good+0.5*hard)/SCORE_LESSONS));
  return{fin,well,acad,less,hard,total:clamp(fin+well+acad+less,0,100),avgHappy:avg("happy"),avgStress:avg("stress"),avgHealth:avg("health")};
 }
-let SCORE_NW0=20000,SCORE_NWSPAN=45000,SCORE_HAPPY=50,SCORE_LESSONS=26;
+let EFF_CAP=9,EFF_K=0.135;let SCORE_NW0=20000,SCORE_NWSPAN=45000,SCORE_HAPPY=50,SCORE_LESSONS=26;
 function graduate(){
  C.m=47;C.done=true;C.pending=null;C.queue=[];
  const P=scoreParts();C.score=P.total;
@@ -2056,8 +2056,8 @@ function schoolTab(){
  let h=header()+pips()+tabHead("School","Study sessions this quarter set your grade when the quarter ends.");
  h+=`<section class="panel"><div class="ph"><h3>${IC("🎓")} UC Santa Cruz</h3><span class="mono">${g?g.toFixed(2):"—"} GPA</span></div>
   <p class="big">${esc(C.college)} College</p>${C.aidHold?`<p class="alert">Your financial aid is on hold until your cumulative GPA is back above 2.0.</p>`:C.plan?`<p class="alert">You're on an academic plan. Next quarter's GPA has to be 2.0 or better to keep your aid.</p>`:C.notice?`<p class="alert">Academic notice: your GPA is below 2.0. Another low quarter puts your aid at risk.</p>`:""}<p class="muted small">${C.major?esc(MAJORS[C.major].n)+(diff>=1.15?" · demanding":diff<=0.9?" · lighter load":""):"Undeclared · you'll declare in year 2"}</p>
-  ${inSchool()?`<div class="kv"><span>Study sessions this ${qOf(C.m).toLowerCase()} quarter</span><span>${Math.round(C.effort*10)/10}</span></div>${meter(Math.min(100,C.effort/6*100),tone(Math.min(100,C.effort/6*100)),"Study effort")}
-  <p class="hint">About 6 sessions a quarter is a strong effort. High stress, long work hours and low health pull grades down.</p>
+  ${inSchool()?`<div class="kv"><span>Study sessions this ${qOf(C.m).toLowerCase()} quarter</span><span>${Math.round(C.effort*10)/10}</span></div>${meter(Math.min(100,C.effort/8*100),tone(Math.min(100,C.effort/8*100)),"Study effort")}
+  <p class="hint">About 8 sessions a quarter is a strong effort, and your midterm counts too. High stress, long work hours and low health pull grades down.</p>
   <div class="btns"><button class="btn sm" data-h="${reg(()=>doAct(ACTS[0]))}" ${C.energy<1?'aria-disabled="true"':""}>Study · 1 action</button><button class="btn sm ghost" data-h="${reg(()=>doAct(ACTS[2]))}" ${C.energy<1?'aria-disabled="true"':""}>Office hours · 1 action</button></div>`
   :`<p class="hint">It's summer. Classes start again in September.</p>`}</section>`;
  if(C.gpas.length)h+=`<section class="panel"><h3>Grades by quarter</h3>${C.gpas.map(q=>`<div class="kv"><span>Year ${q.y} · ${q.q}</span><span class="${q.g>=3.5?"good":q.g<2.3?"bad":""}">${q.g.toFixed(2)}</span></div>`).join("")}<div class="kv tot"><span>Cumulative</span><span>${g.toFixed(2)}</span></div></section>`;
@@ -2151,7 +2151,7 @@ function peopleTab(){
 function doTab(){
  HANDLERS={};
  const f=UI.cat||"all";
- let h=header()+pips()+tabHead("Activities","You get 2 actions a month. See what each one does before you spend it.");
+ let h=header()+pips()+tabHead("Activities","You get 3 actions a month, each one a different activity. See what each does before you spend it.");
  h+=`<div class="seg cats">${CATS.map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-cat="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div>`;
  h+=`<section class="tiles">${ACTS.filter(a=>f==="all"||a.cat===f).map(a=>{const locked=a.lock?a.lock():"",broke=a.cost&&C.cash<a.cost;
   return `<button class="tile ${locked?"locked":""}" data-h="${reg(()=>{if(locked)return;doAct(a);})}" ${locked||C.energy<1||broke?'aria-disabled="true"':""}>
@@ -2269,13 +2269,13 @@ function sheet(){
   <ol class="howto">
   <li><span>${IC("💰",28)}</span><div><b>Bills and aid happen first</b><p>Rent, food and your paycheck every month. Aid and tuition at the start of each quarter: September, January and April.</p></div></li>
   <li><span>${IC("📖",28)}</span><div><b>Handle the month's event</b><p>Something happens every month. Pick what to do and see what changed and why it matters.</p></div></li>
-  <li><span>${IC("✨",28)}</span><div><b>Use your 2 actions</b><p>Study, work out, see friends, pick up shifts or explore Santa Cruz. Every option shows what it does before you tap it.</p></div></li>
+  <li><span>${IC("✨",28)}</span><div><b>Use your 3 actions</b><p>Study, work out, see friends, pick up shifts or explore Santa Cruz. Every option shows what it does before you tap it.</p></div></li>
   <li><span>${IC("📅",28)}</span><div><b>Tap Next month</b><p>The calendar button in the middle of the bottom bar moves you to the next month.</p></div></li>
   </ol>
   <h3 class="hsec">The bottom bar</h3>
   <div class="tabguide">
   <div><b>Diary</b><span>This month first, then everything that happened</span></div>
-  <div><b>Do</b><span>Activities for your 2 actions, plus School and People</span></div>
+  <div><b>Do</b><span>Activities for your 3 actions, plus School and People</span></div>
   <div><b>Money</b><span>This month's bills, your card, savings and loans</span></div>
   <div><b>Shop</b><span>Your slug, your room and the stores</span></div>
   </div>
@@ -2290,7 +2290,7 @@ function sheet(){
  if(S.kind==="board")return wrap(`<h2>${IC("🏆",28)} Top Slugs</h2><p class="muted small">Each student's best graduation score.</p><div data-lb>${lbHtml()}</div><button class="btn ghost" id="closesheet">Close</button>`,true,"Leaderboard");
  if(S.kind==="about")return wrap(`<h2>About Slug College</h2>
   <p class="credit-about">Created by <b>Sungjun Lee</b>, UC Santa Cruz.</p>
-  <p>A college simulator set at UC Santa Cruz. Each month the bills come due, something happens, and you decide what to do with two actions. Money uses rough local numbers so the choices feel real.</p>
+  <p>A college simulator set at UC Santa Cruz. Each month the bills come due, something happens, and you decide what to do with three actions. Money uses rough local numbers so the choices feel real.</p>
   <h3>Where the numbers come from</h3><ul class="small facts">
   <li>UCSC 2026–27 budget for entering California residents (UCSC Financial Aid): tuition and fees $17,439; campus housing $15,120 and food $6,837; books $1,212; personal $2,727. the student health plan is a separate choice</li>
   <li>Out-of-state students pay an extra $39,270 in nonresident tuition, $56,709 a year in tuition and fees (UCSC 2026–27). They don't get Cal Grants or UC grants; the federal Pell Grant maximum is $7,395</li>
@@ -2612,6 +2612,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
-<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script><script src="assets/college-shop/phase2.js"></script><script src="assets/campus-updates.js"></script><script src="assets/college-shop/phase3.js"></script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/wear.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/icons-more.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script><script src="assets/college-shop/phase2.js"></script><script src="assets/campus-updates.js"></script><script src="assets/college-shop/phase3.js"></script><script src="assets/college-shop/exams.js"></script><script src="assets/college-shop/campus-life.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>
