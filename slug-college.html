@@ -546,6 +546,7 @@ p.cfrow{display:block}
 .grade div{display:flex;flex-direction:column}
 .grade div b{font-size:22px}
 </style>
+<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css">
 <header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
@@ -1681,7 +1682,7 @@ function teach(id){if(!C||!LESSONS[id]||C.lessons.includes(id))return;C.lessons.
 function save(){lsSet(gameKey(),C);}
 
 /* ======================= DERIVED ======================= */
-const netWorth=()=>C.cash+(C.sav||0)-C.debt.card-C.debt.stu;
+const netWorth=()=>C.cash+(C.sav||0)-C.debt.card-C.debt.stu+(window.SHOP?SHOP.nw():0);
 const cumGpa=()=>C.gpas.length?C.gpas.reduce((a,b)=>a+b.g,0)/C.gpas.length:0;
 const jobHours=()=>{if(inSchool())return C.fin.hours;return C.summer==="intern"?40:C.summer==="work"?30:C.summer==="home"?0:C.fin.hours;};
 const jobWage=()=>{if(!inSchool()&&C.summer==="intern")return C.career.intern?C.career.intern.wage:0;return !inSchool()&&C.summer==="work"?Math.max(C.fin.wage,18.5):C.fin.wage;};
@@ -1728,7 +1729,7 @@ function monthStart(){
  C.cash-=living;C.spent.food+=food;C.spent.fun+=F.fun;C.spent.other+=F.utils+F.transit+F.other;
  add(out,"Groceries",food);add(out,"Utilities, phone & transport",F.utils+F.transit);add(out,"Eating out & fun",F.fun);add(out,"Everything else",F.other);
  // buy now, pay later installments
- for(const b of C.bnpl){if(b.left>0){C.cash-=b.amt;C.spent.other+=0;b.left--;add(out,`Buy now, pay later: ${b.what} (${b.left} left)`,b.amt);}}
+ for(const b of C.bnpl){if(b.left>0){const late=C.cash<b.amt;C.cash-=b.amt;C.spent.other+=0;b.left--;add(out,`Buy now, pay later: ${b.what} (${b.left} left)`,b.amt);if(late){C.cash-=8;C.spent.other+=8;add(out,`Late fee: ${b.what} plan`,8);if(LESSONS.bnplstack&&C.bnpl.length>1)teach("bnplstack");}}}
  C.bnpl=C.bnpl.filter(b=>b.left>0);
  // family help
  if(F.family){C.cash+=F.family;add(inc,"Help from family",F.family);}
@@ -1937,10 +1938,10 @@ function toast(m){if(!m)return;const d=document.createElement("div");d.className
 /* ======================= HEADER ======================= */
 function header(){
  const g=cumGpa(),st=C.st;
- return `<section class="who"><button class="avbtn" id="menu" aria-label="Menu"><span class="ava">${esc(C.name[0]||"?")}<small>Y${yearOf(C.m)}</small></span></button>
-  <div style="min-width:0"><h1>${esc(C.name)}</h1><p class="sub">${esc(when(C.m))}</p></div>
-  <button class="cash" data-tab="money"><span>Net worth</span><b class="${netWorth()<0?"bad":""}">${$(netWorth())}</b><small>Checking ${$(C.cash)}</small></button><button class="rbtn" data-restart aria-label="Restart" title="Restart">↺</button></section>
- <section class="gauges g5">${[["health","Health","❤️","--hp",st.health],["happy","Happiness","😊","--joy",st.happy],["stress","Stress","😣","--coral",st.stress],["social","Social","🤝","--soc",st.social],["gpa","GPA","🎓","--iq",g?g/4*100:0]].map(([k,l,e,c,v])=>{const bad=k==="stress"?v>65:k!=="gpa"&&v<35,txt=k==="gpa"?(g?g.toFixed(2):"—"):Math.round(v),col=k==="stress"?(v>65?"var(--coral)":v>=40?"var(--gold)":"var(--good)"):bad?"var(--coral)":`var(${c})`;return `<div class="g ${bad?"low":""}" style="--c:${k==="stress"?col:`var(${c})`}"><div class="top"><span><span class="ge" aria-hidden="true">${e} </span><span class="gl">${l}</span><span class="gs">${l==="Happiness"?"Happy":l}</span></span><b>${txt}</b></div>${meter(v,col,l)}${bad?`<span class="lowtxt">${k==="stress"?"High":"Low"}</span>`:""}</div>`;}).join("")}</section>`;
+ return `<section class="who"><button class="avbtn" id="menu" aria-label="Menu"><span class="ava ${window.SHOPART?"slughead":""}">${window.SHOPART?SHOPART.head({look:C.shop&&C.shop.look,wear:window.SHOP&&SHOP.on()?SHOP.wearItems():{},label:"Menu"}):esc(C.name[0]||"?")}<small>Y${yearOf(C.m)}</small></span></button>
+  <div style="min-width:0"><h1>${esc(C.name)}</h1><p class="sub">${esc(MONTHS[moOf(C.m)])}, year ${yearOf(C.m)}<span class="q">${esc(qOf(C.m))}${qOf(C.m)==="Summer"?"":" quarter"}</span></p></div>
+  <button class="cash" data-tab="money"><span>Net worth</span><b class="${netWorth()<0?"bad":""}">${$(netWorth())}</b><small>Checking ${$(C.cash)}</small></button></section>
+ <section class="gauges g5 strip">${[["health","Health","❤️","--hp",st.health],["happy","Happiness","😊","--joy",st.happy],["stress","Stress","😣","--coral",st.stress],["social","Social","🤝","--soc",st.social],["gpa","GPA","🎓","--iq",g?g/4*100:0]].map(([k,l,e,c,v])=>{const bad=k==="stress"?v>65:k!=="gpa"&&v<35,txt=k==="gpa"?(g?g.toFixed(2):"—"):Math.round(v),col=k==="stress"?(v>65?"var(--coral)":v>=40?"var(--gold)":"var(--good)"):bad?"var(--coral)":`var(${c})`;return `<div class="g ${bad?"low":""}" style="--c:${k==="stress"?col:`var(${c})`}"><div class="top"><span><span class="ge" aria-hidden="true">${e} </span><span class="gl">${l}</span><span class="gs">${l==="Happiness"?"Happy":l}</span></span><b>${txt}</b></div>${meter(v,col,l)}${bad?`<span class="lowtxt">${k==="stress"?"High":"Low"}</span>`:""}</div>`;}).join("")}</section>`;
 }
 function progress(){
  const left=47-C.m;
@@ -2156,8 +2157,8 @@ function createScreen(){
 }
 function dock(){
  if(!C||C.done||["create","profile","picker","check"].includes(UI.screen))return"";
- const b=(t,e,l)=>`<button data-tab="${t}" class="${UI.tab===t?"on":""}" aria-current="${UI.tab===t?"page":"false"}"><span class="e" aria-hidden="true">${e}</span>${l}</button>`;
- return `<div class="in">${b("life","📖","Diary")}${b("school","🎓","School")}${b("money","💰","Money")}<button class="age ${C.energy?"":"pulse"}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month"><b>+1</b>Month</button>${b("people","❤️","People")}${b("do","✨","Activities")}${b("board","🏆","Ranks")}</div>`;
+ const b=(t,e,l)=>`<button data-tab="${t}" class="${UI.tab===t?"on":""}" aria-current="${UI.tab===t?"page":"false"}"><span class="e" aria-hidden="true">${window.SHOPART?SHOPART.uiIcon(t):e}</span>${l}</button>`;
+ return `<div class="in">${b("life","📖","Diary")}${b("school","🎓","School")}${b("money","💰","Money")}<button class="age ${C.energy?"":"pulse"}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month"><b>+1</b>Month</button>${b("people","❤️","People")}${b("do","✨","Activities")}${window.SHOP&&SHOP.on()?b("shop","🛍️","Shop"):b("board","🏆","Ranks")}</div>`;
 }
 
 /* ======================= SHEETS ======================= */
@@ -2431,7 +2432,7 @@ function render(){
  else if(UI.screen==="create"&&needPre()){UI.screen="check";UI.check={phase:"pre",i:-1,ans:[]};app.innerHTML=checkScreen();}
  else if(!C||UI.screen==="create")app.innerHTML=createScreen();
  else if(C.done)app.innerHTML=summary();
- else app.innerHTML=({life:lifeTab,school:schoolTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab}[UI.tab]||lifeTab)();
+ else app.innerHTML=({life:lifeTab,school:schoolTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab,shop:(window.SHOP&&SHOP.on()?window.shopTab:lifeTab)}[UI.tab]||lifeTab)();
  app.insertAdjacentHTML("beforeend",`<p class="credit">Slug College · Created by <b>Sungjun Lee</b> · © ${YEAR0}</p>`);
  document.getElementById("dock").innerHTML=dock();
  document.getElementById("sheet").innerHTML=sheet();
@@ -2520,5 +2521,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art.js"></script><script src="assets/college-shop/shop.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>
