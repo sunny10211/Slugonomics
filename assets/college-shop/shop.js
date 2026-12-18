@@ -62,7 +62,7 @@ function buy(id,color,how,opt={}){
  const c=S().coupon;if(c&&c.m===C.m&&!c.used&&i.kind!=="treat"&&i.kind!=="sub")c.used=true;
  // marketplace: paying ahead to a stranger can be a scam; meeting up lets you check it
  if(i.store==="market"){
-  if(opt.ahead&&pr(.3)){charge(how,price,i.n);fx({stress:6,happy:-3});teach("scams");return{t:`You paid ${money(price)} ahead for the ${i.n.toLowerCase()}. The seller stopped answering and the listing disappeared.`,k:"k-bad",why:"Paying a stranger before you see the item is how most marketplace scams work. Meet in a public place, check it, then pay."};}
+  if(opt.ahead&&pr(.3)){charge(how,price,i.n);fx({stress:6,happy:-3});teachHard("scams");return{t:`You paid ${money(price)} ahead for the ${i.n.toLowerCase()}. The seller stopped answering and the listing disappeared.`,k:"k-bad",why:"Paying a stranger before you see the item is how most marketplace scams work. Meet in a public place, check it, then pay."};}
   if(!opt.ahead&&i.risk&&pr(i.risk)){fx({stress:1});return{t:`You met the seller and checked the ${i.n.toLowerCase().replace(" (used)","")}. It didn't work, so you walked away with your money.`,why:"Checking a used item before paying just saved you the whole price. That's why you meet up instead of paying ahead."};}
  }
  if(i.kind==="treat"){charge(how,price,i.n);const t=S().stats.treats;t[C.m]=(t[C.m]||0)+price;fx({happy:i.joy,social:i.social||0,health:i.health||0});if(i.study)C.effort+=i.study;S().stats.joy+=i.joy;treatCheck();return{t:`You got ${aOrAn(i.n)} for ${money(price)}.`,why:null};}
@@ -87,7 +87,7 @@ const FXWHY={rain:"It rains a lot in Santa Cruz from December to March. Gear tha
 
 /* ---------- lessons that fire on harm ---------- */
 function joyCheck(){const f=S().stats.funBuys.filter(m=>C.m-m<=4);if(f.length>=3&&!C.lessons.includes("joyfades")){teach("joyfades");say("The thrill from your last few purchases has already faded. That's normal: people get used to new things fast.");}}
-function treatCheck(){const t=S().stats.treats[C.m]||0,cushion=C.cash+(C.sav||0),rent=C.rent||500;if(t>=60&&cushion<rent&&!C.lessons.includes("smallspend")){teach("smallspend");say(`You've spent ${money(t)} on treats this month, and your savings are below one month of rent.`,"k-bad");}}
+function treatCheck(){const t=S().stats.treats[C.m]||0,cushion=C.cash+(C.sav||0),rent=C.rent||500;if(t>=60&&cushion<rent&&!C.lessons.includes("smallspend")){teachHard("smallspend");say(`You've spent ${money(t)} on treats this month, and your savings are below one month of rent.`,"k-bad");}}
 function subCheck(){const subs=owned().filter(o=>it(o.id).kind==="sub");const tot=subs.reduce((a,o)=>a+it(o.id).monthly,0);if((subs.length>=3||tot>=30))teach("dues");}
 
 /* ---------- monthly upkeep (runs before the month's money) ---------- */
@@ -132,7 +132,7 @@ function postMonth(){
  }
  // fast fashion wears out
  owned().forEach(o=>{const i=it(o.id);if(i.life&&!o.broken&&C.m-o.m>=i.life){o.broken=true;o.gone=true;Object.keys(s.wear).forEach(k=>{if(s.wear[k]===o.uid)delete s.wear[k];});
-  const per=o.paid/Math.max(1,C.m-o.m);say(`Your ${i.n.toLowerCase()} fell apart after ${C.m-o.m} months. It cost about ${money(per)} a month you had it.`,"k-bad");teach("costperwear");}});
+  const per=o.paid/Math.max(1,C.m-o.m);say(`Your ${i.n.toLowerCase()} fell apart after ${C.m-o.m} months. It cost about ${money(per)} a month you had it.`,"k-bad");teachHard("costperwear");}});
  // wishlist: sales and fading wants
  s.wish.forEach(w=>{if(C.m-w.m>=1&&!w.sale&&pr(.25)&&it(w.id).store!=="thrift"){w.sale=true;say(`The ${it(w.id).n.toLowerCase()} on your wishlist went on sale: 20% off this month.`);}});
  // thrift stock rotates

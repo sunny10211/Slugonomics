@@ -606,7 +606,7 @@ const EV={
    text:`You haul your stuff up the stairs and meet your roommate, ${r.name}. The room is small, there are two of you, and you'll share it until June.`,
    choices:[
     {l:"Set ground rules together",s:"Sleep, guests, cleaning, shared stuff",go(){r.bond=clamp(r.bond+12);fx({stress:-4});return{t:`You and ${r.name} talked through sleep schedules, guests and cleaning on day one.`,why:"Agreeing on rules early prevents most roommate fights. It works the same way with a lease later."};}},
-    {l:"Decorate together",s:"A Target run for the room",tag:"−$120",go(){C.cash-=120;C.spent.other+=120;r.bond=clamp(r.bond+8);fx({happy:5});return`You and ${r.name} spent $120 on lights, a rug and posters. The room feels like home.`;}},
+    {l:"Decorate together",s:"A run to Westside Home Goods",tag:"−$120",go(){C.cash-=120;C.spent.other+=120;r.bond=clamp(r.bond+8);fx({happy:5});return`You and ${r.name} spent $120 on lights, a rug and posters. The room feels like home.`;}},
     {l:"Wait and see how it goes",s:"Keep things casual",go(){C.flags.noRules=true;return{t:`You unpacked and figured you'd sort things out with ${r.name} as you go.`,why:"Skipping the talk is easy now and harder later, when something already bothers you."};}}]};},
  rush:()=>{const r=roomie(),w=greekWord();return{title:`Rushing a ${w}`,where:"Fall rush week",
    text:`${r?r.name+" is":"Your floor is"} going to rush events all week and wants you to come. Members say it's the fastest way to make friends. Dues run about ${$(GREEK_DUES)} a quarter, plus a new member fee.`,
@@ -638,7 +638,7 @@ const EV={
    text:`Your job sent you a W-2. About ${$(withheld)} in taxes was taken out of your paychecks last year. Students who earn this little usually get most of that back, but only if they file.`,
    choices:[
     {l:"File free with student volunteers",s:"UCSC's SlugCents runs free tax help each spring",go(){const r=Math.round(withheld*0.9);C.cash+=r;C.spent.earned+=r;teach("taxes");return{t:`Volunteers helped you file for free. Your refund was ${$(r)}.`,k:"k-good",why:"Free tax help exists for students. Most students with small incomes get back nearly everything that was withheld."};}},
-    {l:"Pay a tax service",s:"Fast and easy",tag:"−$120",go(){const r=Math.round(withheld*0.9);C.cash+=r-120;teach("taxes");return{t:`You paid $120 to file and got a ${$(r)} refund. Free help would have saved you the $120.`,why:"Paid tax prep makes sense for complicated returns, not for a student with one W-2."};}},
+    {l:"Pay a tax service",s:"Fast and easy · you still get the refund",tag:"−$120 fee",go(){const r=Math.round(withheld*0.9);C.cash+=r-120;teach("taxes");return{t:`You paid $120 to file and got a ${$(r)} refund. Free help would have saved you the $120.`,why:"Paid tax prep makes sense for complicated returns, not for a student with one W-2."};}},
     {l:"Don't file",s:"You barely earned anything",go(){teach("taxes");return{t:"You didn't file a tax return.",k:"k-bad",why:`You left about ${$(Math.round(withheld*0.9))} on the table. Filing is how you get withheld taxes back.`};}}]};},
  scholarships:()=>{const g=cumGpa()||3,odds=clamp(0.25+(g-3)*0.3,0.1,0.6);return{title:"Scholarship season",where:"UCSC Scholarship portal",
    text:`Applications for next year's scholarships are due this month. Each one takes an essay. You also got an email from a website promising a "guaranteed" scholarship for a $25 processing fee.`,
@@ -681,14 +681,16 @@ const EV={
     {l:"Fill it out and send it in",s:"About 15 minutes",go(){const cf=calfreshCalc();if(!cf.ok){C.calfresh=0;return{t:"You sent in your SAR 7. Your income changed, so you no longer qualify for CalFresh.",why:cf.why};}const old=C.calfresh;C.calfresh=cf.benefit;return{t:`You sent in your SAR 7. Your CalFresh continues at ${$(cf.benefit)} a month${cf.benefit!==old?` (was ${$(old)})`:""}.`,k:"k-good",why:"Reporting on time keeps your benefits coming. Benefits are recalculated from what you report."};}},
     {l:"Deal with it later",s:"It can wait",go(){if(pr(0.55)){C.calfresh=0;return{t:"You missed the SAR 7 deadline and your CalFresh stopped. You'll have to reapply.",k:"k-bad",why:"Missed paperwork is one of the most common reasons students lose benefits they still qualify for."};}return"You turned in your SAR 7 on the last day.";}}
    ]}),
- statement:()=>{const bal=Math.round(C.debt.card),mn=minPay(),half=Math.round(bal/2),po=payoff(bal,mn);
+ statement:()=>{const bal=Math.round(C.debt.card),auto=C.autopay!==false&&C.autoPaid&&C.autoPaid.m===C.m?C.autoPaid.amt:0,mn=auto?0:minPay(),half=Math.round(bal/2),po=payoff(bal,Math.max(25,bal*0.01+bal*CARD_APR/12)),can=x=>C.cash+sav()>=x,
+   room=loanRoom(),newChg=Math.round(Math.max(0,bal-(C.stmtDue||0)));
   return{title:"Your credit card statement",where:"Card app · payment due",recurring:true,
-   text:`You owe ${$(bal)} at about 25% APR${C.lastInterest>1?`, including ${$(C.lastInterest)} in interest added this month`:""}. The minimum payment is ${$(mn)}.${loanRoom()>=250?` A student loan at ${(LOAN_RATE*100).toFixed(2)}% costs far less than this card, and you have ${$(loanRoom())} of room left this year (Money tab).`:""} Paying only the minimum, it would take ${po.months>=600?"decades":po.months+" months"} to pay off and cost about ${$(po.interest)} in interest.`,
+   text:`You owe ${$(bal)} at about 25% APR${C.lastInterest>1?`, including ${$(C.lastInterest)} in interest added this month`:""}.${newChg>=1&&C.stmtDue>=1?` ${$(newChg)} of it is new this month and isn't due until next month's bill.`:""}${auto?` Autopay already paid the ${$(auto)} minimum, so your credit is safe.`:` The minimum payment is ${$(mn)}.`}${room>=250?` A student loan at ${(LOAN_RATE*100).toFixed(2)}% costs far less than this card, and you have ${$(room)} of room left this year (Money tab).`:""} ${po.months>=600?"At this size, the minimum barely covers the interest, so paying only the minimum would never pay it off.":`Paying only the minimum, it would take ${po.months} months to pay off and cost about ${$(po.interest)} in interest.`}`,
    choices:[
-    {l:"Pay in full",s:`${$(bal)} · no more interest`,ok:()=>C.cash>=bal,tag:"−"+$(bal),go(){C.cash-=bal;C.debt.card=0;onTimePay();return{t:`You paid your card balance in full: ${$(bal)}.`,k:"k-good",why:"Paying the full statement balance means no interest, and on-time payments build your credit score."};}},
-    ...(half>mn?[{l:"Pay half",s:`${$(half)}`,ok:()=>C.cash>=half,tag:"−"+$(half),go(){C.cash-=half;C.debt.card-=half;onTimePay();return{t:`You paid ${$(half)} toward your card.`,why:"Paying more than the minimum shrinks the balance faster. Whatever's left keeps growing at about 2% a month."};}}]:[]),
-    {l:"Pay the minimum",s:`${$(mn)}`,ok:()=>C.cash>=mn,tag:"−"+$(mn),go(){C.cash-=mn;C.debt.card-=mn;onTimePay();return{t:`You paid the ${$(mn)} minimum on your card.`,why:"The minimum keeps your credit safe but barely touches the balance. Most of it goes to interest."};}},
-    {l:"Skip this month",s:"$30 late fee and a hit to your credit",go(){C.debt.card+=30;C.credit.late+=1;C.spent.interest+=30;fx({stress:4,happy:-2});teach("credit");return{t:"You missed your card payment. A $30 late fee was added and it was reported to the credit bureaus.",k:"k-bad",why:"Payment history is the biggest part of your credit score. A missed payment can stay on your report for years."};}}
+    {l:"Pay in full",s:`${$(bal)} · no more interest${C.cash<bal&&can(bal)?" · uses savings":""}`,ok:()=>can(bal),tag:"−"+$(bal),go(){payFrom(bal);C.debt.card=0;if(!auto)onTimePay();return{t:`You paid your card balance in full: ${$(bal)}.`,k:"k-good",why:"Paying the full statement balance means no interest, and on-time payments build your credit score."};}},
+    ...(half>Math.max(mn,25)?[{l:"Pay half",s:`${$(half)}${C.cash<half&&can(half)?" · uses savings":""}`,ok:()=>can(half),tag:"−"+$(half),go(){payFrom(half);C.debt.card-=half;if(!auto)onTimePay();return{t:`You paid ${$(half)} toward your card.`,why:"Paying more than the minimum shrinks the balance faster. Whatever's left keeps growing at about 2% a month."};}}]:[]),
+    ...(auto?[{l:"Leave the rest on the card",s:"Autopay keeps paying the minimum",go(){return{t:`You left ${$(bal)} on your card. Autopay will keep paying the minimum.`,why:"Autopay protects your credit score, but the balance keeps growing at about 25% a year. Pay extra whenever you can."};}}]:[
+     {l:"Pay the minimum",s:`${$(mn)}${C.cash<mn&&can(mn)?" · uses savings":""}`,ok:()=>can(mn),tag:"−"+$(mn),go(){payFrom(mn);C.debt.card-=mn;onTimePay();return{t:`You paid the ${$(mn)} minimum on your card.`,why:"The minimum keeps your credit safe but barely touches the balance. Most of it goes to interest."};}},
+     {l:"Skip this month",s:"$30 late fee and a hit to your credit",go(){C.debt.card+=30;lateMark();C.spent.interest+=30;fx({stress:4,happy:-2});teachHard("credit");return{t:"You missed your card payment. A $30 late fee was added and it was reported to the credit bureaus.",k:"k-bad",why:"Payment history is the biggest part of your credit score. A missed payment can stay on your report for years. Turning on autopay for the minimum (Money tab) prevents this."};}}])
    ]};},
  fafsa:()=>({title:"Renew your financial aid",where:"Email from UCSC Financial Aid · October",recurring:true,
    text:"The FAFSA (or California Dream Act application) for next year is open. You have to file it again every year. Miss the priority deadline and you can lose state grant money.",
@@ -920,7 +922,7 @@ Object.assign(EV,{
    choices:[
     {l:"Cover their share and ask them to pay you back",s:`${$(share)} now`,tag:"−"+$(share),go(){C.cash-=share;C.spent.housing+=share;teach("jointlease");if(pr(0.5)){C.flags.repay=share;return{t:`You covered ${name}'s rent. They promised to pay you back.`,why:"On a shared lease, everyone owes the full rent. Covering it protects your credit and rental history."};}if(r)r.bond=clamp(r.bond-15);return{t:`You covered ${name}'s rent. They never paid you back.`,k:"k-bad",why:"Lending money to friends is risky. A written agreement helps."};}},
     {l:"Help them find a subletter",s:"Takes time, splits the problem",go(){fx({stress:6});C.effort-=0.5;teach("jointlease");C.cash-=Math.round(share/2);return{t:`You helped ${name} find someone to sublet their room. You covered half a month in the meantime.`,why:"Subletting is how many students get out of a lease. Check that your lease allows it."};}},
-    {l:"Refuse and let the landlord deal with it",s:"Risky for everyone on the lease",go(){teach("jointlease");C.credit.late+=1;C.debt.card+=60;fx({stress:8});if(r)r.bond=clamp(r.bond-20);return{t:"The rent went unpaid. The landlord charged a late fee to everyone and reported it.",k:"k-bad",why:"When one roommate doesn't pay, a shared lease makes it everyone's problem, including your credit."};}}]};},
+    {l:"Refuse and let the landlord deal with it",s:"Risky for everyone on the lease",go(){teach("jointlease");lateMark();C.debt.card+=60;fx({stress:8});if(r)r.bond=clamp(r.bond-20);return{t:"The rent went unpaid. The landlord charged a late fee to everyone and reported it.",k:"k-bad",why:"When one roommate doesn't pay, a shared lease makes it everyone's problem, including your credit."};}}]};},
  accident:()=>{const car=C.fin.transit>=100;
   if(car)return{title:"Car accident on Mission Street",where:"Santa Cruz",text:"You rear-ended another car at a stoplight. Nobody's hurt, but both bumpers are damaged. Your insurance deductible is $500.",
    choices:[{l:"File with your insurance",s:"$500 deductible, premium goes up",tag:"−$500",go(){C.cash-=500;C.spent.other+=500;C.fin.transit+=40;teach("deductible");fx({stress:6});return{t:"You filed a claim and paid your $500 deductible. Your insurance went up about $40 a month.",why:"Deductibles and premium increases are the real cost of an accident. Keep at least your deductible saved."};}},
@@ -980,7 +982,7 @@ Object.assign(EV,{
     {l:"Negotiate politely",s:"Ask for about 7% more",go(){k.accepted=true;teach("negotiate");if(pr(0.8)){const n=Math.round(s*1.07/1000)*1000;k.offer.salary=n;return{t:`You asked for more and they agreed: ${$(n)} a year.`,k:"k-good k-big",why:"Most employers expect negotiation. A polite, specific ask rarely loses an offer."};}return{t:`They said ${$(s)} was firm. You accepted it.`,why:"Sometimes the answer is no. Asking politely almost never costs you the offer."};}}]};},
  creditcheck:()=>{const cs=creditScore();return{title:"Check your credit before apartment hunting",where:"Free credit report",text:`You'll be renting after graduation, and landlords will check your credit.${cs?` Your score is ${cs} (${creditBand(cs)}).`:" You don't have a credit score yet."}${C.debt.card>0?` You owe ${$(C.debt.card)} on your card.`:""}`,
    choices:[...(C.debt.card>0?[{l:"Pay off the card",s:$(C.debt.card),ok:()=>C.cash>=C.debt.card,tag:"−"+$(C.debt.card),go(){const a=C.debt.card;C.cash-=a;C.debt.card=0;onTimePay();return{t:`You paid off your ${$(a)} card balance before graduation.`,k:"k-good",why:"Low card balances give your score a quick boost right when landlords are checking."};}}]:[]),
-    {l:"Review your free credit report",s:"Look for errors",go(){teach("credit");if(pr(0.2)&&C.credit.late>0){C.credit.late--;return{t:"You found an error on your report, disputed it and got it removed.",k:"k-good"};}return{t:"You reviewed your credit report. Everything looked right.",why:"You can get free credit reports at AnnualCreditReport.com. Errors are common, and fixing them can raise your score."};}},
+    {l:"Review your free credit report",s:"Look for errors",go(){teach("credit");if(pr(0.2)&&C.credit.late>0){C.credit.late--;if(C.credit.lateM&&C.credit.lateM.length)C.credit.lateM.pop();return{t:"You found an error on your report, disputed it and got it removed.",k:"k-good"};}return{t:"You reviewed your credit report. Everything looked right.",why:"You can get free credit reports at AnnualCreditReport.com. Errors are common, and fixing them can raise your score."};}},
     {l:"Skip it",s:"",go(){return"You didn't check your credit.";}}]};},
  postgrad:()=>{const partner=people("partner")[0];return{title:"Where will you live after graduation?",where:"Spring · senior year",text:`Your lease or campus housing ends after graduation.${C.career.accepted?` Your new job at ${C.career.offer.co} starts in July.`:""}`,
    choices:[...(partner?[{l:`Move in with ${partner.name}`,s:"Split a 1-bedroom, about $1,250 each",go(){C.postHome={home:"shared",rent:1250};return`You and ${partner.name} decided to move in together after graduation.`;}}]:[]),
@@ -1233,7 +1235,7 @@ Object.assign(EV,{
  cosign:()=>{const f=people("friend")[0]||people("roommate")[0];const n=f?f.name:"A friend";return{title:`${n} asks you to co-sign a car loan`,where:"Coffee on Pacific Ave",
   text:`${n} found a used car for $9,000 but the dealer won't approve the loan without a co-signer. ${n} says you'd never have to pay anything.`,
   choices:[
-   {l:"Co-sign",s:"Help a friend",go(){C.flags.cosigned=true;if(f)f.bond=clamp(f.bond+6);teach("credit");if(pr(0.3)){C.credit.late+=1;C.debt.card+=600;fx({stress:10});return{t:`${n} missed three payments. The lender came to you, and the late payments landed on your credit report too. You covered $600.`,k:"k-bad",why:"A co-signer owes the whole loan if the borrower doesn't pay. The missed payments hit both credit reports."};}return{t:`You co-signed. So far ${n} is paying on time.`,why:"Co-signing means the loan is legally yours too. It also counts as your debt when you apply for an apartment or a loan."};}},
+   {l:"Co-sign",s:"Help a friend",go(){C.flags.cosigned=true;if(f)f.bond=clamp(f.bond+6);teach("credit");if(pr(0.3)){lateMark();C.debt.card+=600;fx({stress:10});return{t:`${n} missed three payments. The lender came to you, and the late payments landed on your credit report too. You covered $600.`,k:"k-bad",why:"A co-signer owes the whole loan if the borrower doesn't pay. The missed payments hit both credit reports."};}return{t:`You co-signed. So far ${n} is paying on time.`,why:"Co-signing means the loan is legally yours too. It also counts as your debt when you apply for an apartment or a loan."};}},
    {l:"Say no kindly",s:"Offer other help",go(){if(f)f.bond=clamp(f.bond-4);teach("credit");return{t:`You told ${n} you can't co-sign, and helped them look for a cheaper car.`,why:"Saying no to co-signing protects your credit. You can still help in other ways."};}}]};},
  redwoods:()=>({title:"A free weekend in the redwoods",where:"Henry Cowell Redwoods State Park",
   text:"Friends are going to Henry Cowell for the day. Parking is about $10 a car, or you can bike in from town for free.",
@@ -1665,7 +1667,7 @@ function newRun(o){
   major:real?(MAJORS[real.major]?real.major:null):(PROF&&MAJORS[PROF.major]?PROF.major:null),
   college:PROF&&PROF.college?PROF.college:pick(UCSC_COLLEGES),
   st:{health:ri(70,90),happy:ri(62,80),social:ri(40,65),stress:ri(15,30)},
-  cash,sav:0,job:null,debt:{card,stu,sub:0,unsub:stu,uint:0},card:card>0,fin,home,rent,summer:null,ins:o.ins||"ship",credit:{limit:1500,months:0,onTime:0,late:0},extraLoans:{},pendingLoan:0,career:{exp:0,perf:50},ra:false,postHome:null,greek:false,bnpl:[],nextHome:null,notice:false,plan:false,aidHold:false,calfresh:0,lastInterest:0,
+  cash,sav:0,job:null,debt:{card,stu,sub:0,unsub:stu,uint:0},card:card>0,fin,home,rent,summer:null,ins:o.ins||"ship",credit:{limit:1500,months:0,onTime:0,late:0},extraLoans:{},pendingLoan:0,career:{exp:0,perf:50},ra:false,postHome:null,greek:false,bnpl:[],nextHome:null,notice:false,plan:false,aidHold:false,calfresh:0,lastInterest:0,autopay:true,
   spent:{tuition:0,housing:0,food:0,fun:0,books:0,other:0,health:0,interest:0,earned:0,aid:0,borrowed:0},
   people:[],lessons:[],log:[{m:startM,lines:[]}],hist:[],worst:null,flags:{},pending:null,queue:[],lastMoney:null,done:false,score:null};
  const mo=person("mother",{gender:"woman"}),fa=person("father",{gender:"man"});C.people.push(mo,fa);
@@ -1685,7 +1687,7 @@ function newRun(o){
 }
 
 /* older saves from earlier builds */
-function fixState(){if(!C)return;C.career=C.career||{exp:0,perf:50};C.bnpl=C.bnpl||[];C.extraLoans=C.extraLoans||{};C.pendingLoan=C.pendingLoan||0;C.credit=C.credit||{limit:1500,months:0,onTime:0,late:0};C.ins=C.ins||"ship";C.spent.health=C.spent.health||0;C.calfresh=C.calfresh||0;C.lastInterest=C.lastInterest||0;C.sav=C.sav||0;fixLoans();if(C.job===undefined)C.job=C.fin.hours>0?"dining":null;}
+function fixState(){if(!C)return;C.career=C.career||{exp:0,perf:50};C.bnpl=C.bnpl||[];C.extraLoans=C.extraLoans||{};C.pendingLoan=C.pendingLoan||0;C.credit=C.credit||{limit:1500,months:0,onTime:0,late:0};C.ins=C.ins||"ship";C.spent.health=C.spent.health||0;C.calfresh=C.calfresh||0;C.lastInterest=C.lastInterest||0;C.sav=C.sav||0;if(C.autopay===undefined)C.autopay=true;fixLoans();if(C.job===undefined)C.job=C.fin.hours>0?"dining":null;}
 
 /* ======================= LOG ======================= */
 const cur=()=>C.log[C.log.length-1];
@@ -1742,7 +1744,7 @@ function monthStart(){
  C.cash-=living;C.spent.food+=food;C.spent.fun+=F.fun;C.spent.other+=F.utils+F.transit+F.other;
  add(out,"Groceries",food);add(out,"Utilities, phone & transport",F.utils+F.transit);add(out,"Eating out & fun",F.fun);add(out,"Everything else",F.other);
  // buy now, pay later installments
- for(const b of C.bnpl){if(b.left>0){const late=C.cash<b.amt;C.cash-=b.amt;C.spent.other+=0;b.left--;add(out,`Buy now, pay later: ${b.what} (${b.left} left)`,b.amt);if(late){C.cash-=8;C.spent.other+=8;add(out,`Late fee: ${b.what} plan`,8);if(LESSONS.bnplstack&&C.bnpl.length>1)teach("bnplstack");}}}
+ for(const b of C.bnpl){if(b.left>0){const late=C.cash<b.amt;C.cash-=b.amt;C.spent.other+=0;b.left--;add(out,`Buy now, pay later: ${b.what} (${b.left} left)`,b.amt);if(late){C.cash-=8;C.spent.other+=8;add(out,`Late fee: ${b.what} plan`,8);if(LESSONS.bnplstack&&C.bnpl.length>1)teachHard("bnplstack");}}}
  C.bnpl=C.bnpl.filter(b=>b.left>0);
  // family help
  if(F.family){C.cash+=F.family;add(inc,"Help from family",F.family);}
@@ -1754,17 +1756,20 @@ function monthStart(){
  C.lastInterest=0;if(C.debt.card>0){const i=C.debt.card*CARD_APR/12;C.debt.card+=i;C.spent.interest+=i;C.lastInterest=i;add(out,"Credit card interest",i);}
  loanInterest(); // only unsubsidized loans build interest in school
  // savings interest and automatic savings
- if(sav()>0){const si=sav()*SAVE_APY/12;C.sav+=si;C.spent.sint=(C.spent.sint||0)+si;}
+ if(sav()>0){const si=sav()*SAVE_APY/12;C.sav+=si;C.spent.sint=(C.spent.sint||0)+si;if(si>=0.5)add(inc,"Savings interest (stays in savings)",si);}
+ // card bill: last month's balance is due now; autopay pays the minimum like any other bill
+ C.stmtDue=Math.round(C.debt.card);C.autoPaid=null;
+ if(C.stmtDue>=1&&C.autopay!==false){const mp=minPay();payFrom(mp);C.debt.card-=mp;onTimePay();C.autoPaid={m:C.m,amt:mp};add(out,"Card autopay (minimum)",mp);}
  if(C.autoSave>0&&C.cash>=C.autoSave+100){moveMoney(C.autoSave);add(out,"Moved to savings (automatic)",C.autoSave);}
  // shortfall goes on the card
- if(C.cash<0&&sav()>0){const t=Math.min(sav(),-C.cash);moveMoney(-t);add(inc,"Overdraft transfer from savings",t);say(`Your checking account ran short, so ${$(t)} moved over from savings to cover it.`);teach("overdraft");}
+ if(C.cash<0&&sav()>0){const t=Math.min(sav(),-C.cash);moveMoney(-t);add(inc,"Overdraft transfer from savings",t);say(`Your checking account ran short, so ${$(t)} moved over from savings to cover it.`);teachHard("overdraft");}
  if(C.cash<0){const short=-C.cash,had=C.card;C.cash=0;C.debt.card+=short;C.card=true;C.flags.everShort=(C.flags.everShort||0)+1;
   if(!C.worst||short>C.worst.amt)C.worst={m:C.m,amt:short};
   say(`You came up ${$(short)} short this month. It went on ${had?"your":"a new"} credit card at 25% APR.${loanRoom()>=250?` You can still borrow up to ${$(loanRoom())} in student loans this year at ${(LOAN_RATE*100).toFixed(2)}%. See the Money tab.`:""}`,"k-bad");fx({happy:-5,stress:6});}
  if(C.card||C.debt.stu>0)C.credit.months++;
  C.lastMoney={inc,out,m:C.m};
  // card statement and FAFSA come before the month's main event
- if(C.debt.card>=1)C.queue.push({k:"statement"});
+ if(C.stmtDue>=1&&C.debt.card>=1)C.queue.push({k:"statement"});
  if(C.calfresh&&C.cfMonth!=null&&C.m>C.cfMonth&&(C.m-C.cfMonth)%6===0)C.queue.push({k:"sar7"});
  if(mi===1&&yearOf(C.m)<4)C.queue.push({k:"fafsa"});
  // this month's main event
@@ -1783,10 +1788,10 @@ function monthStart(){
    and financial aid stops without an approved appeal. */
 function checkStanding(g){
  const cum=cumGpa();
- if(C.plan){C.plan=false;if(g<2){C.aidHold=true;say("You didn't meet your academic plan. Your financial aid is on hold until your GPA recovers.","k-bad");teach("gradesaid");return;}say("You met the terms of your academic plan. Your aid continues.","k-good");}
+ if(C.plan){C.plan=false;if(g<2){C.aidHold=true;say("You didn't meet your academic plan. Your financial aid is on hold until your GPA recovers.","k-bad");teachHard("gradesaid");return;}say("You met the terms of your academic plan. Your aid continues.","k-good");}
  if(C.aidHold&&cum>=2){C.aidHold=false;C.notice=false;say("Your cumulative GPA is back above 2.0. Your financial aid is restored.","k-good");return;}
- if(g<1.5||(C.notice&&cum<2)){if(!C.aidHold)C.queue.push({k:"probation"});teach("gradesaid");return;}
- if(g<2||cum<2){C.notice=true;say("You're on academic notice: your GPA fell below 2.0. Another quarter like this puts your aid at risk.","k-bad");teach("gradesaid");return;}
+ if(g<1.5||(C.notice&&cum<2)){if(!C.aidHold)C.queue.push({k:"probation"});teachHard("gradesaid");return;}
+ if(g<2||cum<2){C.notice=true;say("You're on academic notice: your GPA fell below 2.0. Another quarter like this puts your aid at risk.","k-bad");teachHard("gradesaid");return;}
  if(C.notice){C.notice=false;say("You're back in good academic standing.","k-good");}
 }
 
@@ -1794,16 +1799,21 @@ function checkStanding(g){
 function creditScore(){
  if(!C.card&&C.debt.stu<1&&!C.credit.months)return null;
  const u=C.card?C.debt.card/C.credit.limit:0;
- let s=650+Math.min(55,C.credit.months*1.3)+Math.min(25,C.credit.onTime*1.5);
+ let s=650+Math.min(55,C.credit.months*1.3)+Math.min(40,C.credit.onTime*1.2);
  if(C.card)s+=u>0.9?-75:u>0.5?-40:u>0.3?-15:u<0.1?10:0;
- s-=C.credit.late*45;
+ const lm=C.credit.lateM||[],recent=lm.length?lm.filter(m=>C.m-m<24).length:C.credit.late,older=Math.max(0,C.credit.late-recent);
+ s-=recent*45+older*15;
  return clamp(Math.round(s),300,850);
 }
 const creditBand=s=>s>=740?"Very good":s>=670?"Good":s>=580?"Fair":"Poor";
 function minPay(){const b=C.debt.card;return Math.round(Math.min(b,Math.max(25,b*0.01+(C.lastInterest||b*CARD_APR/12))));}
 function payoff(bal,pay){let b=bal,n=0,int=0;const r=CARD_APR/12;while(b>0.5&&n<600){const i=b*r;int+=i;b+=i-pay;n++;if(pay<=i){n=600;break;}}return{months:n,interest:Math.round(int)};}
 
-function onTimePay(){C.credit.onTime++;if(C.credit.onTime%6===0&&C.credit.limit<5000){C.credit.limit+=500;say(`Your card company raised your limit to ${$(C.credit.limit)} after ${C.credit.onTime} on-time payments.`,"k-good");}}
+function payFrom(a){ // checking first, then linked savings
+ a=Math.max(0,a);const fromChk=Math.min(a,Math.max(0,C.cash));C.cash-=fromChk;const rest=a-fromChk;if(rest>0){const fs=Math.min(rest,sav());C.sav-=fs;C.cash-=rest-fs;}}
+function lateMark(){C.credit.late+=1;(C.credit.lateM=C.credit.lateM||[]).push(C.m);}
+function teachHard(id){teach(id);if(C&&LESSONS[id]){C.hardL=C.hardL||[];if(!C.hardL.includes(id))C.hardL.push(id);}}
+function onTimePay(){if(C.flags.paidM===C.m)return;C.flags.paidM=C.m;C.credit.onTime++;if(C.credit.onTime%6===0&&C.credit.limit<5000){C.credit.limit+=500;say(`Your card company raised your limit to ${$(C.credit.limit)} after ${C.credit.onTime} on-time payments.`,"k-good");}}
 
 /* ======================= STUDENT LOANS ======================= */
 function loanRoom(){if(!C||!inSchool())return 0;const y=yearOf(C.m);return Math.max(0,LOAN_LIMITS[y-1]-C.fin.loans-(C.extraLoans[y]||0));}
@@ -1924,14 +1934,21 @@ function spend(label,fn){
 
 /* ======================= GRADUATION ======================= */
 const stars=s=>s>=80?3:s>=60?2:s>=40?1:0;
+/* Score (Phase 1 rebalance, Dec 2026): money 30, wellbeing 25, academics 25, lessons 20.
+   Lessons learned the hard way (after a missed payment, an aid hold, an overdraft...) count half,
+   so mistakes never pay more than avoiding them. Tuned with the 100-student playtest harness. */
+const SCORE_MAX={fin:30,well:25,acad:25,less:20};
 function scoreParts(){
- const nw=netWorth(),H=C.hist,avg=k=>H.length?H.reduce((s,x)=>s+x[k],0)/H.length:C.st[k];
- const fin=clamp(Math.round(25*clamp((nw+40000)/50000,0,1)-Math.min(8,C.debt.card/1000)),0,25);
- const well=Math.round(avg("happy")/100*15+(100-avg("stress"))/100*10);
- const acad=Math.round(cumGpa()/4*25);
- const less=Math.round(C.lessons.length/Object.keys(LESSONS).length*25);
- return{fin,well,acad,less,total:clamp(fin+well+acad+less,0,100),avgHappy:avg("happy"),avgStress:avg("stress"),avgHealth:avg("health")};
+ const nw=netWorth(),H=C.hist,avg=k=>H.length?H.reduce((s,x)=>s+x[k],0)/H.length:C.st[k],c01=v=>clamp(v,0,1);
+ const cs=creditScore();
+ const fin=clamp(Math.round(22*c01((nw+SCORE_NW0)/SCORE_NWSPAN)+8*(cs==null?0.5:c01((cs-580)/160))-Math.min(6,C.debt.card/1500)),0,30);
+ const well=Math.round(15*c01((avg("happy")-30)/SCORE_HAPPY)+10*c01((80-avg("stress"))/50));
+ const g=cumGpa(),acad=Math.round(25*c01((g-2)/1.6));
+ const hard=(C.hardL||[]).filter(x=>C.lessons.includes(x)).length,good=C.lessons.length-hard;
+ const less=Math.round(20*Math.min(1,(good+0.5*hard)/SCORE_LESSONS));
+ return{fin,well,acad,less,hard,total:clamp(fin+well+acad+less,0,100),avgHappy:avg("happy"),avgStress:avg("stress"),avgHealth:avg("health")};
 }
+let SCORE_NW0=20000,SCORE_NWSPAN=45000,SCORE_HAPPY=50,SCORE_LESSONS=26;
 function graduate(){
  C.m=47;C.done=true;C.pending=null;C.queue=[];
  const P=scoreParts();C.score=P.total;
@@ -2116,7 +2133,7 @@ function summary(){
  return `<section class="hero" style="min-height:230px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">Class of ${YEAR0+4} · ${esc(C.college)} College</span><h1>${esc(C.name)}</h1><p>Fiat slug! You made it through UC Santa Cruz.</p></div></section>
  <section class="panel"><p class="headline">${esc(headline)}</p></section>
  <section class="panel score"><span class="kicker">College score</span><p class="sc">${P.total}<span>/100</span></p><p class="stars" aria-label="${st} of 3 stars">${"★".repeat(st)}${"☆".repeat(3-st)}</p><p class="hint">${C.newBest?"New personal best!":`Your best: ${best}. Beat it next run.`}</p>
-  <div class="goals"><div class="goal ok"><span>${IC("💰",22)}</span><span>Finances <b class="mono">${P.fin}/25</b></span></div><div class="goal ok"><span>${IC("😊",22)}</span><span>Wellbeing <b class="mono">${P.well}/25</b></span></div><div class="goal ok"><span>${IC("🎓",22)}</span><span>Academics <b class="mono">${P.acad}/25</b></span></div><div class="goal ok"><span>${IC("📒",22)}</span><span>Money lessons <b class="mono">${P.less}/25</b></span></div></div>
+  <div class="goals"><div class="goal ok"><span>${IC("💰",22)}</span><span>Finances <b class="mono">${P.fin}/30</b></span></div><div class="goal ok"><span>${IC("😊",22)}</span><span>Wellbeing <b class="mono">${P.well}/25</b></span></div><div class="goal ok"><span>${IC("🎓",22)}</span><span>Academics <b class="mono">${P.acad}/25</b></span></div><div class="goal ok"><span>${IC("📒",22)}</span><span>Money lessons <b class="mono">${P.less}/20</b></span></div></div>
   <p class="lbrank">🏆 Leaderboard rank <b data-lbrank>${(k=>`#${k.rank} of ${k.of}`)(lbRank(P.total,PROF?PROF.id:"guest"))}</b></p></section>
  ${canPost()?`<section class="panel"><h3>${IC("🎓")} What did you learn?</h3><p>Take the same ${STUDY_Q.length} questions you answered before and see how your score changes.</p><button class="btn gold" data-h="${reg(()=>{UI.check={phase:"post",i:-1,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Take the after-check</button></section>`:""}
  <section class="panel"><h3>${IC("💰")} Money</h3>
@@ -2179,8 +2196,8 @@ function sheet(){
  const S=UI.sheet;if(!S)return"";
  const wrap=(inner,closable,label)=>`<div class="ov" ${closable?'id="ov"':""}><div class="sheet" role="dialog" aria-label="${esc(label||"")}">${inner}</div></div>`;
  if(S.kind==="event"&&C&&C.pending){const ev=pendEv();
-  return wrap(`<span class="where">${esc(ev.where||"")} · ${esc(MONTHS[moOf(C.m)])}, year ${yearOf(C.m)}</span>${ev.preview?`<span class="prev">Preview · full event in the next build</span>`:""}<h2>${esc(ev.title)}</h2>${ev.code?evText(ev.text):`<p>${esc(ev.text)}</p>`}
-   <div class="opts">${ev.choices.map((c,i)=>{const ok=!c.ok||c.ok();return `<button class="opt" data-ev="${i}" ${ok?"":'aria-disabled="true"'}><span><span class="t">${esc(c.l)}</span>${c.s?`<span class="s">${esc(c.s)}</span>`:""}</span>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}</button>`;}).join("")}</div><button class="more rlink" data-restart>↺ Restart</button>`,false,ev.title);}
+  return wrap(`<button class="more rlink evrestart" data-restart aria-label="Restart this run">↺ Restart</button><span class="where">${esc(ev.where||"")} · ${esc(MONTHS[moOf(C.m)])}, year ${yearOf(C.m)}</span>${ev.preview?`<span class="prev">Preview · full event in the next build</span>`:""}<h2>${esc(ev.title)}</h2>${ev.code?evText(ev.text):`<p>${esc(ev.text)}</p>`}
+   <div class="opts">${ev.choices.map((c,i)=>{const ok=!c.ok||c.ok();return `<button class="opt" data-ev="${i}" ${ok?"":'aria-disabled="true"'}><span><span class="t">${esc(c.l)}</span>${c.s?`<span class="s">${esc(c.s)}</span>`:""}</span>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}</button>`;}).join("")}</div>`,false,ev.title);}
  if(S.kind==="editperson"){const p=C.people.find(x=>x.id===S.id);if(p)return wrap(editPersonSheet(p),true,"Edit");}
  if(S.kind==="outcome"&&UI.outcome){const o=UI.outcome;
   return wrap(`<span class="where">What happened</span><h2>${esc(o.title)}</h2>${o.choice?`<p class="muted small">You chose: ${esc(o.choice)}</p>`:""}<p class="outc">${esc(o.text)}</p>
@@ -2401,7 +2418,8 @@ function bankPanel(){
   ${mx>=step?`<label class="field" for="tosav"><span class="kv small"><span>Move to savings</span><b class="mono" id="tosavv">${$(Math.min(mx,500))}</b></span><input type="range" id="tosav" min="${step}" max="${mx}" step="${step}" value="${Math.min(mx,500)}" oninput="document.getElementById('tosavv').textContent='$'+(+this.value).toLocaleString()"></label>`:""}
   <div class="btns">${mx>=step?`<button class="btn sm" data-h="${reg(()=>{const v=+document.getElementById("tosav").value;moveMoney(v);teach("overdraft");save();toast(`Moved ${$(v)} to savings`);render();})}">Move to savings</button>`:""}${back>=step?`<button class="btn sm ghost" data-h="${reg(()=>{moveMoney(-back);save();toast(`Moved ${$(back)} to checking`);render();})}">Move it all back</button>`:""}</div>
   <div class="field"><span class="kicker">Automatic transfer each month</span><div class="seg">${[0,50,100,200].map(v=>`<button class="chip ${(C.autoSave||0)===v?"on":""}" aria-pressed="${(C.autoSave||0)===v}" data-h="${reg(()=>{C.autoSave=v;save();render();})}">${v?$(v):"Off"}</button>`).join("")}</div></div>
-  <p class="hint">Savings is linked to checking: if checking runs short, savings covers it before anything goes on a card. Money you can't see is easier not to spend.</p></section>`;
+  <div class="field"><span class="kicker">Credit card autopay</span><div class="seg">${[[true,"Minimum"],[false,"Off"]].map(([v,l])=>`<button class="chip ${(C.autopay!==false)===v?"on":""}" aria-pressed="${(C.autopay!==false)===v}" data-h="${reg(()=>{C.autopay=v;save();render();})}">${l}</button>`).join("")}</div></div>
+  <p class="hint">Savings is linked to checking: if checking runs short, savings covers it before anything goes on a card. Autopay pays your card's minimum every month so a busy month never turns into a missed payment. Money you can't see is easier not to spend.</p></section>`;
 }
 function insPanel(){
  const I=insOf(),q=I.q();
