@@ -123,7 +123,7 @@
 
       var decided = false;
       // they already asked and just made their case stronger: the character reconsiders on their own
-      var reconsider = !f.ask && s.asks > 0 && s.deal === "none" && acks.length > 0 && cs() >= C.needPartial && !(s.offered && cs() < C.needFull);
+      var reconsider = !C.noReconsider && !f.ask && s.asks > 0 && s.deal === "none" && acks.length > 0 && cs() >= C.needPartial && !(s.offered && cs() < C.needFull);
       if (f.ask && s.deal === "full") { out.reply = acks.concat(L.already); decided = true; }
       else if (f.ask || reconsider) {
         if (f.ask) { mark("ask", raw); s.asks++; }
@@ -222,7 +222,7 @@
       var score = (s.deal === "full" ? 60 : s.deal === "partial" ? 30 : 0)
         + (s.deal !== "none" ? Math.round(15 * gotB / nb) : 0)
         + Math.round(s.patience / 100 * 20)
-        + (s.hits.thanks ? 5 : 0) - s.hints * 3 - s.hostile * 10;
+        + (s.hits.thanks ? 5 : 0) - s.hints * (C.hintCost || 3) - s.hostile * 10;
       score = Math.max(0, Math.min(100, score));
       return {
         kind: "negotiation", patience: s.patience, meter2: c / C.levMax, meter2Txt: c === 0 ? "Not made yet" : c >= C.needFull ? "Strong" : c >= C.needPartial ? "Okay" : "Weak",
@@ -300,7 +300,7 @@
     }
     function snap() {
       var pressure = Math.min(1, s.stage / (C.stages.length - 2));
-      var score = s.lost ? 0 : 50 + (s.hits.refuse ? 20 : 0) + (s.hits.callback ? 15 : 0) + (s.hits.doubt ? 10 : 0) + (s.ended && s.stage <= 3 ? 5 : 0) - s.hints * 3;
+      var score = s.lost ? 0 : 50 + (s.hits.refuse ? 20 : 0) + (s.hits.callback ? 15 : 0) + (s.hits.doubt ? 10 : 0) + (s.ended && s.stage <= 3 ? 5 : 0) - s.hints * (C.hintCost || 3);
       if (!s.lost && (s.endReason === "declined" || s.endReason === "hangup")) score = Math.max(score, s.endReason === "declined" ? 75 : 70);
       score = Math.max(0, Math.min(100, score));
       var face = s.ended && !s.lost ? "frown" : "smile";
