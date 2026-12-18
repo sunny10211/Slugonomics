@@ -1,17 +1,17 @@
 /* ======================= SLUG COLLEGE SHOP =======================
-   Your slug, your room and the stores. Quick start mode only.
+   Your slug, your room and the stores. Quick start and real-numbers mode.
    One wallet: everything is paid from the same checking account, card or
    Pay in 4 plans as the rest of the game. Lessons fire on harm, not on spending. */
 (function(){
 const D=window.SHOPDATA,A=window.SHOPART;
-const on=()=>!!(C&&!C.real&&C.shop);
+const on=()=>!!(C&&C.shop);
 const it=id=>D.item(id);
 const col=k=>D.PAL[k]||k;
 const money=v=>(v<0?"−$":"$")+Math.abs(v).toFixed(Math.abs(v)%1&&Math.abs(v)<100?2:0).replace(/\B(?=(\d{3})+(?!\d))/g,",");
 let UIDN=0;
 function S(){return C.shop;}
 function init(){
- if(!C||C.real)return;
+ if(!C)return;
  if(!C.shop)C.shop={look:Object.assign({body:"banana",eyes:"round",mouth:"smile",blush:true,spots:true},typeof PROF!=="undefined"&&PROF&&PROF.look||{}),owned:[],wear:{},wish:[],car:null,storage:false,stats:{spent:0,joy:0,treats:{},resale:0,funBuys:[]},dz:{visits:0,lastVisitM:-1,bought:0,revealed:false},thrift:{m:-1,ids:[]},coupon:null,nid:1};
  const s=C.shop;s.wear=s.wear||{};s.wish=s.wish||[];s.stats=s.stats||{spent:0,joy:0,treats:{},resale:0,funBuys:[]};
 }
@@ -380,8 +380,8 @@ const _life=lifeTab;lifeTab=function(){const h=_life();if(!on())return h;const i
 const _sum=summary;summary=function(){const h=_sum();if(!on())return h;const k='<section class="panel"><h3>'+IC("🏆")+' Top Slugs</h3>',i=h.indexOf(k);return i>0?h.slice(0,i)+summaryCard()+h.slice(i):h+summaryCard();};
 const _rt=roomieTick;roomieTick=function(){if(!on())return _rt();const r=people("roommate")[0];if(!r||!r.traits)return _rt();const t=r.traits,keep={...t};if(activeFx("sleep")&&t.sched==="night")t.sched="early";if(activeFx("tidy")&&t.tidy==="messy"&&pr(.5))t.tidy="neat";_rt();r.traits=keep;};
 const _io=internOdds;internOdds=function(sc){return Math.min(.85,_io(sc)+(on()&&has("interview")?.05*(sc||1):0));};
-const _fs=fixState;fixState=function(){_fs();if(C&&!C.real)init();};
-const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);if(C&&!C.real)init();return r;};
-if(typeof C!=="undefined"&&C&&!C.real){init();}
+const _fs=fixState;fixState=function(){_fs();if(C)init();};
+const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);if(C)init();return r;};
+if(typeof C!=="undefined"&&C){init();}
 if(document.getElementById("app")&&typeof render==="function")render();
 })();

@@ -546,7 +546,7 @@ p.cfrow{display:block}
 .grade div{display:flex;flex-direction:column}
 .grade div b{font-size:22px}
 </style>
-<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css"><link rel="stylesheet" href="assets/college-shop/retro.css">
+<link rel="stylesheet" href="assets/college-shop/theme.css"><link rel="stylesheet" href="assets/college-shop/shop.css"><link rel="stylesheet" href="assets/college-shop/game-v3.css"><link rel="stylesheet" href="assets/college-shop/retro.css"><link rel="stylesheet" href="assets/college-shop/phase2.css">
 <header class="sitebar"><a class="brand" href="index.html">Slugonomics</a><a class="all" href="index.html#play">All simulators</a></header>
 <div class="wrap" id="app"></div>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
@@ -1392,6 +1392,35 @@ function slugMaker(f){
   return `<div class="smrow"><span class="kicker">${lab}</span><div class="cyc"><button class="cb" data-slk="${k}" data-sld="-1" aria-label="Previous ${lab.toLowerCase()}">◀</button><span class="cv" aria-live="polite">${o[2]?`<i class="dot" style="background:${o[2]}"></i>`:""}<b>${esc(o[1])}</b><small>${i+1} of ${opts.length}</small></span><button class="cb" data-slk="${k}" data-sld="1" aria-label="Next ${lab.toLowerCase()}">▶</button></div></div>`;}).join("")}</div></div></div>`;
 }
 function pfAvatar(p){return window.SHOPART?`<span class="pfa pfslug">${SHOPART.head({look:pfLook(p),label:(p&&p.name)||"Slug"})}</span>`:`<span class="pfa" style="background:${p.color}">${p.emoji}</span>`;}
+/* ======================= ONE-SCREEN START (Phase 2, Dec 2026) =======================
+   New players see one screen: first name, college, then play. Customizing the slug, major and
+   year, and the real-numbers form, are one tap away. */
+function startScreen(){
+ const f=UI.qs||(UI.qs={name:"",college:""});
+ return `<section class="hero qshero"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">UC Santa Cruz · four years</span><h1>Slug <span>College</span></h1><p>One month at a time. Your money, your grades, your people.</p></div></section>
+ <section class="panel qs"><h2>Who's playing?</h2>
+  <label class="field" for="qs-name"><span class="kicker">Your first name</span><input id="qs-name" maxlength="18" autocomplete="given-name" placeholder="e.g. Sungjun" value="${esc(f.name)}"></label>
+  <label class="field" for="qs-col"><span class="kicker">Your UCSC college</span><select id="qs-col"><option value="">Pick your college</option>${UCSC_COLLEGES.map(c=>`<option value="${esc(c)}" ${f.college===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+  ${UI.pfErr?`<p class="err" role="alert">${esc(UI.pfErr)}</p>`:""}
+  <div class="qsgo-wrap"><button class="qsgo gold" id="qs-quick"><b>Start as a random first-year</b><span>Dorms, a roommate, a campus job. About 20 minutes.</span></button>
+  <button class="qsgo" id="qs-real"><b>Play with my real numbers</b><span>Your aid, rent and job. You'll see what's left each month before you start. It all stays on this device.</span></button></div>
+  <button class="more qscustom" id="qs-custom">Customize your slug, major and year first</button>
+  <p class="hint">Only have 15 minutes? <a href="college-sim.html">Play Workshop week</a></p></section>
+ <footer>A student-made game. Not affiliated with UC Santa Cruz or any business named. Places are used as the setting. Education, not financial advice. <button class="more" data-open="about" style="padding:0;font-size:12px">About &amp; sources</button> · <a href="index.html#privacy">Privacy</a> · <a href="index.html#terms">Terms</a></footer>`;
+}
+function quickProfile(){
+ const f=UI.qs||{},name=(document.getElementById("qs-name")||{}).value||f.name||"",col=(document.getElementById("qs-col")||{}).value||f.college||"";
+ f.name=name.trim();f.college=col;UI.qs=f;
+ if(!f.name){UI.pfErr="Add your first name to continue.";render();const e=document.getElementById("qs-name");if(e)e.focus();return null;}
+ if(!f.college){UI.pfErr="Pick your UCSC college to continue.";render();return null;}
+ UI.pfErr="";
+ const same=PROFILES.find(x=>x.name.toLowerCase()===f.name.toLowerCase()&&x.college===f.college);
+ const p=same||{...newPF(),name:f.name,college:f.college,year:"Incoming first-year",id:"s"+Date.now().toString(36)+Math.floor(Math.random()*1e4)};
+ if(!same)PROFILES.push(p);
+ useProfile(p);
+ const st=stGet();if(!st.pre&&!st.skipPre){st.deferPre=true;lsSet(stKey(p.id),st);}
+ return p;
+}
 function profileForm(){
  const f=UI.pf;
  return `<section class="hero" style="min-height:190px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#F2C230">${f.id?"Edit your profile":"Step 1 of 2 · Your profile"}</span><h1>Slug <span>College</span></h1><p>Tell us who's playing. Your profile keeps your saved run, best score and learning check separate from other students on this device.</p></div></section>
@@ -1444,7 +1473,14 @@ function bindProfile(){
   if(same){Object.assign(same,{...f,id:same.id});saveProfiles();useProfile(same);toast(`Welcome back, ${firstName(same.name)}!`);render();window.scrollTo(0,0);return;}
   const p={...f,id:"s"+Date.now().toString(36)+Math.floor(Math.random()*1e4)};
   PROFILES.push(p);useProfile(p);toast(`Welcome, ${firstName(p.name)}!`);render();window.scrollTo(0,0);});
- on("pf-cancel",()=>{UI.screen=PROF?(C?"game":"create"):"picker";render();});
+ on("pf-cancel",()=>{UI.screen=PROF?(C?"game":"create"):PROFILES.length?"picker":"start";render();});
+ const qn=document.getElementById("qs-name");if(qn)qn.oninput=()=>{(UI.qs=UI.qs||{}).name=qn.value;};
+ const qc=document.getElementById("qs-col");if(qc)qc.onchange=()=>{(UI.qs=UI.qs||{}).college=qc.value;UI.pfErr="";};
+ on("qs-quick",()=>{const p=quickProfile();if(!p)return;UIQ.lessons=[];PENDEV=null;
+  newRun({name:firstName(p.name),gender:pick(["woman","man","nonbinary"]),city:"santacruz",wealth:"random",ins:"ship",mode:"quick",real:null});
+  UI.screen="game";UI.tab="life";UI.sheet=!lsGet("scHowto",0)?{kind:"howto"}:C.pending?{kind:"event"}:null;lsSet("scHowto",1);render();window.scrollTo(0,0);});
+ on("qs-real",()=>{const p=quickProfile();if(!p)return;UI.create={...UI.create,mode:"real",name:firstName(p.name)};UI.screen="create";render();window.scrollTo(0,0);});
+ on("qs-custom",()=>{const f=UI.qs||{};UI.pf={...newPF(),name:(document.getElementById("qs-name")||{}).value||f.name||"",college:(document.getElementById("qs-col")||{}).value||f.college||""};UI.pfErr="";UI.screen="profile";render();window.scrollTo(0,0);});
  on("pf-del",()=>{UI.sheet={kind:"confirm",text:`Delete ${UI.pf.name}'s profile, saved run and best score from this device?`,yes:()=>{deleteProfiles([UI.pf.id]);if(PROFILES.length){UI.screen="picker";UI.pf=newPF();}}};render();});
  q("[data-pick]",b=>b.onclick=()=>{useProfile(PROFILES.find(p=>p.id===b.dataset.pick));render();window.scrollTo(0,0);});
  on("pf-new",()=>{UI.pfManage=false;UI.pf=newPF();UI.screen="profile";render();});
@@ -1524,15 +1560,17 @@ async function stInit(){
   ST.isOwner=!!(user&&user.isOwner&&await user.isOwner());
  }catch(e){}
 }
-const needPre=()=>PROF&&!C&&!lsGet(bestKey(),0)&&!stGet().pre&&!stGet().skipPre;
+const needPre=()=>PROF&&!C&&!lsGet(bestKey(),0)&&!stGet().pre&&!stGet().skipPre&&!stGet().deferPre;
+/* the pre-check is offered once the first month is done (no grade, about a minute) */
+const offerPre=()=>PROF&&C&&!C.done&&C.m>=1&&!stGet().pre&&!stGet().skipPre&&!lsGet(bestKey(),0);
 const canPost=()=>{const s=stGet();return !!s.pre&&!s.post;};
 function checkScreen(){
  const K=UI.check||{phase:"pre",i:-1,ans:[]};
  const n=STUDY_Q.length;
  if(K.i<0){const pre=K.phase==="pre";
   return `<section class="hero" style="min-height:170px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">${pre?"Before you play":"After graduation"}</span><h1>Quick <span>check</span></h1><p>${n} questions, about a minute.</p></div></section>
-  <section class="panel"><h2>${pre?"What do you already know?":"What did you learn?"}</h2><p>${pre?"This one is graded. You'll get a score and a letter grade, and the game skips the lesson pop-ups for topics you already know. You'll take the same questions after you graduate to see how much you improved.":"Same questions as before. This time you'll see the right answer after each one."}</p>
-  <div class="btns"><button class="btn gold" data-h="${reg(()=>{UI.check={...K,i:0,ans:[]};render();window.scrollTo(0,0);})}">Start</button><button class="btn ghost" data-h="${reg(()=>{if(pre){const s=stGet();s.skipPre=true;lsSet(stKey(PROF.id),s);}UI.screen=pre?"create":"game";render();})}">${pre?"Skip for now":"Not now"}</button></div></section>`;}
+  <section class="panel"><h2>${pre?"What do you already know?":"What did you learn?"}</h2><p>${pre?"It isn't graded. The game skips the lesson pop-ups for topics you already know, and you'll take the same questions after you graduate to see how much you learned.":"Same questions as before. This time you'll see the right answer after each one."}</p>
+  <div class="btns"><button class="btn gold" data-h="${reg(()=>{UI.check={...K,i:0,ans:[]};render();window.scrollTo(0,0);})}">Start</button><button class="btn ghost" data-h="${reg(()=>{if(pre){const s=stGet();s.skipPre=true;lsSet(stKey(PROF.id),s);}UI.screen=pre&&!C?"create":"game";render();})}">${pre?"Skip for now":"Not now"}</button></div></section>`;}
  if(K.i>=n)return K.phase==="pre"?preResults():K.phase==="post"&&!K.surveyDone?surveyScreen(K):checkResults(K);
  const Q=STUDY_Q[K.i],picked=K.ans[K.i],show=K.phase==="post"&&picked!=null;
  return `<section class="panel chk"><div class="chkbar" aria-hidden="true"><i style="width:${Math.round(K.i/n*100)}%"></i></div><span class="kicker">Question ${K.i+1} of ${n}</span><h2>${esc(Q.q)}</h2>
@@ -1547,11 +1585,11 @@ function finishCheck(K){
 const letter=p=>p>=0.9?"A":p>=0.8?"B":p>=0.7?"C":p>=0.6?"D":"F";
 function preResults(){
  const s=stGet(),pre=s.pre||{score:0,ans:[]},n=STUDY_Q.length,p=pre.score/n;
- return `<section class="panel score"><span class="kicker">Your starting grade</span>
-  <div class="grade"><b class="gl ${p>=0.7?"good":p<0.6?"bad":""}">${letter(p)}</b><div><b class="mono">${pre.score} of ${n}</b><span class="muted">${Math.round(p*100)}% correct</span></div></div>
+ return `<section class="panel score"><span class="kicker">Where you're starting</span>
+  <div class="grade"><div><b class="mono">${pre.score} of ${n}</b><span class="muted">topics you already know</span></div></div>
   <p>${p>=0.8?"You already know a lot. The game will skip lesson pop-ups for the topics you got right and focus on the rest.":p>=0.6?"A solid start. The topics you missed will come up as you play.":"Most students start here. Every topic you missed will come up in your four years, right when it matters."}</p>
   <div class="goals">${STUDY_Q.map((q,i)=>{const ok=pre.ans[i]===q.a;return `<div class="goal ${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✓":"·"}</span><span>${esc(LESSONS[q.l].t)} <span class="muted small">${ok?"you know this":"you'll learn this"}</span></span></div>`;}).join("")}</div>
-  <button class="btn gold" data-h="${reg(()=>{UI.check=null;UI.screen="create";render();window.scrollTo(0,0);})}">Start college</button></section>`;
+  <button class="btn gold" data-h="${reg(()=>{UI.check=null;UI.screen=C&&!C.done?"game":"create";render();window.scrollTo(0,0);})}">${C&&!C.done?"Back to college":"Start college"}</button></section>`;
 }
 function knownLessons(){const s=PROF?stGet():{};const pre=s&&s.pre;if(!pre||!pre.ans)return[];return STUDY_Q.filter((q,i)=>pre.ans[i]===q.a).map(q=>q.l);}
 function surveyScreen(K){
@@ -1616,7 +1654,8 @@ function realSummary(v){
  const y=realMonth(v);
  if(!y.inc&&!y.out)return `<p class="hint">Fill in what you know. Blanks count as $0.</p>`;
  return `<div class="rbtot"><div><small>In / month</small><b class="mono">${$(y.inc)}</b></div><div><small>Out / month</small><b class="mono">${$(y.out)}</b></div><div><small>${y.left>=0?"Left / month":"Short / month"}</small><b class="mono ${y.left>=0?"good":"bad"}">${y.left<0?"−":""}${$(Math.abs(y.left))}</b></div></div>
- <p class="fc ${y.left>=0?"good":"bad"}">${y.left>=0?`🙂 A typical school month leaves about <b>${$(y.left)}</b>.`:`😬 A typical school month comes up about <b>${$(-y.left)}</b> short. Over a school year that's about ${$(-y.left*9)}.`}</p>
+ <p class="fc ${y.left>=0?"good":"bad"}">${y.left>=0?`A typical school month leaves about <b>${$(y.left)}</b>.`:`A typical school month comes up about <b>${$(-y.left)}</b> short. Over a school year that's about ${$(-y.left*9)}, and in the game it goes on a credit card.`}</p>
+ ${y.left<0?`<div class="levers"><b>Before you start, three ways to close the gap</b><ul><li>Apply for CalFresh: up to $306 a month for groceries that you never pay back.</li><li>Ask Financial Aid about more grants or federal loans: a loan at 6.52% costs far less than a card at 25%.</li><li>Add a few work hours, or trim fun and other spending above.</li></ul></div>`:""}
  <p class="muted small" style="margin-top:6px">Aid and tuition are spread over the 9 school months here. In the game they arrive at the start of each quarter.</p>`;
 }
 function realForm(){
@@ -1952,6 +1991,7 @@ let SCORE_NW0=20000,SCORE_NWSPAN=45000,SCORE_HAPPY=50,SCORE_LESSONS=26;
 function graduate(){
  C.m=47;C.done=true;C.pending=null;C.queue=[];
  const P=scoreParts();C.score=P.total;
+ const lk="scLast_"+(PROF?PROF.id:"guest");C.prevScore=lsGet(lk,null);lsSet(lk,C.score);
  const best=lsGet(bestKey(),0);C.newBest=C.score>best;if(C.newBest)lsSet(bestKey(),C.score);
  try{lbRecord();}catch(e){}
  UI.sheet=null;UI.tab="life";save();
@@ -1990,8 +2030,13 @@ function diary(){
  return `<section class="diary" aria-label="Your college story">${show.slice().reverse().map((e,i)=>`<article class="yr ${i===0&&!C.done?"now":""}"><div class="age mo">${MONTHS[moOf(e.m)].slice(0,3)}<small>Year ${yearOf(e.m)}</small></div><ul>${e.lines.length?e.lines.map(l=>`<li class="${l.k}">${esc(l.t)}</li>`).join(""):`<li class="muted">A quiet month.</li>`}</ul></article>`).join("")}
  ${!UI.showAll&&L.length>8?`<button class="more" id="showall">Show all ${L.length} months</button>`:""}</section>`;
 }
+function preOffer(){
+ if(!offerPre())return"";
+ return `<section class="panel precard"><div><b>Quick check-in</b><p>8 questions, about a minute, no grade. The game skips lessons you already know, and you'll see how much you learned at graduation.</p></div>
+ <div class="btns"><button class="btn sm gold" data-h="${reg(()=>{UI.check={phase:"pre",i:0,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Start</button><button class="btn sm ghost" data-h="${reg(()=>{const s=stGet();s.skipPre=true;lsSet(stKey(PROF.id),s);render();})}">Not now</button></div></section>`;
+}
 function lifeTab(){
- return header()+progress()+pips(`<button class="nb" data-open="notebook">${IC("📒",20)} Lessons <b>${C.lessons.length}/${Object.keys(LESSONS).length}</b></button>`)+diary();
+ return header()+progress()+pips(`<button class="nb" data-open="notebook">${IC("📒",20)} Lessons <b>${C.lessons.length}/${Object.keys(LESSONS).length}</b></button>`)+preOffer()+diary();
 }
 
 /* ======================= SCHOOL ======================= */
@@ -2172,8 +2217,8 @@ function createScreen(){
  ${profileChip()}
  ${C&&!C.done?`<button class="btn" id="resume">Continue ${esc(C.name)}'s run (${esc(when(C.m))})</button>`:""}
  <section class="panel"><h2>Start college</h2>
-  <div class="modes"><button class="mode ${real?"on":""}" data-mode="real" aria-pressed="${real}"><span class="mi" aria-hidden="true">🧾</span><b>Use my real numbers</b><small>Your aid, rent, job and spending. See what happens to <i>you</i>.</small></button>
-  <button class="mode ${!real?"on":""}" data-mode="quick" aria-pressed="${!real}"><span class="mi" aria-hidden="true">🎲</span><b>Quick start</b><small>A random first-year moving into the dorms.</small></button></div>
+  <div class="modes"><button class="mode ${real?"on":""}" data-mode="real" aria-pressed="${real}"><b>Use my real numbers</b><small>Your aid, rent, job and spending. See what happens to <i>you</i>.</small></button>
+  <button class="mode ${!real?"on":""}" data-mode="quick" aria-pressed="${!real}"><b>Quick start</b><small>A random first-year moving into the dorms.</small></button></div>
   <label class="field" for="c-name"><span class="kicker">First name</span><div style="display:flex;gap:8px"><input id="c-name" maxlength="18" placeholder="e.g. Sungjun" value="${esc(c.name||(real&&PROF?firstName(PROF.name):""))}"><button class="btn ghost sm" id="c-rand" aria-label="Random name">🎲</button></div></label>
   <div class="field"><span class="kicker">Gender</span><div class="seg">${[["woman","Woman"],["man","Man"],["nonbinary","Nonbinary"]].map(([k,l])=>`<button class="chip ${c.gender===k?"on":""}" data-cg="${k}" aria-pressed="${c.gender===k}">${l}</button>`).join("")}</div></div>
   <div class="field"><span class="kicker">Health insurance</span><div class="seg"><button class="chip ${(c.ins||"ship")==="ship"?"on":""}" data-ci="ship" aria-pressed="${(c.ins||"ship")==="ship"}">UC SHIP<small>${$(SHIP_Q)} a quarter</small></button><button class="chip ${c.ins==="family"?"on":""}" data-ci="family" aria-pressed="${c.ins==="family"}">Stay on my family's plan<small>$0, waiver needed</small></button><button class="chip ${c.ins==="medi"?"on":""}" data-ci="medi" aria-pressed="${c.ins==="medi"}">Medi-Cal<small>$0, low income only</small></button></div><span class="hint">UCSC enrolls every student in UC SHIP and bills ${$(SHIP_Q*3)} a year unless you waive it with a family plan that covers care in Santa Cruz.${real?"":" Financial aid counts UC SHIP as a school cost, so aid offers include more when you're enrolled."}</span></div>
@@ -2181,14 +2226,15 @@ function createScreen(){
   ${real?`<p class="note">${IC("🔒",18)} Your numbers stay on this device and are never posted.</p>${realForm()}`
   :`<div class="field"><span class="kicker">Family money</span><div class="seg">${[["random","Random"],["low","Struggling"],["mid","Getting by"],["high","Comfortable"]].map(([k,l])=>`<button class="chip ${c.wealth===k?"on":""}" data-cw="${k}" aria-pressed="${c.wealth===k}">${l}</button>`).join("")}</div><span class="hint">Struggling families get more grant aid. Comfortable families help pay.</span></div>`}
   <button class="btn gold big" id="c-go">${real?"Start with my numbers":"Start first year"}</button></section>
- <section class="how"><div><b>${IC("📅",22)} 48 months</b><span>September of year 1 to the summer after graduation.</span></div><div><b>${IC("📒",22)} Money lessons</b><span>Real concepts unlock as they happen to you.</span></div><div><b>⭐ College score</b><span>${best?`Your best so far: ${best}/100.`:"Finances, wellbeing, grades and lessons, out of 100."}</span></div></section>
+ <section class="how"><div><b>${IC("📅",22)} 48 months</b><span>September of year 1 to the summer after graduation.</span></div><div><b>${IC("📒",22)} Money lessons</b><span>Real concepts unlock as they happen to you.</span></div><div><b>${IC("🏆",22)} College score</b><span>${best?`Your best so far: ${best}/100.`:"Finances, wellbeing, grades and lessons, out of 100."}</span></div></section>
  ${boardLocal()}
  <footer>A student-made game. Not affiliated with UC Santa Cruz or any business named. Places are used as the setting. Education, not financial advice. <button class="more" data-open="about" style="padding:0;font-size:12px">About &amp; sources</button> · <a href="index.html#privacy">Privacy</a> · <a href="index.html#terms">Terms</a></footer>`;
 }
 function dock(){
- if(!C||C.done||["create","profile","picker","check"].includes(UI.screen))return"";
+ if(!C||C.done||["start","create","profile","picker","check"].includes(UI.screen))return"";
  const b=(t,e,l)=>`<button data-tab="${t}" class="${UI.tab===t?"on":""}" aria-current="${UI.tab===t?"page":"false"}"><span class="e" aria-hidden="true">${window.SHOPART?SHOPART.uiIcon(t):e}</span>${l}</button>`;
- return `<div class="in">${b("life","📖","Diary")}${b("school","🎓","School")}${b("money","💰","Money")}<button class="age ${C.energy?"":"pulse"} ${window.SHOPART&&SHOPART.calendar?"calbtn":""}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month, to ${MONTHS[(C.m+1)%12]}">${window.SHOPART&&SHOPART.calendar?SHOPART.calendar(MONTHS[C.m%12].slice(0,3),MONTHS[(C.m+1)%12].slice(0,3),{w:54})+"<span>Next month</span>":"<b>+1</b>Month"}</button>${b("people","❤️","People")}${b("do","✨","Activities")}${window.SHOP&&SHOP.on()?b("shop","🛍️","Shop"):b("board","🏆","Ranks")}</div>`;
+ const doOn=["do","school","people"].includes(UI.tab);
+ return `<div class="in">${b("life","📖","Diary")}<button data-tab="${doOn?UI.tab:"do"}" class="${doOn?"on":""}" aria-current="${doOn?"page":"false"}"><span class="e" aria-hidden="true">${window.SHOPART?SHOPART.uiIcon("do"):"✨"}</span>Do</button><button class="age ${C.energy?"":"pulse"} ${window.SHOPART&&SHOPART.calendar?"calbtn":""}" id="ageup" ${C.pending?'aria-disabled="true"':""} aria-label="Next month, to ${MONTHS[(C.m+1)%12]}">${window.SHOPART&&SHOPART.calendar?SHOPART.calendar(MONTHS[C.m%12].slice(0,3),MONTHS[(C.m+1)%12].slice(0,3),{w:54})+"<span>Next month</span>":"<b>+1</b>Month"}</button>${b("money","💰","Money")}${window.SHOP&&SHOP.on()?b("shop","🛍️","Shop"):b("board","🏆","Ranks")}</div>`;
 }
 
 /* ======================= SHEETS ======================= */
@@ -2211,21 +2257,19 @@ function sheet(){
   <p class="lead">Live four years at UC Santa Cruz, one month at a time. Every choice about money, classes, work and friends changes where you stand at graduation.</p>
   <h3 class="hsec">Each month</h3>
   <ol class="howto">
-  <li><span>📬</span><div><b>Bills and aid happen first</b><p>Rent, food and your paycheck every month. Aid and tuition at the start of each quarter: September, January and April.</p></div></li>
-  <li><span>🎲</span><div><b>Handle the month's event</b><p>Something happens every month. Pick what to do and see what changed and why it matters.</p></div></li>
-  <li><span>⚡</span><div><b>Use your 2 actions</b><p>Study, work out, see friends, pick up shifts or explore Santa Cruz. Every option shows what it does before you tap it.</p></div></li>
-  <li><span>⏩</span><div><b>Tap +1 Month</b><p>The big button in the bottom bar moves you to the next month.</p></div></li>
+  <li><span>${IC("💰",28)}</span><div><b>Bills and aid happen first</b><p>Rent, food and your paycheck every month. Aid and tuition at the start of each quarter: September, January and April.</p></div></li>
+  <li><span>${IC("📖",28)}</span><div><b>Handle the month's event</b><p>Something happens every month. Pick what to do and see what changed and why it matters.</p></div></li>
+  <li><span>${IC("✨",28)}</span><div><b>Use your 2 actions</b><p>Study, work out, see friends, pick up shifts or explore Santa Cruz. Every option shows what it does before you tap it.</p></div></li>
+  <li><span>${IC("📅",28)}</span><div><b>Tap Next month</b><p>The calendar button in the middle of the bottom bar moves you to the next month.</p></div></li>
   </ol>
   <h3 class="hsec">The bottom bar</h3>
   <div class="tabguide">
-  <div><b>📖 Diary</b><span>Everything that happened, month by month</span></div>
-  <div><b>🎓 School</b><span>Grades, study effort and your job</span></div>
-  <div><b>💰 Money</b><span>This month's bills, your card and what you've spent</span></div>
-  <div><b>❤️ People</b><span>Family, your roommate and friends</span></div>
-  <div><b>✨ Activities</b><span>Things to do with your actions</span></div>
-  <div><b>🏆 Ranks</b><span>Everyone's best graduation scores</span></div>
+  <div><b>Diary</b><span>This month first, then everything that happened</span></div>
+  <div><b>Do</b><span>Activities for your 2 actions, plus School and People</span></div>
+  <div><b>Money</b><span>This month's bills, your card, savings and loans</span></div>
+  <div><b>Shop</b><span>Your slug, your room and the stores</span></div>
   </div>
-  <div class="tipbox"><b>Tips</b><ul><li>Aid has to last the whole quarter. Don't spend it all in the first month.</li><li>Grades come out in December, March and June, based on how much you studied that quarter.</li><li>Running short puts the gap on a credit card at 25% APR.</li><li>↺ at the top restarts anytime.</li></ul></div>
+  <div class="tipbox"><b>Tips</b><ul><li>Aid has to last the whole quarter. Don't spend it all in the first month.</li><li>Grades come out in December, March and June, based on how much you studied that quarter.</li><li>Running short puts the gap on a credit card at 25% APR.</li><li>Restart is in the menu (tap your slug at the top).</li></ul></div>
   <label class="showchk"><input type="checkbox" id="how-show" ${off?"":"checked"}> Show this guide every time I open the game</label>
   <button class="btn gold" id="howok">Let's go</button>`,false,"How to play");}
  if(S.kind==="restart")return wrap(`<span class="where">Restart</span><h2>Start over?</h2><p>${esc(C.name)}'s run (${esc(when(C.m))}) will end here and can't be recovered.</p>
@@ -2457,13 +2501,16 @@ function addFamily(){const p=person("father",{gender:pick(["woman","man"])});p.l
 function render(){
  HANDLERS={};
  const app=document.getElementById("app");
- if(UI.screen==="profile")app.innerHTML=profileForm();
+ if(UI.screen==="start"&&!PROF)app.innerHTML=startScreen();
+ else if(UI.screen==="profile")app.innerHTML=profileForm();
  else if(UI.screen==="picker")app.innerHTML=profilePicker();
  else if(UI.screen==="check"&&PROF)app.innerHTML=checkScreen();
  else if(UI.screen==="create"&&needPre()){UI.screen="check";UI.check={phase:"pre",i:-1,ans:[]};app.innerHTML=checkScreen();}
  else if(!C||UI.screen==="create")app.innerHTML=createScreen();
  else if(C.done)app.innerHTML=summary();
- else app.innerHTML=({life:lifeTab,school:schoolTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab,shop:(window.SHOP&&SHOP.on()?window.shopTab:lifeTab)}[UI.tab]||lifeTab)();
+ else{let h=({life:lifeTab,school:schoolTab,money:moneyTab,people:peopleTab,do:doTab,board:boardTab,shop:(window.SHOP&&SHOP.on()?window.shopTab:lifeTab)}[UI.tab]||lifeTab)();
+  if(["do","school","people"].includes(UI.tab)){const seg=`<nav class="doseg" aria-label="Do">${[["do","Activities"],["school","School"],["people","People"]].map(([k,l])=>`<button data-tab="${k}" class="${UI.tab===k?"on":""}" aria-current="${UI.tab===k?"page":"false"}">${l}</button>`).join("")}</nav>`;const i=h.indexOf('<div class="thead">');h=i>=0?h.slice(0,i)+seg+h.slice(i):seg+h;}
+  app.innerHTML=h;}
  app.insertAdjacentHTML("beforeend",`<p class="credit">Slug College · Created by <b>Sungjun Lee</b> · © ${YEAR0}</p>`);
  document.getElementById("dock").innerHTML=dock();
  document.getElementById("sheet").innerHTML=sheet();
@@ -2544,7 +2591,7 @@ function boot(data){
  if(lsGet("scBig",false))document.documentElement.dataset.size="lg";
  if(data&&data.UI)UI=data.UI;
  UI.pf=UI.pf||newPF();
- if(!PROF){C=null;UI.screen=PROFILES.length?"picker":"profile";}
+ if(!PROF){C=null;UI.screen=PROFILES.length?"picker":"start";}
  else{C=(data&&data.C)||lsGet(gameKey(),null);fixState();if(!["profile","picker","check"].includes(UI.screen))UI.screen=C&&UI.screen!=="create"?"game":"create";}
  if(C&&C.pending&&UI.screen==="game")UI.sheet={kind:"event"};
  else if(!(data&&data.UI)&&!lsGet("scWelcomeOff",false)&&lsGet("scHowto",0))UI.sheet=null;
@@ -2555,6 +2602,6 @@ window.claude?.hot?.snapshot?.(()=>({C,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 </script>
-<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script>
+<script src="assets/college-shop/catalog.js"></script><script src="assets/college-shop/art/core.js"></script><script src="assets/college-shop/art/slug.js"></script><script src="assets/college-shop/art/room.js"></script><script src="assets/college-shop/art/items.js"></script><script src="assets/college-shop/art/store.js"></script><script src="assets/college-shop/art/ui.js"></script><script src="assets/college-shop/shop.js"></script><script src="assets/college-shop/events-more.js"></script><script src="assets/college-shop/retro.js"></script><script src="assets/college-shop/phase2.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>
