@@ -3,6 +3,8 @@
    On Hold Worker (workers/on-hold), which asks Claude to play the character.
    The Worker returns { moves: [...], reply: "..." }. The engine scores the
    moves with the same rules as the scripted version, so both modes play alike.
+   Each call sends its case sheet (this play's amounts and dates) and the
+   level's thresholds, so the live character uses the same numbers as the papers.
    Any error, timeout or spending cap → the game quietly switches to the script. */
 (function () {
   "use strict";
@@ -21,7 +23,7 @@
       return fetch(endpoint(), {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ call: spec.id, text: String(text).slice(0, 600), history: transcript.slice(-20), state: ctx }),
+        body: JSON.stringify({ call: spec.id, text: String(text).slice(0, 600), history: transcript.slice(-20), state: ctx, sheet: spec.tokens || {}, need: { full: spec.needFull, partial: spec.needPartial } }),
         signal: ctl ? ctl.signal : undefined
       }).then(function (r) {
         clearTimeout(timer);

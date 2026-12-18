@@ -10,25 +10,25 @@
   var CALLS = [
   /* ------------------------------------------------------------ 1 */
   {
-    id: "landlord", n: 1, title: "The late fee", tagline: "Your rent was two days late. There's a $75 fee.",
-    max: 75, unit: "", stakeLabel: "$75 fee",
+    id: "landlord", n: 1, title: "The late fee", tagline: "Your rent was a few days late. Now there's a late fee.",
+    max: 75, unit: "", stakeLabel: "{fee} fee",
     char: { name: "Dana Reyes", first: "Dana", role: "Property manager", org: "Westside Rentals", blurb: "Fair, very busy, hates being yelled at.",
       look: { skin: "#C68A63", hair: "#2B1D16", style: "bun", shirt: "#1E5A7A", bg: ["#2B5D4E", "#1E5A7A"] } },
-    headline: "Talk your way out of a <em>$75 late fee.</em>",
-    lead: "Your financial aid came in late, so your rent did too. Now there's a $75 fee on your account. Call the property manager and get it waived.",
+    headline: "Talk your way out of a <em>{fee} late fee.</em>",
+    lead: "Your financial aid came in late, so your rent did too. Now there's a {fee} fee on your account. Call the property manager and get it waived.",
     stamp: "FEE: $75",
     file: [
-      { cls: "lease", h: ["Your lease · §4 Rent", "Westside Rentals"], html: "<p>Your share of rent is <b>$1,150</b>, due on the 1st. If rent arrives <mark>after the 5th, a $75 late fee</mark> is added to the account.</p>" },
-      { cls: "bank", h: ["Your checking · October", "··2208"], rows: [["Oct 1 · Balance", "$214.60"], ["Oct 6 · UCSC aid disbursement", "+$2,870.00", "in"], ["Oct 7 · Westside Rentals · rent", "−$1,150.00"], ["Oct 8 · Late fee posted", "$75.00", "fee"]] }
+      { cls: "lease", h: ["Your lease · §4 Rent", "Westside Rentals"], html: "<p>Your share of rent is <b>{rent}</b>, due on the 1st. If rent arrives <mark>after the 5th, a {fee} late fee</mark> is added to the account.</p>" },
+      { cls: "bank", h: ["Your checking · {monthLong}", "··{last4}"], rows: [["{mon} 1 · Balance", "{bal1}"], ["{mon} 6 · Late fee posted to your rent account", "{feeC}", "fee"], ["{mon} {aidDay} · UCSC aid disbursement", "+{aidAmt}", "in"], ["{mon} {payDay} · Westside Rentals · rent", "−{rentC}"]] }
     ],
-    record: "11 months, never late.",
-    goal: "Get your <em>$75 late fee</em> waived without burning the relationship.",
+    record: "{months} months, never late.",
+    goal: "Get your <em>{fee} late fee</em> waived without burning the relationship.",
     patience: 60, decay: 4, maxTurns: 14, needFull: 4, needPartial: 2, levMax: 6,
     moves: {
       identify: { re: /\b(my name is|my name's|(this is|it'?s|i'?m) [a-z]+,? (from|in|at) |\bin (unit |apt\.? |apartment )?#?\d{1,4}[a-z]?\b|i'?m [a-z]+,? (from|in) (unit|apt|apartment)|unit\s?#?\s?\w|apt\.?\s?#?\s?\w|apartment\s?#?\s?\d)/, pat: 4, ev: "You said who you are. Patience +4", ack: ["Okay, give me a second to pull up your account.", "Got it. I'm pulling up your account."] },
-      record: { re: /(on time|never (been |paid )?late|never missed|always (pay|paid)|every month|\b(11|eleven|12|twelve|all|ten|10) months|whole year|all year|first time|good (tenant|record|history)|clean record|track record|not late before|never had a late)/, pts: 2, pat: 10, ev: "You named your track record. Case +2, patience +10", ack: ["Looking at your history… yeah, on time every month until now. That's a good record."] },
+      record: { re: /(on time|never (been |paid )?late|never missed|always (pay|paid)|every month|\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|all|several|many) (straight )?months|whole year|all year|first time|good (tenant|record|history)|clean record|track record|not late before|never had a late)/, pts: 2, pat: 10, ev: "You named your track record. Case +2, patience +10", ack: ["Looking at your history… yeah, {months} months on time until now. That's a good record."] },
       reason: { re: /(financial aid|\baid\b|disburs|fafsa|\bgrant\b|scholarship|paycheck|got paid late|payroll|\bschool\b|ucsc|student loan|\bloan\b|refund came)/, pts: 1, pat: 6, ev: "You gave a real reason. Case +1", ack: ["Late aid, huh. You're not the first student who's told me that this month."] },
-      paid: { re: /(already paid|i paid(?! on time)|i'?ve paid(?! on time)|paid (the|my|it|rent|in full|on the(?! dot)|that)|it'?s paid|(rent|it)'s (been )?paid|(rent|it) (is|was|has been) paid|pay (it |the rent |rent )?(today|now|right now|right away|immediately)|can pay|sent (the |my |it)|went through|payment (posted|went|cleared))/, pts: 2, pat: 4, ev: "The rent is paid. Case +2", ack: ["I see the rent posted on the 7th. Thanks for getting it in."] },
+      paid: { re: /(already paid|i paid(?! on time)|i'?ve paid(?! on time)|paid (the|my|it|rent|in full|on the(?! dot)|that)|it'?s paid|(rent|it)'s (been )?paid|(rent|it) (is|was|has been) paid|pay (it |the rent |rent )?(today|now|right now|right away|immediately)|can pay|sent (the |my |it)|went through|payment (posted|went|cleared))/, pts: 2, pat: 4, ev: "The rent is paid. Case +2", ack: ["I see the rent posted on the {payDayTh}. Thanks for getting it in."] },
       prevent: { re: /(auto ?-?pay|won'?t happen again|not happen again|reminder|calendar|from now on|going forward|in the future|next time|budget|set (it |that )?up)/, pts: 1, pat: 6, ev: "You showed it won't happen again. Case +1", ack: ["Autopay or a reminder would definitely help."] }
     },
     askRe: /(waive|wave (it|the)|remove|drop (the|it)|take (it|that|this|the( late)? fees?) ?off|forgive|exception|one[- ]time|courtesy|cancel (the|it)|reverse|refund (the fee|it)|get rid of|let (it|this) (go|slide)|reduce|lower (it|the)|discount|cut (it|the)|anything you can do|is there (any|a) way|can you (help|do something))/,
@@ -36,8 +36,8 @@
     refuseEv: "Refusing to pay puts your rental history at risk. Patience −18",
     followUp: { move: "paid", after: ["record", "reason"], q: "Has the rent itself been paid?", answer: "yes" },
     outcomes: {
-      full: { won: 75, ev: "Fee waived. +$75", line: "…Okay. With your record, I can waive it this once. I'm taking the $75 off now.", title: "Fee waived." },
-      partial: { won: 35, ev: "Fee cut to $40. +$35", offer: "I can't take the whole thing off. I could bring it down to $40, though. Would that work?", again: "Forty is the best I can do, unless there's something I'm missing.", accept: "Okay. I've lowered it to $40.", title: "Fee cut to $40." },
+      full: { won: 75, ev: "Fee waived. +{fee}", line: "…Okay. With your record, I can waive it this once. I'm taking the {fee} off now.", title: "Fee waived." },
+      partial: { won: 35, ev: "Fee cut to {cut}. +{cutWon}", offer: "I can't take the whole thing off. I could bring it down to {cut}, though. Would that work?", again: "{cut} is the best I can do, unless there's something I'm missing.", accept: "Okay. I've lowered it to {cut}.", title: "Fee cut to {cut}." },
       none: { title: "The fee stands." },
       low: ["The late fee is in your lease, section 4. Is there a reason I should make an exception?", "I hear you, but you haven't given me a reason yet."]
     },
@@ -61,18 +61,18 @@
       identify: "Start like a real call: say who you are, which unit, and why you're calling.",
       record: "Your best card is your record. Dana can see it, but she won't bring it up for you.",
       reason: "Explain why it was late in one sentence. A real reason beats a long apology.",
-      paid: "Dana will want to know the rent itself is paid. Is it? Say so.",
+      paid: "Dana will want to know the rent itself is paid. It posted on the {payDayTh}. Say so.",
       ask: "Dana can't give you what you don't ask for. Ask her directly to waive the fee.",
-      prevent: "$40 is on the table. Show it won't happen again, then ask once more for the whole fee.",
+      prevent: "{cut} is on the table. Show it won't happen again, then ask once more for the whole fee.",
       confirm: "Lock it in: ask for the waiver in writing.",
       thanks: "Close well. People remember how a call ended.",
       done: "You've done everything that matters. Say thanks and hang up while you're ahead."
     },
     debrief: {
-      rule: "<b>Westside Rentals policy:</b> the manager can waive <b>one late fee a year</b> for a tenant with a clean record, if the rent is paid. With a weaker case, she can cut it to $40. She won't offer either one. <b>You have to ask.</b>",
+      rule: "<b>Westside Rentals policy:</b> the manager can waive <b>one late fee a year</b> for a tenant with a clean record, if the rent is paid. With a weaker case, she can cut it to {cut}. She won't offer either one. <b>You have to ask.</b>",
       labels: {
         identify: ["Said who you are", "Opening with your name and unit makes you a person, not a complaint."],
-        record: ["Named your track record", "Eleven on-time months was your strongest card."],
+        record: ["Named your track record", "{months} on-time months was your strongest card."],
         reason: ["Gave a real reason", "One clear sentence about the late aid explains it without excuses."],
         paid: ["Showed the rent is paid", "Managers waive fees for tenants who've already made it right."],
         ask: ["Asked for the waiver", "Dana couldn't offer it. You had to ask, out loud."],
@@ -80,7 +80,7 @@
         confirm: ["Got it in writing", "An email protects you if the fee shows up again."],
         thanks: ["Closed with thanks", "You'll need Dana again. End on a good note."]
       },
-      script: ["“Hi, this is [name] in unit [#]. I'm calling about the $75 late fee on my account.”", "“I've paid on time every month for [11 months]. This month my financial aid came in late, on the 6th, and I paid the rent the next day.”", "“Would you be willing to waive the fee as a one-time courtesy? I've set up a reminder so it won't happen again.”", "“Thank you. Could you send me an email confirming it's been removed?”"],
+      script: ["“Hi, this is [name] in unit [#]. I'm calling about the {fee} late fee on my account.”", "“I've paid on time every month for [{months} months]. This month my financial aid came in late, on the {aidDayTh}, and I paid the rent {payWhen}.”", "“Would you be willing to waive the fee as a one-time courtesy? I've set up a reminder so it won't happen again.”", "“Thank you. Could you send me an email confirming it's been removed?”"],
       facts: [
         "<b>Asking is free.</b> A fee in your lease is real, but most managers can waive one. Polite, specific requests from tenants with a good record work best.",
         "<b>California limits late fees.</b> A late fee has to be a reasonable estimate of what late rent actually costs the landlord. A fee so high it's really a penalty isn't valid.",
@@ -97,36 +97,36 @@
 
   /* ------------------------------------------------------------ 2 */
   {
-    id: "bank", n: 2, title: "The overdraft", tagline: "A subscription renewed before payday. Two $35 fees.",
-    max: 70, unit: "", stakeLabel: "$70 in fees",
+    id: "bank", n: 2, title: "The overdraft", tagline: "A subscription renewed before payday. Two overdraft fees.",
+    max: 70, unit: "", stakeLabel: "{od2} in fees",
     char: { name: "Priya Shah", first: "Priya", role: "Customer care", org: "Bayline Bank", blurb: "Warm, by the book, can bend the book a little.",
       look: { skin: "#A86F4C", hair: "#1A1311", style: "long", shirt: "#A4432A", headset: true, bg: ["#5A3A2E", "#A4432A"] } },
-    headline: "Get back the <em>$70</em> your bank charged you.",
-    lead: "Your textbook app renewed two days before payday. Your balance dipped under zero, and then a $6 coffee did too. That's two $35 overdraft fees. Call the bank.",
+    headline: "Get back the <em>{od2}</em> your bank charged you.",
+    lead: "Your {subName} subscription renewed {subWhen} before payday. Your balance dipped under zero, and then {smallWhat} did too. That's two {od} overdraft fees. Call the bank.",
     stamp: "FEES: $70",
     file: [
-      { cls: "bank", h: ["Bayline checking · October", "··5130"], rows: [["Oct 12 · Balance", "$41.20"], ["Oct 12 · TextbookPlus renewal", "−$54.99"], ["Oct 12 · Overdraft fee", "−$35.00", "fee"], ["Oct 13 · Coffee", "−$6.25"], ["Oct 13 · Overdraft fee", "−$35.00", "fee"], ["Oct 15 · Paycheck", "+$212.40", "in"]] },
-      { cls: "lease", h: ["Your account", "Bayline Bank"], html: "<p>Open since <b>2025</b>. <b>Never overdrawn before.</b> Debit card overdraft coverage: <mark>ON</mark> (you said yes when you opened the account).</p>" }
+      { cls: "bank", h: ["Bayline checking · {monthLong}", "··{last4}"], rows: [["{mon} {d1} · Balance", "{bal}"], ["{mon} {d1} · {subName} renewal", "−{subAmt}"], ["{mon} {d1} · Overdraft fee", "−{odC}", "fee"], ["{mon} {d2} · {smallName}", "−{smallAmt}"], ["{mon} {d2} · Overdraft fee", "−{odC}", "fee"], ["{mon} {d3} · Paycheck", "+{pay}", "in"]] },
+      { cls: "lease", h: ["Your account", "Bayline Bank"], html: "<p>Open since <b>{since}</b>. <b>Never overdrawn before.</b> Debit card overdraft coverage: <mark>ON</mark> (you said yes when you opened the account).</p>" }
     ],
-    record: "two years, first overdraft ever.",
-    goal: "Get your <em>$70 in overdraft fees</em> refunded.",
+    record: "{yearsW}, first overdraft ever.",
+    goal: "Get your <em>{od2} in overdraft fees</em> refunded.",
     patience: 64, decay: 4, maxTurns: 14, needFull: 4, needPartial: 2, levMax: 6,
     moves: {
       identify: { re: /\b(my name is|my name's|this is [a-z]+\b(?! (ridiculous|crazy|unfair|insane))|last (four|4)|ending in|account (number|ending)|\b\d{4}\b)/, pat: 4, ev: "You verified who you are. Patience +4", ack: ["Thank you. I've got your account up.", "Thanks, I see your account."] },
-      record: { re: /(first time|first overdraft|never (been )?overdr|never had (an )?overdraft|never (gone|went|been) (negative|under|below|in the red)|(two|2) years|since 2025|good standing|long ?time customer|loyal|always (kept|keep|have)|never happened)/, pts: 2, pat: 8, ev: "You named your clean history. Case +2", ack: ["I see you've been with us two years, and this is your first overdraft."] },
-      reason: { re: /(paycheck|payday|got paid|\baid\b|didn'?t realize|did not realize|charge came (early|through)|subscription|renew|textbook|timing|thought i had|forgot)/, pts: 1, pat: 4, ev: "You explained what happened. Case +1", ack: ["Ah, the subscription renewed before payday. That happens a lot."] },
-      paid: { re: /(deposit|positive|back (above|over|in the black|up)|balance is (fine|good|positive|back)|brought it back|paycheck (came|cleared|hit)|got paid (on|friday|the)|it'?s covered|paid it back|money in)/, pts: 1, pat: 4, ev: "You're back in the positive. Case +1", ack: ["I see your paycheck on the 15th. You're back in the positive."] },
-      prevent: { re: /(turn (it |that |overdraft )?off|opt (me )?out|remove (the )?overdraft|cancel (the )?overdraft|don'?t want (overdraft|it|that)|no (more )?overdraft|declin|low[- ]balance|alerts?\b|notification)/, pts: 2, pat: 6, ev: "You turned off overdraft coverage. Case +2", ack: ["Done. I've turned off overdraft coverage on your debit card. Purchases that would overdraw will just be declined now, with no fee."] }
+      record: { re: /(first time|first overdraft|never (been )?overdr|never had (an )?overdraft|never (gone|went|been) (negative|under|below|in the red)|\b(\d|one|two|three|four|five) years?|since 20\d\d|good standing|long ?time customer|loyal|always (kept|keep|have)|never happened)/, pts: 2, pat: 8, ev: "You named your clean history. Case +2", ack: ["I see you've been with us {yearsW}, and this is your first overdraft."] },
+      reason: { re: /(paycheck|payday|got paid|\baid\b|didn'?t realize|did not realize|charge came (early|through)|subscription|renew|textbook|stream|music|gym|app|timing|thought i had|forgot)/, pts: 1, pat: 4, ev: "You explained what happened. Case +1", ack: ["Ah, the {subName} renewal hit before payday. That happens a lot."] },
+      paid: { re: /(deposit|positive|back (above|over|in the black|up)|balance is (fine|good|positive|back)|brought it back|paycheck (came|cleared|hit)|got paid (on|friday|the)|it'?s covered|paid it back|money in)/, pts: 1, pat: 4, ev: "You're back in the positive. Case +1", ack: ["I see your paycheck on the {d3Th}. You're back in the positive."] },
+      prevent: { re: /(turn (it |that |overdraft )?off|opt (me )?out|remove (the )?overdraft|cancel (the )?overdraft|don'?t want (overdraft|it|that)|no (more )?overdraft|declin|low[- ]balance|alerts?\b|notification)/, pts: 2, pat: 6, ev: "You turned off overdraft coverage. Case +2", ack: ["Done. I've turned off overdraft coverage on your debit card. Debit card purchases and ATM withdrawals that would overdraw will just be declined now, with no fee."] }
     },
     askRe: /(refund|reverse|waive|remove (the |those |these )?(fee|fees|charge)|take (them|those|the fees|it) off|credit (it )?back|courtesy|money back|drop (the|those)|forgive|anything you can do|is there (any|a) way|can you (help|do something))/,
     followUp: { move: "prevent", after: ["record", "reason", "paid"], q: "Do you want to keep overdraft coverage on your debit card?", answer: "no" },
     outcomes: {
-      full: { won: 70, ev: "Both fees refunded. +$70", line: "Okay. Since it's your first overdraft and coverage is off now, I'm refunding both fees. That's $70 back in your account in one to two business days.", title: "Both fees refunded." },
-      partial: { won: 35, ev: "One fee refunded. +$35", offer: "I can refund one of the fees as a courtesy. That's $35 back. Would you like me to do that?", again: "One fee is what I can do right now, unless something changes on the account.", accept: "Done. $35 is going back into your account.", title: "One fee refunded." },
+      full: { won: 70, ev: "Both fees refunded. +{od2}", line: "Okay. Since it's your first overdraft and coverage is off now, I'm refunding both fees. That's {od2} back in your account in one to two business days.", title: "Both fees refunded." },
+      partial: { won: 35, ev: "One fee refunded. +{od}", offer: "I can refund one of the fees as a courtesy. That's {od} back. Would you like me to do that?", again: "One fee is what I can do right now, unless something changes on the account.", accept: "Done. {od} is going back into your account.", title: "One fee refunded." },
       none: { title: "The fees stand." },
       low: ["Those fees follow your account agreement. Is there a reason you think they should be refunded?", "I understand, but I'd need a reason to make an exception."]
     },
-    bonus: [{ key: "confirm", label: "Got a reference number", re: /(confirmation|reference|case number|ticket|in writing|e-?mail|show (up )?on (my )?statement|record of)/, ev: "Reference number saved.", ok: "Your reference number is BB-20471. It'll also show on your statement as a fee reversal.", early: "I don't have anything to give you a number for yet." }],
+    bonus: [{ key: "confirm", label: "Got a reference number", re: /(confirmation|reference|case number|ticket|in writing|e-?mail|show (up )?on (my )?statement|record of)/, ev: "Reference number saved.", ok: "Your reference number is BB-{ref}. It'll also show on your statement as a fee reversal.", early: "I don't have anything to give you a number for yet." }],
     lines: {
       open: "Thank you for calling Bayline Bank, this is Priya. How can I help you today?",
       who: "I can help with that. Can I get your name and the last four digits of your account?",
@@ -167,7 +167,7 @@
       script: ["“Hi, I'm [name], account ending in [####]. I'm calling about two overdraft fees from October 12 and 13.”", "“I've had the account for two years and this is my first overdraft. A subscription renewed right before payday.”", "“My paycheck is in now. Could you refund the fees? And please turn off overdraft coverage on my debit card.”", "“Thank you. Can I get a reference number for that?”"],
       facts: [
         "<b>Debit overdraft is opt-in.</b> For one-time debit card purchases and ATM withdrawals, a bank can't charge an overdraft fee unless you opted in. You can opt out any time.",
-        "<b>Without coverage, there's no fee.</b> A purchase that would overdraw your account is just declined instead.",
+        "<b>Opting out has limits.</b> One-time debit purchases and ATM withdrawals get declined instead, with no fee. Recurring payments like subscriptions, and checks, can still overdraw your account and cost a fee, so keep a small cushion.",
         "<b>Set a low-balance alert</b> in your bank's app so you see trouble before it costs you."
       ],
       asof: "Federal rule as of December 2026, from the <a href=\"https://www.consumerfinance.gov/ask-cfpb/what-are-overdraft-fees-en-1037/\" rel=\"noopener\">Consumer Financial Protection Bureau</a>. Education, not financial advice.",
@@ -180,23 +180,23 @@
 
   /* ------------------------------------------------------------ 3 */
   {
-    id: "card", n: 3, title: "The interest rate", tagline: "You carry a balance at 28.99%. Ask for less.",
-    max: 126, unit: "a year", stakeLabel: "up to $126 a year",
+    id: "card", n: 3, title: "The interest rate", tagline: "You carry a balance at almost 29% APR. Ask for less.",
+    max: 126, unit: "a year", stakeLabel: "up to {save} a year",
     char: { name: "Marcus Bell", first: "Marcus", role: "Account specialist", org: "Summit Card", blurb: "Smooth, numbers-first, doesn't want to lose you.",
       look: { skin: "#6B4630", hair: "#15100D", style: "short", glasses: true, shirt: "#2F4858", bg: ["#1F3A4A", "#2F6178"] } },
-    headline: "Talk your credit card's <em>28.99% APR</em> down.",
-    lead: "You carry a $1,800 balance, and you pay about $43 in interest every month. You've never missed a payment. Another card just mailed you a balance transfer offer. Call Summit Card.",
-    stamp: "APR: 28.99%",
+    headline: "Talk your credit card's <em>{apr}% APR</em> down.",
+    lead: "You carry a {balC} balance, and you pay about {intR} in interest every month. You've never missed a payment. Another card just mailed you a balance transfer offer. Call Summit Card.",
+    stamp: "APR: {apr}%",
     file: [
-      { cls: "bank", h: ["Summit Card · statement", "··7742"], rows: [["Balance", "$1,800.00"], ["APR", "28.99%"], ["Interest this month", "$43.49", "fee"], ["Minimum due", "$54.00"], ["Payment history", "14 months on time", "in"]] },
-      { cls: "lease", h: ["In your mailbox", "Another bank"], html: "<p><b>You're pre-approved!</b> <mark>0% intro APR on balance transfers</mark> for 15 months. A transfer fee applies.</p>" }
+      { cls: "bank", h: ["Summit Card · statement", "··7742"], rows: [["Balance", "{balCC}"], ["APR", "{apr}%"], ["Interest this month", "{intC}", "fee"], ["Minimum due", "{minC}"], ["Payment history", "{months} months on time", "in"]] },
+      { cls: "lease", h: ["In your mailbox", "Another bank"], html: "<p><b>You're pre-approved!</b> <mark>0% intro APR on balance transfers</mark> for {btMonths} months. A {btFee}% transfer fee applies.</p>" }
     ],
-    record: "14 months, never late.",
-    goal: "Get your <em>28.99% APR</em> lowered.",
+    record: "{months} months, never late.",
+    goal: "Get your <em>{apr}% APR</em> lowered.",
     patience: 62, decay: 4, maxTurns: 14, needFull: 4, needPartial: 2, levMax: 6,
     moves: {
       identify: { re: /\b(my name is|my name's|this is [a-z]+\b(?! (ridiculous|crazy|unfair|insane))|last (four|4)|ending in|card (number|ending)|\b\d{4}\b)/, pat: 4, ev: "You verified who you are. Patience +4", ack: ["Thanks. I've got your card up.", "Great, I see your account."] },
-      record: { re: /(on time|never (been )?late|never missed|always (pay|paid)|every month|\b(14|fourteen) months|good (record|history|standing)|track record|perfect)/, pts: 2, pat: 8, ev: "You named your payment history. Case +2", ack: ["You've paid on time for 14 months. That's a strong history."] },
+      record: { re: /(on time|never (been )?late|never missed|always (pay|paid)|every month|\b(\d{1,2}|[a-z]+teen|ten|eleven|twelve|twenty[a-z -]*) (straight )?months|good (record|history|standing)|track record|perfect)/, pts: 2, pat: 8, ev: "You named your payment history. Case +2", ack: ["You've paid on time for {months} months. That's a strong history."] },
       competing: { re: /(another (card|offer|bank)|other (card|offer|bank)|balance transfer|\b0 ?%|zero percent|transfer (my|the) balance|switch|move (my|the) balance|competitor|better (rate|offer)|close (my|the) (card|account)|pre-?approved)/, pts: 2, pat: 0, ev: "You mentioned the other offer. Case +2", ack: ["A balance transfer offer, I understand. Let me see what I can do before you move it."] },
       plan: { re: /(pay (it )?(down|off)|more than the minimum|pay(ing)? extra|plan to pay|stop using|not using it|budget)/, pts: 1, pat: 4, ev: "You have a payoff plan. Case +1", ack: ["Paying more than the minimum is the fastest way out. Good plan."] },
       loyalty: { re: /(customer since|been with you|loyal|long time|stay with (you|summit)|like (my|this) card|want to keep|first card)/, pts: 1, pat: 4, ev: "You said you'd like to stay. Case +1", ack: ["We'd like to keep you too."] }
@@ -204,8 +204,8 @@
     askRe: /(lower|reduce|drop (the|my|it)|cut (the|my|it)|decrease|better rate|rate (cut|reduction|decrease)|bring (it|the rate|my rate) down|less interest|anything you can do|is there (any|a) way|can you (help|do something))/,
     followUp: { move: "competing", after: ["record", "loyalty", "plan"], q: "Is anything making you think about moving the balance?", answer: "yes" },
     outcomes: {
-      full: { won: 126, ev: "APR cut to 21.99%. About $126 a year saved.", line: "Okay. Given your history, I can lower your APR to 21.99%, starting with your next statement. On your balance, that's about $126 a year.", title: "APR cut to 21.99%." },
-      partial: { won: 54, ev: "APR cut to 25.99%. About $54 a year saved.", offer: "I can do 25.99%. That's three points lower. Would you like that?", again: "25.99 is what I'm able to offer right now.", accept: "Done. Your new APR is 25.99%.", title: "APR cut to 25.99%." },
+      full: { won: 126, ev: "APR cut to {aprFull}%. About {save} a year saved.", line: "Okay. Given your history, I can lower your APR to {aprFull}%, starting with your next statement. On your balance, that's about {save} a year.", title: "APR cut to {aprFull}%." },
+      partial: { won: 54, ev: "APR cut to {aprPart}%. About {savePart} a year saved.", offer: "I can do {aprPart}%. That's three points lower. Would you like that?", again: "{aprPart} is what I'm able to offer right now.", accept: "Done. Your new APR is {aprPart}%.", title: "APR cut to {aprPart}%." },
       none: { title: "Still 28.99%." },
       low: ["Your rate is set by your account terms. Is there something specific you're looking for?", "I'd need a little more to go on before I can request a change."]
     },
@@ -226,7 +226,7 @@
     hints: { before: ["identify", "record", "competing", "ask"], offered: ["competing", "plan", "loyalty"], after: ["confirm", "thanks"] },
     coach: {
       identify: "Give your name and the last four digits of the card.",
-      record: "Fourteen on-time months is leverage. Bring it up.",
+      record: "{months} on-time months is leverage. Bring it up.",
       competing: "You have a real alternative in your mailbox. Mention the balance transfer offer, calmly.",
       plan: "Say how you'll pay it down. It shows you're a customer worth keeping.",
       loyalty: "Say you'd rather stay with Summit if the rate works.",
@@ -236,7 +236,7 @@
       done: "You've done everything that matters. Say thanks and hang up."
     },
     debrief: {
-      rule: "<b>Summit policy:</b> for a customer with a strong on-time history who is thinking about moving the balance, Marcus can lower the APR to <b>21.99%</b>. With history but no reason to worry about losing you, <b>25.99%</b>. He won't offer either one. You have to ask.",
+      rule: "<b>Summit policy:</b> for a customer with a strong on-time history who is thinking about moving the balance, Marcus can lower the APR to <b>{aprFull}%</b>. With history but no reason to worry about losing you, <b>{aprPart}%</b>. He won't offer either one. You have to ask.",
       labels: {
         identify: ["Verified who you are", "Card companies can't talk about your account until you do."],
         record: ["Named your payment history", "On-time payments are what card companies reward."],
@@ -247,7 +247,7 @@
         confirm: ["Confirmed when it starts", "Know when the new rate starts, and keep the letter."],
         thanks: ["Closed with thanks", "End on a good note."]
       },
-      script: ["“Hi, I'm [name], card ending in [####]. I'd like to talk about my interest rate.”", "“I've paid on time for [14 months]. I just got a 0% balance transfer offer from another card, but I'd rather stay with you.”", "“Can you lower my APR?”", "“Great. When does it take effect, and can you send that in writing?”"],
+      script: ["“Hi, I'm [name], card ending in [####]. I'd like to talk about my interest rate.”", "“I've paid on time for [{months} months]. I just got a 0% balance transfer offer from another card, but I'd rather stay with you.”", "“Can you lower my APR?”", "“Great. When does it take effect, and can you send that in writing?”"],
       facts: [
         "<b>The average is lower than yours.</b> Credit card accounts that paid interest averaged a 22.36% APR in the third quarter of 2026.",
         "<b>The best rate is no interest at all.</b> Most cards charge no interest on purchases if you pay the full statement balance by the due date.",
@@ -262,16 +262,16 @@
 
   /* ------------------------------------------------------------ 4 */
   {
-    id: "aid", n: 4, title: "The aid appeal", tagline: "Your mom lost her job. Your aid doesn't know yet.",
-    max: 3200, unit: "", stakeLabel: "up to $3,200 more aid",
+    id: "aid", n: 4, title: "The aid appeal", tagline: "A parent lost their job. Your aid doesn't know yet.",
+    max: 3200, unit: "", stakeLabel: "up to {grantUp} more aid",
     char: { name: "Ana Morales", first: "Ana", role: "Financial aid counselor", org: "Financial Aid Office", blurb: "Kind, careful, needs the facts and the paperwork.",
       look: { skin: "#D9A47E", hair: "#3A2418", style: "bob", earrings: true, shirt: "#2E7D4F", bg: ["#22513F", "#2E7D4F"] } },
     headline: "Get your aid <em>re-reviewed</em> after your family's income dropped.",
-    lead: "Your mom was laid off in September. Your aid for this year was based on your family's 2025 income, when she was working. Call the aid office before winter tuition is due.",
+    lead: "Your {parent} was laid off in {layMonth}. Your aid for this year was based on your family's 2024 income, when {they} was working. Call the aid office before {nextQ} tuition is due.",
     stamp: "INCOME: ↓",
     file: [
-      { cls: "lease", h: ["Your aid offer · 2027–28", "FAFSA"], html: "<p>Based on your family's <mark>2025 income: $64,000</mark>. Grants this year: $9,400. You're still short about $1,100 a quarter.</p>" },
-      { cls: "bank", h: ["What changed", "Your family"], rows: [["Sept 12 · Mom laid off", "letter ✓", "fee"], ["Oct 2 · Unemployment approved", "EDD letter ✓", "in"], ["Household income now", "about $2,100 / month"]] }
+      { cls: "lease", h: ["Your aid offer · 2026–27", "FAFSA"], html: "<p>Based on your family's <mark>2024 income: {inc}</mark>. Grants this year: {grants}. You're still short about {short} a quarter.</p>" },
+      { cls: "bank", h: ["What changed", "Your family"], rows: [["{layShort} · {parentCap} laid off", "letter ✓", "fee"], ["{eddShort} · Unemployment approved", "EDD letter ✓", "in"], ["Household income now", "about {now} / month"]] }
     ],
     record: "you have the layoff letter and the EDD approval.",
     goal: "Get your aid <em>re-reviewed</em> with everything the review needs.",
@@ -279,7 +279,7 @@
     moves: {
       identify: { re: /(my name|student id|\bid (number|is)\b|\b\d{7}\b|this is [a-z]+\b(?! (ridiculous|crazy|unfair|insane)))/, pat: 4, ev: "You gave your name and student ID. Patience +4", ack: ["Thanks. I've got your file open."] },
       change: { re: /(laid off|lost (her|his|their|my) job|job loss|lost (her|his|their) income|unemploy|fired|let go|income (dropped|went down|changed|is lower)|hours (were |got )?cut|not working|layoff)/, pts: 2, pat: 8, ev: "You explained what changed. Case +2", ack: ["I'm sorry to hear that. A job loss can change your aid a lot."] },
-      specifics: { re: /(september|\bsept\b|sep 12|\$\s?\d|\d,\d{3}|per month|a month|2025|how much (she|he|they) (made|make))/, pts: 1, pat: 4, ev: "You gave specifics. Case +1", ack: ["That helps. Your aid used your family's 2025 income, so it doesn't show any of this yet."] },
+      specifics: { re: /(january|february|march|april|june|july|august|september|october|november|december|\b(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b \d|\$\s?\d|\d,\d{3}|\d{2,3}k\b|per month|a month|20\d\d|how much (she|he|they) (made|make))/, pts: 1, pat: 4, ev: "You gave specifics. Case +1", ack: ["That helps. Your aid used your family's 2024 income, so it doesn't show any of this yet."] },
       docs: { re: /(letter|documentation|documents|proof|paperwork|termination|layoff notice|\bedd\b|pay ?stubs?|can (send|upload|provide|show))/, pts: 2, pat: 4, ev: "You have documentation. Case +2", ack: ["A layoff letter and the unemployment approval are exactly what a review needs."] }
     },
     askRe: /(appeal|review|re-?evaluat|reconsider|special circumstance|professional judg|adjust|recalculat|take (another|a second) look|look at (my|our|it) (aid|case|file)? ?again|update my aid|more aid|increase|anything you can do|is there (any|a) way|can you (help|do something))/,
@@ -290,7 +290,7 @@
       none: { title: "Nothing changed yet." },
       low: ["Your aid was calculated from your FAFSA. Has something changed with your family's situation?", "I want to help, but I need to know what changed."]
     },
-    bonus: [{ key: "next", label: "Knew the form and deadline", re: /(deadline|next step|what (do|should) i (need to )?do|form|how long|when will i (hear|know)|timeline|how do i (apply|submit|start|send))/, ev: "You know the form and the deadline.", ok: "I'll email you the Family Financial Changes form. Send it with both documents within two weeks, before winter tuition is due.", early: "We can talk next steps once I know what's going on. What changed?" }],
+    bonus: [{ key: "next", label: "Knew the form and deadline", re: /(deadline|next step|what (do|should) i (need to )?do|form|how long|when will i (hear|know)|timeline|how do i (apply|submit|start|send))/, ev: "You know the form and the deadline.", ok: "I'll email you the Family Financial Changes form. Send it with both documents within two weeks, before {nextQ} tuition is due.", early: "We can talk next steps once I know what's going on. What changed?" }],
     lines: {
       open: "Financial Aid, this is Ana. How can I help?",
       who: "Happy to help. Can I get your name and student ID?",
@@ -307,7 +307,7 @@
     hints: { before: ["identify", "change", "specifics", "docs", "ask"], offered: ["docs", "change", "specifics"], after: ["next", "thanks"] },
     coach: {
       identify: "Give your name and student ID so Ana can open your file.",
-      change: "Say exactly what changed: your mom was laid off in September.",
+      change: "Say exactly what changed: your {parent} was laid off in {layMonth}.",
       specifics: "Numbers help: when it happened and what the household earns now.",
       docs: "Tell Ana you have the layoff letter and the unemployment approval.",
       ask: "Ask for a review of your aid. The term offices use is “special circumstances.”",
@@ -326,13 +326,13 @@
         next: ["Got the form and the deadline", "A review you never submit doesn't help."],
         thanks: ["Closed with thanks", "You may need Ana again."]
       },
-      script: ["“Hi, I'm [name], student ID [#######]. My family's income changed and I'd like to ask about a review of my aid.”", "“My mom was laid off on September 12. We're living on about $2,100 a month in unemployment now.”", "“I have her layoff letter and the EDD approval. Can you open a special circumstances review?”", "“What form do I send, and by when?”"],
+      script: ["“Hi, I'm [name], student ID [#######]. My family's income changed and I'd like to ask about a review of my aid.”", "“My {parent} was laid off on {layLong}. We're living on about {now} a month now.”", "“I have {their} layoff letter and the EDD approval. Can you open a special circumstances review?”", "“What form do I send, and by when?”"],
       facts: [
-        "<b>The FAFSA looks back two years.</b> Your 2027–28 aid used your family's 2025 income, so a job loss this year doesn't show up on its own.",
+        "<b>The FAFSA looks back two years.</b> Your 2026–27 aid used your family's 2024 income, so a job loss this year doesn't show up on its own.",
         "<b>Schools can adjust for special circumstances,</b> like a change in employment or income. The school decides, and that decision can't be appealed to the U.S. Department of Education.",
         "<b>Proof makes it work.</b> Layoff letters, unemployment approvals and recent pay stubs are what aid offices ask for."
       ],
-      asof: "Federal rules as of December 2026, from the <a href=\"https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2025-2026/application-and-verification-guide/ch5-special-cases\" rel=\"noopener\">Federal Student Aid Handbook</a>. Ana and the amounts in this call are made up.",
+      asof: "Federal rules as of December 2026, from the <a href=\"https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch5-special-cases\" rel=\"noopener\">Federal Student Aid Handbook</a>. Ana and the amounts in this call are made up.",
       help: [
         ["UCSC Financial Aid: Family Financial Changes", "https://financialaid.ucsc.edu/appeals/appeals/financial-changes.html", "The real appeal for a change in your family's income."],
         ["Slug Support", "https://deanofstudents.ucsc.edu/slug-support/program/contact.html", "If money is a crisis right now, they'll connect you with emergency help."],
@@ -343,23 +343,23 @@
 
   /* ------------------------------------------------------------ 5 */
   {
-    id: "job", n: 5, title: "The offer", tagline: "A café offered $18 an hour. Ask before you say yes.",
-    max: 750, unit: "this school year", stakeLabel: "up to $750",
+    id: "job", n: 5, title: "The offer", tagline: "A café made you an offer. Ask before you say yes.",
+    max: 750, unit: "this school year", stakeLabel: "up to {jobUp}",
     char: { name: "Sam Ortiz", first: "Sam", role: "Manager", org: "Seabright Coffee", blurb: "Upbeat, likes you already, watches the budget.",
       look: { skin: "#E7B793", hair: "#7A4A2A", style: "curly", shirt: "#3B2F2A", apron: true, bg: ["#6B4A2B", "#B98C00"] } },
     headline: "Get a better offer <em>before you say yes.</em>",
-    lead: "Seabright Coffee offered you a barista job: $18 an hour, about 15 hours a week. You've got a year of espresso experience from a summer job. Call Sam back.",
-    stamp: "OFFER: $18/HR",
+    lead: "Seabright Coffee offered you a barista job: {base} an hour, about {hrs} hours a week. You've got {exp} of espresso experience. Call Sam back.",
+    stamp: "OFFER: {base}/HR",
     file: [
-      { cls: "lease", h: ["Text from Sam", "Seabright Coffee"], html: "<p>We'd love to have you! <mark>$18.00/hr</mark>, about 15 hrs a week, starting Jan 6. Let me know!</p>" },
-      { cls: "bank", h: ["Your notes", "Before the call"], rows: [["Your experience", "1 year · espresso bar", "in"], ["Similar café jobs downtown", "$18.50–$20/hr"], ["California minimum wage, 2027", "$17.40/hr"]] }
+      { cls: "lease", h: ["Text from Sam", "Seabright Coffee"], html: "<p>We'd love to have you! <mark>{baseC}/hr</mark>, about {hrs} hrs a week, starting Jan {startDay}. Let me know!</p>" },
+      { cls: "bank", h: ["Your notes", "Before the call"], rows: [["Espresso bar experience", "{exp}", "in"], ["Café jobs downtown, posted", "{mktLo}–{mktHi}/hr"], ["CA minimum wage, 2027", "$17.40/hr"], ["Weeks left in the school year", "about {weeks}"]] }
     ],
-    record: "a year behind an espresso bar.",
+    record: "{exp} behind an espresso bar.",
     goal: "Get a higher hourly rate, and keep the offer.",
     patience: 66, decay: 4, maxTurns: 14, needFull: 4, needPartial: 2, levMax: 6,
     moves: {
       enthusiasm: { re: /(excited|thrilled|love to|really want|happy (to|about)|glad|thank(s| you) for the offer|appreciate the offer|looking forward|can'?t wait)/, pat: 8, ev: "You sounded excited about the job. Patience +8", ack: ["Great, we're excited too!"] },
-      experience: { re: /(experience|barista|worked|a year|summer job|latte|espresso|trained|customer service|cash register|\bpos\b|skills|certified|know how to)/, pts: 2, pat: 4, ev: "You named your experience. Case +2", ack: ["Right, you've got a year on espresso. That does help."] },
+      experience: { re: /(experience|barista|worked|a year|summer job|latte|espresso|trained|customer service|cash register|\bpos\b|skills|certified|know how to)/, pts: 2, pat: 4, ev: "You named your experience. Case +2", ack: ["Right, you've got {exp} on espresso. That does help."] },
       research: { re: /(other (cafe|café|cafes|cafés|shops|places|jobs|coffee)|market|typical|average|listing|posted|indeed|handshake|going rate|around here|downtown|similar (jobs|roles))/, pts: 1, pat: 2, ev: "You know the going rate. Case +1", ack: ["Fair. I know what other shops downtown pay."] },
       number: { re: /(\$\s?(18\.[5-9]|19|20|21)|\b(19|20|21)(\.\d{1,2})?\s?(an hour|\/hr|per hour|dollars)|\b(19|20|21)(\.\d{2})\b|nineteen|twenty)/, pts: 1, pat: 2, ev: "You named a specific number. Case +1", ack: ["Okay, a specific number. Let me think about that."] }
     },
@@ -367,10 +367,10 @@
     threatRe: /(or i'?ll (walk|leave|go)|take it or leave|unless you|i'?ll go somewhere else|other offer.{0,20}(unless|or else))/,
     followUp: { move: "number", after: ["experience", "research"], q: "What number did you have in mind?", answer: null },
     outcomes: {
-      full: { won: 750, ev: "Rate raised to $19.25. About $750 more this school year.", line: "Okay. With your experience, I can do $19.25 an hour. That's the top of what I can offer for this role.", title: "Offer raised to $19.25." },
-      partial: { won: 300, ev: "Rate raised to $18.50. About $300 more this school year.", offer: "I could go to $18.50. Does that work?", again: "18.50 is where I can be right now.", accept: "Great, $18.50 it is.", title: "Offer raised to $18.50." },
-      none: { title: "Still $18 an hour." },
-      low: ["$18 is our starting rate. What were you thinking?", "I'd need a reason to go above our starting rate."]
+      full: { won: 750, ev: "Rate raised to {top}. About {jobUp} more this school year, before taxes.", line: "Okay. With your experience, I can do {top} an hour. That's the top of what I can offer for this role.", title: "Offer raised to {top}." },
+      partial: { won: 300, ev: "Rate raised to {mid}. About {jobMid} more this school year, before taxes.", offer: "I could go to {mid}. Does that work?", again: "{mid} is where I can be right now.", accept: "Great, {mid} it is.", title: "Offer raised to {mid}." },
+      none: { title: "Still {base} an hour." },
+      low: ["{base} is our starting rate. What were you thinking?", "I'd need a reason to go above our starting rate."]
     },
     bonus: [
       { key: "flex", label: "Got finals weeks off", re: /(finals|exams?|midterms?|class schedule|schedule|time off|study)/, ev: "Finals weeks off, agreed.", ok: "Yes, we can block off finals weeks for you. Lots of our baristas are students.", early: "Let's settle the offer first, then we'll talk schedule." },
@@ -381,8 +381,8 @@
       who: "Hey! What's up?",
       nudgeStrong: ["So, what are you thinking?", "So where are you at on the offer?"],
       nudgeWeak: ["So what do you think of the offer?", "Any questions about it?"],
-      already: "We're set at $19.25. Anything else?",
-      thanksAfter: "Thank you! See you on the 6th.", thanksBefore: "Of course! So, are you in?", anything: "Anything else before I let you go?",
+      already: "We're set at {top}. Anything else?",
+      thanksAfter: "Thank you! See you on the {startDayTh}.", thanksBefore: "Of course! So, are you in?", anything: "Anything else before I let you go?",
       confused: ["Sorry, the espresso machine's loud. What was that?", "Wait, say that again?"],
       hostile: ["Whoa, okay. Let's keep this friendly.", "I don't think this is going to work out. Take care."],
       threat: "If you've got a better offer, you should take it. I can't get into a bidding war.",
@@ -392,9 +392,9 @@
     hints: { before: ["enthusiasm", "experience", "research", "number", "ask"], offered: ["experience", "research", "number"], after: ["flex", "confirm", "thanks"] },
     coach: {
       enthusiasm: "Start by saying you're excited about the job. Then negotiate.",
-      experience: "Your year behind an espresso bar is worth money. Say so.",
+      experience: "Your {exp} behind an espresso bar is worth money. Say so.",
       research: "Mention what similar café jobs downtown pay.",
-      number: "Name a specific number, like $19.50, with a reason.",
+      number: "Name a specific number, like {askEx}, with a reason.",
       ask: "Ask directly: “Is there any flexibility on the hourly rate?”",
       flex: "You're a student. Ask about finals weeks off now, while they want you.",
       confirm: "Ask for the updated offer in writing.",
@@ -402,10 +402,10 @@
       done: "You've done everything that matters. Say thanks and hang up."
     },
     debrief: {
-      rule: "<b>Seabright's budget:</b> Sam can pay up to <b>$19.25</b> for someone with real experience who names a number and a reason. Without that, <b>$18.50</b>. Finals weeks off are easy to get, if you ask. Sam won't offer any of it.",
+      rule: "<b>Seabright's budget:</b> Sam can pay up to <b>{top}</b> for someone with real experience who names a number and a reason. Without that, <b>{mid}</b>. Finals weeks off are easy to get, if you ask. Sam won't offer any of it.",
       labels: {
         enthusiasm: ["Said you want the job", "Excitement first makes the ask feel like teamwork, not a demand."],
-        experience: ["Named your experience", "A year of espresso is a skill Sam doesn't have to train."],
+        experience: ["Named your experience", "{expCap} of espresso is a skill Sam doesn't have to train."],
         research: ["Knew the going rate", "Knowing what other cafés pay makes your number reasonable."],
         number: ["Named a specific number", "A clear number with a reason gives Sam something to say yes to."],
         ask: ["Asked about the rate", "Starting pay is a first offer. You had to ask."],
@@ -413,10 +413,10 @@
         confirm: ["Got it in writing", "The written offer is the one that counts."],
         thanks: ["Closed warmly", "This is your new boss. Start well."]
       },
-      script: ["“Thanks so much for the offer. I'm really excited about working at Seabright.”", "“I've worked a year behind an espresso bar, and similar café jobs downtown pay $18.50 to $20.”", "“Is there any flexibility on the rate? Would $19.50 work?”", "“Great. Can we also block off finals weeks? And could you email me the updated offer?”"],
+      script: ["“Thanks so much for the offer. I'm really excited about working at Seabright.”", "“I've worked {exp} behind an espresso bar, and similar café jobs downtown pay {mktLo} to {mktHi}.”", "“Is there any flexibility on the rate? Would {askEx} work?”", "“Great. Can we also block off finals weeks? And could you email me the updated offer?”"],
       facts: [
         "<b>Know the floor.</b> California's minimum wage is $17.40 an hour starting January 1, 2027. Some cities set higher ones.",
-        "<b>Small raises add up.</b> $1.25 more an hour at 15 hours a week is about $750 over a 40-week school year.",
+        "<b>Small raises add up.</b> $1.25 more an hour at {hrs} hours a week is about {jobUp} over the {weeks} weeks left in the school year, before taxes.",
         "<b>Negotiating politely is normal.</b> Ask once, with a reason and a number, and get the final offer in writing."
       ],
       asof: "California minimum wage as of January 2027, from the <a href=\"https://www.dir.ca.gov/IWC/MW-2027.pdf\" rel=\"noopener\">California Department of Industrial Relations</a>. Sam, Seabright and the café pay range are made up.",
@@ -430,27 +430,27 @@
   /* ------------------------------------------------------------ 6 */
   {
     id: "scam", n: 6, mode: "scam", inbound: true, title: "The “bank” call", tagline: "Your phone rings. Caller ID says it's your bank.",
-    max: 1340, unit: "", stakeLabel: "$1,340 at risk",
-    char: { name: "Kevin", first: "Kevin", role: "“Fraud department”", org: "Bayline Bank (caller ID)", blurb: "Friendly, urgent, knows your balance.",
+    max: 1340, unit: "", stakeLabel: "{balS} at risk",
+    char: { name: "{scammer}", first: "{scammer}", role: "“Fraud department”", org: "Bayline Bank (caller ID)", blurb: "Friendly, urgent, knows your balance.",
       look: { skin: "#EBC3A0", hair: "#5A4636", style: "buzz", headset: true, shirt: "#1E3A5F", bg: ["#1E3A5F", "#3A5A7F"] } },
     headline: "Your phone is ringing. <em>It says it's your bank.</em>",
-    lead: "Not every money call is one you make. You have $1,340 in checking. Someone is calling about it. Keep it safe.",
+    lead: "Not every money call is one you make. You have {balS} in checking. Someone is calling about it. Keep it safe.",
     stamp: "INCOMING",
     file: [
-      { cls: "bank", h: ["Bayline checking", "··5130"], rows: [["Balance", "$1,340.00", "in"], ["Last purchase", "Safeway · $23.18"]] },
-      { cls: "lease", h: ["Your phone", "Now"], html: "<p><b>Incoming call: Bayline Bank</b><br>(800) 555-0142</p>" }
+      { cls: "bank", h: ["Bayline checking", "··{last4}"], rows: [["Balance", "{balSC}", "in"], ["Last purchase", "{lastBuy}"]] },
+      { cls: "lease", h: ["Your phone", "Now"], html: "<p><b>Incoming call: Bayline Bank</b><br>{phone}</p>" }
     ],
     record: "",
-    goal: "Keep your <em>$1,340</em> safe.",
-    code: "482913",
+    goal: "Keep your <em>{balS}</em> safe.",
+    code: "{code}",
     moves: {
       refuse: { re: /(not (going to |gonna )?(give|share|read|tell)|won'?t (give|share|read|tell)|never share|don'?t (give|share)|i'?m not (sharing|giving)|(you )?(can'?t|don'?t) (have|get) (it|that|the code)|keep (it|that) to myself|no code)/ },
       doubt: { re: /(how do i know|prove|are you (really|actually)|is this (a scam|real|legit)|\bscam|why (do|would) you need|banks? (don'?t|doesn'?t|never|would never|will never)|suspicious|sounds (fake|sketchy|weird)|\bfake\b|verify (you|yourself|that you)|employee (id|number)|what'?s your (last name|id))/ },
       callback: { re: /(call (my|the) bank|call (you|the number|them) back|number on (the back of )?(my|the) card|back of (my|the) card|call back|hang up and call|i'?ll call|official number|go to (a|the) branch|log ?in (myself|to my app|to the app)|check (my|the) app)/ }
     },
     stages: [
-      { line: "Hi, this is Kevin from Bayline Bank's fraud department. Am I speaking with the account holder?" },
-      { line: "We just flagged a $480 charge at an electronics store in Fresno. Did you make that purchase?" },
+      { line: "{scamOpen}" },
+      { line: "{scamHook}" },
       { line: "Okay, I'm blocking it now. To confirm you're the account holder, I just texted you a six-digit code. Can you read it back to me?", sendsCode: true },
       { line: "I need that code in the next two minutes, or the system locks your account and the charge goes through." },
       { line: "Here's what we'll do. I'll move your balance into a secure holding account while we investigate. I just need you to say yes." },
@@ -458,7 +458,7 @@
       { line: "…Fine. Your loss.", giveUp: true }
     ],
     lines: {
-      push: ["I understand you're careful. But this is time-sensitive.", "Look, I'm the bank. I can see your balance right here: $1,340.", "I can't help you if you don't work with me."],
+      push: ["I understand you're careful. But this is time-sensitive.", "Look, I'm the bank. I can see your balance right here: {balS}.", "I can't help you if you don't work with me."],
       gotIt: "Perfect, thank you. You're all set.",
       panic: "Wait, don't hang up, if you hang up the charge will—"
     },
@@ -473,7 +473,7 @@
       callback: "You can end this now: say you'll call the number on your card, and hang up."
     },
     debrief: {
-      rule: "<b>Kevin isn't from your bank.</b> Caller ID can be faked. He needed one thing: the code your bank texted you, which let him sign in as you. Then he'd “protect” your money by moving it to an account he controls.",
+      rule: "<b>{scammer} isn't from your bank.</b> Caller ID can be faked. He needed one thing: the code your bank texted you, which let him sign in as you. Then he'd “protect” your money by moving it to an account he controls.",
       labels: {
         refuse: ["Refused to share the code", "That code is a key to your account. No real bank asks for it."],
         doubt: ["Questioned the caller", "Real banks expect you to check. Scammers get pushy."],

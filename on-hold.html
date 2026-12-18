@@ -109,9 +109,22 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .recents .rt{text-align:right;font-size:14px;color:var(--muted);line-height:1.35}
 .recents .rt strong{display:block;color:var(--ink);font-size:15px;font-weight:600}
 .recents .grade{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--slug);color:var(--slug-ink);font-size:13px;font-weight:700;margin-left:6px}
-.hubnote{max-width:1240px;margin:0 auto;padding:40px max(20px,6vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}
-.hubnote h2{font-size:18px;margin-bottom:6px}
-.hubnote p{color:var(--muted);font-size:16px}
+.title .by{margin-top:14px;color:var(--field-muted);font-size:14px}
+.vm{margin:0 14px 14px;border-radius:16px;background:var(--panel)}
+.vm summary{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;border-radius:16px}
+.vm summary::-webkit-details-marker{display:none}
+.vm summary:hover{background:color-mix(in srgb,var(--panel) 70%,var(--line))}
+.vmic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.vmic svg.i{width:18px;height:18px}
+.vm summary b{display:block;color:var(--ink);font-size:16px;font-weight:600;line-height:1.2}
+.vm summary small{display:block;color:var(--muted);font-size:13.5px}
+.vmt{font-size:13px;font-weight:600;color:var(--slug-ink);background:var(--slug);border-radius:999px;padding:3px 10px}
+.vm[open] .vmt{background:transparent;color:var(--muted)}
+.vm p{padding:0 16px 10px 62px;font-size:15px;line-height:1.5;color:var(--text)}
+.vm p.vmnote{color:var(--muted);font-size:13.5px;padding-bottom:14px}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px}
+.sig i{display:block;width:4px;border-radius:1px;background:var(--line)}
+.sig i.on{background:var(--good)}
 @media (max-width:860px){
   .title{grid-template-columns:1fr;padding-top:36px;gap:0}
   .title .intro{padding-bottom:32px}
@@ -119,7 +132,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   .device::before,.screen .sbar{display:none}
   .screen{border-radius:22px 22px 0 0;padding-top:24px;min-height:0}
   .screen h2{font-size:28px}
-  .hubnote{grid-template-columns:1fr;padding-top:36px;border-top:1px solid var(--line)}
+  .vm p{padding-left:16px}
 }
 
 /* ---------- brief ---------- */
@@ -131,10 +144,24 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brief .goal{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:12px;background:var(--panel);color:var(--ink);font-weight:600;margin-bottom:30px}
 .brief .goal svg{color:var(--good);margin-top:2px}
 .brief .goal em{font-style:normal}
-.brief .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brief .go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 26px}
+.levels button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:12px;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.levels button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--muted)}
+.levels button[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--panel)}
+.levels button:disabled{cursor:not-allowed;color:var(--muted)}
+.levels b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.levels b svg.i{width:14px;height:14px}
+.levels b .g{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:5px;background:var(--slug);color:var(--slug-ink);font-size:12px}
+.levels span{font-weight:700;font-size:17px;color:var(--ink);line-height:1.25}
+.levels button:disabled span{color:var(--muted)}
+.levels small{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.desk .caseno{max-width:520px;width:100%;font:600 13px/1 var(--mono);letter-spacing:.02em;color:#3D342A;opacity:.85}
+.desk.night .caseno{color:#C9D4CF}
 .brief .fine{margin-top:22px;color:var(--muted);font-size:14px;max-width:36em}
 .desk{background:var(--wall,#D8C4A3);padding:clamp(28px,5vw,64px) max(20px,4vw);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.desk .sheet{max-width:520px;width:100%;background:#FFFEFB;color:#1D2522;border-radius:3px;padding:22px 24px;box-shadow:0 1px 0 #0000000d,0 14px 30px -12px #00000059}
+.desk .sheet{max-width:520px;width:100%}
+.sheet{background:#FFFEFB;color:#1D2522;border-radius:3px;padding:22px 24px;box-shadow:0 1px 0 #0000000d,0 14px 30px -12px #00000059}
 .desk .sheet:nth-child(odd){transform:rotate(-.6deg)}
 .desk .sheet:nth-child(even){transform:rotate(.5deg);margin-left:clamp(0px,3vw,36px)}
 .sheet header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px solid #1D2522}
@@ -154,6 +181,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sheet.contact .pf{width:60px;height:60px}
 .sheet.contact b{display:block;font-size:17px}
 .sheet.contact small{display:block;color:#4E5955;font-size:14.5px;line-height:1.45}
+@media (max-width:560px){.levels{grid-template-columns:1fr}.levels button{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.levels small{flex-basis:100%}}
 @media (max-width:860px){.brief{grid-template-columns:1fr}.brief .words{justify-self:stretch;max-width:none}.brief h1{margin-top:16px}}
 
 /* ---------- call ---------- */
@@ -167,6 +195,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .plate h2{color:#fff;font-size:22px}
 .plate p{color:#B4C3BC;font-size:14.5px}
 .plate .clock{font-size:14px;color:#B4C3BC}
+.plate .lvl{margin-top:2px;font-size:13px;color:#8FA39A}
+.papers{position:absolute;inset:0;z-index:4;overflow-y:auto;background:var(--wall,#D8C4A3);padding:0 clamp(16px,3vw,32px) 28px;display:flex;flex-direction:column;gap:16px}
+.papers .ph{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 calc(-1*clamp(16px,3vw,32px));padding:12px clamp(16px,3vw,32px);background:#0D1512;color:#F3F6F4}
+.papers .ph b{font-size:16px}
+.papers .ph span{flex:1;font-size:13px;color:#A9BBB2}
+.papers .ph .iconbtn{color:#F3F6F4;min-height:40px}
+.papers .ph .iconbtn:hover{background:#ffffff1a}
+.papers .sheet{max-width:none;transform:none!important;margin:0!important;padding:16px 18px}
+#papersB[aria-expanded="true"]{color:var(--ink);background:var(--panel)}
 .plate .clock.live{color:#8FDDB0}
 .gauge{margin-top:14px}
 .gauge .lab{display:flex;justify-content:space-between;font-size:13.5px;color:#B4C3BC;margin-bottom:6px}
@@ -251,6 +288,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   .msg{max-width:88%}
 }
 @media (max-height:600px) and (max-width:860px){.stage .pic{height:80px}.gauge{display:none}}
+@media (max-width:860px){.papers{position:fixed;z-index:60}.papers .ph{padding-top:max(12px,env(safe-area-inset-top))}}
 
 /* ---------- debrief ---------- */
 .debrief{outline:none}
@@ -264,14 +302,17 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .receipt .ln span:first-child{color:#3E4541}
 .receipt .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
 .receipt .tot b{font-family:var(--sans);font-stretch:75%;font-size:46px;line-height:1;letter-spacing:-.01em}
-.receipt .bars{height:34px;margin:18px auto 6px;width:70%;background:repeating-linear-gradient(90deg,#1B1F1D 0 2px,#0000 2px 4px,#1B1F1D 4px 5px,#0000 5px 8px,#1B1F1D 8px 11px,#0000 11px 12px)}
-.receipt .thanks{text-align:center;color:#59605C}
-.stamp{position:absolute;right:12px;bottom:26px;width:92px;height:92px;border-radius:50%;border:3px solid var(--st,#1F7048);color:var(--st,#1F7048);display:grid;place-items:center;transform:rotate(-14deg);font-family:var(--sans);text-align:center;opacity:.92;mix-blend-mode:multiply}
+.receipt .bars{height:34px;margin:18px 0 6px;width:52%;background:repeating-linear-gradient(90deg,#1B1F1D 0 2px,#0000 2px 4px,#1B1F1D 4px 5px,#0000 5px 8px,#1B1F1D 8px 11px,#0000 11px 12px)}
+.receipt .thanks{color:#59605C}
+.stamp{position:absolute;right:18px;bottom:30px;width:92px;height:92px;border-radius:50%;border:3px solid var(--st,#1F7048);color:var(--st,#1F7048);display:grid;place-items:center;transform:rotate(-14deg);font-family:var(--sans);text-align:center;opacity:.92;mix-blend-mode:multiply}
 .stamp b{display:block;font-size:44px;line-height:.9;font-stretch:75%}
 .stamp small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em}
 .verdict .words h1{font-size:clamp(48px,7vw,96px);margin-bottom:18px;color:#10251F}
 .verdict .words p{font-size:19px;color:#1E302A;max-width:30em}
 .verdict .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.verdict .unlock{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:12px;background:#FFFEFB;color:#10251F;font-size:16px;max-width:34em;box-shadow:0 8px 20px -12px #00000059}
+.verdict .unlock svg.i{color:#1F7048;margin-top:2px}
+.verdict.night .unlock{background:#0D1512;color:#F3F6F4}
 .verdict .btn.quiet{color:#10251F;box-shadow:inset 0 0 0 1.5px #10251F40}
 .verdict .share{margin-top:14px}
 .verdict .share .link{color:#33463F}
@@ -316,9 +357,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <button class="iconbtn" id="soundTop" type="button" aria-pressed="true"></button>
 </header>
 <div id="app"></div>
-<footer class="foot"><span>© 2026 Sungjun (Sunny) Lee. All rights reserved.</span><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><span>People, companies and amounts in these calls are made up. Education, not financial or legal advice.</span></footer>
+<footer class="foot"><span>On Hold is a game by Sungjun Lee &amp; Dutch Turner. © 2026 Sungjun Lee &amp; Dutch Turner. All rights reserved.</span><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><span>People, companies and amounts in these calls are made up. Education, not financial or legal advice.</span></footer>
 <script src="assets/config.js"></script>
 <script src="assets/on-hold/calls.js"></script>
+<script src="assets/on-hold/cases.js"></script>
 <script src="assets/on-hold/portrait.js"></script>
 <script src="assets/on-hold/scene.js"></script>
 <script src="assets/on-hold/engine.js"></script>
