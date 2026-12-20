@@ -59,6 +59,19 @@ New entries go at the top.
 - **Testing:** `node --test`: 40 tests, 36 pass, 0 fail, 4 todo (the remaining todos belong to B, C, D). Smoke: PASSED (168 loads). Playtest 40: PASSED. Comparison with `main` (same inputs, 4 languages, all six calculators): only Quarter Budget output differs (12 of 116 outputs). Screenshots at 1366, 820 and 390 px in 4 languages: no page errors, no horizontal overflow (`/mnt/project-files/milestone-1/qa/A/`).
 - **Remaining risks:** spring end date is assumed (F2, A5 conditional); rent is assumed due on the 1st; the new es/ko/zh text needs native review (X5); 15 bars are narrower on phones (checked at 390 px, readable).
 
+### B. Off-Campus Move: a gap after the lease is never free
+
+- **Why:** when the lease was shorter than the months in Santa Cruz, the tool divided the lease cost by all months here and counted the gap months as $0 (6-month lease, 12 months here: $642.50 a month) and told the student "your lease matches the time you're here".
+- **Files and functions:**
+  - `assets/js/calc.js` `CALC.rent(v)`: integer cents; gap months priced at (rent after the lease, or the same rent if 0) + utilities + insurance; new outputs `awayMonths`, `awayCost`, `gapMonths`, `gapCost`. `monthly`, `empty`, `moveIn` and the deposit flags keep their Milestone 0 meaning.
+  - `index.html` `rent:TOOL`: new field "Rent after your lease ends (0 = same as now)" with hint; new rows "Same months with utilities and insurance" (when months away) and "Housing for the N months after your lease" (when there's a gap); the year row says "including housing after the lease" when there's a gap; a new warning replaces the wrong "your lease matches" message for gaps. 4 languages.
+  - `tests/calc.test.mjs`: tests B1–B9 (Milestone 0's three rent tests kept as B1, B6 (was todo) and B7).
+- **Rounding:** integer cents; per month rounded half up to the cent.
+- **Changed expected values:** none of Milestone 0's passing values changed (B1: 1,285 / 15,330 / 1,703.33 / 3,450 / 2,350). The todo became B6 with exact values ($642.50 → $1,285.00 plus a $7,530 gap).
+- **Founder decisions applied:** F5 (the optional field, defaulting to the same rent) and F6 (the $50 utility setup kept unchanged; the test labels it an estimate).
+- **Testing:** `node --test`: 46 tests, 43 pass, 0 fail, 3 todo (C and D). Smoke and playtest 40: PASSED. Comparison with `main`: rent outputs differ only where the plan allows: cases with months away gain the new utilities-and-insurance row (defaults, 10/9, deposit case), and the gap cases (9/12, 6/12) show the corrected cost; 9/9 and 12/12 are identical. Screenshots in 4 languages at 1366, 820 and 390 px: no errors, no overflow (`/mnt/project-files/milestone-1/qa/B/`).
+- **Remaining risks:** the gap is priced at the student's current utilities and insurance; real short-term housing (sublets, hotels) can cost more, which is why the field exists. es/ko/zh text awaits native review.
+
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)

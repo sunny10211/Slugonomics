@@ -1500,6 +1500,12 @@ Object.assign(STR,{
  f_rent_school:['Months you\'re actually in Santa Cruz','Meses que de verdad estás en Santa Cruz','실제로 산타크루즈에 있는 개월 수','你实际在圣克鲁兹的月数'],
  f_rent_commute:['Extra transport per month','Transporte extra por mes','추가 교통비 (월)','每月额外交通费'],
  f_rent_ins:['Renters insurance per month','Seguro de inquilino por mes','세입자 보험 (월)','每月租客保险'],
+ f_rent_after:['Rent after your lease ends (0 = same as now)','Renta después de que termine tu contrato (0 = la misma)','계약이 끝난 뒤 월세 (0 = 지금과 같음)','租约结束后的房租（0 = 与现在相同）'],
+ h_rent_after:['Only counts if your lease is shorter than your time here. Those months still need a place to live.','Solo cuenta si tu contrato es más corto que tu tiempo aquí. Esos meses también necesitas dónde vivir.','계약 기간이 실제로 지내는 기간보다 짧을 때만 계산돼요. 그 몇 달도 살 곳이 필요하니까요.','只有租约比你在这里的时间短时才计算。那几个月你同样需要住的地方。'],
+ r_year_gap:['Total for your time here, including housing after the lease','Total por tu tiempo aquí, incluida la vivienda después del contrato','여기 지내는 기간 총액 (계약 이후 주거비 포함)','你在这里期间的总额（含租约结束后的住房）'],
+ r_awayall:['Same months with utilities and insurance','Los mismos meses con servicios y seguro','같은 기간, 공과금·보험 포함','同样几个月，含水电和保险'],
+ r_gaprow:[n=>`Housing for the ${n} months after your lease`,n=>`Vivienda para los ${n} meses después del contrato`,n=>`계약 이후 ${n}개월 주거비`,n=>`租约结束后 ${n} 个月的住房`],
+ r_gap:[(l,n,x)=>`Your ${l}-month lease ends ${n} months before you leave Santa Cruz. Those months still cost about ${x} for a place to live, utilities and insurance, so they're counted here. Line up housing early.`,(l,n,x)=>`Tu contrato de ${l} meses termina ${n} meses antes de que te vayas de Santa Cruz. Esos meses igual cuestan unos ${x} de vivienda, servicios y seguro, así que se cuentan aquí. Busca dónde vivir con tiempo.`,(l,n,x)=>`${l}개월 계약이 산타크루즈를 떠나기 ${n}개월 전에 끝나요. 그 기간에도 집·공과금·보험으로 약 ${x}가 들어서 여기에 포함했어요. 살 곳을 미리 구해 두세요.`,(l,n,x)=>`你的 ${l} 个月租约比你离开圣克鲁兹早 ${n} 个月结束。那几个月的住房、水电和保险仍要约 ${x}，所以计入这里。请尽早安排住处。`],
  r_true:['True cost per month you\'re here','Costo real por mes que estás aquí','실제로 지내는 달의 실질 월 비용','你在这里的每月真实成本'],
  r_vs:[x=>`vs. ${x} on the listing`,x=>`vs. ${x} en el anuncio`,x=>`광고 금액 ${x} 대비`,x=>`房源广告标价 ${x}`],
  r_all:['Rent + utilities + insurance + transport','Renta + servicios + seguro + transporte','월세 + 공과금 + 보험 + 교통비','房租 + 水电 + 保险 + 交通'],
@@ -1614,16 +1620,18 @@ const TOOLS={
    sum:`${money(w,2)}${t('per_week')} · ${money(v.goal)} / ${n} ${t('u_w')}`};
   }}),
  rent:TOOL('rent',{ico:'🏠',
-  fields:[{k:'rent',min:400,max:6000,step:25,v:1150,fmt:'$'},{k:'util',min:0,max:800,step:5,v:90,fmt:'$'},{k:'deposit',min:0,max:12000,step:50,v:1150,fmt:'$'},{k:'lease',min:6,max:12,step:1,v:12,fmt:'mo'},{k:'school',min:6,max:12,step:1,v:9,fmt:'mo'},{k:'commute',min:0,max:1000,step:5,v:30,fmt:'$'},{k:'ins',min:0,max:100,step:1,v:15,fmt:'$'}],
+  fields:[{k:'rent',min:400,max:6000,step:25,v:1150,fmt:'$'},{k:'util',min:0,max:800,step:5,v:90,fmt:'$'},{k:'deposit',min:0,max:12000,step:50,v:1150,fmt:'$'},{k:'lease',min:6,max:12,step:1,v:12,fmt:'mo'},{k:'school',min:6,max:12,step:1,v:9,fmt:'mo'},{k:'commute',min:0,max:1000,step:5,v:30,fmt:'$'},{k:'ins',min:0,max:100,step:1,v:15,fmt:'$'},{k:'after',min:0,max:6000,step:25,v:0,fmt:'$'}],
   calc(v){
-   const {monthly,year,perSchoolMonth,moveIn,empty,depOver,depHigh}=CALC.rent(v);
+   const {monthly,year,perSchoolMonth,moveIn,empty,awayCost,gapMonths,gapCost,depOver,depHigh}=CALC.rent(v);
    const dep=depOver?`<div class="verdict bad">${t('r_dep_over',money(v.rent*2))}</div>`:depHigh?`<div class="verdict meh">${t('r_dep_hi',money(v.rent))}</div>`:'';
    return {html:`<div class="eyebrow">${t('r_true')}</div><div class="big">${money(perSchoolMonth)}</div><p class="sub">${t('r_vs',money(v.rent))}</p>
    <table class="rows"><tr><td>${t('r_all')}</td><td class="n">${money(monthly)}${t('per_mo')}</td></tr>
-   <tr><td>${t('r_year')}</td><td class="n">${money(year)}</td></tr>
-   <tr><td>${t('r_empty')}</td><td class="n">${money(empty)}</td></tr>
+   <tr><td>${gapMonths>0?t('r_year_gap'):t('r_year')}</td><td class="n">${money(year)}</td></tr>
+   <tr><td>${t('r_empty')}</td><td class="n">${money(empty)}</td></tr>${awayCost>0?`
+   <tr><td>${t('r_awayall')}</td><td class="n">${money(awayCost)}</td></tr>`:''}${gapMonths>0?`
+   <tr><td>${t('r_gaprow',gapMonths)}</td><td class="n">${money(gapCost)}</td></tr>`:''}
    <tr class="tot"><td>${t('r_movein')}</td><td class="n">${money(moveIn)}</td></tr></table>
-   ${dep}${empty>0?`<div class="verdict meh">${t('r_meh',v.lease,v.school,money(empty))}</div>`:`<div class="verdict good">${t('r_good')}</div>`}
+   ${dep}${empty>0?`<div class="verdict meh">${t('r_meh',v.lease,v.school,money(empty))}</div>`:gapMonths>0?`<div class="verdict meh">${t('r_gap',v.lease,gapMonths,money(gapCost))}</div>`:`<div class="verdict good">${t('r_good')}</div>`}
    <p class="why" style="margin-top:12px">${t('r_why')}</p>`,
    sum:`${t('r_true')}: ${money(perSchoolMonth)}${t('per_mo')}`};
   }})

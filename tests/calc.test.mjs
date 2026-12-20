@@ -310,23 +310,59 @@ test('savings: already there', () => {
   assert.equal(C.savegoal({ goal: 1000, have: 1000, weeks: 10, apy: 0 }).done, true);   // hand: nothing left to save
 });
 
-/* ---------- Off-Campus Move ---------- */
-const rentDefaults = { rent: 1150, util: 90, deposit: 1150, lease: 12, school: 9, commute: 30, ins: 15 };
-test('rent: 12-month lease, 9 months in Santa Cruz', () => {
+/* ---------- Off-Campus Move (Milestone 1) ----------
+   Expected values: acceptance test plan section B (B1–B9), re-derived by verify.py from the plan's rule:
+   total = (rent + utilities + insurance) × lease months + transport × months here + housing for any months after the lease.
+   Defaults: rent 1,150, utilities 90, insurance 15 (lease months cost 1,255), transport 30. */
+const rentDefaults = { rent: 1150, util: 90, deposit: 1150, lease: 12, school: 9, commute: 30, ins: 15, after: 0 };
+test('rent B1: 12-month lease, 9 months in Santa Cruz', () => {
   const r = C.rent(rentDefaults);
   hand(r.monthly, 1285, '1,150 + 90 + 30 + 15', 0);
-  hand(r.year, 15330, '1,285 × 12 − 30 × 3 (no commute in the 3 empty months)', 0);
-  hand(r.perSchoolMonth, 1703.33, '15,330 ÷ 9');
-  hand(r.empty, 3450, '1,150 × 3', 0);
-  hand(r.moveIn, 2350, 'deposit 1,150 + first month 1,150 + $50 utility setup', 0);
+  hand(r.year, 15330, '1,255 × 12 + 30 × 9 (same as Milestone 0: 1,285 × 12 − 30 × 3)', 0);
+  hand(r.perSchoolMonth, 1703.33, '15,330 ÷ 9 = 1,703.333… → half up; also 1,285 + 3,765 ÷ 9');
+  hand(r.empty, 3450, '1,150 × 3 (rent only, as in Milestone 0)', 0);
+  hand(r.awayCost, 3765, '1,255 × 3 (rent, utilities and insurance for the 3 months away)', 0);
+  hand(r.gapCost, 0, 'lease covers the whole stay', 0);
+  hand(r.moveIn, 2350, 'deposit 1,150 + first month 1,150 + $50 utility setup (estimate, founder question F6)', 0);
 });
-test('rent: deposit warnings at more than 1× and 2× the rent', () => {
+test('rent B2: lease = months here (9/9)', () => {
+  const r = C.rent({ ...rentDefaults, lease: 9 });
+  hand(r.perSchoolMonth, 1285, '(1,255 × 9 + 30 × 9) ÷ 9 = 11,565 ÷ 9', 0);
+  hand(r.awayCost, 0, 'no months away', 0); hand(r.gapCost, 0, 'no gap', 0);
+});
+test('rent B3: full year (12/12)', () => {
+  hand(C.rent({ ...rentDefaults, school: 12 }).perSchoolMonth, 1285, '(15,060 + 360) ÷ 12', 0);
+});
+test('rent B4: one month away (10/9)', () => {
+  const r = C.rent({ ...rentDefaults, lease: 10 });
+  hand(r.perSchoolMonth, 1424.44, '(12,550 + 270) ÷ 9 = 1,424.444… → half up');
+  hand(r.awayCost, 1255, '1,255 × 1', 0);
+  hand(r.empty, 1150, 'rent only', 0);
+});
+test('rent B5: 9-month lease, 12 months here: the 3-month gap is priced, not free', () => {
+  const r = C.rent({ ...rentDefaults, lease: 9, school: 12 });
+  // Milestone 0 code showed 963.75 (1,285 × 9 ÷ 12): the 3 gap months counted as $0.
+  hand(r.perSchoolMonth, 1285, '(11,295 + 360 + 3,765) ÷ 12 = 15,420 ÷ 12', 0);
+  assert.equal(r.gapMonths, 3); hand(r.gapCost, 3765, '1,255 × 3', 0);
+});
+test('rent B6: a lease shorter than your time in town never shows a cost below the rent (6/12)', () => {
+  // Replaces the Milestone 0 todo (that code showed 642.50).
+  const r = C.rent({ ...rentDefaults, lease: 6, school: 12 });
+  hand(r.perSchoolMonth, 1285, '(7,530 + 360 + 7,530) ÷ 12', 0);
+  assert.equal(r.gapMonths, 6); hand(r.gapCost, 7530, '1,255 × 6', 0);
+  assert.ok(r.perSchoolMonth >= 1150);
+});
+test('rent B7: deposit warnings at more than 1× and 2× the rent', () => {
   const r = C.rent({ ...rentDefaults, rent: 1000, deposit: 2600 });
   assert.equal(r.depOver, true); assert.equal(r.depHigh, true);     // hand: 2,600 > 2 × 1,000
   assert.equal(C.rent({ ...rentDefaults, rent: 1000, deposit: 1000 }).depHigh, false);
 });
-test('rent: a lease shorter than your time in town never shows a cost below the rent',
-  { todo: 'Milestone 1, roadmap C2: a 6-month lease with 12 months here shows $643/mo' }, () => {
-  const r = C.rent({ ...rentDefaults, lease: 6, school: 12 });
-  assert.ok(r.perSchoolMonth >= 1150, `shows $${r.perSchoolMonth.toFixed(0)}/mo`);
+test('rent B8: never understated: whenever the lease is shorter, per month ≥ rent + utilities + insurance + transport', () => {
+  for (let S = 9; S <= 12; S++) for (let L = 6; L < S; L++)
+    assert.ok(C.rent({ ...rentDefaults, lease: L, school: S }).perSchoolMonth >= 1285, `lease ${L}, here ${S}`);
+});
+test('rent B9: a different rent after the lease ($1,400) is used for the gap months', () => {
+  const r = C.rent({ ...rentDefaults, lease: 6, school: 12, after: 1400 });
+  hand(r.gapCost, 9030, '(1,400 + 90 + 15) × 6', 0);
+  hand(r.perSchoolMonth, 1410, '(7,530 + 360 + 9,030) ÷ 12 = 16,920 ÷ 12', 0);
 });

@@ -116,14 +116,21 @@ const CALC={
   const pct=Math.min(100,v.have/v.goal*100);
   return {n,rw,g,gap,done:false,w,put,earned,R,k,pct};
  },
- /* Off-Campus Move: true monthly cost while you're in Santa Cruz, empty-month rent, move-in cash */
+ /* Off-Campus Move (Milestone 1): true monthly cost while you're in Santa Cruz. Integer cents.
+    Lease months cost rent + utilities + insurance; transport is paid only in months here. If the lease is shorter
+    than your time here, the months after it still need housing: priced at v.after (rent after the lease; 0 = same rent)
+    + utilities + insurance, so a gap is never counted as free. Per month = total ÷ months here, half up to the cent. */
  rent(v){
-  const monthly=v.rent+v.util+v.commute+v.ins;
-  const year=monthly*v.lease - (v.lease>v.school?v.commute*(v.lease-v.school):0);
-  const perSchoolMonth=year/v.school;
+  const c=x=>Math.round((+x||0)*100), L=Math.round(v.lease), S=Math.round(v.school);
+  const housingC=c(v.rent)+c(v.util)+c(v.ins), afterC=(c(v.after)>0?c(v.after):c(v.rent))+c(v.util)+c(v.ins);
+  const gapMonths=Math.max(0,S-L), awayMonths=Math.max(0,L-S);
+  const leaseC=housingC*L, transportC=c(v.commute)*S, gapC=afterC*gapMonths, totalC=leaseC+transportC+gapC;
+  const monthly=(housingC+c(v.commute))/100;
+  const year=totalC/100;
+  const perSchoolMonth=Math.round(totalC/S)/100;
   const moveIn=v.deposit+v.rent+(v.util>0?50:0);
-  const empty=v.rent*Math.max(0,v.lease-v.school);
+  const empty=v.rent*awayMonths, awayCost=housingC*awayMonths/100;
   const depOver=v.deposit>v.rent*2+.5, depHigh=v.deposit>v.rent+.5;
-  return {monthly,year,perSchoolMonth,moveIn,empty,depOver,depHigh};
+  return {monthly,year,perSchoolMonth,moveIn,empty,awayMonths,awayCost,gapMonths,gapCost:gapC/100,depOver,depHigh};
  }
 };
