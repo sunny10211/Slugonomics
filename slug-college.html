@@ -719,10 +719,10 @@ const EV={
     {l:"Not now",s:"Maybe later",go(){return{t:"You skipped the CalFresh application for now.",why:"You can apply any time from Activities. Many eligible students never apply because they assume they won't qualify."};}}
    ]};},
  cardtable:()=>({title:"Free T-shirt for a credit card",where:"Quarry Plaza · outside the bookstore",
-   text:`A bank is tabling outside the Bay Tree Bookstore. Sign up for a student card and get a free shirt. The fine print says the APR is about 25%.${C.debt.card>0?` You already owe ${$(C.debt.card)} on a card from a month you came up short.`:""}`,
+   text:`A bank is tabling outside the Bay Tree Bookstore. Sign up for a student card and get a free shirt. The fine print says the APR is about 25%. Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).${C.debt.card>0?` You already owe ${$(C.debt.card)} on a card from a month you came up short.`:""}`,
    choices:[
-    {l:"Sign up",s:"$1,500 limit · free shirt",go(){C.card=true;C.flags.cardSigned=true;fx({happy:1});teach("apr");return{t:"You opened a student credit card and got a free shirt.",why:"A card costs nothing if you pay the full statement balance every month. Carry a balance and it adds about 2% a month."};}},
-    {l:"Pass",s:"Keep walking",go(){teach("apr");return{t:"You passed on the credit card offer.",why:"Skipping a card avoids the debt trap, but a card paid in full every month is also how you start building credit."};}}
+    {l:"Sign up",s:"$1,500 limit",go(){C.card=true;C.flags.cardSigned=true;teach("apr");return{t:"You opened a student credit card.",why:"Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB. A card costs nothing if you pay the full statement balance every month. Carry a balance and it adds about 2% a month."};}},
+    {l:"Pass",s:"Keep walking",go(){teach("apr");return{t:"You passed on the credit card offer.",why:"Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB. Skipping a card avoids the debt trap, but a card paid in full every month is also how you start building credit."};}}
    ]}),
  breakdown:()=>{const car=C.fin.transit>=100,cost=car?900:250,what=car?"car":"bike",can=C.cash>=cost;
   return{title:`Your ${what} breaks down`,where:"A week before fall quarter",

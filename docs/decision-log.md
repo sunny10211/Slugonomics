@@ -98,6 +98,19 @@ New entries go at the top.
 - **Testing:** `node --test`: 56 tests, 56 pass, 0 fail, 0 todo. Smoke and playtest 40: PASSED. Comparison with `main`: every Loan Cost result differs (the new note on every case; payment and totals when there is in-school interest); Paycheck and Savings are identical. Screenshots (`/mnt/project-files/milestone-1/qa/D/`): no errors or overflow, 4 languages, 3 widths.
 - **Remaining risks:** daily interest and per-term disbursements differ from the model (about +$0.98 and about $95.63 of in-school interest on the default, stated as model differences); RAP is mentioned but not modeled.
 
+### E. Campus card-gift scenes: the rule, no gift reward
+
+- **Why:** four scenes showed a card issuer offering a gift (hoodie, T-shirt) for applying on campus, which 12 CFR 1026.57(c) prohibits, and two games rewarded the student for taking it (+2 social, +1 happiness). The issuer's conduct is what's prohibited; the student does nothing unlawful by applying, so the card, its limit and the APR lesson stay.
+- **Exact sentence (approved in the plan):** "Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB." The decision page links the last words to https://www.consumerfinance.gov/complaint/; the games (which print plain text) add "(consumerfinance.gov/complaint)".
+- **Files:**
+  - `index.html` credit decision: the "hoodie card" feedback now leads with the rule and the complaint link, then keeps the APR point. `assets/paths-i18n.js`: the same in Spanish, Korean and Chinese (file rewritten by a script that checks the JSON round-trips unchanged; only those three strings differ).
+  - `college-sim.html` Workshop week: the rule in the intro and in both outcomes; "Apply and take the hoodie" → "Apply for the card"; `fx:{social:2}` → `fx:{}`; "and a new hoodie" removed; the $500 card still opens.
+  - `slug-college.html` card table: the rule in the scene and both outcomes; `fx({happy:1})` removed; "free shirt" removed from the choice and outcome; `C.card=true`, the $1,500 limit and `teach("apr")` unchanged.
+  - `slug-life.html` card table: the rule in the scene and both outcomes; $2,000 limit unchanged.
+  - New `tests/scenes.test.mjs`: E1–E6 (source checks, label "check").
+- **Testing:** `node --test`: 62 tests, 62 pass, 0 fail, 0 todo. Smoke: PASSED. Playtest 40: PASSED (0 errors, daily runs repeatable). The decision page renders the rule and the working link in all four languages after picking the risky option (`/mnt/project-files/milestone-1/qa/E/`); college-sim, slug-college, slug-life and on-hold load with no page errors.
+- **Remaining risks:** the games are English-only, so the rule is English there; removing +2 social / +1 happiness shifts those scores slightly; the wording awaits the consumer-credit reviewer (X4) and native review of the translations (X5).
+
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)

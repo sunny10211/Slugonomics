@@ -984,9 +984,9 @@ const EV={
   {l:"Talk it out",go(){if(pr(0.6+G.st.social/300)){fx({happy:4});const f=person("friend",G.age,{last:pick(NAMES.last)});G.people.push(f);return`You talked it out with your roommate, ${f.name}. You're now friends.`;}fx({happy:-3});return"You talked to your roommate. Nothing changed.";}},
   {l:"Ask your RA for a room change",go(){fx({happy:2,social:-2});return"Your RA moved you to a quieter room.";}},
   {l:"Buy earplugs and deal with it",go(){fx({health:-3});return"You bought earplugs and lost sleep anyway.";}}]})},
- cardtable:{a:[18,24],w:3,once:1,when:()=>!G.card,make:()=>({title:"Free T-shirt for a credit card",where:"Quarry Plaza",text:"A bank is tabling outside the bookstore. Sign up for a student card and get a free shirt. The APR is about 25%.",choices:[
-  {l:"Sign up",s:"$2,000 limit",go(){G.card=true;G.flags.limit=2000;return"You opened your first credit card.";}},
-  {l:"Pass",go(){return"You passed on the credit card offer.";}}]})},
+ cardtable:{a:[18,24],w:3,once:1,when:()=>!G.card,make:()=>({title:"Free T-shirt for a credit card",where:"Quarry Plaza",text:"A bank is tabling outside the bookstore. Sign up for a student card and get a free shirt. The APR is about 25%. Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).",choices:[
+  {l:"Sign up",s:"$2,000 limit",go(){G.card=true;G.flags.limit=2000;return"You opened your first credit card. Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).";}},
+  {l:"Pass",go(){return"You passed on the credit card offer. Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).";}}]})},
  research:{a:[19,24],w:2,once:1,when:()=>G.edu.in&&G.edu.in.type==="ucsc"&&G.st.smarts>=60,make:()=>({title:"A professor offers you a research spot",where:"Office hours",text:"A professor liked your questions and has an opening in their lab.",choices:[
   {l:"Join the lab",go(){G.flags.resume=(G.flags.resume||0)+3;fx({smarts:4,happy:2});return"You joined a research lab at UCSC.";}},
   {l:"Too busy",go(){return"You turned down the research spot.";}}]})},
