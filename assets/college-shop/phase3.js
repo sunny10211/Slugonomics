@@ -93,7 +93,7 @@ const _fix=fixState;
 fixState=function(){const r=_fix.apply(this,arguments);if(C&&C.daily&&!C.done&&C.rngS!=null)window.__rngS=C.rngS;return r;};
 
 ["nextMonth","resolveEvent","pendEv","nextPending","doAct"].forEach(n=>{if(typeof window[n]==="function")window[n]=seeded(window[n]);});
-/* scripts loaded after this one (campus-life.js) wrap these again; they use this so their own rolls stay seeded too */
+/* for scripts loaded after this one: campus-life.js seeds its autopilot midterm grade with it */
 window.scSeeded=seeded;
 
 /* ---------- graduation: this run against the last one ---------- */

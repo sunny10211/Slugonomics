@@ -6,6 +6,77 @@ New entries go at the top.
 
 ---
 
+## Milestone 0 corrections after the independent review (20 December 2026)
+
+**Why:** an independent review of PR #15 (`/mnt/project-files/milestone-0/independent-review.md`, project files) found two problems. The founder approved fixing both on the same branch (founder message, 19 Dec 2026, 11:09 PM PT):
+- **M-1:** D1 didn't fix daily runs for real players.
+- **M-2:** D3 overstated how independent the tests' expected values were.
+
+The Loan Cost bug is still **not fixed**, as instructed. Nothing in `index.html` or `assets/js/calc.js` changed in this round, and `main` is untouched.
+
+### C1. Seed the autopilot midterm roll where every path meets (fixes review M-1)
+
+- **Problem (verified):** D1 only seeded one route to the autopilot grade: `nextMonth()` auto-grading a skipped midterm. That's the route the CI bot takes, but a real player can't reach it, because the midterm sheet opens first (`campus-life.js:83`).
+  - The route players actually use is the "Take it on autopilot" button (`campus-life.js:77` after this change; `:73` before). It called `gradeExam(null,true)` outside the daily seed.
+  - With the same seed and the same choices, 3 runs through the button gave 3 different GPAs: 2.482, 2.473 and 2.624.
+  - So D1's claim that the daily-run promise was restored was **wrong** for players.
+- **Change:** the seed now applies inside `gradeExam` itself, the one shared function behind the button, Next month and `LIFE.grade`. The new line is `gradeExam=(window.scSeeded||(f=>f))(gradeExam);`, right after the function. D1's `nextMonth` wrapper went back to its original form, since `gradeExam` now covers that path too. Only the comment on `phase3.js`'s `window.scSeeded` line changed.
+- **Normal (non-daily) play:** unaffected. `seeded()` (`phase3.js:22`) calls the function unchanged when there's no daily seed. The new test below also proves this directly.
+- **New test, `tests/playtest/ci.js`.** The daily check plays the same seeded run twice, two ways:
+  - **"next":** skipping each midterm, so Next month auto-grades it.
+  - **"button":** opening the midterm sheet with `render()` and clicking the real "Take it on autopilot" `<button>` in the page, the way a player does. That's 12 clicks per run.
+  - Both pairs must match exactly on score, cash, GPA to 4 decimals, every midterm's right-answer count and the events seen.
+  - A **normal** run that also clicks the button must leave the daily seed counter untouched and `Math.random` native.
+- **The test fails on the old code:**
+
+| Code | "next" path | "button" path |
+|---|---|---|
+| `main` | not repeatable (3 of 3 runs) | not repeatable (3 of 3 runs) |
+| D1 (`f4f8ca6`) | repeatable | **not repeatable (3 of 3 runs)** |
+| This branch | repeatable | **repeatable (20 of 20 runs)** |
+
+- **Files:** `assets/college-shop/campus-life.js` (+4 lines including a comment; the D1 `nextMonth` line restored), `assets/college-shop/phase3.js` (comment only), `tests/playtest/ci.js` (daily check rewritten, normal-play check added).
+- **Remaining risk:** daily runs are now repeatable for the midterm autopilot and for everything inside the five seeded functions. **Other click handlers that roll dice outside those functions can still differ between players in a daily run.** For example, adding a roommate calls `pick()` (`campus-life.js:226`). That predates Milestone 0, isn't fixed here and isn't covered by a test. So daily repeatability is **fixed for the midterm, not for every possible action**.
+
+### C2. Honest labels on the calculator tests, plus the missing gig federal-tax test (fixes review M-2)
+
+- **Problem (verified):** D3 and the header of `tests/calc.test.mjs` said every expected value came from a hand calculation or an independent formula. In fact several values had been read off the code's output (card interest, budget totals, gig set-aside), and a few assertions just re-typed the code's formula.
+- **Change:**
+  - Every value assertion now goes through one of three labelled helpers, and the label appears in any failure message:
+    - **`hand(…)`:** worked out by hand from an official rule, a textbook formula or the calculator's stated rule, with the arithmetic in the comment. **60 assertions.** Values that had been read off the code were redone by hand (and in a separate Python script) before being labelled `hand`. For example: budget left = 3,850 − 11 × 173.857 = 1,937.58; break-even = (3,850 − 60 × 11 ÷ 4.33) ÷ 11 − 15 = 321.14; part-year refund = 1,195.38 + 410.98 = 1,606.36. Re-typed formulas became plain numbers with their arithmetic.
+    - **`snapshot(…)`:** taken from the code's output and **not** independently re-derived. **5 assertions**, all in the card-payoff test: months and interest for "your payment" and "minimum only", plus months for the goal payment. They're 45–88-month loops. The audit's finance review got the same 45 months / $580 from its own script, but the exact cents come from the code.
+    - **`check(…)`:** consistency between two outputs. **3 assertions.**
+  - The header says plainly that a `hand` value proves the code does its rule's arithmetic correctly, **not** that the rule is right. Quarter Budget's rent rule is the example.
+  - **New test, gig income above the standard deduction (the QBI branch, `assets/js/calc.js:69`)**, worked out by hand for $30/h × 30 h × 52 weeks:
+
+| Item | Working | Result |
+|---|---|---|
+| Self-employment tax | 46,800 × 92.35% × 15.3% | 6,612.63 |
+| Adjusted income | 46,800 − 6,612.63 ÷ 2 | 43,493.69 |
+| Taxable before the QBI deduction | 43,493.69 − 16,600 | 26,893.69 |
+| QBI deduction | 20% × min(43,493.69, 26,893.69) | 5,378.74 |
+| Federal tax | 1,280 + (21,514.95 − 12,800) × 12% | **2,325.79** |
+| California tax (no QBI deduction) | taxable 37,593.69, after the 158 credit | **688.05** |
+| Set-aside every 2 weeks | | **370.25** |
+
+The code matches all of these.
+
+  - All useful regression tests are kept. None was removed.
+- **Files:** `tests/calc.test.mjs` (relabelled, gig QBI test added), `docs/decision-log.md` (this entry; D1 and D3 corrected in place, below).
+- **Remaining risk:** the 5 snapshots still only catch changes. Hand-deriving the card loops (or checking them against a published payoff table) is follow-up work.
+
+### Verification of this round (all on this branch)
+
+| Check | Result |
+|---|---|
+| `node --test tests/*.test.mjs` | **30 tests: 25 pass, 5 todo, 0 fail**, exit 0 (5 runs in a row, same result) |
+| `node tests/smoke.js` | **PASSED**: 168 route loads (42 routes × 4 languages), 43 distinct links (5 runs in a row) |
+| `node tests/playtest/ci.js 40`: 40 normal runs, plus daily "next" ×2, daily "button" ×2 and a normal-play check | **PASSED 25 of 25 runs** (20 in a row, then 5 more with the full suite). Money mismatches 0, forced lates 0, daily repeatable true (next: true; autopilot button: true, 12 clicks), normal play untouched true. |
+| Standalone daily check (3 runs per path, same seed) | next: 3 identical (score 46, GPA 2.602); autopilot: 3 identical (score 46, GPA 2.602) |
+| Calculator extraction unchanged | `index.html` and `assets/js/calc.js` unchanged since `f4f8ca6`. The differential test against `main` was re-run: **0 differences in 9,800 comparisons**, no page errors. |
+
+---
+
 ## Milestone 0: test safety net (20 December 2026)
 
 **Branch / PR:** `claude/milestone-0-safety-net`, based on `main` @ `49f68c9` (the deployed commit). Not merged, not deployed.
@@ -33,7 +104,9 @@ New entries go at the top.
 
 ### D1. Seed the skipped-midterm roll in daily runs
 
-- **Reason:** with the same daily seed and the same choices, a run gave a different GPA. That breaks the "everyone gets the same daily run" promise and made CI fail at random.
+> **Corrected by C1 above.** This change only fixed the path the CI bot takes. Players using "Take it on autopilot" still got different results, so the daily-run claim below was wrong when first written. C1 replaced this approach.
+
+- **Reason:** with the same daily seed and the same choices, a run gave a different GPA. That made CI fail at random. (First written as "breaks the 'everyone gets the same daily run' promise". That was true, but D1 alone didn't restore the promise; see C1.)
 - **Change:** `phase3.js` exposes its existing `seeded()` wrapper as `window.scSeeded` (one line). `campus-life.js:81` wraps its `nextMonth` with it, so the midterm roll uses the daily seed like the rest of the month. Outside daily runs `seeded()` calls the function unchanged, so normal play is unaffected.
 - **Files:** `assets/college-shop/phase3.js` (+2 lines), `assets/college-shop/campus-life.js` (1 line changed, 1 comment).
 - **Testing:** `node tests/playtest/ci.js 40` passed 20 of 20 runs (baseline: 13 of 20 failed). Money mismatches 0, forced lates 0.
@@ -63,7 +136,9 @@ New entries go at the top.
 ### D3. Golden tests for the calculator math (`tests/calc.test.mjs`)
 
 - **Reason:** the most important numbers on the site had no protection against regressions.
-- **Change:** 29 tests run with Node's built-in runner (`node --test tests/*.test.mjs`), with no packages. The expected values come from hand calculations or independent formulas, not from copying the code's output. Each test's comment says how. They cover the official figures, the federal and California tax helpers, `pmt`, Tiered Standard terms, and every calculator's main and edge cases.
+> **Corrected by C2 above.** As first written, this said every expected value was independent. Several were read off the code. Every assertion is now labelled `hand`, `snapshot` or `check`, and the counts below are from the first version.
+
+- **Change:** 29 tests run with Node's built-in runner (`node --test tests/*.test.mjs`), with no packages. Most expected values were hand calculations or independent formulas, but some were snapshots of the code's output (see C2). They cover the official figures, the federal and California tax helpers, `pmt`, Tiered Standard terms, and every calculator's main and edge cases.
   - **24 pass.**
   - **5 are marked `todo`.** These are known wrong answers. They're reported but don't fail the run, and Milestone 1 turns them into passing tests:
     1. Budget counts about 2.5 months of rent per quarter (roadmap C1).

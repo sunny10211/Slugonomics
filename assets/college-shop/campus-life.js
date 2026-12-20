@@ -54,6 +54,10 @@ function gradeExam(answers,auto){
  say(`${E.course} midterm: ${right} of ${E.items.length} (${Math.round(frac*100)}%).${auto?" You went in on autopilot.":""} ${boost>=0?"That lifts":"That pulls down"} this quarter's grade.`,frac>=.75?"k-good":frac<.5?"k-bad":"");
  return{right,frac,boost};
 }
+/* The autopilot grade is a random roll (pr(autoP())). Every path to it (the "Take it on autopilot" button,
+   Next month on a skipped midterm, LIFE.grade) goes through this one function, so it is seeded here: in a daily run
+   the roll comes from the day's seed (phase3.js), and in normal play scSeeded leaves it exactly as before. */
+gradeExam=(window.scSeeded||(f=>f))(gradeExam);
 /* a midterm you don't sit down for is scored from your study sessions so far */
 const autoP=()=>clamp(.38+Math.min(C.effort,8)*.06+(C.apt-2.9)*.2,.12,.92);
 function examSheet(){
@@ -78,8 +82,7 @@ document.addEventListener("input",e=>{const t=e.target;if(t&&t.dataset&&t.datase
 /* Next month waits for the midterm */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#ageup");if(!b||!C||C.pending)return;
  if(C.exam&&!C.exam.done&&C.exam.m===C.m){e.preventDefault();e.stopImmediatePropagation();UI.sheet={kind:"exam"};render();toast("Your midterm comes first.");}},true);
-/* the skipped-midterm grade is a random roll, so it runs inside the daily-run seed (phase3.js) like the rest of the month */
-const _nm=nextMonth;nextMonth=(window.scSeeded||(f=>f))(function(){if(C&&C.exam&&!C.exam.done&&C.exam.m===C.m&&!C.pending)gradeExam(null,true);return _nm.apply(this,arguments);});
+const _nm=nextMonth;nextMonth=function(){if(C&&C.exam&&!C.exam.done&&C.exam.m===C.m&&!C.pending)gradeExam(null,true);return _nm.apply(this,arguments);};
 function examCard(){const E=C.exam;if(!E||E.m!==C.m)return "";
  return `<section class="panel cl-exam ${E.done?"done":""}"><div class="cl-examic" aria-hidden="true">${examIcon()}</div><div><b>${E.done?`Midterm done: ${E.right} of ${E.items.length}`:"Midterm this month"}</b><span class="small muted">${esc(E.course)} · 4 questions · level ${E.level}</span></div><button class="btn sm ${E.done?"ghost":"gold"}" data-h="${reg(()=>{UI.sheet={kind:"exam"};render();})}">${E.done?"Review":"Start"}</button></section>`;}
 const examIcon=()=>`<svg viewBox="0 0 40 40"><rect x="7" y="4" width="26" height="32" rx="3" fill="#1E5A7A"/><rect x="10" y="9" width="20" height="2.4" rx="1" fill="#FBF8F2"/><rect x="10" y="15" width="16" height="2" rx="1" fill="#FBF8F2" opacity=".8"/><rect x="10" y="20" width="18" height="2" rx="1" fill="#FBF8F2" opacity=".8"/><circle cx="28" cy="29" r="7" fill="#FDC700"/><path d="M25,29 l2,2 l4,-4" stroke="#231B00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;

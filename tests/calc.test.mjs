@@ -1,10 +1,18 @@
 /* Golden tests for the calculator math in assets/js/calc.js.
    Run: node --test tests/*.test.mjs   (Node 20+, no packages needed)
 
-   Expected values were checked by hand or by an independent formula, not only copied from the code:
-   the comment on each test says how. Tests marked { todo } describe known wrong answers from the
-   December 2026 audit (docs/audit-2026-12, roadmap items C1–C3). They report as "todo" and don't fail
-   the run today; Milestone 1 fixes them and removes the todo flag. */
+   Every expected value carries one of three labels (they also appear in failure messages):
+   - hand(…)      Worked out by hand, separately from the site's code: from an official rule (tax brackets,
+                  rates, tier limits), a textbook formula (loan payment, savings annuity) or the calculator's
+                  stated rule. The arithmetic is in the comment next to it, so anyone can re-check it with a
+                  calculator. A hand value proves the code does the arithmetic of its rule correctly. It does NOT
+                  prove the rule itself is right (for example, Quarter Budget's rent rule is wrong: see the todos).
+   - snapshot(…)  Recorded from the code's output on 20 Dec 2026 and NOT independently re-derived (usually
+                  month-by-month loops too long to do by hand). It catches unintended changes, nothing more.
+   - check(…)     Two outputs that must agree with each other (an internal consistency check, not a value).
+   Tests marked { todo } describe known wrong answers (December 2026 audit, roadmap C1–C3, and the Loan Cost
+   payment found in Milestone 0). They are reported as "todo" and don't fail the run; Milestone 1 fixes
+   them and removes the todo flag. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,10 +24,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const code = fs.readFileSync(path.join(root, 'assets/js/calc.js'), 'utf8');
 const L = vm.runInContext(code + '\n;({CALC,LOAN_RATE,ORIG_FEE,FED_STD,CA_STD,CA_CREDIT,SDI_R,MIN_WAGE,brTax,fedTax,caTax,pmt,tierTerm,loanPay})', vm.createContext({}));
 const C = L.CALC;
-const near = (actual, expected, tol = 0.01, msg) =>
-  assert.ok(Math.abs(actual - expected) <= tol, `${msg || 'value'}: expected ${expected} ± ${tol}, got ${actual}`);
+const near = (label, actual, expected, tol, msg) =>
+  assert.ok(Math.abs(actual - expected) <= tol, `[${label}] ${msg}: expected ${expected} ± ${tol}, got ${actual}`);
+const hand = (actual, expected, msg, tol = 0.01) => near('hand', actual, expected, tol, msg);
+const snapshot = (actual, expected, msg, tol = 0.01) => near('snapshot', actual, expected, tol, msg);
+const check = (actual, expected, msg, tol = 1e-6) => near('check', actual, expected, tol, msg);
 
-/* ---------- official figures (must match the Sources page, checked Dec 2026) ---------- */
+/* ---------- official figures: hand, against the Sources page (checked Dec 2026) ---------- */
 test('official figures', () => {
   assert.equal(L.LOAN_RATE, 6.52);
   assert.equal(L.ORIG_FEE, 0.01057);
@@ -32,21 +43,22 @@ test('official figures', () => {
 
 /* ---------- shared helpers ---------- */
 test('federal tax: 2027 single brackets after the standard deduction', () => {
-  assert.equal(L.fedTax(16600), 0);                    // at the standard deduction: nothing owed
-  assert.equal(L.fedTax(30000), 1352);                 // 12,800×10% + 600×12% on 13,400 taxable
-  near(L.fedTax(52000), 3992, 0.001);                  // 1,280 + 22,600×12% on 35,400 taxable
+  hand(L.fedTax(16600), 0, 'at the standard deduction', 0);
+  hand(L.fedTax(30000), 1352, '13,400 taxable: 12,800×10% + 600×12%', 0);
+  hand(L.fedTax(52000), 3992, '35,400 taxable: 1,280 + 22,600×12%', 0.001);
 });
 test('California tax: 2026 schedule minus the personal exemption credit, never below 0', () => {
-  near(L.caTax(30000), 209.44, 0.001);                 // 114.56 + 12,644×2% − 158 on 24,100 taxable
-  near(L.caTax(52000), 1093.08, 0.001);                // four brackets on 46,100 taxable, − 158
-  assert.equal(L.caTax(5000), 0);
+  hand(L.caTax(30000), 209.44, '24,100 taxable: 114.56 + 12,644×2% − 158', 0.001);
+  hand(L.caTax(52000), 1093.08, '46,100 taxable: 114.56 + 314.02 + 628.16 + 3,239×6% − 158', 0.001);
+  hand(L.caTax(5000), 0, 'below the standard deduction', 0);
 });
 test('pmt: standard amortized payment', () => {
-  near(L.pmt(10000, 6, 120), 111.02);                  // textbook value
-  near(L.pmt(1200, 0, 12), 100);                       // 0% → straight division
-  assert.equal(L.pmt(0, 6, 120), 0);
+  hand(L.pmt(10000, 6, 120), 111.02, '$10,000, 6%, 10 years (textbook value)');
+  hand(L.pmt(1200, 0, 12), 100, '0% is straight division');
+  hand(L.pmt(0, 6, 120), 0, 'nothing borrowed', 0);
 });
 test('Tiered Standard term by amount borrowed', () => {
+  // hand: the tier limits (<$25k 10 yrs, <$50k 15, <$100k 20, else 25)
   assert.deepEqual([24999, 25000, 49999, 50000, 99999, 100000].map(L.tierTerm), [10, 15, 15, 20, 20, 25]);
 });
 
@@ -54,18 +66,18 @@ test('Tiered Standard term by amount borrowed', () => {
 const budgetDefaults = { aid: 1800, savings: 400, job: 150, family: 0, rent: 0, food: 85, phone: 60, transport: 15, fun: 60 };
 test('budget: defaults last all 11 weeks', () => {
   const b = C.budget(budgetDefaults);
-  near(b.wk, 85 + 15 + 60 + 60 / 4.33, 1e-9, 'weekly spend');   // 173.86
-  near(b.income, 1800 + 400 + 150 * 11, 1e-9, 'income');        // 3,850
-  near(b.left, 1937.58, 0.01, 'left at finals');
-  near(b.safe, 321.14, 0.01, 'break-even food + fun');
+  hand(b.wk, 173.86, 'weekly spend: 85 + 15 + 60 + 60÷4.33');
+  hand(b.income, 3850, 'income: 1,800 + 400 + 150×11', 0);
+  hand(b.left, 1937.58, 'left at finals: 3,850 − 11×173.857');
+  hand(b.safe, 321.14, 'break-even food + fun: (3,850 − 60×11÷4.33)÷11 − 15');
   assert.equal(b.shortWeek, null);
   assert.equal(b.bals.length, 11);
-  near(b.bals[10], b.left, 1e-6, 'week-by-week balance ends where the total does');
+  check(b.bals[10], b.left, 'week-by-week balance ends where the total does');
 });
 test('budget: runs out in week 5 with $800 and no job', () => {
   const b = C.budget({ ...budgetDefaults, aid: 800, savings: 0, job: 0 });
-  assert.equal(b.shortWeek, 5);                        // 800 / 173.86 = 4.6 weeks
-  near(b.left, -1112.42);
+  assert.equal(b.shortWeek, 5);                        // hand: 800 − 4×173.86 = 104.6 ≥ 0, 800 − 5×173.86 < 0
+  hand(b.left, -1112.42, '800 − 11×173.857');
 });
 test('budget: an off-campus student on a 12-month lease has to cover ~4 months of rent per refund',
   { todo: 'Milestone 1, roadmap C1: the tool charges only 2.54 months of rent per quarter' }, () => {
@@ -74,7 +86,7 @@ test('budget: an off-campus student on a 12-month lease has to cover ~4 months o
 });
 
 /* ---------- Loan Cost ---------- */
-/* independent check: pay unpaid interest first, then principal, monthly, and see it reaches $0 in n months */
+/* hand rule, written separately from calc.js: pay unpaid interest first, then principal, monthly; what's left after n months */
 function paysOff(B, U, ratePct, n, m) {
   const r = ratePct / 100 / 12; let b = B, u = U;
   for (let i = 0; i < n; i++) { u += b * r; let p = m; const pu = Math.min(u, p); u -= pu; p -= pu; b -= Math.min(b, p); }
@@ -82,16 +94,16 @@ function paysOff(B, U, ratePct, n, m) {
 }
 test('loan: one year of $5,500 unsubsidized at 6.52%, 4 years in school', () => {
   const l = C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 4, sub: 0 });
-  near(l.fee, 5500 * 0.01057, 1e-9, 'fee');            // 58.14
-  near(l.got, 5441.87, 0.01, 'cash received');
-  near(l.accrued, 5500 * 0.0652 * 4, 1e-9, 'simple in-school interest');  // 1,434.40
-  assert.equal(l.term, 10);
-  near(l.total, l.m * 120, 1e-6, 'total repaid');
-  near(l.monthlyInt, 29.88, 0.01, 'in-school interest per month');
+  hand(l.fee, 58.14, 'fee: 5,500 × 1.057%');
+  hand(l.got, 5441.87, 'cash received: 5,500 − 58.135');
+  hand(l.accrued, 1434.40, 'simple in-school interest: 5,500 × 6.52% × 4');
+  assert.equal(l.term, 10);                            // hand: under $25,000 → 10 years
+  check(l.total, l.m * 120, 'total repaid = monthly payment × 120');
+  hand(l.monthlyInt, 29.88, 'in-school interest per month: 5,500 × 6.52% ÷ 12');
 });
 test('loan: with no in-school interest the payment is the plain amortized payment', () => {
   const l = C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 0, sub: 0 });
-  near(l.m, L.pmt(5500, 6.52, 120), 0.01);             // 62.51
+  hand(l.m, 62.51, 'pmt($5,500, 6.52%, 120)');
   assert.ok(paysOff(5500, 0, 6.52, 120, l.m) <= 0.01);
 });
 test('loan: the monthly payment clears the loan (interest paid first) within the term',
@@ -101,33 +113,36 @@ test('loan: the monthly payment clears the loan (interest paid first) within the
 });
 test('loan: subsidized loans build no interest in school', () => {
   const l = C.loancost({ amt: 5500, nyr: 4, rate: 6.52, school: 4, sub: 1 });
-  assert.equal(l.accrued, 0);
-  near(l.m, L.pmt(22000, 6.52, 120), 0.01, 'same as a plain amortized loan');   // 250.03
+  hand(l.accrued, 0, 'subsidized: no in-school interest', 0);
+  hand(l.m, 250.03, 'pmt($22,000, 6.52%, 120)');
 });
 test('loan: $28,000 borrowed moves to a 15-year term', () => {
   const l = C.loancost({ amt: 7000, nyr: 4, rate: 6.52, school: 4, sub: 0 });
-  assert.equal(l.borrowed, 28000);
-  assert.equal(l.term, 15);
-  near(l.accrued, 7000 * 0.0652 * (4 + 3 + 2 + 1), 1e-9, 'each year accrues until repayment');   // 4,564
+  hand(l.borrowed, 28000, '7,000 × 4', 0);
+  assert.equal(l.term, 15);                            // hand: $25,000–49,999 → 15 years
+  hand(l.accrued, 4564, 'each year accrues until repayment: 7,000 × 6.52% × (4 + 3 + 2 + 1)', 1e-6);
 });
 
 /* ---------- Credit Card Payoff ---------- */
 test('card: $1,200 at 22.5% paying $40 a month', () => {
   const c = C.cardpayoff({ bal: 1200, apr: 22.5, pay: 40, goal: 12 });
-  assert.equal(c.mine.m, 45);                          // matches the finance review's independent run
-  near(c.mine.i, 580.16);
-  assert.equal(c.minimum.m, 88);                       // minimum = max($25, 1% + interest): 7.3 years
-  near(c.minimum.i, 1138.36);
-  near(c.goalPay, Math.ceil(L.pmt(1200, 22.5, 12) * 100) / 100, 1e-9, 'goal payment');   // 112.61
-  assert.equal(c.goal.m, 12);
+  // snapshot: 45-month loops. The audit's finance review re-ran its own monthly model and got 45 months / $580
+  // (and 45 months / $589 with daily compounding), but these exact cents come from the code.
+  snapshot(c.mine.m, 45, 'months to pay off', 0);
+  snapshot(c.mine.i, 580.16, 'interest paid');
+  snapshot(c.minimum.m, 88, 'minimum only (max($25, 1% + interest)): months', 0);
+  snapshot(c.minimum.i, 1138.36, 'minimum only: interest');
+  hand(c.goalPay, 112.61, 'pmt($1,200, 22.5%, 12) = 112.602…, rounded up to the cent');
+  snapshot(c.goal.m, 12, 'the goal payment pays it off in 12 months', 0);
 });
 test('card: a payment that does not cover the interest never pays off', () => {
+  // hand: $1,200 × 22.5% ÷ 12 = $22.50 interest a month > $20 payment
   assert.equal(C.cardpayoff({ bal: 1200, apr: 22.5, pay: 20, goal: 12 }).mine.m, Infinity);
 });
 test('card: 0% APR is plain division with no interest', () => {
   const c = C.cardpayoff({ bal: 1200, apr: 0, pay: 100, goal: 12 });
-  assert.equal(c.mine.m, 12);
-  assert.equal(c.mine.i, 0);
+  hand(c.mine.m, 12, '1,200 ÷ 100', 0);
+  hand(c.mine.i, 0, 'no interest at 0%', 0);
 });
 test('card: a payment below the required minimum is flagged as a missed payment',
   { todo: 'Milestone 1, roadmap C3: the tool treats it as a valid plan' }, () => {
@@ -143,63 +158,83 @@ test('card: the goal payment is never below the required minimum',
 /* ---------- Paycheck ---------- */
 test('paycheck: campus job, $18 × 12 h, 40 weeks: nothing withheld below the standard deduction', () => {
   const p = C.paycalc({ job: 'campus', wage: 18, hours: 12, weeks: 40 });
-  assert.equal(p.gw, 432);
-  assert.equal(p.annual, 8640);
-  assert.equal(p.net, 432);                            // 11,232 annualized < 16,600: no federal, no CA; UC: no SDI/FICA
-  assert.equal(p.refund, 0);
+  hand(p.gw, 432, '18 × 12 × 2', 0);
+  hand(p.annual, 8640, '18 × 12 × 40', 0);
+  hand(p.net, 432, '432 × 26 = 11,232 a year < 16,600 and < CA tax after credit; UC: no SDI, student FICA exempt', 0);
+  hand(p.refund, 0, 'nothing withheld, nothing owed', 0);
 });
 test('paycheck: off-campus job adds SDI 1.4%, Social Security 6.2%, Medicare 1.45%', () => {
   const p = C.paycalc({ job: 'off', wage: 18, hours: 12, weeks: 40 });
-  near(p.sdi, 432 * 0.014, 1e-9); near(p.ss, 432 * 0.062, 1e-9); near(p.med, 432 * 0.0145, 1e-9);
-  near(p.net, 392.90);
+  hand(p.sdi, 6.05, '432 × 1.4%'); hand(p.ss, 26.78, '432 × 6.2%'); hand(p.med, 6.26, '432 × 1.45%');
+  hand(p.net, 392.90, '432 − 6.048 − 26.784 − 6.264');
 });
 test('paycheck: full-time $25/h off campus withholds per paycheck as if paid all year', () => {
   const p = C.paycalc({ job: 'off', wage: 25, hours: 40, weeks: 52 });
-  near(p.wFed, 3992 / 26, 1e-9, 'federal');            // fedTax(52,000) / 26 = 153.54
-  near(p.wSt, 1093.08 / 26, 1e-6, 'California');       // caTax(52,000) / 26 = 42.04
-  near(p.refund, 0, 1e-6, 'a full year of checks matches the year\'s tax');
+  hand(p.wFed, 153.54, 'federal: fedTax(52,000) = 3,992 ÷ 26');
+  hand(p.wSt, 42.04, 'California: caTax(52,000) = 1,093.08 ÷ 26');
+  hand(p.refund, 0, 'a full year of checks matches the year\'s tax', 1e-6);
 });
 test('paycheck: part of the year → over-withheld → refund if you file', () => {
   const p = C.paycalc({ job: 'off', wage: 25, hours: 40, weeks: 20 });
-  // withheld for 10 checks vs tax on 20,000 actual income
-  near(p.refund, (3992 / 26 * 10 - L.fedTax(20000)) + (1093.08 / 26 * 10 - L.caTax(20000)), 0.01);
-  assert.ok(p.refund > 1);
+  // hand: 10 checks withheld as if paid all year vs tax on the real 20,000:
+  // federal 153.54×10 − (3,400×10% = 340) = 1,195.38; California 42.04×10 − (114.56 + 2,644×2% − 158 = 9.44) = 410.98
+  hand(p.refund, 1606.36, 'refund: 1,195.38 + 410.98');
 });
-test('paycheck: gig work sets aside self-employment tax (15.3% of 92.35%)', () => {
+test('paycheck: gig work, low income: self-employment tax only (15.3% of 92.35%)', () => {
   const p = C.paycalc({ job: 'gig', wage: 18, hours: 12, weeks: 40 });
-  near(p.se, 8640 * 0.9235 * 0.153, 1e-9);             // 1,220.79
-  assert.equal(p.fed, 0); assert.equal(p.ca, 0);
-  near(p.aside, 61.04); near(p.keep, 370.96);
-  near(p.seCheck + p.fedCheck + p.caCheck, p.aside, 1e-9, 'per-check lines add up');
+  hand(p.se, 1220.79, '8,640 × 92.35% × 15.3%');
+  hand(p.fed, 0, 'adjusted income 8,029.60 < 16,600', 0); hand(p.ca, 0, 'below the CA deduction after the credit', 0);
+  hand(p.aside, 61.04, '432 × (1,220.79 ÷ 8,640)');
+  hand(p.keep, 370.96, '432 − 61.04');
+  check(p.seCheck + p.fedCheck + p.caCheck, p.aside, 'per-check lines add up to the set-aside');
+});
+test('paycheck: gig work above the standard deduction: federal tax with the 20% QBI deduction', () => {
+  const p = C.paycalc({ job: 'gig', wage: 30, hours: 30, weeks: 52 });
+  // hand, IRS rules for a single filer (2027 brackets):
+  //   income 30 × 30 × 52 = 46,800; SE tax = 46,800 × 92.35% × 15.3% = 6,612.63
+  //   adjusted income = 46,800 − 6,612.63 ÷ 2 = 43,493.69; taxable before QBI = 43,493.69 − 16,600 = 26,893.69
+  //   QBI deduction = 20% × min(QBI 43,493.69, taxable 26,893.69) = 5,378.74 → taxable 21,514.95
+  //   federal = 1,280 + (21,514.95 − 12,800) × 12% = 2,325.79
+  //   California (no QBI deduction): taxable 43,493.69 − 5,900 = 37,593.69 → 114.56 + 314.02 + 10,436.69 × 4% − 158 = 688.05
+  hand(p.se, 6612.63, 'self-employment tax');
+  hand(p.adj, 43493.69, 'adjusted income');
+  hand(p.ti, 26893.69, 'taxable before the QBI deduction');
+  hand(p.fed, 2325.79, 'federal income tax after the QBI deduction');
+  hand(p.ca, 688.05, 'California income tax');
+  hand(p.aside, 370.25, 'set-aside per 2 weeks: 1,800 × (6,612.63 + 2,325.79 + 688.05) ÷ 46,800');
+  hand(p.fedCheck, 89.45, 'federal share per 2 weeks: 2,325.79 × 1,800 ÷ 46,800');
 });
 
 /* ---------- Savings Goal ---------- */
 test('savings: $1,000 in 25 weeks at 0% = $40 a week', () => {
   const s = C.savegoal({ goal: 1000, have: 0, weeks: 25, apy: 0 });
-  assert.equal(s.w, 40); assert.equal(s.R, 45); assert.equal(s.k, 23);
+  hand(s.w, 40, '1,000 ÷ 25', 0);
+  hand(s.R, 45, 'round-up plan: next $5 above 40.01', 0);
+  hand(s.k, 23, '45 × 22 = 990 < 1,000 ≤ 45 × 23 = 1,035', 0);
 });
 test('savings: $10,000 in 5 years at 4% APY', () => {
   const s = C.savegoal({ goal: 10000, have: 0, weeks: 260, apy: 4 });
-  near(s.w, 34.83, 0.01, 'weekly deposit');            // future value of an annuity, weekly compounding
-  near(s.earned, 945.08, 0.01, 'interest earned');
+  // hand: weekly rate rw = 1.04^(1/52) − 1; deposit = 10,000 × rw ÷ ((1 + rw)^260 − 1) (future value of an annuity)
+  hand(s.w, 34.83, 'weekly deposit');
+  hand(s.earned, 945.08, 'interest earned: 10,000 − 260 × 34.8266');
 });
 test('savings: already there', () => {
-  assert.equal(C.savegoal({ goal: 1000, have: 1000, weeks: 10, apy: 0 }).done, true);
+  assert.equal(C.savegoal({ goal: 1000, have: 1000, weeks: 10, apy: 0 }).done, true);   // hand: nothing left to save
 });
 
 /* ---------- Off-Campus Move ---------- */
 const rentDefaults = { rent: 1150, util: 90, deposit: 1150, lease: 12, school: 9, commute: 30, ins: 15 };
 test('rent: 12-month lease, 9 months in Santa Cruz', () => {
   const r = C.rent(rentDefaults);
-  assert.equal(r.monthly, 1285);                       // 1,150 + 90 + 30 + 15
-  assert.equal(r.year, 1285 * 12 - 30 * 3);            // no commute in the 3 empty months
-  near(r.perSchoolMonth, 15330 / 9, 1e-9);             // 1,703.33
-  assert.equal(r.empty, 1150 * 3);
-  assert.equal(r.moveIn, 1150 + 1150 + 50);
+  hand(r.monthly, 1285, '1,150 + 90 + 30 + 15', 0);
+  hand(r.year, 15330, '1,285 × 12 − 30 × 3 (no commute in the 3 empty months)', 0);
+  hand(r.perSchoolMonth, 1703.33, '15,330 ÷ 9');
+  hand(r.empty, 3450, '1,150 × 3', 0);
+  hand(r.moveIn, 2350, 'deposit 1,150 + first month 1,150 + $50 utility setup', 0);
 });
 test('rent: deposit warnings at more than 1× and 2× the rent', () => {
   const r = C.rent({ ...rentDefaults, rent: 1000, deposit: 2600 });
-  assert.equal(r.depOver, true); assert.equal(r.depHigh, true);
+  assert.equal(r.depOver, true); assert.equal(r.depHigh, true);     // hand: 2,600 > 2 × 1,000
   assert.equal(C.rent({ ...rentDefaults, rent: 1000, deposit: 1000 }).depHigh, false);
 });
 test('rent: a lease shorter than your time in town never shows a cost below the rent',
