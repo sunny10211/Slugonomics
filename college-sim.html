@@ -909,15 +909,15 @@ function docDef(key){
    <tr><td>Late payment fee</td><td class="n">Up to $40</td></tr>
    <tr><td>Minimum payment</td><td class="n">Greater of $25 or 1% of balance plus interest</td></tr>
    <tr><td>Credit limit</td><td class="n">$500</td></tr></table></div></div>`,
-  intro:"A bank table at Quarry Plaza is giving away hoodies if you apply for their student card. Read the terms first.",
+  intro:"A bank table at Quarry Plaza is giving away hoodies if you apply for their student card. Heads up: Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint). Read the terms first.",
   qs:[
    {q:"What's the interest rate on purchases if you carry a balance?",o:["0%","5%","27.99%","29.99%"],a:2,ex:"27.99% APR. A $400 balance carried for a year would cost roughly $112 in interest.",t:["APR"]},
    {q:"How do you never pay interest on purchases?",o:["Pay the $25 minimum on time","Pay the full balance by the due date every month","Only use the card for groceries","Ask for a lower limit"],a:1,ex:"That window between statement and due date is the grace period. Pay in full and interest never starts.",t:["Grace period","Statement balance"]},
    {q:"You use $450 of your $500 limit. Why could that hurt your credit score?",o:["It doesn't matter","High credit utilization looks risky to lenders","The bank charges extra","It closes the card"],a:1,ex:"Using about 30% or less of your limit is better for your score.",t:["Credit utilization"]}
   ],
   after:[
-   {label:"Apply and take the hoodie",sub:"$500 limit, no annual fee",fx:{social:2},openCard:500,flags:{hasCard:true},result:"Approved instantly. You have a $500 credit line and a new hoodie.",tip:"A card used lightly and paid in full every month is one of the easiest ways to build a credit history."},
-   {label:"Not today",sub:"Compare student cards first",fx:{},flags:{research:true},result:"No hoodie, but no rush either. You bookmark a card comparison site.",tip:"You don't need a card in college, but building credit before you rent an apartment helps. Compare APR, fees and rewards."}]};
+   {label:"Apply for the card",sub:"$500 limit, no annual fee",fx:{},openCard:500,flags:{hasCard:true},result:"Approved instantly. You have a $500 credit line. The gift doesn't change the card: Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).",tip:"A card used lightly and paid in full every month is one of the easiest ways to build a credit history."},
+   {label:"Not today",sub:"Compare student cards first",fx:{},flags:{research:true},result:"No rush. You bookmark a card comparison site. Card companies aren't allowed to offer you a gift for applying on or near campus. That's federal law (the Credit CARD Act). If you see it, you can report it to the CFPB (consumerfinance.gov/complaint).",tip:"You don't need a card in college, but building credit before you rent an apartment helps. Compare APR, fees and rewards."}]};
  }
  if(key==="thu"){
   if(A.thuDoc==="lease")return{html:`<div class="paperwrap"><div class="paper"><h4>Residential Lease · 214 Swift St (excerpt)</h4><table>
