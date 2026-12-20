@@ -1441,6 +1441,7 @@ Object.assign(STR,{
  tb_loancost:['What a student loan really costs, and what borrowing less saves you.','Lo que de verdad cuesta un préstamo estudiantil y cuánto te ahorras si pides menos.','학자금 대출의 진짜 비용, 그리고 덜 빌리면 얼마나 아낄 수 있는지 알아보세요.','学生贷款的真实成本，以及少借一点能省多少。'],
  f_loancost_rate:['Interest rate','Tasa de interés','금리','利率'],
  h_loancost_rate:['2026–27 federal undergraduate rate: 6.52% fixed. Private loans vary.','Tasa federal de pregrado 2026–27: 6.52% fija. Los préstamos privados varían.','2026–27 연방 학부 대출 금리: 6.52% 고정. 사설 대출은 다를 수 있어요.','2026–27 学年联邦本科贷款利率：6.52% 固定。私人贷款利率各不相同。'],
+ l_model:['This is an estimate, not your servicer\'s bill. It assumes one loan disbursed each year, in-school interest that isn\'t added to your balance when repayment starts, payments that cover interest first, and monthly (not daily) interest. Your servicer\'s numbers can differ slightly.','Es una estimación, no la factura de tu administrador del préstamo. Supone un préstamo desembolsado cada año, intereses de la etapa de estudio que no se suman a tu saldo al empezar a pagar, pagos que cubren primero los intereses e intereses mensuales (no diarios). Las cifras de tu administrador pueden variar un poco.','대출 관리 기관의 청구서가 아니라 추정치예요. 매년 대출이 한 번 지급되고, 재학 중 이자는 상환 시작 때 원금에 더해지지 않으며, 상환액은 이자부터 갚고, 이자는 일 단위가 아니라 월 단위로 계산한다고 가정해요. 실제 금액은 조금 다를 수 있어요.','这是估算，不是贷款服务机构的账单。它假设每年发放一笔贷款、在校期间的利息在开始还款时不并入本金、每笔还款先还利息，并按月（而非按日）计息。服务机构的实际数字可能略有不同。'],
  l_monthly:['Monthly payment after school','Pago mensual después de la escuela','졸업 후 월 상환액','毕业后每月还款'],
  l_for:[n=>`/mo for ${n} yrs`,n=>`/mes durante ${n} años`,n=>`/월, ${n}년간`,n=>`/月，共 ${n} 年`],
  l_borrow:['You borrow','Pides prestado','빌린 금액','借款金额'],
@@ -1549,7 +1550,7 @@ const TOOLS={
   fields:[{k:'amt',min:500,max:150000,step:250,v:5500,fmt:'$'},{k:'nyr',min:1,max:6,step:1,v:1,fmt:'y'},{k:'rate',min:0,max:20,step:.01,v:LOAN_RATE,fmt:'%'},{k:'school',min:0,max:10,step:.5,v:4,fmt:'y'},{k:'sub',min:0,max:1,step:1,v:0,fmt:''}],
   calc(v){
    const {N,borrowed,fee,got,accrued,P,term,m,total,ratio,per1000,monthlyInt}=CALC.loancost(v);
-   return {html:`<div class="eyebrow">${t('l_monthly')}</div><div class="big">${money(m)}<span class="small muted"> ${t('l_for',term)}</span></div>
+   return {html:`<div class="eyebrow">${t('l_monthly')}</div><div class="big">${money(m,2)}<span class="small muted"> ${t('l_for',term)}</span></div>
    <p class="sub">${t('l_tier',term,money(borrowed))}</p>
    <table class="rows"><tr><td>${N>1?t('l_borrowN',N):t('l_borrow')}</td><td class="n">${money(borrowed)}</td></tr>
    <tr><td>${t('l_fee')}</td><td class="n">−${money(fee)}</td></tr>
@@ -1560,8 +1561,9 @@ const TOOLS={
    <div class="bars"><div class="bar"><span>${t('l_got')}</span><div class="track"><div class="fill good" style="width:${Math.min(100,got/total*100)}%"></div></div><b>${money(got)}</b></div>
    <div class="bar"><span>${t('l_repay')}</span><div class="track"><div class="fill bad" style="width:100%"></div></div><b>${money(total)}</b></div></div>
    <div class="verdict ${ratio>1.6?'bad':'meh'}">${t('l_ratio',money(ratio,2))}</div>
-   <p class="why" style="margin-top:12px">${t('l_each',money(per1000))}${v.sub?'':t('l_int',money(monthlyInt))}${t('l_rap')}</p>`,
-   sum:`${money(m)}${t('per_mo')} · ${t('l_total')}: ${money(total)}`};
+   <p class="why" style="margin-top:12px">${t('l_each',money(per1000))}${v.sub?'':t('l_int',money(monthlyInt))}${t('l_rap')}</p>
+   <p class="small muted" style="margin-top:8px">${t('l_model')}</p>`,
+   sum:`${money(m,2)}${t('per_mo')} · ${t('l_total')}: ${money(total)}`};
   }}),
  cardpayoff:TOOL('cardpayoff',{ico:'💳',
   fields:[{k:'bal',min:100,max:50000,step:50,v:1200,fmt:'$'},{k:'apr',min:0,max:36,step:.25,v:22.5,fmt:'%'},{k:'pay',min:25,max:5000,step:5,v:40,fmt:'$'},{k:'goal',min:1,max:60,step:1,v:12,fmt:'mo'}],

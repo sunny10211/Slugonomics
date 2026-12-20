@@ -23,10 +23,20 @@ const caTax=inc=>Math.max(0,brTax(Math.max(0,inc-CA_STD),CA_BR)-CA_CREDIT);
 function pmt(P,ratePct,months){const r=ratePct/100/12;if(P<=0)return 0;if(r===0)return P/months;return P*r/(1-Math.pow(1+r,-months));}
 /* Tiered Standard plan (loans made on or after July 1, 2026): term set by principal balance */
 function tierTerm(b){return b<25000?10:b<50000?15:b<100000?20:25;}
-/* Unpaid in-school interest isn't capitalized when repayment starts (federal rule since July 2023): it sits beside the principal, gets paid first, and doesn't earn interest itself. */
+/* Loan Cost model (Milestone 1). An EDUCATIONAL MODEL, not a servicer's calculation:
+   - in-school interest U is simple interest per year of borrowing (one disbursement a year) and is NOT capitalized
+     when repayment starts (reading of the July 2023 federal rule: founder question F9 / expert question X1);
+   - each monthly payment goes to unpaid interest first, then principal (34 CFR 685.211);
+   - interest is monthly (rate ÷ 12), not daily as servicers charge.
+   loanPay returns the exact level payment (unrounded) that leaves nothing after n months, by bisection between
+   pmt(B) and pmt(B + U) (Milestone 0's ceiling was too low, so it returned too small a payment). */
 function loanPay(B,U,ratePct,n){const r=ratePct/100/12;if(B+U<=0)return 0;if(r===0)return (B+U)/n;
- const ok=m=>{let b=B,u=U;for(let i=0;i<n;i++){u+=b*r;let p=m;const pu=Math.min(u,p);u-=pu;p-=pu;b-=Math.min(b,p);}return b+u<=.005;};
- let lo=pmt(B,ratePct,n),hi=pmt(B,ratePct,n)+U/n+1;for(let i=0;i<50;i++){const mid=(lo+hi)/2;ok(mid)?hi=mid:lo=mid;}return hi;}
+ const left=m=>{let b=B,u=U;for(let i=0;i<n;i++){u+=b*r;let p=m;const pu=Math.min(u,p);u-=pu;p-=pu;b-=Math.min(b,p);}return b+u;};
+ let lo=pmt(B,ratePct,n),hi=pmt(B+U,ratePct,n)+.01;for(let i=0;i<200&&hi-lo>1e-10;i++){const mid=(lo+hi)/2;left(mid)<=1e-9?hi=mid:lo=mid;}return hi;}
+/* Pays m a month (interest first), the last payment only what's left. Returns totals for the shown payment. */
+function loanSchedule(B,U,ratePct,n,m){const r=ratePct/100/12;let b=B,u=U,total=0,last=0,k=0;
+ for(;k<n&&b+u>1e-9;k++){u+=b*r;const p=Math.min(m,b+u);const pu=Math.min(u,p);u-=pu;b-=Math.min(b,p-pu);total+=p;last=p;}
+ return {total,last,payments:k,left:b+u};}
 
 /* UCSC aid dates, 2026-27 (UCSC Financial Aid, Disbursement & Refunds). end = the next aid date, or for spring the
    assumed end of the window (Monday Jun 14, 2027, so the last day counted is Sunday Jun 13: founder question F2). */
@@ -70,14 +80,17 @@ const CALC={
    opening:opening/100,summer:summerC/100,wk:wkC/100,monthly:(rentC+phoneC)/100,income:incomeC/100,spend:spendC/100,
    left:(incomeC-spendC)/100,bals,shortWeek,safe:safeC==null?null:safeC/100};
  },
- /* Loan Cost: federal loan, fee, in-school interest, Tiered Standard repayment */
+ /* Loan Cost: federal loan, fee, in-school interest, Tiered Standard repayment (educational model: see loanPay).
+    exact = level payment; m = exact rounded UP to the cent (so the loan is repaid within the term);
+    total = what paying m actually costs (the last payment is smaller). */
  loancost(v){
   const N=Math.max(1,Math.round(v.nyr)),borrowed=v.amt*N,fee=borrowed*ORIG_FEE,got=borrowed-fee;
   let accrued=0;if(!v.sub)for(let k=0;k<N;k++)accrued+=v.amt*v.rate/100*Math.max(0,v.school-k);
   const P=borrowed+accrued,term=tierTerm(borrowed),n=term*12;
-  const m=loanPay(borrowed,accrued,v.rate,n),total=m*n,ratio=total/got;
+  const exact=loanPay(borrowed,accrued,v.rate,n), m=Math.ceil(+(exact*100).toFixed(6))/100;
+  const sch=loanSchedule(borrowed,accrued,v.rate,n,m), total=sch.total, ratio=total/got;
   const per1000=total/borrowed*1000, monthlyInt=v.amt*v.rate/100/12;
-  return {N,borrowed,fee,got,accrued,P,term,n,m,total,ratio,per1000,monthlyInt};
+  return {N,borrowed,fee,got,accrued,P,term,n,exact,m,total,last:sch.last,payments:sch.payments,left:sch.left,ratio,per1000,monthlyInt};
  },
  /* Credit Card Payoff (Milestone 1): your payment vs the estimated minimum vs paying it off in `goal` months.
     Estimated minimum (an educational estimate, not any issuer's formula; each card agreement sets its own):

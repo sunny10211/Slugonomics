@@ -173,42 +173,79 @@ test('budget A12: a balance of exactly $0.00 is not short (integer cents)', () =
   assert.equal(c.shortWeek, null);
 });
 
-/* ---------- Loan Cost ---------- */
+/* ---------- Loan Cost (Milestone 1) ----------
+   Expected values: acceptance test plan section D (D1–D9), re-derived by verify.py (exact fractions; bisection and closed form agree).
+   EDUCATIONAL MODEL: in-school interest not capitalized, interest paid first, one disbursement a year, monthly interest.
+   D2, D4, D5 and D6 are CONDITIONAL: they assume no capitalization when repayment starts (founder question F9 / expert question X1).
+   If capitalization applies, the default expected values become $78.81 a month and $9,457.08 total. */
 /* hand rule, written separately from calc.js: pay unpaid interest first, then principal, monthly; what's left after n months */
 function paysOff(B, U, ratePct, n, m) {
   const r = ratePct / 100 / 12; let b = B, u = U;
   for (let i = 0; i < n; i++) { u += b * r; let p = m; const pu = Math.min(u, p); u -= pu; p -= pu; b -= Math.min(b, p); }
   return b + u;
 }
-test('loan: one year of $5,500 unsubsidized at 6.52%, 4 years in school', () => {
-  const l = C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 4, sub: 0 });
+const loan = v => C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 4, sub: 0, ...v });
+test('loan D1: one year of $5,500 unsubsidized at 6.52%, 4 years in school', () => {
+  const l = loan({});
   hand(l.fee, 58.14, 'fee: 5,500 × 1.057%');
   hand(l.got, 5441.87, 'cash received: 5,500 − 58.135');
   hand(l.accrued, 1434.40, 'simple in-school interest: 5,500 × 6.52% × 4');
   assert.equal(l.term, 10);                            // hand: under $25,000 → 10 years
-  check(l.total, l.m * 120, 'total repaid = monthly payment × 120');
   hand(l.monthlyInt, 29.88, 'in-school interest per month: 5,500 × 6.52% ÷ 12');
+  // Milestone 0 also checked total = m × 120. Changed in Milestone 1: total is what paying the rounded-up m costs,
+  // with a smaller last payment (119 × 77.51 + 77.13), so it is checked against the schedule instead.
+  check(l.total, 119 * l.m + l.last, 'total = 119 full payments + the last one', 1e-6);
 });
-test('loan: with no in-school interest the payment is the plain amortized payment', () => {
-  const l = C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 0, sub: 0 });
-  hand(l.m, 62.51, 'pmt($5,500, 6.52%, 120)');
-  assert.ok(paysOff(5500, 0, 6.52, 120, l.m) <= 0.01);
+test('loan D2 (CONDITIONAL on F9/X1): the monthly payment clears the loan (interest paid first) within the term', () => {
+  // Replaces the Milestone 0 todo: that code returned $75.46, which leaves $336.19 after 120 months.
+  const l = loan({});
+  hand(l.exact, 77.50769, 'exact level payment (verify.py: 77.50768969…)', 1e-5);
+  hand(l.m, 77.51, 'shown: rounded up to the cent', 0);
+  assert.equal(l.payments, 120);
+  hand(l.last, 77.13, 'final payment (verify.py: 77.1305)');
+  hand(l.total, 9300.82, 'total paid (verify.py: 9,300.8205)');
+  assert.ok(paysOff(5500, 1434.4, 6.52, 120, l.m) <= 0.01, `$${l.m}/mo leaves $${paysOff(5500, 1434.4, 6.52, 120, l.m).toFixed(2)}`);
+  hand(paysOff(5500, 1434.4, 6.52, 120, 75.46), 336.19, 'why Milestone 0 was wrong: $75.46 for 120 months leaves this much', 0.01);
 });
-test('loan: the monthly payment clears the loan (interest paid first) within the term',
-  { todo: 'Found in Milestone 0: loanPay\'s search ceiling is too low, so with in-school interest it returns a payment that leaves a balance (default: $75.46 leaves $336; $77.51 is needed). Fix in Milestone 1 after review.' }, () => {
-  const l = C.loancost({ amt: 5500, nyr: 1, rate: 6.52, school: 4, sub: 0 });
-  assert.ok(paysOff(5500, 1434.4, 6.52, 120, l.m) <= 0.01, `$${l.m.toFixed(2)}/mo leaves $${paysOff(5500, 1434.4, 6.52, 120, l.m).toFixed(0)}`);
+test('loan D3: the payment sits between pmt(principal) and pmt(principal + in-school interest)', () => {
+  const l = loan({});
+  hand(L.pmt(5500, 6.52, 120), 62.51, 'pmt(5,500)'); hand(L.pmt(6934.4, 6.52, 120), 78.81, 'pmt(6,934.40): the capitalized case');
+  assert.ok(L.pmt(5500, 6.52, 120) <= l.exact && l.exact <= L.pmt(6934.4, 6.52, 120));
 });
-test('loan: subsidized loans build no interest in school', () => {
-  const l = C.loancost({ amt: 5500, nyr: 4, rate: 6.52, school: 4, sub: 1 });
-  hand(l.accrued, 0, 'subsidized: no in-school interest', 0);
-  hand(l.m, 250.03, 'pmt($22,000, 6.52%, 120)');
+test('loan D4 (CONDITIONAL): $5,500 a year for 4 years', () => {
+  const l = loan({ nyr: 4 });
+  hand(l.accrued, 3586, '5,500 × 6.52% × (4 + 3 + 2 + 1)', 1e-6);
+  hand(l.m, 288.43, 'verify.py: 288.4222 → up', 0);
 });
-test('loan: $28,000 borrowed moves to a 15-year term', () => {
-  const l = C.loancost({ amt: 7000, nyr: 4, rate: 6.52, school: 4, sub: 0 });
+test('loan D5 (CONDITIONAL): $28,000 borrowed moves to a 15-year term', () => {
+  const l = loan({ amt: 7000, nyr: 4 });
   hand(l.borrowed, 28000, '7,000 × 4', 0);
   assert.equal(l.term, 15);                            // hand: $25,000–49,999 → 15 years
   hand(l.accrued, 4564, 'each year accrues until repayment: 7,000 × 6.52% × (4 + 3 + 2 + 1)', 1e-6);
+  hand(l.m, 280.33, 'verify.py: 280.3225 → up', 0);
+});
+test('loan D6 (CONDITIONAL): $150,000, 10 years to repayment, 25-year term', () => {
+  const l = loan({ amt: 150000, school: 10 });
+  assert.equal(l.term, 25);
+  hand(l.accrued, 97800, '150,000 × 6.52% × 10', 1e-6);
+  hand(l.m, 1466.12, 'verify.py: 1,466.1119 → up', 0);
+});
+test('loan D7: subsidized loans build no interest in school', () => {
+  const l = loan({ nyr: 4, sub: 1 });
+  hand(l.accrued, 0, 'subsidized: no in-school interest', 0);
+  hand(l.m, 250.03, 'pmt($22,000, 6.52%, 120)');
+});
+test('loan D8: with no in-school interest the payment is the plain amortized payment', () => {
+  const l = loan({ school: 0 });
+  hand(l.m, 62.51, 'pmt($5,500, 6.52%, 120)');
+  assert.ok(paysOff(5500, 0, 6.52, 120, l.m) <= 0.01);
+});
+test('loan D9: the shown payment always repays within the term', () => {
+  for (const amt of [500, 5500, 12000, 31000, 150000]) for (const school of [0, 1, 4, 6.5, 10]) for (const rate of [0, 3.5, 6.52, 9.08, 20]) for (const nyr of [1, 3, 6]) {
+    const l = loan({ amt, school, rate, nyr });
+    assert.ok(paysOff(l.borrowed, l.accrued, rate, l.n, l.m) <= 0.01, `${amt} × ${nyr}, ${school} yrs, ${rate}%`);
+    assert.ok(l.left <= 1e-6 && l.payments <= l.n);
+  }
 });
 
 /* ---------- Credit Card Payoff (Milestone 1) ----------

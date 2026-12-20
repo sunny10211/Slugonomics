@@ -85,6 +85,19 @@ New entries go at the top.
 - **Testing:** `node --test`: 52 tests, 51 pass, 0 fail, 1 todo (D). Smoke and playtest 40: PASSED. Comparison with `main`: every Card Payoff result differs because each now shows the estimated minimum (allowed); Quarter Budget and Off-Campus Move differ as before; Loan Cost, Paycheck and Savings are identical. Screenshots (`/mnt/project-files/milestone-1/qa/C/`): no errors or overflow in 4 languages at 1366, 820 and 390 px.
 - **Remaining risks:** real minimums vary by issuer (stated on the page); the warning's legal points need the consumer-credit reviewer (X4); es/ko/zh await native review.
 
+### D. Loan Cost: a payment that actually repays the loan (educational model)
+
+- **Why:** `loanPay`'s bisection ceiling was below the real answer whenever there was in-school interest, so it returned a payment that doesn't repay the loan (default $75.46, which leaves $336.19 after 120 months).
+- **Files and functions:**
+  - `assets/js/calc.js`: `loanPay` now searches between pmt(principal) and pmt(principal + in-school interest) and returns the exact level payment; new `loanSchedule` (pays the rounded payment, interest first, last payment smaller); `CALC.loancost` returns `exact`, `m` (rounded up to the cent), `total` (what paying `m` really costs), `last`, `payments`, `left`. The model comment states it is educational, not a servicing calculation.
+  - `index.html` `loancost:TOOL`: the monthly payment shows cents ($77.51); a new note in 4 languages says it's an estimate, not the servicer's bill, and names the assumptions (one disbursement a year, in-school interest not added to the balance when repayment starts, interest paid first, monthly not daily interest).
+  - `tests/calc.test.mjs`: tests D1–D9.
+- **Rounding:** the payment is rounded up to the cent so the loan is repaid within the term; totals are the sum of the actual payments.
+- **Conditional (founder question F9 / expert question X1):** D2, D4, D5 and D6 assume **no capitalization** when repayment starts. They are labelled CONDITIONAL in the test names and don't count toward acceptance until the reading is verified or approved. If capitalization applies, the default becomes $78.81 a month and $9,457.08 total, with the same code path.
+- **Changed expected values from Milestone 0:** the todo became D2 ($75.46 → $77.51). Milestone 0's check "total = m × 120" is replaced by "total = 119 × m + last payment", because the last payment is now smaller ($9,301.20 → $9,300.82 on the default). Fee, cash received, in-school interest, term tiers, the subsidized and no-school cases are unchanged.
+- **Testing:** `node --test`: 56 tests, 56 pass, 0 fail, 0 todo. Smoke and playtest 40: PASSED. Comparison with `main`: every Loan Cost result differs (the new note on every case; payment and totals when there is in-school interest); Paycheck and Savings are identical. Screenshots (`/mnt/project-files/milestone-1/qa/D/`): no errors or overflow, 4 languages, 3 widths.
+- **Remaining risks:** daily interest and per-term disbursements differ from the model (about +$0.98 and about $95.63 of in-school interest on the default, stated as model differences); RAP is mentioned but not modeled.
+
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)
