@@ -1420,6 +1420,7 @@ Object.assign(STR,{
  f_budget_fun:['Going out & fun per week','Salidas y diversión por semana','주당 외출·여가비','每周外出娱乐'],
  b_window:[(r,w,d)=>`${r}: ${w} weeks, from this aid payment to the next. Rent and monthly bills are due in weeks ${d}.`,(r,w,d)=>`${r}: ${w} semanas, de este pago de ayuda al siguiente. La renta y las cuentas mensuales se pagan en las semanas ${d}.`,(r,w,d)=>`${r}: 이번 학자금부터 다음 학자금까지 ${w}주. 월세와 월 고지서는 ${d}주차에 내요.`,(r,w,d)=>`${r}：从这笔助学金到下一笔，共 ${w} 周。房租和每月账单在第 ${d} 周支付。`],
  b_summer:[x=>`${x} of it is set aside for one summer month's rent.`,x=>`${x} se aparta para la renta de un mes de verano.`,x=>`그중 ${x}는 여름 한 달 월세로 따로 떼어 둬요.`,x=>`其中 ${x} 留作暑假一个月的房租。`],
+ b_legend_away:['Faded bars are weeks you\'re away.','Las barras más claras son las semanas que estás fuera.','흐린 막대는 떠나 있는 주예요.','颜色较浅的柱子是你不在的那几周。'],
  b_due_sr:['rent and bills due','se pagan renta y cuentas','월세·고지서 내는 주','交房租和账单'],b_away_sr:['away','fuera','떠나 있음','不在'],
  b_legend_due:['Underlined week numbers are when rent and monthly bills are due.','Los números de semana subrayados son cuando se pagan la renta y las cuentas mensuales.','밑줄 친 주차 숫자는 월세와 월 고지서를 내는 주예요.','带下划线的周数是交房租和每月账单的那一周。'],
  f_budget_term:['Which aid payment','¿Qué pago de ayuda?','어느 쿼터 학자금','哪一笔助学金'],j_fall:['Fall','Otoño','가을','秋季'],j_winter:['Winter','Invierno','겨울','冬季'],j_spring:['Spring','Primavera','봄','春季'],
@@ -1540,7 +1541,7 @@ const TOOLS={
    return {html:`<div class="eyebrow">${t('b_eyebrow')}</div><div class="big ${shortWeek==null?'':'warn'}">${head}</div>
    <p class="sub">${t('b_window',fmtShort({d:start,e:last}),W,due.join(', '))} ${t('b_spend',money(wk))}${summer>0?' '+t('b_summer',money(summer)):''}</p>
    <div class="wkchart" role="img" aria-label="${t('b_chart')}"><p class="cap">${t('b_chart')}</p><div class="plot" style="grid-template-columns:repeat(${W},1fr)"><div class="zero" style="top:${base}%"><span>$0</span></div>${bars}</div></div>
-   <p class="small muted">${t('b_legend')} ${t('b_legend_due')}</p>
+   <p class="small muted">${t('b_legend')} ${t('b_legend_due')}${awayWeeks.length?' '+t('b_legend_away'):''}</p>
    <table class="rows"><tr><td>${t('b_in')}</td><td class="n">${money(income)}</td></tr>
    <tr><td>${t('b_out')}</td><td class="n">${money(spend)}</td></tr>
    <tr class="tot"><td>${t('b_left')}</td><td class="n">${money(left)}</td></tr></table>${verdict}

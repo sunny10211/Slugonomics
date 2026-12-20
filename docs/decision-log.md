@@ -120,6 +120,7 @@ New entries go at the top.
   - "Make it through the quarter" decision: the guess question now uses the real fall window (answer $1,800 ÷ 15 = $120, was "$1,800 ÷ 11 ≈ $164" with a "10-week quarter" question); the learn card, the week-6 scenario (now week 10 of 15, five weeks to go, so the numbers still add up) and the first plan step divide by the weeks until the next aid payment.
   - Savings Goal hint: "Fall aid has to last 15 weeks; winter and spring aid, 12 each."
 - **Not changed:** the videos and their transcripts (`assets/videos-data.js`, `video/episodes/budget.str.js`) still say 11 weeks; changing their text without re-rendering would make captions disagree with the video. Listed as a follow-up with the planned video re-render.
+- **Also:** the budget chart legend says "Faded bars are weeks you're away" when there are weeks away (4 languages), so away weeks aren't shown by shade alone.
 - **Testing:** 62/62 tests, smoke and playtest 40 PASSED. Home demo checked at 1366, 820 and 390 px in 4 languages, two slider values each: no errors, no overflow (`/mnt/project-files/milestone-1/qa/A2/`).
 
 ---
