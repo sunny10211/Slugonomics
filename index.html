@@ -468,13 +468,15 @@ table.cmp td:nth-child(2){color:var(--muted)}
 .wkchart .cap{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:8px}
 .wkchart .plot{position:relative;display:grid;grid-template-columns:repeat(11,1fr);gap:4px;height:104px;margin:0 0 24px 22px}
 .wkchart .zero{position:absolute;left:0;right:0;border-top:1.5px solid var(--ink);z-index:1;pointer-events:none}
-.wkchart .zero span{position:absolute;right:100%;top:-.62em;padding-right:4px;font-size:.66rem;font-weight:700;color:var(--muted)}
+.wkchart .zero span{position:absolute;right:100%;top:-.62em;padding-right:4px;white-space:nowrap;font-size:.66rem;font-weight:700;color:var(--muted)}
 .wkchart .wk{position:relative;display:flex;flex-direction:column}
 .wkchart .col{position:relative;flex:1}
 .wkchart .col i{position:absolute;left:0;right:0;background:var(--good);border-radius:2px}
 .wkchart .wk.neg .col i{background:repeating-linear-gradient(135deg,var(--bad) 0 4px,var(--bad-bg) 4px 7px);box-shadow:inset 0 0 0 1.5px var(--bad)}
 .wkchart .wk>span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.68rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .wkchart .wk.neg>span{color:var(--bad)}
+.wkchart .wk>span.due{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.wkchart .wk.away .col i{opacity:.45}
 .goalbar{height:10px;border-radius:5px;background:var(--sunk);overflow:hidden;margin:16px 0 6px}
 .goalbar div{height:100%;background:var(--good);border-radius:5px}
 .dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;background:var(--ink);color:var(--paper);border-radius:12px;box-shadow:0 8px 28px rgba(16,37,31,.28);font-weight:650;font-size:.92rem;line-height:1.3}
@@ -1169,10 +1171,10 @@ const STR={
  plan_saved:['Saved numbers','Números guardados','저장한 숫자','保存的数字'],
  plan_open:['Open','Abrir','열기','打开'],
  plan_remove:['Remove','Quitar','삭제','移除'],
- b_eyebrow:['Will it last until finals?','¿Te alcanza hasta los finales?','기말까지 버틸 수 있을까요?','能撑到期末吗？'],
- b_all:['Lasts all 11 weeks','Alcanza las 11 semanas','11주 내내 버텨요','能撑满 11 周'],
+ b_eyebrow:['Will it last until your next aid payment?','¿Te alcanza hasta tu próximo pago de ayuda?','다음 학자금까지 버틸 수 있을까요?','能撑到下一笔助学金吗？'],
+ b_all:[w=>`Lasts all ${w} weeks`,w=>`Alcanza las ${w} semanas`,w=>`${w}주 내내 버텨요`,w=>`能撑满 ${w} 周`],
  b_runs:[w=>`Runs out in week ${w}`,w=>`Se acaba en la semana ${w}`,w=>`${w}주차에 바닥나요`,w=>`第 ${w} 周用完`],
- b_spend:[x=>`You spend about ${x} a week.`,x=>`Gastas unos ${x} por semana.`,x=>`일주일에 약 ${x}를 써요.`,x=>`你每周大约花 ${x}。`],
+ b_spend:[x=>`You spend about ${x} a week, plus rent and bills each month.`,x=>`Gastas unos ${x} por semana, más la renta y las cuentas cada mes.`,x=>`일주일에 약 ${x}를 쓰고, 매달 월세와 고지서가 따로 나가요.`,x=>`你每周大约花 ${x}，另外每月还有房租和账单。`],
  b_chart:['Money left at the end of each week','Dinero que te queda al final de cada semana','매주 말에 남는 돈','每周结束时剩下的钱'],
  b_legend:['A bar below the $0 line means you\'re out of money that week.','Una barra debajo de la línea de $0 significa que esa semana ya no tienes dinero.','$0 선 아래 막대는 그 주에 돈이 바닥났다는 뜻이에요.','柱子低于 $0 线，表示那一周钱已经用完。'],
  f_loancost_amt:['Amount you borrow each year','Cantidad que pides cada año','매년 빌리는 금액','每年借款金额'],
@@ -1415,12 +1417,22 @@ Object.assign(STR,{
  f_budget_phone:['Phone, subscriptions per month','Teléfono y suscripciones por mes','휴대폰·구독료 (월)','每月手机和订阅费'],
  f_budget_transport:['Transport per week','Transporte por semana','주당 교통비','每周交通费'],
  f_budget_fun:['Going out & fun per week','Salidas y diversión por semana','주당 외출·여가비','每周外出娱乐'],
- b_q11:['Quarter = 11 weeks (10 of classes + finals).','Trimestre = 11 semanas (10 de clases + finales).','쿼터 = 11주 (수업 10주 + 기말고사 주).','一个学季 = 11 周（10 周上课 + 期末周）。'],
+ b_window:[(r,w,d)=>`${r}: ${w} weeks, from this aid payment to the next. Rent and monthly bills are due in weeks ${d}.`,(r,w,d)=>`${r}: ${w} semanas, de este pago de ayuda al siguiente. La renta y las cuentas mensuales se pagan en las semanas ${d}.`,(r,w,d)=>`${r}: 이번 학자금부터 다음 학자금까지 ${w}주. 월세와 월 고지서는 ${d}주차에 내요.`,(r,w,d)=>`${r}：从这笔助学金到下一笔，共 ${w} 周。房租和每月账单在第 ${d} 周支付。`],
+ b_summer:[x=>`${x} of it is set aside for one summer month's rent.`,x=>`${x} se aparta para la renta de un mes de verano.`,x=>`그중 ${x}는 여름 한 달 월세로 따로 떼어 둬요.`,x=>`其中 ${x} 留作暑假一个月的房租。`],
+ b_due_sr:['rent and bills due','se pagan renta y cuentas','월세·고지서 내는 주','交房租和账单'],b_away_sr:['away','fuera','떠나 있음','不在'],
+ b_legend_due:['Underlined week numbers are when rent and monthly bills are due.','Los números de semana subrayados son cuando se pagan la renta y las cuentas mensuales.','밑줄 친 주차 숫자는 월세와 월 고지서를 내는 주예요.','带下划线的周数是交房租和每月账单的那一周。'],
+ f_budget_term:['Which aid payment','¿Qué pago de ayuda?','어느 쿼터 학자금','哪一笔助学金'],j_fall:['Fall','Otoño','가을','秋季'],j_winter:['Winter','Invierno','겨울','冬季'],j_spring:['Spring','Primavera','봄','春季'],
+ f_budget_summer:['My lease runs through summer','Mi contrato incluye el verano','임대 계약이 여름까지 이어져요','我的租约包括暑假'],
+ h_budget_summer:['Yes sets one month’s rent aside from each quarter’s aid, so the three summer rents are covered.','Sí aparta la renta de un mes de la ayuda de cada trimestre, para cubrir las tres rentas del verano.','예를 고르면 쿼터마다 학자금에서 한 달 월세를 떼어 두어 여름 석 달 월세를 대비해요.','选“是”会从每个学季的助学金中留出一个月房租，用来支付暑假三个月的房租。'],
+ f_budget_once:['One-time costs (books, fees)','Gastos únicos (libros, cuotas)','일회성 비용 (교재, 수수료)','一次性开支（书本、杂费）'],
+ h_budget_once:['Taken out the day your aid arrives.','Se descuentan el día que llega tu ayuda.','학자금이 들어오는 날 빠져나가요.','在助学金到账当天扣除。'],
+ f_budget_away:['Weeks away from Santa Cruz','Semanas fuera de Santa Cruz','산타크루즈를 떠나 있는 주','离开圣克鲁兹的周数'],
+ h_budget_away:['No job pay and no weekly costs those weeks. Fall: the last weeks (winter break). Winter and spring: the first weeks.','Esas semanas no hay pago del trabajo ni gastos semanales. Otoño: las últimas semanas (vacaciones de invierno). Invierno y primavera: las primeras.','그 주에는 아르바이트 수입도 주간 지출도 없어요. 가을은 마지막 주들(겨울방학), 겨울과 봄은 첫 주들이에요.','这几周没有打工收入，也没有每周开销。秋季是最后几周（寒假），冬季和春季是最开始几周。'],
  b_week:[i=>`Week ${i}`,i=>`Semana ${i}`,i=>`${i}주차`,i=>`第 ${i} 周`],
  b_in:['Money coming in this quarter','Dinero que entra este trimestre','이번 쿼터 들어오는 돈','本学季收入'],
  b_out:['Money going out this quarter','Dinero que sale este trimestre','이번 쿼터 나가는 돈','本学季支出'],
- b_left:['Left at finals week','Lo que queda en la semana de finales','기말고사 주에 남는 돈','期末周剩余'],
- b_good:[x=>`You make it through all 11 weeks with ${x} left over. Move some of it to savings for next quarter's books.`,x=>`Llegas al final de las 11 semanas con ${x} de sobra. Pasa una parte a tus ahorros para los libros del próximo trimestre.`,x=>`11주를 모두 버티고 ${x}가 남아요. 일부는 다음 쿼터 교재비로 저축해 두세요.`,x=>`你能撑完全部 11 周，还剩 ${x}。把一部分存起来，留作下学季的书本费。`],
+ b_left:['Left when your next aid arrives','Lo que queda cuando llega tu próxima ayuda','다음 학자금이 들어올 때 남는 돈','下一笔助学金到账时剩余'],
+ b_good:[(x,w)=>`You make it through all ${w} weeks with ${x} left over. Move some of it to savings for next quarter's books.`,(x,w)=>`Llegas al final de las ${w} semanas con ${x} de sobra. Pasa una parte a tus ahorros para los libros del próximo trimestre.`,(x,w)=>`${w}주를 모두 버티고 ${x}가 남아요. 일부는 다음 쿼터 교재비로 저축해 두세요.`,(x,w)=>`你能撑完全部 ${w} 周，还剩 ${x}。把一部分存起来，留作下学季的书本费。`],
  b_bad:[(w,x)=>`You run out in week ${w}. You're ${x} short for the quarter.`,(w,x)=>`Te quedas sin dinero en la semana ${w}. Te faltan ${x} para el trimestre.`,(w,x)=>`${w}주차에 돈이 바닥나요. 이번 쿼터에 ${x}가 부족해요.`,(w,x)=>`你会在第 ${w} 周用完钱，本学季缺口为 ${x}。`],
  b_even:[x=>`To break even, food + fun can total about <b>${x}</b> a week.`,x=>`Para no quedar en negativo, comida + diversión pueden sumar unos <b>${x}</b> por semana.`,x=>`적자를 피하려면 식비+여가비를 주당 약 <b>${x}</b> 이내로 맞추세요.`,x=>`想要收支平衡，伙食加娱乐每周大约可花 <b>${x}</b>。`],
  b_help:[' Before you reach for a credit card, check <a href="#resources">CalFresh and Slug Support</a>: many students qualify and don\'t know it.',' Antes de usar una tarjeta de crédito, revisa <a href="#resources">CalFresh y Slug Support</a>: muchos estudiantes califican y no lo saben.',' 신용카드를 쓰기 전에 <a href="#resources">CalFresh와 Slug Support</a>를 확인하세요. 자격이 되는데 모르는 학생이 많아요.',' 在动用信用卡之前，先看看<a href="#resources"> CalFresh 和 Slug Support</a>：很多学生符合条件却不知道。'],
@@ -1502,22 +1514,23 @@ function F(tool,o){const f={...o};Object.defineProperty(f,'l',{get(){return t('f
 function TOOL(id,o){Object.defineProperty(o,'name',{get(){return t('tn_'+id)}});Object.defineProperty(o,'blurb',{get(){return t('tb_'+id)}});o.fields=o.fields.map(f=>F(id,f));return o;}
 const TOOLS={
  budget:TOOL('budget',{ico:'🗓️',
-  fields:[{k:'aid',min:0,max:25000,step:50,v:1800,fmt:'$'},{k:'savings',min:0,max:50000,step:50,v:400,fmt:'$'},{k:'job',min:0,max:3000,step:10,v:150,fmt:'$'},{k:'family',min:0,max:5000,step:25,v:0,fmt:'$'},{k:'rent',min:0,max:6000,step:25,v:0,fmt:'$'},{k:'food',min:0,max:800,step:5,v:85,fmt:'$'},{k:'phone',min:0,max:800,step:5,v:60,fmt:'$'},{k:'transport',min:0,max:500,step:5,v:15,fmt:'$'},{k:'fun',min:0,max:1000,step:5,v:60,fmt:'$'}],
+  fields:[{k:'term',fmt:'choice',v:'fall',opts:['fall','winter','spring']},{k:'aid',min:0,max:25000,step:50,v:1800,fmt:'$'},{k:'savings',min:0,max:50000,step:50,v:400,fmt:'$'},{k:'job',min:0,max:3000,step:10,v:150,fmt:'$'},{k:'family',min:0,max:5000,step:25,v:0,fmt:'$'},{k:'rent',min:0,max:6000,step:25,v:0,fmt:'$'},{k:'summer',min:0,max:1,step:1,v:1,fmt:''},{k:'food',min:0,max:800,step:5,v:85,fmt:'$'},{k:'phone',min:0,max:800,step:5,v:60,fmt:'$'},{k:'transport',min:0,max:500,step:5,v:15,fmt:'$'},{k:'fun',min:0,max:1000,step:5,v:60,fmt:'$'},{k:'once',min:0,max:5000,step:10,v:0,fmt:'$'},{k:'away',min:0,max:4,step:1,v:0,fmt:'w'}],
   calc(v){
-   const {income,wk,spend,left,bals,shortWeek,safe}=CALC.budget(v);
+   const {W,start,last,due,awayWeeks,summer,income,wk,spend,left,bals,shortWeek,safe}=CALC.budget(v);
    const hi=Math.max(1,...bals),lo=Math.max(0,...bals.map(b=>-b)),R=hi+lo,base=hi/R*100;
    const bars=bals.map((b,i)=>{const h=Math.max(1.5,Math.abs(b)/R*100);const st=b>=0?`bottom:${100-base}%;height:${h}%`:`top:${base}%;height:${h}%`;
-    return `<div class="wk${b<0?' neg':''}"><div class="col"><i style="${st}"></i></div><span>${i+1}</span><em class="sr">${t('b_week',i+1)}: ${money(b)}</em></div>`;}).join('');
-   const head=shortWeek==null?t('b_all'):t('b_runs',shortWeek);
-   const verdict=left>=0?`<div class="verdict good">${t('b_good',money(left))}</div>`:`<div class="verdict bad">${t('b_bad',shortWeek,money(-left))}</div>`;
+    const dw=due.includes(i+1),aw=awayWeeks.includes(i+1);
+    return `<div class="wk${b<0?' neg':''}${aw?' away':''}"><div class="col"><i style="${st}"></i></div><span${dw?' class="due"':''}>${i+1}</span><em class="sr">${t('b_week',i+1)}${dw?' ('+t('b_due_sr')+')':''}${aw?' ('+t('b_away_sr')+')':''}: ${money(b)}</em></div>`;}).join('');
+   const head=shortWeek==null?t('b_all',W):t('b_runs',shortWeek);
+   const verdict=left>=0?`<div class="verdict good">${t('b_good',money(left),W)}</div>`:`<div class="verdict bad">${t('b_bad',shortWeek,money(-left))}</div>`;
    return {html:`<div class="eyebrow">${t('b_eyebrow')}</div><div class="big ${shortWeek==null?'':'warn'}">${head}</div>
-   <p class="sub">${t('b_spend',money(wk))} ${t('b_q11')}</p>
-   <div class="wkchart" role="img" aria-label="${t('b_chart')}"><p class="cap">${t('b_chart')}</p><div class="plot"><div class="zero" style="top:${base}%"><span>$0</span></div>${bars}</div></div>
-   <p class="small muted">${t('b_legend')}</p>
+   <p class="sub">${t('b_window',fmtShort({d:start,e:last}),W,due.join(', '))} ${t('b_spend',money(wk))}${summer>0?' '+t('b_summer',money(summer)):''}</p>
+   <div class="wkchart" role="img" aria-label="${t('b_chart')}"><p class="cap">${t('b_chart')}</p><div class="plot" style="grid-template-columns:repeat(${W},1fr)"><div class="zero" style="top:${base}%"><span>$0</span></div>${bars}</div></div>
+   <p class="small muted">${t('b_legend')} ${t('b_legend_due')}</p>
    <table class="rows"><tr><td>${t('b_in')}</td><td class="n">${money(income)}</td></tr>
    <tr><td>${t('b_out')}</td><td class="n">${money(spend)}</td></tr>
    <tr class="tot"><td>${t('b_left')}</td><td class="n">${money(left)}</td></tr></table>${verdict}
-   <p class="why" style="margin-top:12px">${t('b_even',money(Math.max(0,safe)))}${left<0?t('b_help'):''}</p>`,
+   <p class="why" style="margin-top:12px">${t('b_even',money(Math.max(0,safe??0)))}${left<0?t('b_help'):''}</p>`,
    sum:`${head} · ${t('b_left')}: ${money(left)}`};
   }}),
  loancost:TOOL('loancost',{ico:'🎓',

@@ -28,19 +28,47 @@ function loanPay(B,U,ratePct,n){const r=ratePct/100/12;if(B+U<=0)return 0;if(r==
  const ok=m=>{let b=B,u=U;for(let i=0;i<n;i++){u+=b*r;let p=m;const pu=Math.min(u,p);u-=pu;p-=pu;b-=Math.min(b,p);}return b+u<=.005;};
  let lo=pmt(B,ratePct,n),hi=pmt(B,ratePct,n)+U/n+1;for(let i=0;i<50;i++){const mid=(lo+hi)/2;ok(mid)?hi=mid:lo=mid;}return hi;}
 
+/* UCSC aid dates, 2026-27 (UCSC Financial Aid, Disbursement & Refunds). end = the next aid date, or for spring the
+   assumed end of the window (Monday Jun 14, 2027, so the last day counted is Sunday Jun 13: founder question F2). */
+const AID_WINDOWS={fall:{start:'2026-09-15',end:'2026-12-28'},winter:{start:'2026-12-28',end:'2027-03-22'},spring:{start:'2027-03-22',end:'2027-06-14'}};
+function budgetWindow(term){
+ const t=AID_WINDOWS[term]?term:'fall', D=86400000, ms=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+ const a=ms(AID_WINDOWS[t].start), b=ms(AID_WINDOWS[t].end), days=Math.round((b-a)/D), weeks=Math.ceil(days/7), due=[];
+ const d0=new Date(a);for(let y=d0.getUTCFullYear(),m=d0.getUTCMonth()+1;;m++){const f=Date.UTC(y,m,1);if(f>=b)break;if(f>a)due.push(Math.floor((f-a)/D/7)+1);}
+ // a window that starts on the 1st would pay that month's rent in week 1
+ if(d0.getUTCDate()===1)due.unshift(1);
+ return {term:t,start:AID_WINDOWS[t].start,last:new Date(b-D).toISOString().slice(0,10),days,weeks,due};
+}
+
 /* ==================== calculator models ====================
    Each takes the calculator's values (the same object index.html's TOOLS[id].calc receives) and returns numbers. */
 const CALC={
- /* Quarter Budget: does this quarter's money last 11 weeks? */
+ /* Quarter Budget (Milestone 1): does one aid payment last until the next one?
+    The period runs from a UCSC aid date to the next (AID_WINDOWS). Week k = days 7(k−1) to 7k−1 after the aid date.
+    Rent, phone and family money land in the week that holds the 1st of each month. All money is in integer cents.
+    v: aid, savings, job (per week), family (per month), rent, phone (per month), food, transport, fun (per week),
+       term ('fall'|'winter'|'spring'), away (weeks not in town: the last weeks in fall, the first weeks otherwise),
+       once (one-time costs, paid on the aid date), summer (1 = the lease runs through summer: one rent set aside). */
  budget(v){
-  const W=11, months=W/4.33;
-  const income=v.aid+v.savings+v.job*W+v.family*months;
-  const wk=v.food+v.transport+v.fun+(v.rent+v.phone)/4.33;
-  const spend=wk*W, left=income-spend;
-  let bal=v.aid+v.savings, shortWeek=null;const bals=[];
-  for(let i=1;i<=W;i++){bal+=v.job+v.family/4.33-wk;bals.push(bal);if(bal<0&&shortWeek==null)shortWeek=i;}
-  const safe=(income-(v.rent+v.phone)*months)/W - v.transport;
-  return {W,months,income,wk,spend,left,bals,shortWeek,safe};
+  const w=budgetWindow(v.term||'fall'), W=w.weeks, c=x=>Math.round((+x||0)*100);
+  const away=Math.max(0,Math.min(W-1,Math.round(+v.away||0)));
+  const awaySet=new Set();for(let i=0;i<away;i++)awaySet.add(w.term==='fall'?W-i:i+1);
+  const rentC=c(v.rent), phoneC=c(v.phone), famC=c(v.family), jobC=c(v.job), onceC=c(v.once);
+  const wkC=c(v.food)+c(v.transport)+c(v.fun);
+  const summerC=(v.summer==null?1:+v.summer)&&rentC>0?rentC:0;
+  const dues=w.due.length, inTown=W-away;
+  let bal=c(v.aid)+c(v.savings)-onceC-summerC; const opening=bal, bals=[]; let shortWeek=null;
+  for(let k=1;k<=W;k++){
+   if(w.due.includes(k))bal+=famC-rentC-phoneC;
+   if(!awaySet.has(k))bal+=jobC-wkC;
+   bals.push(bal/100); if(bal<0&&shortWeek==null)shortWeek=k;
+  }
+  const incomeC=c(v.aid)+c(v.savings)+jobC*inTown+famC*dues;
+  const spendC=wkC*inTown+(rentC+phoneC)*dues+onceC+summerC;
+  const safeC=inTown?Math.round((incomeC-(rentC+phoneC)*dues-summerC-onceC)/inTown)-c(v.transport):null;
+  return {term:w.term,W,days:w.days,start:w.start,last:w.last,due:w.due,away,awayWeeks:[...awaySet].sort((x,y)=>x-y),inTown,
+   opening:opening/100,summer:summerC/100,wk:wkC/100,monthly:(rentC+phoneC)/100,income:incomeC/100,spend:spendC/100,
+   left:(incomeC-spendC)/100,bals,shortWeek,safe:safeC==null?null:safeC/100};
  },
  /* Loan Cost: federal loan, fee, in-school interest, Tiered Standard repayment */
  loancost(v){

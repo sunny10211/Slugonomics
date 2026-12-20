@@ -22,13 +22,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const code = fs.readFileSync(path.join(root, 'assets/js/calc.js'), 'utf8');
-const L = vm.runInContext(code + '\n;({CALC,LOAN_RATE,ORIG_FEE,FED_STD,CA_STD,CA_CREDIT,SDI_R,MIN_WAGE,brTax,fedTax,caTax,pmt,tierTerm,loanPay})', vm.createContext({}));
+const L = vm.runInContext(code + '\n;({CALC,budgetWindow,AID_WINDOWS,LOAN_RATE,ORIG_FEE,FED_STD,CA_STD,CA_CREDIT,SDI_R,MIN_WAGE,brTax,fedTax,caTax,pmt,tierTerm,loanPay})', vm.createContext({}));
 const C = L.CALC;
 const near = (label, actual, expected, tol, msg) =>
   assert.ok(Math.abs(actual - expected) <= tol, `[${label}] ${msg}: expected ${expected} ± ${tol}, got ${actual}`);
 const hand = (actual, expected, msg, tol = 0.01) => near('hand', actual, expected, tol, msg);
 const snapshot = (actual, expected, msg, tol = 0.01) => near('snapshot', actual, expected, tol, msg);
 const check = (actual, expected, msg, tol = 1e-6) => near('check', actual, expected, tol, msg);
+// arrays made inside calc.js's sandbox have another realm's prototype, so compare their plain JSON copies
+const same = (actual, expected, msg) => assert.deepEqual(JSON.parse(JSON.stringify(actual)), expected, msg);
 
 /* ---------- official figures: hand, against the Sources page (checked Dec 2026) ---------- */
 test('official figures', () => {
@@ -62,27 +64,113 @@ test('Tiered Standard term by amount borrowed', () => {
   assert.deepEqual([24999, 25000, 49999, 50000, 99999, 100000].map(L.tierTerm), [10, 15, 15, 20, 20, 25]);
 });
 
-/* ---------- Quarter Budget ---------- */
-const budgetDefaults = { aid: 1800, savings: 400, job: 150, family: 0, rent: 0, food: 85, phone: 60, transport: 15, fun: 60 };
-test('budget: defaults last all 11 weeks', () => {
+/* ---------- Quarter Budget (Milestone 1: aid date to next aid date) ----------
+   Expected values: Milestone 1 acceptance test plan, section A (tests A0–A12), re-derived by an independent checker
+   written from the plan's rules (verify.py, project files), not from calc.js. Milestone 0's 11-week values are kept in
+   docs/decision-log.md. Weekly costs in town = food + transport + fun = 85 + 15 + 60 = $160. */
+const budgetDefaults = { aid: 1800, savings: 400, job: 150, family: 0, rent: 0, food: 85, phone: 60, transport: 15, fun: 60, term: 'fall', away: 0, once: 0, summer: 1 };
+const offCampus = { ...budgetDefaults, aid: 4500, rent: 1150 };
+test('budget A0: 2026-27 aid windows and the weeks rent is due', () => {
+  // hand: UCSC aid dates Sep 15, Dec 28, Mar 22; spring end Jun 13 assumed (founder question F2).
+  // fall 104 days → 15 weeks; the 1st of Oct/Nov/Dec is day 16/47/77 → weeks 3/7/12.
+  // winter 84 days → 12 weeks; Jan 1/Feb 1/Mar 1 = day 4/35/63 → weeks 1/6/10. spring 84 days; Apr 1/May 1/Jun 1 = day 10/40/71 → 2/6/11.
+  same(['fall', 'winter', 'spring'].map(t => { const w = L.budgetWindow(t); return [w.days, w.weeks, w.due]; }),
+    [[104, 15, [3, 7, 12]], [84, 12, [1, 6, 10]], [84, 12, [2, 6, 11]]]);
+  assert.equal(L.budgetWindow('fall').last, '2026-12-27');
+  assert.equal(L.budgetWindow('spring').last, '2027-06-13');
+});
+test('budget A1: defaults last the whole fall window', () => {
   const b = C.budget(budgetDefaults);
-  hand(b.wk, 173.86, 'weekly spend: 85 + 15 + 60 + 60÷4.33');
-  hand(b.income, 3850, 'income: 1,800 + 400 + 150×11', 0);
-  hand(b.left, 1937.58, 'left at finals: 3,850 − 11×173.857');
-  hand(b.safe, 321.14, 'break-even food + fun: (3,850 − 60×11÷4.33)÷11 − 15');
+  // Milestone 0 expected (11-week model): in 3,850, left 1,937.58, break-even 321.14, 11 balances.
+  hand(b.income, 4450, 'in: 1,800 + 400 + 150 × 15', 0);
+  hand(b.spend, 2580, 'out: 160 × 15 + 60 × 3 phone bills', 0);
+  hand(b.left, 1870, 'left: 4,450 − 2,580', 0);
+  hand(b.safe, 269.67, 'break-even food + fun: (4,450 − 180) ÷ 15 − 15 = 269.666… → half up');
   assert.equal(b.shortWeek, null);
-  assert.equal(b.bals.length, 11);
-  check(b.bals[10], b.left, 'week-by-week balance ends where the total does');
+  assert.equal(b.bals.length, 15);
+  check(b.bals[14], b.left, 'week-by-week balance ends where the total does');
 });
-test('budget: runs out in week 5 with $800 and no job', () => {
+test('budget A2: runs out in week 5 with $800 and no job', () => {
   const b = C.budget({ ...budgetDefaults, aid: 800, savings: 0, job: 0 });
-  assert.equal(b.shortWeek, 5);                        // hand: 800 − 4×173.86 = 104.6 ≥ 0, 800 − 5×173.86 < 0
-  hand(b.left, -1112.42, '800 − 11×173.857');
+  // hand: 800 −160 −160 −(160+60) −160 = 100 after week 4; −160 → −60 in week 5. Milestone 0: week 5, left −1,112.42.
+  same(b.bals.slice(0, 5), [640, 480, 260, 100, -60]);
+  assert.equal(b.shortWeek, 5);
+  hand(b.left, -1780, '800 − 2,400 − 180', 0);
 });
-test('budget: an off-campus student on a 12-month lease has to cover ~4 months of rent per refund',
-  { todo: 'Milestone 1, roadmap C1: the tool charges only 2.54 months of rent per quarter' }, () => {
-  const b = C.budget({ ...budgetDefaults, aid: 4500, rent: 1150 });
-  assert.ok(b.left < 200, `shows $${b.left.toFixed(0)} left; with 4 months of rent it is about $37`);
+test('budget A3: 12-month lease, $4,500 aid, $1,150 rent: short in week 13', () => {
+  const b = C.budget(offCampus);
+  // hand: opening 4,500 + 400 − 1,150 summer rent = 3,750; rent+phone 1,210 in weeks 3, 7, 12; +150 −160 every week.
+  // Replaces Milestone 0's todo ("left < $200"); today's 11-week tool showed $1,716 left.
+  hand(b.opening, 3750, 'opening balance', 0);
+  same(b.bals, [3740, 3730, 2510, 2500, 2490, 2480, 1260, 1250, 1240, 1230, 1220, 0, -10, -20, -30]);
+  hand(b.income, 7150, '4,500 + 400 + 2,250', 0);
+  hand(b.spend, 7180, '2,400 + 3,450 rent + 180 phone + 1,150 summer', 0);
+  hand(b.left, -30, '7,150 − 7,180', 0);
+  assert.equal(b.shortWeek, 13);                     // hand: week 12 ends at exactly $0.00, which is not short
+  hand(b.safe, 143, '(7,150 − 3,450 − 180 − 1,150) ÷ 15 − 15', 0);
+});
+test('budget A4: winter window (12 weeks, rent in weeks 1, 6, 10)', () => {
+  const b = C.budget({ ...offCampus, term: 'winter' });
+  hand(b.income, 6700, '4,500 + 400 + 150 × 12', 0);
+  hand(b.spend, 6700, '1,920 + 3,450 + 180 + 1,150', 0);
+  same(b.bals, [2530, 2520, 2510, 2500, 2490, 1270, 1260, 1250, 1240, 20, 10, 0]);
+  assert.equal(b.shortWeek, null);
+});
+test('budget A5: spring window (12 weeks, rent in weeks 2, 6, 11; window end assumed, F2)', () => {
+  const b = C.budget({ ...offCampus, term: 'spring' });
+  same(b.bals, [3740, 2520, 2510, 2500, 2490, 1270, 1260, 1250, 1240, 1230, 10, 0]);
+  hand(b.left, 0, 'same totals as winter', 0);
+  assert.equal(b.shortWeek, null);
+});
+test('budget A6: 9-month lease sets nothing aside for summer', () => {
+  const b = C.budget({ ...offCampus, summer: 0 });
+  hand(b.spend, 6030, '2,400 + 3,450 + 180', 0);
+  hand(b.left, 1120, '7,150 − 6,030', 0);
+  hand(b.safe, 219.67, '(7,150 − 3,450 − 180) ÷ 15 − 15 = 219.666… → half up');
+});
+test('budget A7: one-time costs come out on the aid date', () => {
+  const b = C.budget({ ...offCampus, once: 380 });
+  hand(b.left, -410, 'A3 − 380', 0);
+  hand(b.bals[11], -380, 'week 12: 0 − 380', 0);
+  assert.equal(b.shortWeek, 12);
+  hand(b.safe, 117.67, '(7,150 − 3,450 − 180 − 1,150 − 380) ÷ 15 − 15 = 117.666… → half up');
+});
+test('budget A8: 3 weeks away in fall = the last 3 weeks, no job pay and no weekly costs', () => {
+  const b = C.budget({ ...budgetDefaults, away: 3 });
+  same(b.awayWeeks, [13, 14, 15]);
+  hand(b.income, 4000, '1,800 + 400 + 150 × 12', 0);
+  hand(b.spend, 2100, '160 × 12 + 180', 0);
+  hand(b.left, 1900, '4,000 − 2,100', 0);
+  same(b.bals.slice(11), [1900, 1900, 1900, 1900]);
+  hand(b.safe, 303.33, '(4,000 − 180) ÷ 12 − 15 = 303.333… → half up');
+  same(C.budget({ ...budgetDefaults, term: 'winter', away: 2 }).awayWeeks, [1, 2]);  // rule: winter/spring = first weeks
+});
+test('budget A9: $3,000 aid, no savings, no job, $1,150 rent', () => {
+  const b = C.budget({ ...budgetDefaults, aid: 3000, savings: 0, job: 0, rent: 1150 });
+  hand(b.left, -4180, '3,000 − 7,180', 0);
+  hand(b.bals[3], 0, 'week 4 ends at $0.00', 0);
+  assert.equal(b.shortWeek, 5);
+});
+test('budget A10: totals agree with the week-by-week balances (A1–A9)', () => {
+  const cases = [budgetDefaults, { ...budgetDefaults, aid: 800, savings: 0, job: 0 }, offCampus, { ...offCampus, term: 'winter' },
+    { ...offCampus, term: 'spring' }, { ...offCampus, summer: 0 }, { ...offCampus, once: 380 }, { ...budgetDefaults, away: 3 },
+    { ...budgetDefaults, aid: 3000, savings: 0, job: 0, rent: 1150 }, { ...offCampus, family: 200, away: 2, term: 'winter' }];
+  for (const v of cases) {
+    const b = C.budget(v);
+    check(b.bals[b.W - 1], b.left, 'last balance = left', 1e-9);
+    check(b.income - b.spend, b.left, 'money in − money out = left', 1e-9);
+  }
+});
+test('budget A11: no rent means nothing set aside for summer', () => {
+  hand(C.budget({ ...budgetDefaults, summer: 1 }).summer, 0, 'rent $0 → summer $0', 0);
+});
+test('budget A12: a balance of exactly $0.00 is not short (integer cents)', () => {
+  const b = C.budget({ ...offCampus, term: 'winter' });
+  assert.equal(b.bals[11], 0); assert.equal(b.shortWeek, null);
+  // cents survive amounts that are not exact in binary floating point
+  const c = C.budget({ ...budgetDefaults, aid: 0.1, savings: 0.2, job: 0, food: 0.3, transport: 0, fun: 0, phone: 0, away: 14 });
+  hand(c.left, 0, '0.10 + 0.20 − 0.30 in cents', 0);
+  assert.equal(c.shortWeek, null);
 });
 
 /* ---------- Loan Cost ---------- */

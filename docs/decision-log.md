@@ -45,6 +45,20 @@ New entries go at the top.
 | F10, X4, X5 | Card-gift sentence; translations | Implemented as written in the plan; es/ko/zh await native review |
 | F11 | Five PRs or one | One PR with one commit per section, so each can be reviewed or reverted alone (five stacked PRs would each need Milestone 0 merged first) |
 
+### A. Quarter Budget: aid date to next aid date
+
+- **Why:** the 11-week tool spread rent over 4.33 weeks a month, so a 12-month lease paid only about 2.54 months of rent per quarter. With $4,500 aid and $1,150 rent it showed $1,716 left; the real answer is short in week 13 (A3).
+- **Files and functions:**
+  - `assets/js/calc.js`: new `AID_WINDOWS` (2026-27 aid dates) and `budgetWindow(term)` (days, weeks, due weeks from the calendar); `CALC.budget(v)` rewritten in integer cents with the approved weekly order.
+  - `index.html`: `budget:TOOL` gets four new fields (which aid payment, lease runs through summer, one-time costs, weeks away); the chart draws one bar per week of the window, underlines due weeks, dims away weeks, and its screen-reader text names due and away weeks. Text changed in 4 languages: `b_eyebrow`, `b_all`, `b_spend`, `b_left`, `b_good`; `b_q11` ("Quarter = 11 weeks") replaced by `b_window`; new `b_summer`, `b_due_sr`, `b_away_sr`, `b_legend_due`, field labels and hints. CSS: the chart's fixed 11 columns now come from the window; due-week and away-week styles; the "$0" axis label no longer wraps.
+  - `tests/calc.test.mjs`: tests A0–A12.
+- **Rounding:** all money in integer cents; break-even rounded half up to the cent; nothing else is rounded.
+- **Changed expected values (from Milestone 0):** defaults: in $3,850 → $4,450, left $1,937.58 → $1,870.00, break-even $321.14 → $269.67, 11 → 15 balances. $800 with no job: short week 5 (unchanged), left −$1,112.42 → −$1,780.00. The Milestone 0 todo ("left < $200") is now A3 with exact values. All values match the plan and `verify.py`, which was written before this code.
+- **Unchanged:** existing field defaults and ranges, money formatting, chart look, every other calculator. A share link or saved plan without the new fields opens with their defaults (fall, lease through summer, $0, 0 weeks).
+- **Not changed yet (founder question F1):** the home-page demo, the decision trail ("11 weeks including finals"), the quarter path's "10-week quarter" quiz and the savings hint ("a quarter is about 11 weeks") still describe 11 weeks.
+- **Testing:** `node --test`: 40 tests, 36 pass, 0 fail, 4 todo (the remaining todos belong to B, C, D). Smoke: PASSED (168 loads). Playtest 40: PASSED. Comparison with `main` (same inputs, 4 languages, all six calculators): only Quarter Budget output differs (12 of 116 outputs). Screenshots at 1366, 820 and 390 px in 4 languages: no page errors, no horizontal overflow (`/mnt/project-files/milestone-1/qa/A/`).
+- **Remaining risks:** spring end date is assumed (F2, A5 conditional); rent is assumed due on the 1st; the new es/ko/zh text needs native review (X5); 15 bars are narrower on phones (checked at 390 px, readable).
+
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)
