@@ -13,6 +13,22 @@ New entries go at the top.
 **Approved baseline:** the revised Milestone 1 acceptance test plan (founder authorization, 20 Dec 2026, 12:03 AM PT), plan doc https://claude.ai/artifact/1gHiMZmNDinSFL1sUHuLnv. Expected values come from that plan and from an independent checker written from the plan's rules (`/mnt/project-files/milestone-1/scratch/verify.py`, project files), never from this code.
 **Order:** A Quarter Budget, B Off-Campus Move, C Card Payoff, D Loan Cost, E card-gift scenes (founder's order).
 
+### Milestone 1 verification (branch head, 20 December 2026)
+
+| Check | Result |
+|---|---|
+| `node --test tests/*.test.mjs` | 62 tests: 62 pass, 0 fail, 0 todo (was 25 pass, 5 todo). No test removed; all 5 Milestone 0 todos are now real tests (A3, B6, C7, C10, D2). |
+| `node tests/smoke.js` | PASSED: 168 route loads (42 routes × 4 languages) |
+| `node tests/playtest/ci.js 40` | PASSED: 0 money mismatches, 0 forced lates, daily runs repeatable |
+| Same inputs through `main` and this branch (6 calculators, 29 cases, 4 languages) | 80 outputs differ, all in Quarter Budget, Off-Campus Move, Card Payoff and Loan Cost; Paycheck, Savings and the two Off-Campus cases with no months away or gap (9/9, 12/12) are identical (36 outputs) |
+| 2,400 random calculator inputs in the page | 0 outputs with NaN, undefined, Infinity or null; no page errors |
+| 5,000 random cases through `calc.js` | 0 invariant failures (budget totals = last balance, short week = first negative week, goal ≥ minimum) |
+| Screenshots: all 6 calculators at 1366, 820 and 390 px in 4 languages, home demo, decision page | no page errors, no horizontal overflow (`/mnt/project-files/milestone-1/qa/`) |
+| Accessibility spot checks | every calculator input labelled, radio groups labelled, results announced in the live region, new chart states named in screen-reader text and the legend |
+| Independent values | every A–D expected value matches `verify.py` (exact fractions), written before the code; one plan value corrected (C2, see C) |
+
+**Still conditional or open:** D2, D4–D6 (capitalization, F9/X1); A0/A5 spring end date (F2); es/ko/zh wording (X5); card and card-gift wording review (X4); videos still say 11 weeks (need re-render).
+
 ### Baseline before any change (branch head `157f1c7`)
 
 | Check | Result |
