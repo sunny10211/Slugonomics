@@ -970,6 +970,7 @@ footer .sharetoggle .linkbtn{color:var(--band-text)}
 <script src="assets/paths-i18n.js"></script>
 <script src="assets/legal.js"></script>
 <script src="assets/videos-data.js"></script>
+<script src="assets/js/calc.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -1398,21 +1399,8 @@ const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"
 const PICON={aid:'cap',credit:'card',paycheck:'cash',lease:'house',quarter:'cal',habit:'cup'};
 const TICON={budget:'cal',loancost:'cap',cardpayoff:'card',paycalc:'cash',savegoal:'jar',rent:'house'};
 /* ==================== official figures ====================
-   Every value here is listed with its source on the Sources page (#sources). Checked December 2026.
-   Paychecks use 2027 rules because they apply from January 1, 2027. California hasn't published its 2027
-   tax schedule yet (FTB posts it late in the year), so the 2026 schedule is the latest available. */
-const LOAN_RATE=6.52;      // Direct Loans for undergrads, first disbursed Jul 1 2026 – Jun 30 2027 (FSA GENERAL-26-33)
-const ORIG_FEE=0.01057;    // Direct Loan origination fee, Oct 1 2026 – Oct 1 2027 (FSA GENERAL-26-28)
-const FED_STD=16600;       // federal standard deduction, single, tax year 2027 (IRS Rev. Proc. 2026-35)
-const CA_STD=5900, CA_CREDIT=158; // California standard deduction and personal exemption credit, single, 2026 (FTB)
-const SDI_R=0.014;         // CA SDI withholding rate, 2027, no wage cap (EDD). UC doesn't participate in SDI.
-const MIN_WAGE=17.40;      // California minimum wage from Jan 1 2027 (DIR release 2026-66)
-const FED_BR=[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[1e12,.37]]; // single, 2027
-const CA_BR=[[11456,.01],[27157,.02],[42861,.04],[59498,.06],[75197,.08],[384109,.093],[460927,.103],[768213,.113],[1e12,.123]]; // single, 2026
-function brTax(x,br){let t=0,p=0;for(const[top,r]of br){if(x<=p)break;t+=(Math.min(x,top)-p)*r;p=top;}return t;}
-const fedTax=inc=>brTax(Math.max(0,inc-FED_STD),FED_BR);
-const caTax=inc=>Math.max(0,brTax(Math.max(0,inc-CA_STD),CA_BR)-CA_CREDIT);
-function pmt(P,ratePct,months){const r=ratePct/100/12;if(P<=0)return 0;if(r===0)return P/months;return P*r/(1-Math.pow(1+r,-months));}
+   The figures (LOAN_RATE, FED_STD, MIN_WAGE…), the tax and loan helpers and the math behind every calculator
+   live in assets/js/calc.js, loaded just before this script. Update a figure there AND its row in SRC below. */
 
 /* ==================== tools ==================== */
 Object.assign(STR,{
@@ -1516,16 +1504,10 @@ const TOOLS={
  budget:TOOL('budget',{ico:'🗓️',
   fields:[{k:'aid',min:0,max:25000,step:50,v:1800,fmt:'$'},{k:'savings',min:0,max:50000,step:50,v:400,fmt:'$'},{k:'job',min:0,max:3000,step:10,v:150,fmt:'$'},{k:'family',min:0,max:5000,step:25,v:0,fmt:'$'},{k:'rent',min:0,max:6000,step:25,v:0,fmt:'$'},{k:'food',min:0,max:800,step:5,v:85,fmt:'$'},{k:'phone',min:0,max:800,step:5,v:60,fmt:'$'},{k:'transport',min:0,max:500,step:5,v:15,fmt:'$'},{k:'fun',min:0,max:1000,step:5,v:60,fmt:'$'}],
   calc(v){
-   const W=11, months=W/4.33;
-   const income=v.aid+v.savings+v.job*W+v.family*months;
-   const wk=v.food+v.transport+v.fun+(v.rent+v.phone)/4.33;
-   const spend=wk*W, left=income-spend;
-   let bal=v.aid+v.savings, shortWeek=null;const bals=[];
-   for(let i=1;i<=W;i++){bal+=v.job+v.family/4.33-wk;bals.push(bal);if(bal<0&&shortWeek==null)shortWeek=i;}
+   const {income,wk,spend,left,bals,shortWeek,safe}=CALC.budget(v);
    const hi=Math.max(1,...bals),lo=Math.max(0,...bals.map(b=>-b)),R=hi+lo,base=hi/R*100;
    const bars=bals.map((b,i)=>{const h=Math.max(1.5,Math.abs(b)/R*100);const st=b>=0?`bottom:${100-base}%;height:${h}%`:`top:${base}%;height:${h}%`;
     return `<div class="wk${b<0?' neg':''}"><div class="col"><i style="${st}"></i></div><span>${i+1}</span><em class="sr">${t('b_week',i+1)}: ${money(b)}</em></div>`;}).join('');
-   const safe=(income-(v.rent+v.phone)*months)/W - v.transport;
    const head=shortWeek==null?t('b_all'):t('b_runs',shortWeek);
    const verdict=left>=0?`<div class="verdict good">${t('b_good',money(left))}</div>`:`<div class="verdict bad">${t('b_bad',shortWeek,money(-left))}</div>`;
    return {html:`<div class="eyebrow">${t('b_eyebrow')}</div><div class="big ${shortWeek==null?'':'warn'}">${head}</div>
@@ -1541,10 +1523,7 @@ const TOOLS={
  loancost:TOOL('loancost',{ico:'🎓',
   fields:[{k:'amt',min:500,max:150000,step:250,v:5500,fmt:'$'},{k:'nyr',min:1,max:6,step:1,v:1,fmt:'y'},{k:'rate',min:0,max:20,step:.01,v:LOAN_RATE,fmt:'%'},{k:'school',min:0,max:10,step:.5,v:4,fmt:'y'},{k:'sub',min:0,max:1,step:1,v:0,fmt:''}],
   calc(v){
-   const N=Math.max(1,Math.round(v.nyr)),borrowed=v.amt*N,fee=borrowed*ORIG_FEE,got=borrowed-fee;
-   let accrued=0;if(!v.sub)for(let k=0;k<N;k++)accrued+=v.amt*v.rate/100*Math.max(0,v.school-k);
-   const P=borrowed+accrued,term=tierTerm(borrowed),n=term*12;
-   const m=loanPay(borrowed,accrued,v.rate,n),total=m*n,ratio=total/got;
+   const {N,borrowed,fee,got,accrued,P,term,m,total,ratio,per1000,monthlyInt}=CALC.loancost(v);
    return {html:`<div class="eyebrow">${t('l_monthly')}</div><div class="big">${money(m)}<span class="small muted"> ${t('l_for',term)}</span></div>
    <p class="sub">${t('l_tier',term,money(borrowed))}</p>
    <table class="rows"><tr><td>${N>1?t('l_borrowN',N):t('l_borrow')}</td><td class="n">${money(borrowed)}</td></tr>
@@ -1556,17 +1535,13 @@ const TOOLS={
    <div class="bars"><div class="bar"><span>${t('l_got')}</span><div class="track"><div class="fill good" style="width:${Math.min(100,got/total*100)}%"></div></div><b>${money(got)}</b></div>
    <div class="bar"><span>${t('l_repay')}</span><div class="track"><div class="fill bad" style="width:100%"></div></div><b>${money(total)}</b></div></div>
    <div class="verdict ${ratio>1.6?'bad':'meh'}">${t('l_ratio',money(ratio,2))}</div>
-   <p class="why" style="margin-top:12px">${t('l_each',money(total/borrowed*1000))}${v.sub?'':t('l_int',money(v.amt*v.rate/100/12))}${t('l_rap')}</p>`,
+   <p class="why" style="margin-top:12px">${t('l_each',money(per1000))}${v.sub?'':t('l_int',money(monthlyInt))}${t('l_rap')}</p>`,
    sum:`${money(m)}${t('per_mo')} · ${t('l_total')}: ${money(total)}`};
   }}),
  cardpayoff:TOOL('cardpayoff',{ico:'💳',
   fields:[{k:'bal',min:100,max:50000,step:50,v:1200,fmt:'$'},{k:'apr',min:0,max:36,step:.25,v:22.5,fmt:'%'},{k:'pay',min:25,max:5000,step:5,v:40,fmt:'$'},{k:'goal',min:1,max:60,step:1,v:12,fmt:'mo'}],
   calc(v){
-   const r=v.apr/100/12;
-   function run(payFn){let b=v.bal,i=0,m=0;while(b>0.005&&m<600){const int=b*r;i+=int;b+=int;const p=Math.min(b,payFn(b));if(p<=int&&m>0){return{m:Infinity,i};}b-=p;m++;}return{m,i};}
-   const mine=run(()=>v.pay);
-   const minimum=run(b=>Math.max(25,b*.01+b*r));
-   const G=Math.max(1,Math.round(v.goal)),goalPay=Math.ceil(pmt(v.bal,v.apr,G)*100)/100,goal=run(()=>goalPay);
+   const {mine,minimum,G,goalPay,goal}=CALC.cardpayoff(v);
    const fmtM=m=>m===Infinity?t('c_never'):m>=24?t('c_yrs',(m/12).toFixed(1)):t('c_mo',m);
    const maxI=Math.max(mine.i,minimum.i,goal.i,1);
    const row=(label,o,cls)=>`<div class="bar"><span>${label}</span><div class="track"><div class="fill ${cls}" style="width:${o.m===Infinity?100:Math.max(3,o.i/maxI*100)}%"></div></div><b>${o.m===Infinity?'∞':money(o.i)}</b></div>`;
@@ -1582,25 +1557,19 @@ const TOOLS={
  paycalc:TOOL('paycalc',{ico:'💵',
   fields:[{k:'job',fmt:'choice',v:'campus',opts:['campus','off','gig']},{k:'wage',min:MIN_WAGE,max:150,step:.1,v:18,fmt:'$'},{k:'hours',min:1,max:80,step:1,v:12,fmt:'h'},{k:'weeks',min:1,max:52,step:1,v:40,fmt:'w'}],
   calc(v){
-   const gw=v.wage*v.hours*2, annual=v.wage*v.hours*v.weeks;
-   if(v.job==='gig'){
-    const se=annual*.9235>=400?annual*.9235*.153:0, adj=annual-se/2;
-    const ti=Math.max(0,adj-FED_STD), fed=brTax(ti-.2*Math.min(adj,ti),FED_BR), ca=caTax(adj);
-    const tax=se+fed+ca, rate=annual?tax/annual:0, aside=gw*rate, keep=gw-aside;
+   const P=CALC.paycalc(v);
+   if(P.gig){
+    const {gw,tax,aside,keep,seCheck,fedCheck,caCheck}=P;
     return {html:`<div class="eyebrow">${t('g_take')}</div><div class="big">${money(gw,2)}</div><p class="sub">${t('g_from',v.hours,money(v.wage,2))}</p>
-    <table class="rows"><tr><td>${t('g_se')}</td><td class="n">${neg(se*gw/Math.max(annual,1))}</td></tr>
-    <tr><td>${t('g_fed')}</td><td class="n">${neg(fed*gw/Math.max(annual,1))}</td></tr>
-    <tr><td>${t('g_ca')}</td><td class="n">${neg(ca*gw/Math.max(annual,1))}</td></tr>
+    <table class="rows"><tr><td>${t('g_se')}</td><td class="n">${neg(seCheck)}</td></tr>
+    <tr><td>${t('g_fed')}</td><td class="n">${neg(fedCheck)}</td></tr>
+    <tr><td>${t('g_ca')}</td><td class="n">${neg(caCheck)}</td></tr>
     <tr class="tot"><td>${t('g_keep')}</td><td class="n">${money(keep,2)}</td></tr></table>
     <div class="verdict meh">${t('g_verdict',money(aside,2),money(tax))}${tax>=1000?t('g_quarterly'):''}</div>
     <p class="why" style="margin-top:12px">${t('g_why')}</p>`,
     sum:`${t('g_set')}: ${money(aside,2)} / ${money(gw,2)}`};
    }
-   const campus=v.job==='campus', ann=gw*26;
-   const wFed=fedTax(ann)/26, wSt=caTax(ann)/26, sdi=campus?0:gw*SDI_R, ss=campus?0:gw*.062, med=campus?0:gw*.0145;
-   const net=gw-wFed-wSt-sdi-ss-med;
-   const periods=v.weeks/2;
-   const refund=(wFed*periods-fedTax(annual))+(wSt*periods-caTax(annual));
+   const {gw,annual,campus,wFed,wSt,sdi,ss,med,net,refund}=P;
    return {html:`<div class="eyebrow">${t('p_take')}</div><div class="big">${money(net,2)}</div><p class="sub">${t('p_from',money(gw,2),v.hours,money(v.wage,2))}</p>
    <table class="rows"><tr><td>${t('p_gross')}</td><td class="n">${money(gw,2)}</td></tr>
    <tr><td>${t('p_fed')}</td><td class="n">${neg(wFed)}</td></tr>
@@ -1617,12 +1586,9 @@ const TOOLS={
  savegoal:TOOL('savegoal',{ico:'🫙',
   fields:[{k:'goal',min:50,max:50000,step:50,v:1000,fmt:'$'},{k:'have',min:0,max:50000,step:25,v:0,fmt:'$'},{k:'weeks',min:1,max:260,step:1,v:25,fmt:'w'},{k:'apy',min:0,max:10,step:.05,v:0,fmt:'%'}],
   calc(v){
-   const n=Math.max(1,Math.round(v.weeks)), rw=Math.pow(1+v.apy/100,1/52)-1, g=Math.pow(1+rw,n);
-   const gap=v.goal-v.have*g;
-   if(gap<=0)return {html:`<div class="eyebrow">${t('sg_need')}</div><div class="big">$0</div><div class="verdict good">${t('sg_done')}</div>`,sum:t('sg_done')};
-   const w=rw?gap*rw/(g-1):gap/n, put=w*n, earned=Math.max(0,v.goal-v.have-put);
-   const R=Math.ceil((w+.01)/5)*5;let b=v.have,k=0;while(b<v.goal&&k<2000){b=b*(1+rw)+R;k++;}
-   const pct=Math.min(100,v.have/v.goal*100);
+   const S_=CALC.savegoal(v);
+   if(S_.done)return {html:`<div class="eyebrow">${t('sg_need')}</div><div class="big">$0</div><div class="verdict good">${t('sg_done')}</div>`,sum:t('sg_done')};
+   const {n,w,put,earned,R,k,pct}=S_;
    return {html:`<div class="eyebrow">${t('sg_need')}</div><div class="big">${money(w,2)}<span class="small muted"> ${t('per_week')}</span></div>
    <p class="sub">${t('sg_for',money(v.goal),n)}</p>
    <div class="goalbar" aria-hidden="true"><div style="width:${pct}%"></div></div><p class="small muted">${t('sg_have',money(v.have),Math.round(pct))}</p>
@@ -1637,12 +1603,8 @@ const TOOLS={
  rent:TOOL('rent',{ico:'🏠',
   fields:[{k:'rent',min:400,max:6000,step:25,v:1150,fmt:'$'},{k:'util',min:0,max:800,step:5,v:90,fmt:'$'},{k:'deposit',min:0,max:12000,step:50,v:1150,fmt:'$'},{k:'lease',min:6,max:12,step:1,v:12,fmt:'mo'},{k:'school',min:6,max:12,step:1,v:9,fmt:'mo'},{k:'commute',min:0,max:1000,step:5,v:30,fmt:'$'},{k:'ins',min:0,max:100,step:1,v:15,fmt:'$'}],
   calc(v){
-   const monthly=v.rent+v.util+v.commute+v.ins;
-   const year=monthly*v.lease - (v.lease>v.school?v.commute*(v.lease-v.school):0);
-   const perSchoolMonth=year/v.school;
-   const moveIn=v.deposit+v.rent+(v.util>0?50:0);
-   const empty=v.rent*Math.max(0,v.lease-v.school);
-   const dep=v.deposit>v.rent*2+.5?`<div class="verdict bad">${t('r_dep_over',money(v.rent*2))}</div>`:v.deposit>v.rent+.5?`<div class="verdict meh">${t('r_dep_hi',money(v.rent))}</div>`:'';
+   const {monthly,year,perSchoolMonth,moveIn,empty,depOver,depHigh}=CALC.rent(v);
+   const dep=depOver?`<div class="verdict bad">${t('r_dep_over',money(v.rent*2))}</div>`:depHigh?`<div class="verdict meh">${t('r_dep_hi',money(v.rent))}</div>`:'';
    return {html:`<div class="eyebrow">${t('r_true')}</div><div class="big">${money(perSchoolMonth)}</div><p class="sub">${t('r_vs',money(v.rent))}</p>
    <table class="rows"><tr><td>${t('r_all')}</td><td class="n">${money(monthly)}${t('per_mo')}</td></tr>
    <tr><td>${t('r_year')}</td><td class="n">${money(year)}</td></tr>
@@ -1653,12 +1615,6 @@ const TOOLS={
    sum:`${t('r_true')}: ${money(perSchoolMonth)}${t('per_mo')}`};
   }})
 };
-/* Tiered Standard plan (loans made on or after July 1, 2026): term set by principal balance */
-function tierTerm(b){return b<25000?10:b<50000?15:b<100000?20:25;}
-/* Unpaid in-school interest isn't capitalized when repayment starts (federal rule since July 2023): it sits beside the principal, gets paid first, and doesn't earn interest itself. */
-function loanPay(B,U,ratePct,n){const r=ratePct/100/12;if(B+U<=0)return 0;if(r===0)return (B+U)/n;
- const ok=m=>{let b=B,u=U;for(let i=0;i<n;i++){u+=b*r;let p=m;const pu=Math.min(u,p);u-=pu;p-=pu;b-=Math.min(b,p);}return b+u<=.005;};
- let lo=pmt(B,ratePct,n),hi=pmt(B,ratePct,n)+U/n+1;for(let i=0;i<50;i++){const mid=(lo+hi)/2;ok(mid)?hi=mid:lo=mid;}return hi;}
 
 const numFmt=x=>(+(+x).toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});
 const numParse=s=>parseFloat(String(s).replace(/[,\s$%]/g,''));

@@ -1,16 +1,13 @@
-name: Slug College playtest
+name: Tests
+# Runs on every pull request (Milestone 0, docs/decision-log.md). Before December 2026 this workflow
+# only ran the Slug College playtest, and only when Slug College files changed.
 on:
   pull_request:
-    paths:
-      - "slug-college.html"
-      - "assets/college-shop/**"
-      - "assets/campus-updates.js"
-      - "tests/playtest/**"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  playtest:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -18,7 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Calculator math (node --test)
+        run: node --test tests/*.test.mjs
       - name: Install Playwright
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-      - name: Play 40 full runs
+      - name: Every route in four languages (smoke test)
+        run: node tests/smoke.js
+      - name: Slug College, 40 full runs (playtest)
         run: node tests/playtest/ci.js 40
