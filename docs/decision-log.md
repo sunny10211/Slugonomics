@@ -9,7 +9,8 @@ New entries go at the top.
 ## Milestone 1: financial accuracy (started 20 December 2026)
 
 **Branch:** `claude/milestone-1-financial-accuracy`, created from `claude/milestone-0-safety-net` @ `157f1c7`.
-**Why not from `main`:** the founder asked for a branch from the latest `main` after Milestone 0 is merged. On 20 Dec 2026 PR #15 (Milestone 0) is **still open and not merged**; `main` is `49f68c9`. Milestone 1 needs `assets/js/calc.js` and the test files, which exist only on the Milestone 0 branch, so this branch is stacked on it. Once PR #15 is merged, this branch is rebased onto `main` with no other change. Nothing is merged or deployed, and `main` is untouched.
+**Rebased (20 Dec 2026, 11:39 AM PT):** the founder approved merging PR #15; it was merged into `main` as `149860b` (merge commit, so Milestone 0's commits keep the hashes cited below), and this branch was rebased onto it with no conflicts. PR #16 now targets `main`.
+**Why it started off `main`:** the founder asked for a branch from the latest `main` after Milestone 0 is merged. On 20 Dec 2026 PR #15 (Milestone 0) is **still open and not merged**; `main` is `49f68c9`. Milestone 1 needs `assets/js/calc.js` and the test files, which exist only on the Milestone 0 branch, so this branch is stacked on it. Once PR #15 is merged, this branch is rebased onto `main` with no other change. Nothing is merged or deployed, and `main` is untouched.
 **Approved baseline:** the revised Milestone 1 acceptance test plan (founder authorization, 20 Dec 2026, 12:03 AM PT), plan doc https://claude.ai/artifact/1gHiMZmNDinSFL1sUHuLnv. Expected values come from that plan and from an independent checker written from the plan's rules (`/mnt/project-files/milestone-1/scratch/verify.py`, project files), never from this code.
 **Order:** A Quarter Budget, B Off-Campus Move, C Card Payoff, D Loan Cost, E card-gift scenes (founder's order).
 
