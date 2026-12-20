@@ -6,6 +6,47 @@ New entries go at the top.
 
 ---
 
+## Milestone 1: financial accuracy (started 20 December 2026)
+
+**Branch:** `claude/milestone-1-financial-accuracy`, created from `claude/milestone-0-safety-net` @ `157f1c7`.
+**Why not from `main`:** the founder asked for a branch from the latest `main` after Milestone 0 is merged. On 20 Dec 2026 PR #15 (Milestone 0) is **still open and not merged**; `main` is `49f68c9`. Milestone 1 needs `assets/js/calc.js` and the test files, which exist only on the Milestone 0 branch, so this branch is stacked on it. Once PR #15 is merged, this branch is rebased onto `main` with no other change. Nothing is merged or deployed, and `main` is untouched.
+**Approved baseline:** the revised Milestone 1 acceptance test plan (founder authorization, 20 Dec 2026, 12:03 AM PT), plan doc https://claude.ai/artifact/1gHiMZmNDinSFL1sUHuLnv. Expected values come from that plan and from an independent checker written from the plan's rules (`/mnt/project-files/milestone-1/scratch/verify.py`, project files), never from this code.
+**Order:** A Quarter Budget, B Off-Campus Move, C Card Payoff, D Loan Cost, E card-gift scenes (founder's order).
+
+### Baseline before any change (branch head `157f1c7`)
+
+| Check | Result |
+|---|---|
+| `node --test tests/*.test.mjs` | 30 tests: 25 pass, 0 fail, 5 todo |
+| `node tests/smoke.js` | PASSED: 168 route loads (42 routes × 4 languages), 43 links |
+| `node tests/playtest/ci.js 40` | PASSED: 0 money mismatches, daily runs repeatable |
+| GitHub CI "Tests" on `157f1c7` | success |
+
+### Approved formulas and rules (from the plan)
+
+- **Money:** calculator math for A, B and C is done in integer cents. Rounding is stated per value below; nothing is rounded mid-calculation unless stated.
+- **A. Quarter Budget:** the period runs from one UCSC aid date to the next (fall Sep 15 to Dec 27, 2026: 104 days, 15 weeks; winter Dec 28 to Mar 21: 84 days, 12 weeks; spring Mar 22 to Jun 13, 2027: 84 days, 12 weeks). Week k covers days 7(k−1) to 7k−1 after the aid date. Rent, phone and family money land in the week holding the 1st of each month (fall weeks 3, 7, 12; winter 1, 6, 10; spring 2, 6, 11). Opening balance = aid + checking − one-time costs − one rent set aside for summer when the lease runs through summer. Each week: on a due week, − rent − phone + family; then, if in town, + job pay − weekly costs. "Short" = the first week whose ending balance is below $0.00 ($0.00 is not short). Weeks away: the last N weeks in fall, the first N in winter and spring. Break-even food + fun per week = (money in − rent − monthly bills − summer rent − one-time) ÷ weeks in town − transport, rounded half up to the cent.
+- **B. Off-Campus Move:** total = (rent + utilities + insurance) × lease months + transport × months here + (rent + utilities + insurance) × max(0, months here − lease months). Per month = total ÷ months here, rounded half up to the cent. Away cost = (rent + utilities + insurance) × max(0, lease − months here).
+- **C. Card Payoff:** estimated minimum (an educational estimate, not any issuer's formula): new balance N = balance + this month's interest; if N ≤ $25, the minimum is N; otherwise max($25, 1% × N + interest), rounded up to the cent. Three payment states: at or above the minimum; between the interest and the minimum ("below the minimum"); at or below the interest ("doesn't cover the interest"). The goal payment is never below the first month's estimated minimum.
+- **D. Loan Cost (educational model, not a servicing calculation):** in-school interest is simple interest by year of borrowing, **not capitalized**; payments go to unpaid interest first, then principal (34 CFR 685.211); one disbursement per year; level monthly payment over the Tiered Standard term, rounded up to the cent so the loan is repaid within the term. **D2 ($77.51) stays conditional** until the no-capitalization reading is verified or approved; if capitalized, the expected values are $78.81 and $9,457.08.
+- **E. Card-gift scenes:** 12 CFR 1026.57(c) bars the issuer from offering a tangible item to a student to apply on or near campus. The student does nothing unlawful. Scenes show the rule and the CFPB complaint link; gift rewards are removed.
+
+### Unresolved questions carried into implementation (not silently decided)
+
+| # | Question | What this branch does until answered |
+|---|---|---|
+| F1 | Refund-window period instead of 11 weeks | Implemented in the calculator (approved baseline). Home-page demo, decision trail and other "11 weeks" text are **not** changed until the founder confirms. |
+| F2 | Spring window end | Sunday Jun 13, 2027 (assumed); A5 marked conditional |
+| F3 | One summer rent set aside per quarter on a 12-month lease | Implemented as a yes/no field, default yes |
+| F5 | Optional "rent after your lease" field (B9) | Built as recommended, defaulting to the current rent |
+| F6 | $50 utility setup | Kept unchanged, labelled as an estimate |
+| F7, F8 | Estimated minimum; 124-month figure in the warning | Implemented as recommended |
+| F9 / X1 | Capitalization when repayment starts | $77.51 used; D2 conditional |
+| F10, X4, X5 | Card-gift sentence; translations | Implemented as written in the plan; es/ko/zh await native review |
+| F11 | Five PRs or one | One PR with one commit per section, so each can be reviewed or reverted alone (five stacked PRs would each need Milestone 0 merged first) |
+
+---
+
 ## Milestone 0 corrections after the independent review (20 December 2026)
 
 **Why:** an independent review of PR #15 (`/mnt/project-files/milestone-0/independent-review.md`, project files) found two problems. The founder approved fixing both on the same branch (founder message, 19 Dec 2026, 11:09 PM PT):
