@@ -1466,8 +1466,14 @@ Object.assign(STR,{
  c_neverv:['Your payment doesn\'t even cover the interest. The balance will never shrink.','Tu pago ni siquiera cubre los intereses. El saldo nunca va a bajar.','상환액이 이자도 못 따라가요. 잔액이 절대 줄지 않아요.','你的还款连利息都不够，欠款永远不会减少。'],
  c_andpay:[(i,b)=>`and pay <b>${i}</b> in interest on a ${b} balance.`,(i,b)=>`y pagas <b>${i}</b> en intereses por un saldo de ${b}.`,(i,b)=>`${b} 잔액에 대해 이자로 <b>${i}</b>를 내요.`,(i,b)=>`而 ${b} 的欠款要付 <b>${i}</b> 利息。`],
  c_by:['Interest paid by strategy','Intereses pagados según la estrategia','상환 방법별 이자','不同还款方式的利息'],
- c_min:['Minimum only','Solo el mínimo','최소 금액만','只还最低'],
+ c_min:['Estimated minimum only','Solo el mínimo estimado','예상 최소 금액만','只还预估最低'],
  c_plan:['Your plan','Tu plan','내 계획','你的方案'],
+ c_estmin:[x=>`Estimated minimum this month: <b>${x}</b> (1% of the balance plus interest, at least $25). Your statement shows your card's real minimum.`,x=>`Pago mínimo estimado este mes: <b>${x}</b> (1% del saldo más intereses, al menos $25). Tu estado de cuenta muestra el mínimo real de tu tarjeta.`,x=>`이번 달 예상 최소 결제액: <b>${x}</b> (잔액의 1% + 이자, 최소 $25). 실제 최소 결제액은 카드 명세서에서 확인하세요.`,x=>`本月预估最低还款：<b>${x}</b>（余额的 1% 加利息，至少 $25）。真实的最低还款额以你的账单为准。`],
+ c_belowbig:['Below the minimum','Por debajo del mínimo','최소 결제액 미달','低于最低还款'],
+ c_belowey:[x=>`At ${x}/mo:`,x=>`Pagando ${x}/mes:`,x=>`월 ${x}씩 내면:`,x=>`每月还 ${x}：`],
+ c_below:[(x,m)=>`That's below the estimated minimum (${x}). Paying less than the minimum counts as a missed payment: the card can charge a late fee (never more than the minimum due), and once it's 30 days late it can go on your credit report for up to 7 years. At this amount the balance would take ${m} to clear.`,(x,m)=>`Eso es menos que el mínimo estimado (${x}). Pagar menos del mínimo cuenta como un pago atrasado: la tarjeta puede cobrar un cargo por atraso (nunca más que el mínimo a pagar) y, después de 30 días de atraso, puede aparecer en tu historial de crédito hasta 7 años. Con este monto, el saldo tardaría ${m} en pagarse.`,(x,m)=>`예상 최소 결제액(${x})보다 적어요. 최소 금액보다 적게 내면 연체로 처리돼요. 연체료가 붙을 수 있고(최소 결제액보다 많을 수는 없어요), 30일이 지나면 신용 기록에 최대 7년간 남을 수 있어요. 이 금액이면 잔액을 다 갚는 데 ${m}이 걸려요.`,(x,m)=>`这低于预估最低还款（${x}）。还款少于最低额会被算作逾期：发卡机构可以收取滞纳金（不会超过最低应还额），逾期满 30 天后可能在信用报告上保留最多 7 年。按这个金额，还清需要 ${m}。`],
+ c_missed:[x=>` It's also below the estimated minimum (${x}), so every month counts as a missed payment.`,x=>` Además es menos que el mínimo estimado (${x}), así que cada mes cuenta como un pago atrasado.`,x=>` 예상 최소 결제액(${x})보다도 적어서 매달 연체로 처리돼요.`,x=>` 这也低于预估最低还款（${x}），所以每个月都算逾期。`],
+ c_goalmin:[(n,x,m)=>`Paying it off in ${n} months would mean paying less than the minimum. Pay at least the estimated minimum, ${x}/mo: that clears it in ${m}.`,(n,x,m)=>`Pagarla en ${n} meses significaría pagar menos que el mínimo. Paga al menos el mínimo estimado, ${x}/mes: así terminas en ${m}.`,(n,x,m)=>`${n}개월에 나눠 갚으면 최소 결제액보다 적게 내게 돼요. 적어도 예상 최소 결제액인 월 ${x}를 내세요. 그러면 ${m} 만에 다 갚아요.`,(n,x,m)=>`分 ${n} 个月还清意味着每月少于最低还款。至少按预估最低还款每月 ${x} 还，这样 ${m} 就能还清。`],
  c_paying:[x=>`Paying ${x}/mo`,x=>`Pagando ${x}/mes`,x=>`월 ${x} 상환`,x=>`每月还 ${x}`],
  c_why:['The real move: pay the <b>statement balance</b> in full every month and you pay $0 in interest. Set autopay for the statement balance, not the minimum.','La jugada real: paga el <b>saldo del estado de cuenta</b> completo cada mes y pagas $0 de intereses. Programa el pago automático por el saldo del estado de cuenta, no por el mínimo.','정답은 이거예요: 매달 <b>청구서 금액</b>을 전액 갚으면 이자는 $0. 자동이체를 최소 금액이 아니라 청구서 전액으로 설정하세요.','真正的做法是：每月全额还清<b>账单金额</b>，利息就是 $0。自动还款要设成账单全额，而不是最低还款额。'],
 
@@ -1560,18 +1566,20 @@ const TOOLS={
  cardpayoff:TOOL('cardpayoff',{ico:'💳',
   fields:[{k:'bal',min:100,max:50000,step:50,v:1200,fmt:'$'},{k:'apr',min:0,max:36,step:.25,v:22.5,fmt:'%'},{k:'pay',min:25,max:5000,step:5,v:40,fmt:'$'},{k:'goal',min:1,max:60,step:1,v:12,fmt:'mo'}],
   calc(v){
-   const {mine,minimum,G,goalPay,goal}=CALC.cardpayoff(v);
+   const {mine,minimum,G,goalRaw,goalPay,goal,minFirst,state}=CALC.cardpayoff(v);
    const fmtM=m=>m===Infinity?t('c_never'):m>=24?t('c_yrs',(m/12).toFixed(1)):t('c_mo',m);
    const maxI=Math.max(mine.i,minimum.i,goal.i,1);
    const row=(label,o,cls)=>`<div class="bar"><span>${label}</span><div class="track"><div class="fill ${cls}" style="width:${o.m===Infinity?100:Math.max(3,o.i/maxI*100)}%"></div></div><b>${o.m===Infinity?'∞':money(o.i)}</b></div>`;
-   return {html:`<div class="eyebrow">${t('c_free',money(v.pay))}</div><div class="big ${mine.m===Infinity?'warn':''}">${fmtM(mine.m)}</div>
-   ${mine.m===Infinity?`<div class="verdict bad">${t('c_neverv')}</div>`:`<p class="sub">${t('c_andpay',money(mine.i),money(v.bal))}</p>`}
-   <div class="verdict good">${t('c_goal',G,money(goalPay,2))}${t('c_goalint',money(goal.i))}</div>
+   const mm=money(minFirst,2), planM=state==='ok'?fmtM(mine.m):state==='below'?t('c_belowbig'):t('c_never');
+   return {html:`<div class="eyebrow">${state==='below'?t('c_belowey',money(v.pay)):t('c_free',money(v.pay))}</div><div class="big ${state!=='ok'?'warn':''}">${state==='below'?t('c_belowbig'):fmtM(mine.m)}</div>
+   <p class="sub">${t('c_estmin',mm)}</p>
+   ${state==='interest'?`<div class="verdict bad">${t('c_neverv')}${t('c_missed',mm)}</div>`:state==='below'?`<div class="verdict bad">${t('c_below',mm,fmtM(mine.m))}</div>`:mine.m===Infinity?`<div class="verdict bad">${t('c_neverv')}</div>`:`<p class="sub">${t('c_andpay',money(mine.i),money(v.bal))}</p>`}
+   <div class="verdict good">${goalPay>goalRaw?t('c_goalmin',G,mm,fmtM(goal.m)):t('c_goal',G,money(goalPay,2))}${t('c_goalint',money(goal.i))}</div>
    <div class="eyebrow" style="margin-top:18px">${t('c_by')}</div>
    <div class="bars">${row(t('c_min'),minimum,'bad')}${row(t('c_plan'),mine,'')}${row(t('c_paying',money(goalPay)),goal,'good')}</div>
-   <table class="rows"><tr><td>${t('c_min')}</td><td class="n">${fmtM(minimum.m)}</td></tr><tr><td>${t('c_plan')}</td><td class="n">${fmtM(mine.m)}</td></tr><tr><td>${t('c_paying',money(goalPay))}</td><td class="n">${fmtM(goal.m)}</td></tr></table>
+   <table class="rows"><tr><td>${t('c_min')}</td><td class="n">${fmtM(minimum.m)}</td></tr><tr><td>${t('c_plan')}</td><td class="n">${planM}</td></tr><tr><td>${t('c_paying',money(goalPay))}</td><td class="n">${fmtM(goal.m)}</td></tr></table>
    <p class="why">${t('c_why')}</p>`,
-   sum:`${fmtM(mine.m)} · ${t('c_paying',money(goalPay))} → ${t('c_mo',G)}`};
+   sum:`${planM} · ${t('c_paying',money(goalPay))} → ${goalPay>goalRaw?fmtM(goal.m):t('c_mo',G)}`};
   }}),
  paycalc:TOOL('paycalc',{ico:'💵',
   fields:[{k:'job',fmt:'choice',v:'campus',opts:['campus','off','gig']},{k:'wage',min:MIN_WAGE,max:150,step:.1,v:18,fmt:'$'},{k:'hours',min:1,max:80,step:1,v:12,fmt:'h'},{k:'weeks',min:1,max:52,step:1,v:40,fmt:'w'}],

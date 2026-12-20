@@ -72,6 +72,19 @@ New entries go at the top.
 - **Testing:** `node --test`: 46 tests, 43 pass, 0 fail, 3 todo (C and D). Smoke and playtest 40: PASSED. Comparison with `main`: rent outputs differ only where the plan allows: cases with months away gain the new utilities-and-insurance row (defaults, 10/9, deposit case), and the gap cases (9/12, 6/12) show the corrected cost; 9/9 and 12/12 are identical. Screenshots in 4 languages at 1366, 820 and 390 px: no errors, no overflow (`/mnt/project-files/milestone-1/qa/B/`).
 - **Remaining risks:** the gap is priced at the student's current utilities and insurance; real short-term housing (sublets, hotels) can cost more, which is why the field exists. es/ko/zh text awaits native review.
 
+### C. Card Payoff: estimated minimum, payment states, goal floor
+
+- **Why:** the tool accepted a payment below any real minimum as a normal plan ($25 on $1,200 at 22.5% showed a payoff time), computed the minimum-only line from the balance before interest, and could suggest a goal payment below the minimum ($3.62 a month on $100 at 36%).
+- **Files and functions:**
+  - `assets/js/calc.js` `CALC.cardpayoff(v)`: `estMin` (the approved estimate, rounded up to the cent), `state` ('ok' / 'below' / 'interest'), `belowMinimum`, `coversInterest`, `minFirst`, `goalRaw`, and `goalPay` floored at the first month's estimated minimum. The minimum-only run pays `estMin` each month.
+  - `index.html` `cardpayoff:TOOL`: every result shows "Estimated minimum this month" with how it's estimated and that the statement shows the real minimum; "Minimum only" is now "Estimated minimum only"; a below-minimum payment gets a warning (missed payment, late fee capped at the minimum due, reported after 30 days for up to 7 years) with the payoff time only inside the warning (F8); a payment that doesn't cover the interest also says it's below the minimum; a floored goal explains why. 4 languages.
+  - `tests/calc.test.mjs`: tests C1–C14 (Milestone 0's five card tests kept as C1/C2/C11, C14, C12, and the two todos as C7 and C10).
+- **Rounding:** each month's estimated minimum and the goal payment are rounded up to the cent. Interest inside the month-by-month loops stays unrounded, as in Milestone 0 (integer-cent interest would change the approved C1 values; not done).
+- **Correction to the approved plan (disclosed, not silent):** the plan's C2 value, 89 months / **$1,159.61**, came from the plan checker's loop, which paid the minimum *without* rounding it up to the cent each month. The approved rule rounds it up. Re-running the independent checker with the rule applied (exact fractions, new block at the end of `verify.py`) gives 89 months / **$1,159.28**, which is what the code produces. The month count is unchanged. The same fix moves the $3,000 at 24% minimum-only interest from $4,801.71 to $4,800.41 (not an acceptance test).
+- **Changed expected values from Milestone 0:** minimum-only 88 months / $1,138.36 → 89 / $1,159.28. Everything else in the Milestone 0 card tests is unchanged (45 months, $580.16, $112.61, 12 months, never at $20, 0% case).
+- **Testing:** `node --test`: 52 tests, 51 pass, 0 fail, 1 todo (D). Smoke and playtest 40: PASSED. Comparison with `main`: every Card Payoff result differs because each now shows the estimated minimum (allowed); Quarter Budget and Off-Campus Move differ as before; Loan Cost, Paycheck and Savings are identical. Screenshots (`/mnt/project-files/milestone-1/qa/C/`): no errors or overflow in 4 languages at 1366, 820 and 390 px.
+- **Remaining risks:** real minimums vary by issuer (stated on the page); the warning's legal points need the consumer-credit reviewer (X4); es/ko/zh await native review.
+
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)

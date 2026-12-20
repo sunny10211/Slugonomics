@@ -211,36 +211,82 @@ test('loan: $28,000 borrowed moves to a 15-year term', () => {
   hand(l.accrued, 4564, 'each year accrues until repayment: 7,000 × 6.52% × (4 + 3 + 2 + 1)', 1e-6);
 });
 
-/* ---------- Credit Card Payoff ---------- */
-test('card: $1,200 at 22.5% paying $40 a month', () => {
-  const c = C.cardpayoff({ bal: 1200, apr: 22.5, pay: 40, goal: 12 });
-  // snapshot: 45-month loops. The audit's finance review re-ran its own monthly model and got 45 months / $580
-  // (and 45 months / $589 with daily compounding), but these exact cents come from the code.
+/* ---------- Credit Card Payoff (Milestone 1) ----------
+   Expected values: acceptance test plan section C (C1–C14), re-derived by verify.py with exact fractions.
+   Estimated minimum (educational estimate): N = balance + interest; N if N ≤ $25, else max($25, 1% × N + interest), rounded up to the cent.
+   Correction to the plan, recorded in docs/decision-log.md: the plan's C2 interest ($1,159.61) came from a checker loop that
+   did not round each month's minimum up to the cent. Under the approved rule (rounded up), verify.py's recheck gives
+   89 months / $1,159.28; the month count is unchanged. */
+const card = v => C.cardpayoff({ bal: 1200, apr: 22.5, pay: 40, goal: 12, ...v });
+test('card C1: $1,200 at 22.5% paying $40 a month', () => {
+  const c = card({});
+  // snapshot: 45-month loop (also reproduced by verify.py: 45 months, $580.16)
   snapshot(c.mine.m, 45, 'months to pay off', 0);
   snapshot(c.mine.i, 580.16, 'interest paid');
-  snapshot(c.minimum.m, 88, 'minimum only (max($25, 1% + interest)): months', 0);
-  snapshot(c.minimum.i, 1138.36, 'minimum only: interest');
-  hand(c.goalPay, 112.61, 'pmt($1,200, 22.5%, 12) = 112.602…, rounded up to the cent');
-  snapshot(c.goal.m, 12, 'the goal payment pays it off in 12 months', 0);
+  hand(c.minFirst, 34.73, 'first estimated minimum (C3)');
+  assert.equal(c.state, 'ok');
 });
-test('card: a payment that does not cover the interest never pays off', () => {
-  // hand: $1,200 × 22.5% ÷ 12 = $22.50 interest a month > $20 payment
-  assert.equal(C.cardpayoff({ bal: 1200, apr: 22.5, pay: 20, goal: 12 }).mine.m, Infinity);
+test('card C2: paying only the estimated minimum', () => {
+  const c = card({});
+  // Milestone 0 (old formula on the balance before interest): 88 months, $1,138.36.
+  snapshot(c.minimum.m, 89, 'months (verify.py: 89)', 0);
+  snapshot(c.minimum.i, 1159.28, 'interest (verify.py recheck with each minimum rounded up: $1,159.28)');
 });
-test('card: 0% APR is plain division with no interest', () => {
-  const c = C.cardpayoff({ bal: 1200, apr: 0, pay: 100, goal: 12 });
+test('card C3–C6: estimated minimum', () => {
+  hand(card({}).minFirst, 34.73, '22.50 interest; N 1,222.50; 12.225 + 22.50 = 34.725 → up');
+  hand(card({ bal: 3000, apr: 24 }).minFirst, 90.60, '60.00 interest; N 3,060; 30.60 + 60.00', 0);
+  hand(card({ bal: 100, apr: 36 }).minFirst, 25, '3.00; N 103; 1.03 + 3.00 = 4.03 < 25', 0);
+  hand(card({ bal: 20 }).minFirst, 20.38, '0.375; N 20.375 ≤ 25 → the whole new balance, up to the cent', 0);
+});
+test('card C7: a payment below the required minimum is flagged as a missed payment', () => {
+  // Replaces the Milestone 0 todo. 22.50 interest < $25 < $34.73 minimum.
+  const c = card({ pay: 25 });
+  assert.equal(c.belowMinimum, true); assert.equal(c.coversInterest, true); assert.equal(c.state, 'below');
+  snapshot(c.mine.m, 124, 'shown only inside the warning (founder question F8); verify.py: 124 months', 0);
+  snapshot(c.mine.i, 1898.82, 'verify.py: $1,898.82');
+});
+test('card C8: a payment that only matches the interest never pays off', () => {
+  const c = card({ bal: 3000, apr: 24, pay: 60 });
+  assert.equal(c.state, 'interest');                  // hand: 60 ≤ 3,000 × 2% = 60.00
+  assert.equal(c.mine.m, Infinity);
+});
+test('card C9: the goal payment is floored at the estimated minimum', () => {
+  const c = card({ goal: 60 });
+  hand(c.goalRaw, 33.49, 'pmt($1,200, 22.5%, 60) = 33.4847… → up');
+  hand(c.goalPay, 34.73, 'max(33.49, 34.73)', 0);
+  snapshot(c.goal.m, 57, 'verify.py: 57 months', 0);
+  snapshot(c.goal.i, 751.35, 'verify.py: $751.35');
+});
+test('card C10: the goal payment is never below the required minimum', () => {
+  // Replaces the Milestone 0 todo ($100 at 36% over 60 months suggested $3.62).
+  const c = C.cardpayoff({ bal: 100, apr: 36, pay: 25, goal: 60 });
+  hand(c.goalPay, 25, 'max(3.62, 25.00)', 0);
+  snapshot(c.goal.m, 5, 'verify.py: 5 months', 0);
+  snapshot(c.goal.i, 8.20, 'verify.py: $8.20');
+});
+test('card C11: 12-month goal', () => {
+  const c = card({});
+  hand(c.goalPay, 112.61, 'pmt($1,200, 22.5%, 12) = 112.602… → up');
+  snapshot(c.goal.m, 12, 'pays off in 12 months', 0);
+  snapshot(c.goal.i, 151.22, 'verify.py: $151.22');
+});
+test('card C12: 0% APR is plain division with no interest', () => {
+  const c = card({ apr: 0, pay: 100 });
   hand(c.mine.m, 12, '1,200 ÷ 100', 0);
   hand(c.mine.i, 0, 'no interest at 0%', 0);
 });
-test('card: a payment below the required minimum is flagged as a missed payment',
-  { todo: 'Milestone 1, roadmap C3: the tool treats it as a valid plan' }, () => {
-  const c = C.cardpayoff({ bal: 1200, apr: 22.5, pay: 25, goal: 12 });   // required minimum ≈ $35
-  assert.equal(c.belowMinimum, true);
+test('card C13: the estimated minimum never rises while paying only the minimum', () => {
+  const r = 22.5 / 1200, upC = x => Math.ceil(+(x * 100).toFixed(6)) / 100;
+  let b = 1200, last = Infinity;
+  while (b > 0.005) {   // rule written out here, separately from calc.js
+    const i = b * r, N = b + i, m = N <= 25 ? upC(N) : upC(Math.max(25, N * 0.01 + i));
+    assert.ok(m <= last + 1e-9, `minimum rose from ${last} to ${m}`); last = m; b = N - Math.min(N, m);
+  }
 });
-test('card: the goal payment is never below the required minimum',
-  { todo: 'Milestone 1, roadmap C3: $100 at 36% over 60 months suggests $3.62/mo' }, () => {
-  const c = C.cardpayoff({ bal: 100, apr: 36, pay: 25, goal: 60 });
-  assert.ok(c.goalPay >= 25, `goal payment $${c.goalPay}`);
+test('card C14: a payment that does not cover the interest never pays off', () => {
+  // hand: $1,200 × 22.5% ÷ 12 = $22.50 interest a month > $20 payment (Milestone 0 test, now also state "interest")
+  const c = card({ pay: 20 });
+  assert.equal(c.mine.m, Infinity); assert.equal(c.state, 'interest'); assert.equal(c.belowMinimum, true);
 });
 
 /* ---------- Paycheck ---------- */

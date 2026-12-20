@@ -79,15 +79,23 @@ const CALC={
   const per1000=total/borrowed*1000, monthlyInt=v.amt*v.rate/100/12;
   return {N,borrowed,fee,got,accrued,P,term,n,m,total,ratio,per1000,monthlyInt};
  },
- /* Credit Card Payoff: your payment vs the minimum vs paying it off in `goal` months.
-    Each run: {m: months to pay off (Infinity = never), i: total interest} */
+ /* Credit Card Payoff (Milestone 1): your payment vs the estimated minimum vs paying it off in `goal` months.
+    Estimated minimum (an educational estimate, not any issuer's formula; each card agreement sets its own):
+    new balance N = balance + this month's interest; N if N ≤ $25, else max($25, 1% × N + interest), rounded UP to the cent.
+    Interest inside the month-by-month runs is kept unrounded, as in Milestone 0.
+    state: 'ok' (payment ≥ estimated minimum), 'below' (covers the interest but is below the minimum: a missed payment),
+           'interest' (doesn't cover the interest: never pays off). Each run: {m: months (Infinity = never), i: interest}. */
  cardpayoff(v){
-  const r=v.apr/100/12;
-  function run(payFn){let b=v.bal,i=0,m=0;while(b>0.005&&m<600){const int=b*r;i+=int;b+=int;const p=Math.min(b,payFn(b));if(p<=int&&m>0){return{m:Infinity,i};}b-=p;m++;}return{m,i};}
+  const r=v.apr/100/12, upCent=x=>Math.ceil(+(x*100).toFixed(6))/100;
+  const estMin=b=>{const int=b*r,N=b+int;return N<=25?upCent(N):upCent(Math.max(25,N*.01+int));};
+  function run(payFn){let b=v.bal,i=0,m=0;while(b>0.005&&m<600){const need=estMin(b),int=b*r;i+=int;b+=int;const p=Math.min(b,payFn(need));if(p<=int&&m>0){return{m:Infinity,i};}b-=p;m++;}return{m,i};}
+  const minFirst=estMin(v.bal), intFirst=v.bal*r;
+  const belowMinimum=v.pay<minFirst-1e-9, coversInterest=v.pay>intFirst+1e-9;
+  const state=!coversInterest?'interest':belowMinimum?'below':'ok';
   const mine=run(()=>v.pay);
-  const minimum=run(b=>Math.max(25,b*.01+b*r));
-  const G=Math.max(1,Math.round(v.goal)),goalPay=Math.ceil(pmt(v.bal,v.apr,G)*100)/100,goal=run(()=>goalPay);
-  return {r,mine,minimum,G,goalPay,goal};
+  const minimum=run(need=>need);
+  const G=Math.max(1,Math.round(v.goal)),goalRaw=upCent(pmt(v.bal,v.apr,G)),goalPay=Math.max(goalRaw,minFirst),goal=run(()=>goalPay);
+  return {r,mine,minimum,G,goalRaw,goalPay,goal,minFirst,intFirst,belowMinimum,coversInterest,state};
  },
  /* Paycheck: two-week take-home. Gig work = self-employment tax set-aside; campus/off-campus = withholding + refund estimate */
  paycalc(v){
