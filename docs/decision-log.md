@@ -35,7 +35,7 @@ New entries go at the top.
 
 | # | Question | What this branch does until answered |
 |---|---|---|
-| F1 | Refund-window period instead of 11 weeks | Implemented in the calculator (approved baseline). Home-page demo, decision trail and other "11 weeks" text are **not** changed until the founder confirms. |
+| F1 | Refund-window period instead of 11 weeks | Implemented in the calculator; **confirmed by the founder** (20 Dec 2026), so the home demo and other "11 weeks" text were updated too (see "A follow-up"). |
 | F2 | Spring window end | Sunday Jun 13, 2027 (assumed); A5 marked conditional |
 | F3 | One summer rent set aside per quarter on a 12-month lease | Implemented as a yes/no field, default yes |
 | F5 | Optional "rent after your lease" field (B9) | Built as recommended, defaulting to the current rent |
@@ -110,6 +110,17 @@ New entries go at the top.
   - New `tests/scenes.test.mjs`: E1–E6 (source checks, label "check").
 - **Testing:** `node --test`: 62 tests, 62 pass, 0 fail, 0 todo. Smoke: PASSED. Playtest 40: PASSED (0 errors, daily runs repeatable). The decision page renders the rule and the working link in all four languages after picking the risky option (`/mnt/project-files/milestone-1/qa/E/`); college-sim, slug-college, slug-life and on-hold load with no page errors.
 - **Remaining risks:** the games are English-only, so the rule is English there; removing +2 social / +1 happiness shifts those scores slightly; the wording awaits the consumer-credit reviewer (X4) and native review of the translations (X5).
+
+### A follow-up. Quarter-length text and the home demo (founder confirmed F1)
+
+- **Why:** the founder confirmed the aid-date-to-aid-date period (decision card, 20 Dec 2026, 12:18 AM PT: "Confirm, update those too"). Without this, the home page said 11 weeks while the calculator said 15.
+- **Changes (`index.html`, `assets/paths-i18n.js`, all 4 languages):**
+  - Home demo (`bindHome`): 15 weeks from `budgetWindow('fall')`, last tick "Next aid" (just the number on phones, so labels don't collide); headline "Will it last until the next one?"; the given line names Sep 15 to Dec 28, 15 weeks including finals and winter break; results say "your next aid payment". The demo's own math is unchanged ($2,200 ÷ weeks); at $240 a week it still runs out in week 10, and break-even is now $147 a week (was $200 over 11).
+  - Decisions-by-year card: "11 weeks one aid payment has to cover" → "15 weeks fall aid has to cover, Sep 15 to Dec 27" (from `budgetWindow`).
+  - "Make it through the quarter" decision: the guess question now uses the real fall window (answer $1,800 ÷ 15 = $120, was "$1,800 ÷ 11 ≈ $164" with a "10-week quarter" question); the learn card, the week-6 scenario (now week 10 of 15, five weeks to go, so the numbers still add up) and the first plan step divide by the weeks until the next aid payment.
+  - Savings Goal hint: "Fall aid has to last 15 weeks; winter and spring aid, 12 each."
+- **Not changed:** the videos and their transcripts (`assets/videos-data.js`, `video/episodes/budget.str.js`) still say 11 weeks; changing their text without re-rendering would make captions disagree with the video. Listed as a follow-up with the planned video re-render.
+- **Testing:** 62/62 tests, smoke and playtest 40 PASSED. Home demo checked at 1366, 820 and 390 px in 4 languages, two slider values each: no errors, no overflow (`/mnt/project-files/milestone-1/qa/A2/`).
 
 ---
 

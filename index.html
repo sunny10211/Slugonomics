@@ -1056,15 +1056,16 @@ const STR={
  contact_us:['Contact us','Escríbenos','문의하기','联系我们'],
  g_by:['By Sungjun Lee & Dutch Turner','Por Sungjun Lee y Dutch Turner','제작: Sungjun Lee & Dutch Turner','制作：Sungjun Lee 和 Dutch Turner'],
  done_n:[(n,N)=>`You've finished <b>${n} of ${N}</b> decisions. <a href="#plan">Open your plan</a>`,(n,N)=>`Terminaste <b>${n} de ${N}</b> decisiones. <a href="#plan">Abre tu plan</a>`,(n,N)=>`결정 가이드 <b>${N}개 중 ${n}개</b>를 마쳤어요. <a href="#plan">내 계획 보기</a>`,(n,N)=>`你已完成 <b>${N} 个决定中的 ${n} 个</b>。<a href="#plan">查看你的计划</a>`],
- trail_h:['Your aid lands once a quarter. Will it last until finals?','Tu ayuda llega una vez por trimestre. ¿Te alcanzará hasta los finales?','학자금은 쿼터마다 한 번에 들어와요. 기말고사까지 버틸 수 있을까요?','助学金每个学季只发一次。它能撑到期末考吗？'],
- trail_given:['<b>$1,800</b> aid refund plus <b>$400</b> in checking, for 11 weeks including finals.','<b>$1,800</b> de reembolso de ayuda más <b>$400</b> en tu cuenta, para 11 semanas incluyendo finales.','학자금 환급 <b>$1,800</b>와 통장 잔고 <b>$400</b>로 기말고사 포함 11주를 버텨야 해요.','<b>$1,800</b> 助学金退款加上账户里的 <b>$400</b>，要撑过包括期末在内的 11 周。'],
+ trail_h:['Your aid lands once a quarter. Will it last until the next one?','Tu ayuda llega una vez por trimestre. ¿Te alcanzará hasta la siguiente?','학자금은 쿼터마다 한 번에 들어와요. 다음 학자금까지 버틸 수 있을까요?','助学金每个学季只发一次。它能撑到下一笔吗？'],
+ trail_given:['<b>$1,800</b> aid refund plus <b>$400</b> in checking, from the Sep 15 aid date to the next one on Dec 28: 15 weeks, including finals and winter break.','<b>$1,800</b> de reembolso de ayuda más <b>$400</b> en tu cuenta, del pago del 15 de septiembre al siguiente, el 28 de diciembre: 15 semanas, incluyendo finales y vacaciones de invierno.','학자금 환급 <b>$1,800</b>와 통장 잔고 <b>$400</b>로 9월 15일부터 다음 학자금이 들어오는 12월 28일까지, 기말고사와 겨울방학을 포함해 15주를 버텨야 해요.','<b>$1,800</b> 助学金退款加上账户里的 <b>$400</b>，要从 9 月 15 日撑到 12 月 28 日的下一笔助学金：共 15 周，包括期末考试和寒假。'],
  spend_wk:['You spend per week','Gastas por semana','주당 지출','每周花费'],
  wk:[i=>'Wk '+i,i=>'Sem '+i,i=>i+'주',i=>'第'+i+'周'],
  finals:['Finals','Finales','기말','期末'],
- res_ok:[l=>`You reach finals with ${l} left.`,l=>`Llegas a los finales con ${l} de sobra.`,l=>`기말고사까지 버티고 ${l}가 남아요.`,l=>`你能撑到期末，还剩 ${l}。`],
+ res_ok:[l=>`You reach your next aid payment with ${l} left.`,l=>`Llegas a tu siguiente pago de ayuda con ${l} de sobra.`,l=>`다음 학자금까지 버티고 ${l}가 남아요.`,l=>`你能撑到下一笔助学金，还剩 ${l}。`],
  res_ok2:[p=>`Spread evenly, it covers ${p} a week.`,p=>`Repartido parejo, alcanza para ${p} por semana.`,p=>`고르게 나누면 주당 ${p}까지 쓸 수 있어요.`,p=>`平均分配的话，每周可花 ${p}。`],
  res_short:[w=>`Your money runs out in week ${w}.`,w=>`Te quedas sin dinero en la semana ${w}.`,w=>`${w}주차에 돈이 바닥나요.`,w=>`你的钱会在第 ${w} 周用完。`],
- res_short2:[p=>`To reach finals, keep spending to ${p} a week.`,p=>`Para llegar a los finales, gasta como máximo ${p} por semana.`,p=>`기말고사까지 버티려면 주당 ${p} 이하로 쓰세요.`,p=>`想撑到期末，每周花费要控制在 ${p} 以内。`],
+ res_short2:[p=>`To reach your next aid payment, keep spending to ${p} a week.`,p=>`Para llegar a tu siguiente pago de ayuda, gasta como máximo ${p} por semana.`,p=>`다음 학자금까지 버티려면 주당 ${p} 이하로 쓰세요.`,p=>`想撑到下一笔助学金，每周花费要控制在 ${p} 以内。`],
+ nextaid:['Next aid','Sig. ayuda','다음 학자금','下一笔'],
  trail_try:['Try it with your own numbers in the <a href="#budget">quarter budget calculator</a>.','Pruébalo con tus propios números en la <a href="#budget">calculadora del presupuesto trimestral</a>.','<a href="#budget">쿼터 예산 계산기</a>에서 내 숫자로 계산해 보세요.','用<a href="#budget">学季预算计算器</a>输入你自己的数字试试。'],
  dec_h:['Start with the decision in front of you','Empieza por la decisión que tienes enfrente','지금 마주한 결정부터 시작하세요','从你眼前的决定开始'],
  dec_p:['Six money moments almost every UCSC student hits. Each takes 5 to 8 minutes: guess first, learn what matters, run your own numbers, decide on a real Santa Cruz scenario, and leave with next steps.','Seis momentos de dinero que casi todo estudiante de UCSC enfrenta. Cada uno toma de 5 a 8 minutos: adivina primero, aprende lo importante, calcula con tus propios números, decide en un caso real de Santa Cruz y sal con tus próximos pasos.','거의 모든 UCSC 학생이 겪는 돈 문제 여섯 가지. 각각 5~8분이면 돼요. 먼저 추측해 보고, 핵심을 배우고, 내 숫자로 계산하고, 실제 산타크루즈 상황에서 결정한 뒤, 다음 할 일을 정리합니다.','几乎每个 UCSC 学生都会遇到的六个理财时刻。每个只需 5 到 8 分钟：先猜一猜，学会关键要点，用自己的数字算一算，在真实的圣克鲁兹情境中做决定，最后带走下一步行动。'],
@@ -1209,7 +1210,7 @@ const STR={
  h_savegoal_goal:['Common goals: a $1,000 emergency fund, fall move-in costs, a laptop.','Metas comunes: un fondo de emergencia de $1,000, la mudanza de otoño, una laptop.','흔한 목표: $1,000 비상금, 가을 입주 비용, 노트북.','常见目标：$1,000 应急金、秋季入住费用、一台笔记本电脑。'],
  f_savegoal_have:['Already saved','Ya ahorrado','이미 모은 돈','已经存了'],
  f_savegoal_weeks:['Weeks until you need it','Semanas hasta que lo necesitas','필요할 때까지 남은 주','距离需要还有几周'],
- h_savegoal_weeks:['A quarter is about 11 weeks. A school year is about 40.','Un trimestre son unas 11 semanas. Un año escolar, unas 40.','쿼터 하나는 약 11주, 1년은 약 40주예요.','一个学季约 11 周，一个学年约 40 周。'],
+ h_savegoal_weeks:['Fall aid has to last 15 weeks; winter and spring aid, 12 each. A school year is about 40.','La ayuda de otoño tiene que durar 15 semanas; la de invierno y primavera, 12 cada una. Un año escolar, unas 40.','가을 학자금은 15주, 겨울·봄 학자금은 각각 12주를 버텨야 해요. 1년은 약 40주예요.','秋季助学金要撑 15 周，冬季和春季各 12 周。一个学年约 40 周。'],
  f_savegoal_apy:['Interest your savings account pays (APY)','Interés de tu cuenta de ahorros (APY)','저축 계좌 이자율 (APY)','储蓄账户利率（APY）'],
  h_savegoal_apy:['Most checking accounts pay close to 0%. High-yield savings accounts at banks and credit unions pay more. Check today\'s rate before you open one.','La mayoría de las cuentas de cheques pagan casi 0%. Las cuentas de ahorro de alto rendimiento en bancos y cooperativas pagan más. Revisa la tasa actual antes de abrir una.','대부분의 입출금 계좌 이자는 0%에 가까워요. 은행과 신용조합의 고금리 저축 계좌가 더 많이 줘요. 개설 전에 현재 금리를 확인하세요.','大多数支票账户利率接近 0%。银行和信用合作社的高收益储蓄账户利率更高，开户前先查当前利率。'],
  sg_need:['Set aside each week','Aparta cada semana','매주 모을 돈','每周存入'],
@@ -1769,20 +1770,20 @@ const PATHS=[
    {t:'Photograph the unit on move-in day and email the photos to my landlord',w:'Protects your deposit'},
    {t:'Know where to get help with a renter\'s rights problem',w:'UCSC Basic Needs',href:'https://basicneeds.ucsc.edu'}]},
  {id:'quarter',ico:'🗓️',title:'Make it through the quarter',q:'My aid came in one lump. How do I make it last?',time:'7 min',tool:'budget',preset:{},
-  gut:{q:'Your aid refund of $1,800 hits your account in week 1 of a 10-week quarter. How much can you spend per week if it\'s your only money?',opts:['About $180','About $160','About $300','About $1,800'],a:1,ex:'A quarter is about 11 weeks including finals. $1,800 ÷ 11 ≈ $164. Spending like the first week lasts forever is how students run dry by week 7.'},
+  gut:{q:'Your fall aid refund of $1,800 lands on Sep 15. The next aid payment comes Dec 28, 15 weeks later. How much can you spend per week if it\'s your only money?',opts:['About $180','About $120','About $300','About $1,800'],a:1,ex:'Fall aid has to last from Sep 15 to Dec 28: 15 weeks, including finals and winter break. $1,800 ÷ 15 = $120. Dividing by the 10 weeks of classes ($180) is how students run dry before the next payment.'},
   learn:[
-   ['Divide by weeks, not months','Aid arrives by quarter. Divide it by 11 weeks to get your weekly number.'],
+   ['Divide by weeks, not months','Aid arrives by quarter. Divide it by the weeks until your next aid payment: 15 in fall, 12 in winter and spring.'],
    ['Fixed first, fun last','Rent, phone and transport come out first. Food comes next. Whatever is left is your fun money.'],
    ['Watch weeks 6–8','That\'s when most students run low. Check your balance every Sunday.'],
    ['Running short isn\'t failing','CalFresh, the food pantries and Slug Support emergency funds exist for exactly this. Using them is smart, not embarrassing.'],
   ],
-  decide:{s:'It\'s week 6. You have $210 left and five weeks to go. A buy-now-pay-later app offers to split a $180 grocery haul into four payments.',
+  decide:{s:'It\'s week 10 of fall. You have $210 left and five weeks until your next aid payment. A buy-now-pay-later app offers to split a $180 grocery haul into four payments.',
    opts:[
     {t:'Use buy-now-pay-later for groceries.',r:'bad',fb:'You\'d be borrowing against money you don\'t have yet. Missed BNPL payments can bring late fees, and the payments land right when you\'re shortest.'},
     {t:'Check CalFresh eligibility, use the campus pantry and set a $40/week food cap.',r:'good',fb:'CalFresh can add monthly grocery money and doesn\'t reduce your financial aid. Pantries stretch the rest. This solves the problem instead of moving it.'},
     {t:'Pick up 10 extra work hours this week.',r:'meh',fb:'More income helps, but it lands in 2 weeks and costs study time right before finals. Use it together with food support, not instead of it.'}]},
   plan:[
-   {t:'Find my weekly number: money in this quarter ÷ 11',w:'Quarter Budget tool'},
+   {t:'Find my weekly number: money in this quarter ÷ weeks until my next aid (15 in fall, 12 in winter and spring)',w:'Quarter Budget tool'},
    {t:'Check my balance every Sunday',w:'Put it on your calendar'},
    {t:'Check if I qualify for CalFresh',w:'UCSC CalFresh outreach',href:'https://basicneeds.ucsc.edu'},
    {t:'Know where the campus food pantries are',w:'UCSC Basic Needs',href:'https://basicneeds.ucsc.edu'},
@@ -1875,7 +1876,7 @@ const DEC_YEAR=[
  {id:'aid',when:{en:'Spring, before you enroll',es:'Primavera, antes de inscribirte',ko:'입학 전 봄',zh:'入学前的春季'},
   key:()=>LOAN_RATE.toFixed(2)+'%',cap:{en:'federal loan rate, 2026–27',es:'tasa de préstamo federal, 2026–27',ko:'연방 학자금 대출 금리, 2026–27',zh:'联邦学生贷款利率，2026–27'}},
  {id:'quarter',when:{en:'Week 0 of every quarter',es:'Semana 0 de cada trimestre',ko:'매 쿼터 0주차',zh:'每学季第 0 周'},
-  key:()=>'11',cap:{en:'weeks one aid payment has to cover',es:'semanas que debe cubrir un pago de ayuda',ko:'학자금 한 번으로 버텨야 하는 주',zh:'一笔助学金要撑的周数'}},
+  key:()=>String(budgetWindow('fall').weeks),cap:{en:'weeks fall aid has to cover, Sep 15 to Dec 27',es:'semanas que debe cubrir la ayuda de otoño, 15 sept. al 27 dic.',ko:'가을 학자금이 버텨야 하는 주 (9월 15일~12월 27일)',zh:'秋季助学金要撑的周数（9 月 15 日至 12 月 27 日）'}},
  {id:'paycheck',when:{en:'Your first campus job',es:'Tu primer trabajo en el campus',ko:'첫 교내 아르바이트',zh:'第一份校内工作'},
   key:()=>money(MIN_WAGE,2)+'/hr',cap:{en:'California minimum wage, 2027',es:'salario mínimo de California, 2027',ko:'캘리포니아 최저임금, 2027',zh:'加州最低工资，2027'}},
  {id:'credit',when:{en:'The first card offer',es:'La primera oferta de tarjeta',ko:'첫 카드 제안',zh:'第一张信用卡邀约'},
@@ -1960,13 +1961,13 @@ V.home=()=>{
 };
 function bindHome(){
  const r=$('#demo-spend');if(!r)return;
- const svg=$('#demo-path'),N=11,narrow=svg.getBoundingClientRect().width<640,VW=narrow?560:1100,X0=24,X1=VW-24,Y=74;svg.setAttribute('viewBox',`0 0 ${VW} 150`);
+ const svg=$('#demo-path'),N=budgetWindow('fall').weeks,narrow=svg.getBoundingClientRect().width<640,VW=narrow?560:1100,X0=24,X1=VW-24,Y=74;svg.setAttribute('viewBox',`0 0 ${VW} 150`);
  const pts=[];for(let i=0;i<=220;i++){const tt=i/220;pts.push([X0+tt*(X1-X0),Y+(narrow?10:15)*Math.sin(tt*Math.PI*3.2+.4)-(narrow?3:6)*Math.sin(tt*Math.PI*9)]);}
  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
  const at=tt=>pts[Math.round(tt*220)];
  let ticks='',labels='';
  for(let i=1;i<=N;i++){const p=at(i/N);ticks+=`<circle class="tick" data-w="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${narrow?5:7}"/>`;
-  const m=at((i-.5)/N);labels+=`<text class="wk${i===N?' fin':''}" x="${m[0].toFixed(1)}" y="138" text-anchor="middle">${i===N?t('finals'):(narrow?i:t('wk',i))}</text>`;}
+  const m=at((i-.5)/N);labels+=`<text class="wk${i===N?' fin':''}" x="${m[0].toFixed(1)}" y="138" text-anchor="middle">${i===N&&!narrow?t('nextaid'):(narrow||N>12?i:t('wk',i))}</text>`;}
  svg.innerHTML=`<path class="dry" d="${d}"/><path class="wet" id="wet" d="${d}" pathLength="1000" stroke-dasharray="1000"/><path class="sheen" id="sheen" d="${d}" pathLength="1000" stroke-dasharray="1000" transform="translate(0 -3)"/>${ticks}${labels}<g id="slug"><g transform="${narrow?'translate(-63 -35) scale(.6)':'translate(-84 -46) scale(.8)'}">${SLUG_SVG('#F4C21B')}</g></g>`;
  const sv=svg.querySelector('#slug svg');sv.setAttribute('width','120');sv.setAttribute('height','70');sv.innerHTML=sv.innerHTML.replace('<path d="M4','<path stroke="#B98C00" stroke-width="2.5" d="M4');
  const upd=()=>{const w=+r.value,total=2200,lasts=total/w,f=Math.min(lasts/N,1);
