@@ -8,13 +8,61 @@ New entries go at the top.
 
 ## Milestone 1: financial accuracy (started 20 December 2026)
 
-**Branch:** `claude/milestone-1-financial-accuracy`, created from `claude/milestone-0-safety-net` @ `157f1c7`.
-**Rebased (20 Dec 2026, 11:39 AM PT):** the founder approved merging PR #15; it was merged into `main` as `149860b` (merge commit, so Milestone 0's commits keep the hashes cited below), and this branch was rebased onto it with no conflicts. PR #16 now targets `main`.
-**Why it started off `main`:** the founder asked for a branch from the latest `main` after Milestone 0 is merged. On 20 Dec 2026 PR #15 (Milestone 0) is **still open and not merged**; `main` is `49f68c9`. Milestone 1 needs `assets/js/calc.js` and the test files, which exist only on the Milestone 0 branch, so this branch is stacked on it. Once PR #15 is merged, this branch is rebased onto `main` with no other change. Nothing is merged or deployed, and `main` is untouched.
+**Current state (pre-merge review, 20 Dec 2026):**
+- `main` is `149860b`: the merge commit of PR #15 (Milestone 0), merged on 20 Dec 2026 at 11:38 AM PT with the founder's approval. GitHub Pages deployed it (Milestone 0 has no student-facing change).
+- Branch `claude/milestone-1-financial-accuracy` is based directly on `main` @ `149860b`. PR #16 targets `main`. It is **not merged and not deployed**; students still see `main` without any Milestone 1 change.
+- The current head commit, its test results and its CI run are in "Pre-merge review" below.
+
+**History (kept for the record; none of this is current):** when Milestone 1 started, PR #15 was still open and `main` was `49f68c9`. Milestone 1 needs `assets/js/calc.js` and the test files, which then existed only on the Milestone 0 branch, so this branch was first created from `claude/milestone-0-safety-net` @ `157f1c7` and PR #16 targeted that branch (a stacked PR). After PR #15 was merged, this branch was rebased onto `149860b` with no conflicts and no other change, and PR #16 was retargeted to `main`. The rebase gave this branch's commits new hashes; Milestone 0's commits kept theirs, because PR #15 was merged with a merge commit.
+
 **Approved baseline:** the revised Milestone 1 acceptance test plan (founder authorization, 20 Dec 2026, 12:03 AM PT), plan doc https://claude.ai/artifact/1gHiMZmNDinSFL1sUHuLnv. Expected values come from that plan and from an independent checker written from the plan's rules (`/mnt/project-files/milestone-1/scratch/verify.py`, project files), never from this code.
 **Order:** A Quarter Budget, B Off-Campus Move, C Card Payoff, D Loan Cost, E card-gift scenes (founder's order).
 
-### Milestone 1 verification (branch head, 20 December 2026)
+### Pre-merge review (20 December 2026)
+
+The founder asked for a final cleanup before deciding on the merge. This round changed only this log and the header comment of `tests/calc.test.mjs`, which still described the five Milestone 0 todos as open. No application code, calculation, expected value or test assertion changed.
+
+**Results on the commit that adds this section** (its hash and the GitHub CI run are recorded in PR #16):
+
+| Check | Result |
+|---|---|
+| `node --test tests/*.test.mjs` | 62 tests: 62 pass, 0 fail, 0 todo |
+| `node tests/smoke.js` | PASSED: 168 route loads (42 routes × 4 languages), 43 links |
+| `node tests/playtest/ci.js 40` | PASSED on all 5 runs: 0 money mismatches, 0 forced lates, daily runs repeatable, normal play untouched. Two of the 5 printed the warning "careful play did not beat random tapping". That is a warning, not a failure: the 40 normal runs are not seeded, so the averages move between runs, and `main` printed the same warning on 1 of 5 runs. |
+| Independent checker (`verify.py`) re-run | Reproduces every A–D expected value. Its output is identical to the saved output, plus the C2 recheck block added during the build. |
+
+**Loan Cost assumptions, reconfirmed (no change to the model or to any expected value):**
+- It is an **educational model, not a federal loan-servicing calculation**. `assets/js/calc.js` says so above `loanPay`, and the page says so under every result in 4 languages (`l_model`).
+- **One disbursement a year.** Each year's loan builds simple interest from the start of that year until repayment starts (unsubsidized only; subsidized loans build none).
+- **No capitalization.** Interest built up in school is owed separately and is **not added to the principal** when repayment starts.
+- **Interest first.** Each payment goes to unpaid interest first, then to principal (34 CFR 685.211(a)).
+- **Monthly interest** at the yearly rate ÷ 12, not daily interest.
+- **Payment:** the exact level payment that clears principal and interest over the Tiered Standard term (10, 15, 20, 25 or 30 years by amount borrowed), **rounded up to the cent** so the loan is repaid within the term. The last payment is smaller. Total paid = the sum of the actual payments.
+- **Not modelled:** capitalization, daily interest, per-term disbursements, RAP or other income-driven plans. On the default case, daily interest adds about $0.98 and per-term disbursement lowers in-school interest by about $95.63.
+- **Re-checked today:** the code and `verify.py` agree. Default ($5,500, 1 year, 4 years in school, 6.52%): exact $77.50769, shown **$77.51**, last payment $77.13, total $9,300.82. D4 $288.43, D5 $280.33, D6 $1,466.12.
+
+**Tests that remain conditional:**
+
+| Test | Rests on | If the assumption changes |
+|---|---|---|
+| D2 | No capitalization (F9 / X1) | Becomes $78.81 a month, $9,457.08 total (in the approved plan) |
+| D4, D5, D6 | No capitalization (F9 / X1) | For reference only, not approved values: $290.79, $284.03, $1,676.27 (level payment on principal + in-school interest, rounded up) |
+| A0 (spring line only), A5 | Spring aid window ends Sun Jun 13, 2027 (F2, assumed) | Spring weeks, due weeks and A5's balances would be recomputed by the checker first |
+
+They are named CONDITIONAL (D) or "window end assumed, F2" (A5) in the test file. They pass today, so a change in either answer shows up as a failing test, not a silent change. The other tests rest on founder-approved choices rather than open questions: the estimated card minimum (F7) and the $50 utility setup estimate (F6).
+
+**Content review still needed (nothing here blocks the tests; each needs a person who can confirm it):**
+
+| Item | Where | Who | Status |
+|---|---|---|---|
+| Spring aid-window end date (F2 / X3) | `AID_WINDOWS.spring.end` in `assets/js/calc.js` (Jun 14, 2027, exclusive). It sets spring Quarter Budget's 12 weeks and rent in weeks 2, 6, 11. Fall and winter use UCSC's published aid dates. | UCSC Financial Aid calendar | Assumed |
+| Consumer-credit legal wording (X4) | The card-gift sentence in 4 places (credit decision in `index.html`, `college-sim.html`, `slug-college.html`, `slug-life.html`). Card Payoff warnings `c_below`, `c_belowbig`, `c_belowey`, `c_missed` (late fee capped at the minimum due; reported after 30 days, stays up to 7 years). Estimate wording `c_estmin`, `c_min`, `c_goalmin`. Loan note `l_model`. | Consumer-credit reviewer or CPA | Written from the plan's sources, not reviewed |
+| Spanish, Korean and Chinese (X5) | `index.html`: 26 new strings (`nextaid`, `b_window`, `b_summer`, `b_legend_away`, `b_due_sr`, `b_legend_due`, `f_/h_budget_term/summer/once/away`, `l_model`, `c_estmin`, `c_belowbig`, `c_belowey`, `c_below`, `c_missed`, `c_goalmin`, `f_/h_rent_after`, `r_year_gap`, `r_awayall`, `r_gaprow`, `r_gap`) and 11 changed (`trail_h`, `trail_given`, `res_ok`, `res_short2`, `b_eyebrow`, `b_all`, `b_spend`, `b_left`, `b_good`, `c_min`, `h_savegoal_weeks`). `assets/paths-i18n.js`: the credit-decision feedback and the "Make it through the quarter" decision (guess question, learn card, scenario, first plan step). | Native speakers | Written by Claude; not reviewed by a native speaker |
+| Videos still say 11 weeks | `video/episodes/budget.str.js` (headline, refund line, outro in 4 languages; `n_weeks` in ko and zh), the transcript in `assets/videos-data.js`, and the rendered budget video files. The text, the video and its captions have to change together, so this waits for the planned re-render. | Re-render | Not done |
+
+Other founder items still open: F6 (keep the $50 utility setup estimate?), F8 (show the 124-month payoff time inside the below-minimum warning?) and F9 / X1 above.
+
+### Milestone 1 verification (after the rebase onto `main` @ `149860b`, 20 December 2026)
 
 | Check | Result |
 |---|---|
@@ -30,7 +78,7 @@ New entries go at the top.
 
 **Still conditional or open:** D2, D4–D6 (capitalization, F9/X1); A0/A5 spring end date (F2); es/ko/zh wording (X5); card and card-gift wording review (X4); videos still say 11 weeks (need re-render).
 
-### Baseline before any change (branch head `157f1c7`)
+### Baseline before any change (Milestone 0 branch head `157f1c7`, now part of `main`)
 
 | Check | Result |
 |---|---|
@@ -60,7 +108,9 @@ New entries go at the top.
 | F7, F8 | Estimated minimum; 124-month figure in the warning | Implemented as recommended |
 | F9 / X1 | Capitalization when repayment starts | $77.51 used; D2 conditional |
 | F10, X4, X5 | Card-gift sentence; translations | Implemented as written in the plan; es/ko/zh await native review |
-| F11 | Five PRs or one | One PR with one commit per section, so each can be reviewed or reverted alone (five stacked PRs would each need Milestone 0 merged first) |
+| F11 | Five PRs or one | One PR with one commit per section, so each can be reviewed or reverted alone. (Reason at the time: Milestone 0 was not merged yet, so five separate PRs would each have been stacked on it.) |
+
+*The section entries below (A to E, then the A follow-up) were written as each section was built. Test counts in them are as of that section's commit; the current totals are in "Pre-merge review".*
 
 ### A. Quarter Budget: aid date to next aid date
 
@@ -72,7 +122,7 @@ New entries go at the top.
 - **Rounding:** all money in integer cents; break-even rounded half up to the cent; nothing else is rounded.
 - **Changed expected values (from Milestone 0):** defaults: in $3,850 → $4,450, left $1,937.58 → $1,870.00, break-even $321.14 → $269.67, 11 → 15 balances. $800 with no job: short week 5 (unchanged), left −$1,112.42 → −$1,780.00. The Milestone 0 todo ("left < $200") is now A3 with exact values. All values match the plan and `verify.py`, which was written before this code.
 - **Unchanged:** existing field defaults and ranges, money formatting, chart look, every other calculator. A share link or saved plan without the new fields opens with their defaults (fall, lease through summer, $0, 0 weeks).
-- **Not changed yet (founder question F1):** the home-page demo, the decision trail ("11 weeks including finals"), the quarter path's "10-week quarter" quiz and the savings hint ("a quarter is about 11 weeks") still describe 11 weeks.
+- **Not changed in this commit (later done, see "A follow-up"; founder question F1):** the home-page demo, the decision trail ("11 weeks including finals"), the quarter path's "10-week quarter" quiz and the savings hint ("a quarter is about 11 weeks") still describe 11 weeks.
 - **Testing:** `node --test`: 40 tests, 36 pass, 0 fail, 4 todo (the remaining todos belong to B, C, D). Smoke: PASSED (168 loads). Playtest 40: PASSED. Comparison with `main` (same inputs, 4 languages, all six calculators): only Quarter Budget output differs (12 of 116 outputs). Screenshots at 1366, 820 and 390 px in 4 languages: no page errors, no horizontal overflow (`/mnt/project-files/milestone-1/qa/A/`).
 - **Remaining risks:** spring end date is assumed (F2, A5 conditional); rent is assumed due on the 1st; the new es/ko/zh text needs native review (X5); 15 bars are narrower on phones (checked at 390 px, readable).
 
@@ -143,6 +193,8 @@ New entries go at the top.
 ---
 
 ## Milestone 0 corrections after the independent review (20 December 2026)
+
+*Written before PR #15 was merged; "`main` is untouched" below describes that time. PR #15 has since been merged into `main` as `149860b`.*
 
 **Why:** an independent review of PR #15 (`/mnt/project-files/milestone-0/independent-review.md`, project files) found two problems. The founder approved fixing both on the same branch (founder message, 19 Dec 2026, 11:09 PM PT):
 - **M-1:** D1 didn't fix daily runs for real players.
@@ -215,7 +267,8 @@ The code matches all of these.
 
 ## Milestone 0: test safety net (20 December 2026)
 
-**Branch / PR:** `claude/milestone-0-safety-net`, based on `main` @ `49f68c9` (the deployed commit). Not merged, not deployed.
+**Status now (updated 20 Dec 2026):** merged into `main` as `149860b` (PR #15, 11:38 AM PT, founder approved) and deployed. The rest of this entry was written before the merge and describes the branch as it was then.
+**Branch / PR:** `claude/milestone-0-safety-net`, based on `main` @ `49f68c9` (the deployed commit at the time). Not merged or deployed at the time of writing.
 **Approved scope:** Milestone 0 only (founder message, 19 Dec 2026, 10:32 PM PT). Milestone 1 doesn't start until this PR has been reviewed.
 **Students see no change:** every calculator, route and language renders byte-for-byte the same as `main` (evidence under D2).
 

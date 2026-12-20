@@ -6,13 +6,13 @@
                   rates, tier limits), a textbook formula (loan payment, savings annuity) or the calculator's
                   stated rule. The arithmetic is in the comment next to it, so anyone can re-check it with a
                   calculator. A hand value proves the code does the arithmetic of its rule correctly. It does NOT
-                  prove the rule itself is right (for example, Quarter Budget's rent rule is wrong: see the todos).
+                  prove the rule itself is right (for example, Milestone 0's 11-week Quarter Budget rule was wrong).
    - snapshot(…)  Recorded from the code's output on 20 Dec 2026 and NOT independently re-derived (usually
                   month-by-month loops too long to do by hand). It catches unintended changes, nothing more.
    - check(…)     Two outputs that must agree with each other (an internal consistency check, not a value).
-   Tests marked { todo } describe known wrong answers (December 2026 audit, roadmap C1–C3, and the Loan Cost
-   payment found in Milestone 0). They are reported as "todo" and don't fail the run; Milestone 1 fixes
-   them and removes the todo flag. */
+   Milestone 0 marked five known wrong answers { todo } (December 2026 audit, roadmap C1–C3, and the Loan Cost
+   payment). Milestone 1 fixed all five and turned them into real tests (A3, B6, C7, C10, D2); no todo remains.
+   Tests named CONDITIONAL (D2, D4–D6) rest on an assumption still awaiting review: see the Loan Cost block. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
