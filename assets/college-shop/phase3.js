@@ -93,6 +93,8 @@ const _fix=fixState;
 fixState=function(){const r=_fix.apply(this,arguments);if(C&&C.daily&&!C.done&&C.rngS!=null)window.__rngS=C.rngS;return r;};
 
 ["nextMonth","resolveEvent","pendEv","nextPending","doAct"].forEach(n=>{if(typeof window[n]==="function")window[n]=seeded(window[n]);});
+/* for scripts loaded after this one: campus-life.js seeds its autopilot midterm grade with it */
+window.scSeeded=seeded;
 
 /* ---------- graduation: this run against the last one ---------- */
 function runStats(){return{score:C.score,late:C.credit.late||0,interest:Math.round(C.spent.interest||0),card:Math.round(C.debt.card),sav:Math.round(sav()),gpa:+cumGpa().toFixed(2),short:C.flags.everShort||0,daily:C.daily||null,real:!!C.real};}

@@ -54,6 +54,10 @@ function gradeExam(answers,auto){
  say(`${E.course} midterm: ${right} of ${E.items.length} (${Math.round(frac*100)}%).${auto?" You went in on autopilot.":""} ${boost>=0?"That lifts":"That pulls down"} this quarter's grade.`,frac>=.75?"k-good":frac<.5?"k-bad":"");
  return{right,frac,boost};
 }
+/* The autopilot grade is a random roll (pr(autoP())). Every path to it (the "Take it on autopilot" button,
+   Next month on a skipped midterm, LIFE.grade) goes through this one function, so it is seeded here: in a daily run
+   the roll comes from the day's seed (phase3.js), and in normal play scSeeded leaves it exactly as before. */
+gradeExam=(window.scSeeded||(f=>f))(gradeExam);
 /* a midterm you don't sit down for is scored from your study sessions so far */
 const autoP=()=>clamp(.38+Math.min(C.effort,8)*.06+(C.apt-2.9)*.2,.12,.92);
 function examSheet(){
