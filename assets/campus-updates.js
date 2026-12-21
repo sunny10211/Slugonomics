@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-20',
+ updated:'2026-12-21',
  reminders:[
   {id:'winter-aid',from:'2026-12-17',until:'2026-12-31',
    t:{en:'Winter financial aid goes to student accounts on Dec 28. Check MyUCSC after that day: aid pays your charges first, and any extra comes to you as a refund. If something looks wrong, contact Financial Aid before campus closes on Dec 24.',
