@@ -1,7 +1,8 @@
 /* Money 101 · Episode 6 · "Make your quarter last" (2026-27 edition)
    Figures (checked Dec 2026, see the site's Sources page):
    UCSC 2026-27 tuition and fees $17,439 a year (≈ $5,813 a quarter) · CalFresh maximum $306 a month
-   for one person (FFY 2027). Aid, rent and spending amounts are fictional samples. */
+   for one person (FFY 2027). Aid, rent and spending amounts are fictional samples. The fall budget runs from the fall aid date (Sep 15)
+   to the winter aid date (Dec 28): 15 weeks, as on the site's Quarter Budget. */
 (function () {
   const lang = new URLSearchParams(location.search).get('lang') || 'en';
   const S = Object.assign({}, COMMON[lang], STR[lang]);
@@ -12,8 +13,8 @@
 
   const AID = 11700, BILL = 5813, REFUND = AID - BILL;
   const FIXED = [[S.e_rent, 3150, 'var(--bark)'], [S.e_phone, 135, 'var(--sea)'], [S.e_ins, 45, 'var(--sea)'], [S.e_stream, 36, 'var(--sea)'], [S.e_books, 250, 'var(--sea)'], [S.e_buffer, 200, 'var(--good)']];
-  const AFTER = REFUND - FIXED.reduce((a, x) => a + x[1], 0), WEEKS = 11, WEEK = Math.floor(AFTER / WEEKS);
-  const SPLIT = [[S.w_groc, 90, 'var(--good)'], [S.w_out, 35, 'var(--bark)'], [S.w_move, 20, 'var(--sea)'], [S.w_fun, 30, 'var(--slug)'], [S.w_else, 13, 'var(--muted)']];
+  const AFTER = REFUND - FIXED.reduce((a, x) => a + x[1], 0), WEEKS = 15, WEEK = Math.floor(AFTER / WEEKS);
+  const SPLIT = [[S.w_groc, 70, 'var(--good)'], [S.w_out, 20, 'var(--bark)'], [S.w_move, 15, 'var(--sea)'], [S.w_fun, 20, 'var(--slug)'], [S.w_else, 13, 'var(--muted)']];
 
   /* ---------- cold open ---------- */
   const PH = { x: 240, y: 480 };
@@ -56,7 +57,7 @@
   const ap = K.phone(AP.x, AP.y, 3, { lock: false, bg: 'var(--paper)' });
   K.appScreen(ap.scr, S.ap_title);
   const apCard = K.appRow(ap.scr, 160, S.ap_rule, m0(WEEK), { sub: S.ap_rule_s, big: true });
-  const weeks = K.txt(ap.scr, 22, 330, '', { width: '354px', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '12px' });
+  const weeks = K.txt(ap.scr, 22, 330, '', { width: '354px', display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px' });
   const dots = Array.from({ length: WEEKS }, (_, i) => K.F(weeks, `<div style="font:700 16px/1 var(--sans);color:var(--muted)">${S.ap_wk}${i + 1}</div>`, { height: '50px', borderRadius: '12px', background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 2px 6px rgba(16,37,31,.08)' }));
   const apNote = K.notif(ap.scr, 560, { app: S.ph_app, title: S.ap_n_t, body: S.ap_n_b, icon: '↻', iconBg: 'var(--good)', iconInk: '#fff' });
 

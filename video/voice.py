@@ -96,6 +96,11 @@ def main(ep, lang, dry=False):
         pcm = (np.clip(track, -1, 1) * 32767).astype('<i2')
         with wave.open(base + '.wav', 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+        # Committed copy of the spoken timings: video/site-data.mjs builds the
+        # captions and transcript from it. Run site-data.mjs after narrating.
+        os.makedirs(os.path.join(HERE, 'vo', 'timing'), exist_ok=True)
+        json.dump({'voice': VOICE, 'model': MODEL, 'lines': [[x['start'], x['end'], x['text']] for x in sched]},
+                  open(os.path.join(HERE, 'vo', 'timing', f'{ep}-{lang}.json'), 'w'), ensure_ascii=False, indent=0)
     print(f'{ep}/{lang}: {len(sched)} lines', *(['  ! ' + x for x in warn] or ['  fits']), sep='\n')
 
 
