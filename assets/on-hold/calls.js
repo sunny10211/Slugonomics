@@ -489,7 +489,7 @@
       ],
       asof: "Advice from the <a href=\"https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer\" rel=\"noopener\">Federal Trade Commission</a>, checked December 2026.",
       help: [
-        ["UCSC ITS: scams and phishing", "https://its.ucsc.edu/security/scams.html", "How to spot and report scams aimed at UCSC students."],
+        ["UCSC ITS: scams and phishing", "https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/", "How to spot and report scams aimed at UCSC students."],
         ["ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/", "Report the call. It helps stop the next one."]
       ]
     }
