@@ -6,6 +6,29 @@ New entries go at the top.
 
 ---
 
+## Milestone 2, first maintenance release: broken links (20 December 2026)
+
+**Approved scope (founder, 20 Dec 2026):** D1, D2 and D3 from the Milestone 1 outstanding-issues register, plus R7 (gameplay check of the three card-table scenes, no code). Branch `claude/m2-maintenance-links` from `main` @ `682d68b`, the verified Milestone 1 deployment. No calculator, formula, approved value, translation or game behavior changed.
+
+| Item | Change | File | Why |
+|---|---|---|---|
+| D1 | Undocumented Student Services link → https://belong.ucsc.edu/diverse-pathways/undocumented/ ; phone (831) 459-4055 → (831) 459-2296 | `index.html` (`HC.uss`) | The old EOP page returns 404. The new page is the program's current official home, and it lists (831) 459-2296 (checked 20 Dec 2026) |
+| D2 | UCSC ITS link → https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/ | `index.html` (`HC.its`) | The old `security/scams.html` returns 404. The student guide is ITS's current page for students and links to its phishing and scam articles. phishing@ucsc.edu is still the reporting address |
+| D3 | On Hold logo → `index.html#play` (Simulators), as the other game pages already do | `on-hold.html` | `#games` is not a route, so the logo landed on Home (audit B-07) |
+| D3 | Removed the B-07 line from `KNOWN_BAD_LINKS`, which is now empty | `tests/smoke.js` | The smoke test now checks this link like every other one |
+
+**Testing:**
+- `node --test tests/*.test.mjs`: 62 tests, 62 pass, 0 fail, 0 todo (unchanged).
+- `node tests/playtest/ci.js 40`: PASSED.
+- `node tests/smoke.js`: all 168 route loads and all links pass. On the maintainer's Mac (Playwright 1.66.1), the run is reported FAILED only for `.webp` images aborted (`net::ERR_ABORTED`) when the test navigates away mid-load. The baseline `682d68b` shows the same thing on that machine, so it is not caused by this change. The GitHub "Tests" run on the pull request is the reference result.
+- Browser QA (`qa.js`, 154 records) against this branch served locally: 153 pass. The one failure is the informational external-link check, caused by sites that block automated browsers (details in the pull request). D1 and D2 links, the D1 phone number and the D3 logo checked in en, es, ko and zh on desktop and mobile.
+
+**Follow-up in the same PR (founder approved, 22 Dec 2026, "link fix: fix what you need to do"):** the On Hold game had its own copy of the dead ITS link, in its resources list (`assets/on-hold/calls.js`, line 492: "UCSC ITS: scams and phishing"). It now points to the same ITS student guide as D2 (https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/). Only the URL changed; the label, description and game behavior are unchanged. The guide says to contact the ITS Service Desk about anything that looks like a scam and links to ITS's phishing and online-scam articles (checked 22 Dec 2026). Tests after this change: `node --test` 62/62 pass, smoke PASSED, playtest 40 PASSED, and no copy of `security/scams.html` is left in the site.
+
+**Still open:** R7 (gameplay evidence) and R1–R6, R8, R9 as listed in the Milestone 1 closure record.
+
+---
+
 ## Milestone 1: financial accuracy (started 20 December 2026)
 
 **Current state (pre-merge review, 20 Dec 2026):**
