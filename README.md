@@ -29,4 +29,4 @@ The last two need Playwright: `npm i --no-save playwright && npx playwright inst
 
 **Learning results:** students can opt in to share anonymous quiz results; see `SETUP-RESULTS.md` to switch it on and `results.html` to view them.
 
-© 2026 Sungjun (Sunny) Lee. All rights reserved — see [LICENSE](LICENSE).
+© 2026 Sungjun Lee & Dutch Turner. All rights reserved — see [LICENSE](LICENSE).
