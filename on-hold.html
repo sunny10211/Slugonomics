@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="game">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="assets/prefs.js"></script>
 <title>On Hold, a money game by Slugonomics</title>
 <meta name="description" content="Six money calls nobody teaches you to make. Talk your way out of fees, lower your interest rate, appeal your aid, negotiate your pay and catch a scammer, in your own words.">
 <link rel="canonical" href="https://sunny10211.github.io/Slugonomics/on-hold.html">
@@ -350,14 +351,16 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (max-width:860px){.verdict{grid-template-columns:1fr}.verdict .words{order:-1}.receipt{max-width:360px;width:100%;justify-self:center}.learn{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/a11y.css">
 </head>
 <body>
+<a class="skip" id="skip" href="#app">Skip to the game</a>
 <header class="top">
   <a class="brand" href="index.html#play"><img src="assets/icons/icon.svg" alt="">Slugonomics</a>
   <button class="iconbtn" id="soundTop" type="button" aria-pressed="true"></button>
 </header>
 <div id="app"></div>
-<footer class="foot"><span>On Hold is a game by Sungjun Lee &amp; Dutch Turner. © 2026 Sungjun Lee &amp; Dutch Turner. All rights reserved.</span><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><span>People, companies and amounts in these calls are made up. Education, not financial or legal advice.</span></footer>
+<footer class="foot"><span>On Hold is a game by Sungjun Lee &amp; Dutch Turner. © 2026 Sungjun Lee &amp; Dutch Turner. All rights reserved.</span><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><a href="index.html#accessibility">Accessibility</a><span>People, companies and amounts in these calls are made up. Education, not financial or legal advice.</span></footer>
 <script src="assets/config.js"></script>
 <script src="assets/on-hold/calls.js"></script>
 <script src="assets/on-hold/cases.js"></script>
@@ -366,5 +369,6 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <script src="assets/on-hold/engine.js"></script>
 <script src="assets/on-hold/live.js"></script>
 <script src="assets/on-hold/game.js"></script>
+<script src="assets/focus.js"></script>
 </body>
 </html>

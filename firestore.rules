@@ -2,15 +2,16 @@ rules_version = '2';
 // Slugonomics: anonymous learning results.
 // Anyone can ADD a well-formed result row; nobody can change or delete one;
 // only the owner account can READ them (used by results.html).
-// Replace OWNER_EMAIL below with the email of the owner account you create in
-// Firebase Authentication, then publish these rules in the Firebase console.
+// Replace OWNER_UID below with the User UID of the owner account you create in
+// Firebase Authentication (Users tab), then publish these rules in the Firebase console.
+// A UID can't be claimed by signing up with someone else's email address.
 // Deletion requests (Privacy Policy): delete rows by their "anon" code from the
 // Firebase console, which signs in as an admin and is not limited by these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /results/{id} {
       allow read: if request.auth != null
-                  && request.auth.token.email == 'OWNER_EMAIL';
+                  && request.auth.uid == 'OWNER_UID';
 
       allow create: if isValidResult(request.resource.data);
       allow update, delete: if false;
@@ -34,8 +35,10 @@ function isValidResult(d) {
     && (!('year' in d) || (d.year is string && d.year.size() <= 10))
     && (!('score' in d) || (d.score is int && d.score >= 0 && d.score <= 20))
     && (!('of' in d) || (d.of is int && d.of >= 0 && d.of <= 20))
-    && (!('ans' in d) || (d.ans is list && d.ans.size() <= 20))
-    && (!('right' in d) || (d.right is list && d.right.size() <= 20))
+    && (!('ans' in d) || (d.ans is list && d.ans.size() <= 20
+                            && d.ans.hasOnly([-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9])))
+    && (!('right' in d) || (d.right is list && d.right.size() <= 20
+                              && d.right.hasOnly([0, 1])))
     && (!('learn' in d) || (d.learn is int && d.learn >= 0 && d.learn <= 5))
     && (!('rec' in d) || (d.rec is int && d.rec >= 0 && d.rec <= 5))
     && (!('change' in d) || (d.change is string && d.change.size() <= 300))

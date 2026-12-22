@@ -15,8 +15,8 @@ const LANGS = ["en", "es", "ko", "zh"];
 /* Known problems from the December 2026 audit, fixed in a later milestone. Remove each line when it's fixed. */
 const KNOWN_BAD_LINKS = new Set([
 ]);
-/* in-page jumps that the Privacy/Terms pages handle themselves (bindLegal), not routes */
-const IN_PAGE = new Set(["privacy-controls"]);
+/* in-page jumps, not routes: the Privacy/Terms pages handle the first (bindLegal), the skip link is the second */
+const IN_PAGE = new Set(["privacy-controls", "app"]);
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp",
   ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".mp4": "video/mp4" };

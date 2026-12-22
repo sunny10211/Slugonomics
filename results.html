@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="site">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://*.goatcounter.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/prefs.js"></script>
 <title>Slugonomics · Learning results</title>
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url(assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
@@ -72,9 +74,10 @@ details summary{cursor:pointer;font-weight:700;color:var(--ink);margin-top:14px}
 .setup ol{padding-left:20px}.setup li{margin:6px 0}
 code{background:var(--sunk);padding:2px 6px;border-radius:6px;font-size:.88em}
 </style>
+<link rel="stylesheet" href="assets/a11y.css">
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <div class="top">
     <a class="brand" href="index.html">
       <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#10251F"/><g transform="translate(5 14) scale(.45)"><path d="M4 62C4 56 14 54 28 52C44 50 52 36 68 31C86 26 102 32 107 45C111 55 106 62 96 62Z" fill="#F4C21B"/><path d="M90 31 93 9M98 33 110 14" stroke="#F4C21B" stroke-width="6" stroke-linecap="round"/><circle cx="93" cy="8" r="6" fill="#F4C21B"/><circle cx="110.5" cy="13" r="6" fill="#F4C21B"/></g></svg>
@@ -84,7 +87,7 @@ code{background:var(--sunk);padding:2px 6px;border-radius:6px;font-size:.88em}
   <h1>Learning results</h1>
   <p class="muted" style="margin-top:8px;max-width:62ch">Anonymous before-and-after quiz scores and survey answers from students who chose to share them. Private: only the owner account can read this data.</p>
   <div id="app" style="margin-top:24px"></div>
-</div>
+</main>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 <script src="assets/config.js"></script>
 <script>
@@ -120,7 +123,7 @@ async function load(tok){
  do{
   const u=`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(CFG.firebaseProjectId)}/databases/(default)/documents/results?pageSize=300${page?'&pageToken='+encodeURIComponent(page):''}`;
   const r=await fetch(u,{headers:{Authorization:'Bearer '+tok}});
-  if(r.status===403)throw new Error('This account cannot read results. Check the owner email in firestore.rules.');
+  if(r.status===403)throw new Error('This account cannot read results. Check the owner user ID in firestore.rules.');
   if(!r.ok)throw new Error('Could not load results ('+r.status+')');
   const j=await r.json();(j.documents||[]).forEach(d=>{const o={};Object.entries(d.fields||{}).forEach(([k,v])=>o[k]=dec(v));out.push(o);});
   page=j.nextPageToken||'';
@@ -229,7 +232,9 @@ function bind(){
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{GAME=b.dataset.g;render();});
  const c=$('#csv');if(c)c.onclick=()=>{
   const cols=['day','game','phase','anon','score','of','ans','right','learn','rec','change','college','year'];
-  const q=v=>v==null?'':'"'+String(Array.isArray(v)?v.join(' '):v).replace(/"/g,'""')+'"';
+  // a leading = + - @ would run as a formula in Excel or Sheets, so text that starts with one gets a ' in front
+  const safe=s=>/^[=+\-@\t\r]/.test(s)?"'"+s:s;
+  const q=v=>v==null?'':'"'+(typeof v==='number'?String(v):safe(String(Array.isArray(v)?v.join(' '):v))).replace(/"/g,'""')+'"';
   const txt=cols.join(',')+'\n'+ROWS.map(r=>cols.map(k=>q(r[k])).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='slugonomics-results.csv';a.click();
  };

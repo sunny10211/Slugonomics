@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="site">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slugonomics: practice the money decisions of college"><meta property="og:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slugonomics: practice the money decisions of college"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slugonomics: practice the money decisions of college"><meta name="twitter:description" content="Free, UCSC-specific money practice: real decisions, calculators with current, sourced numbers, videos, campus help and two Santa Cruz life simulators."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/home.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/">
+<script src="assets/prefs.js"></script>
 <title>Slugonomics: practice the money decisions of college</title>
 <meta name="description" content="Free, UCSC-specific money practice: six real decisions, calculators with current, sourced numbers, and two Santa Cruz life simulators.">
 <style>
@@ -353,6 +354,7 @@ main{min-height:60vh}
 .planitem b{font-weight:600;color:var(--ink)}
 .planitem.done b{text-decoration:line-through;color:var(--muted)}
 .planitem small{display:block;color:var(--muted);font-size:.88rem}
+.ckq{font-size:clamp(1.8rem,3.3vw,2.6rem);line-height:1.04;font-weight:750;margin-bottom:20px}
 .empty{padding:56px 0;display:grid;gap:16px;justify-items:start;border-top:1px solid var(--line)}
 .copybox{width:100%;height:200px;margin-top:12px;font:14px/1.5 var(--sans);padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 
@@ -949,8 +951,10 @@ footer .sharetoggle .linkbtn{color:var(--band-text)}
 @media (max-width:760px){.abpr{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.row,.row .chev,.opt,.btn,.yr,.yrft .ic{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/a11y.css">
 </head>
 <body>
+<a class="skip" id="skip" href="#app">Skip to main content</a>
 <header class="top">
   <div class="wrap navrow">
     <a class="brand" href="#home" aria-label="Slugonomics home">
@@ -972,7 +976,8 @@ footer .sharetoggle .linkbtn{color:var(--band-text)}
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
+<noscript><div class="wrap" style="padding:48px 24px"><h1>Slugonomics needs JavaScript</h1><p style="margin-top:14px">The calculators, decisions and games run in your browser, so please turn JavaScript on. For free help right now, contact the <a href="https://financialaid.ucsc.edu">UCSC Financial Aid and Scholarship Office</a>.</p></div></noscript>
 
 <footer>
   <div class="wrap">
@@ -992,6 +997,8 @@ footer .sharetoggle .linkbtn{color:var(--band-text)}
 <script src="assets/paths-i18n.js"></script>
 <script src="assets/legal.js"></script>
 <script src="assets/videos-data.js"></script>
+<script src="assets/accessibility.js"></script>
+<script src="assets/focus.js"></script>
 <script src="assets/js/calc.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
@@ -1388,7 +1395,7 @@ const CONTACT_URL='https://www.linkedin.com/in/sungjun-lee-572283340';
 /* project inbox for general contact; each founder keeps a personal link on About */
 const contactHref=()=>{const e=(window.SLUGO_CONFIG||{}).contactEmail;return e?'mailto:'+e:CONTACT_URL;};
 function applyChrome(){
- document.documentElement.lang=HTML_LANG[LANG];document.title=t('title');
+ document.documentElement.lang=HTML_LANG[LANG];setTitle();const sk=$('#skip');if(sk)sk.textContent=t('skip');
  $$('.links a[data-nav]').forEach(a=>{const k=a.dataset.nav,ct=a.querySelector('.ct');a.firstChild&&a.firstChild.nodeType===3?a.firstChild.textContent=t('nav_'+k):a.prepend(t('nav_'+k));if(ct)a.appendChild(ct);});
  const mb=$('#menubtn');if(mb)mb.textContent=t('menu');
  const br=$('.top .brand');if(br)br.setAttribute('aria-label',t('home_aria'));
@@ -1401,7 +1408,7 @@ function applyChrome(){
   fn.innerHTML=col('fcol_learn',[['#paths','nav_paths'],['#tools','nav_tools'],['#play','nav_play'],['#videos','nav_videos']])
    +col('fcol_help',[['#resources','nav_resources'],['#checkup','checkup2'],['#plan','nav_plan']])
    +col('fcol_project',[['#why','nav_why'],['#sources','nav_sources'],['@contact','contact_us']])
-   +col('foot_legal',[['#privacy','nav_privacy'],['#terms','nav_terms']]);}
+   +col('foot_legal',[['#privacy','nav_privacy'],['#accessibility','nav_access'],['#terms','nav_terms']]);}
  const tt=$('#totop');if(tt){tt.textContent=t('top_link')+' ↑';tt.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
  const nc=$('#navcta');if(nc)nc.textContent=t('cta_start');
  if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));
@@ -2010,7 +2017,7 @@ function bindHome(){
 }
 
 V.paths=()=>`<div class="wrap page"><div class="pagehead"><h1>${t('nav_paths')}</h1><p>${t('paths_p')}</p></div>
- <div class="index">${PATHS.map(rowHTML).join('')}</div>
+ <h2 class="sr">${t('sr_paths')}</h2><div class="index">${PATHS.map(rowHTML).join('')}</div>
  <div class="next"><p>${t('paths_next')}</p><a class="btn" href="#checkup">${t('take_checkup')}</a></div></div>`;
 
 /* ----- checkup ----- */
@@ -2034,7 +2041,7 @@ V.checkup=()=>{
  }
  const c=CHECK[ck.i];
  return `<div class="wrap page ck"><span class="label">${t('ck_q',ck.i+1,CHECK.length)}</span><div class="meter"><div style="width:${ck.i/CHECK.length*100}%"></div></div>
- <h2 style="margin-bottom:20px">${row4(c.q)}</h2><div class="opts">${c.o.map((o,j)=>`<button class="opt" data-ck="${j}"><i>${L[j]}</i><span>${row4(o[0])}</span></button>`).join('')}</div>
+ <h1 class="ckq">${row4(c.q)}</h1><div class="opts">${c.o.map((o,j)=>`<button class="opt" data-ck="${j}"><i>${L[j]}</i><span>${row4(o[0])}</span></button>`).join('')}</div>
  <p class="note" style="margin-top:18px">${t('ck_note')}</p></div>`;
 };
 function bindCheckup(){
@@ -2059,7 +2066,7 @@ function pathView(p0){
   body=`<h2>${g.q}</h2><p class="sub">${t('pv_guess_sub')}</p>
   <div class="opts">${g.opts.map((o,i)=>`<button class="opt ${ans==null?'':i===g.a?'right':i===ans?'wrong':''}" data-gut="${i}" ${ans!=null?'disabled':''}><i>${L[i]}</i><span>${o}</span></button>`).join('')}</div>
   ${ans!=null?`<div class="fb ${ans===g.a?'good':'bad'}"><h4>${ans===g.a?t('pv_right'):t('pv_wrong')}</h4><p>${g.ex}</p></div>
-  <div><h4 style="margin-bottom:10px">${t('pv_conf0')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c0="${n}" class="${st.c0===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div></div>`:''}`;
+  <div><h4 style="margin-bottom:10px">${t('pv_conf0')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c0="${n}" aria-pressed="${st.c0===n}" class="${st.c0===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div></div>`:''}`;
  } else if(step===1){
   body=`<h2>${t('pv_learn_h')}</h2><div class="learn">${p.learn.map(([h,t],i)=>`<div><b>${i+1}</b><span><h4>${h}</h4><p>${t}</p></span></div>`).join('')}</div>`;
  } else if(step===2){
@@ -2067,13 +2074,13 @@ function pathView(p0){
  } else if(step===3){
   const d=p.decide,pick=st.pick;
   body=`<h2>${t('pv_call_h')}</h2><div class="scenario"><p>${d.s}</p></div>
-  <div class="opts">${d.opts.map((o,i)=>`<button class="opt ${pick===i?(o.r==='good'?'right':o.r==='bad'?'wrong':'meh'):''}" data-pick="${i}"><i>${L[i]}</i><span>${o.t}</span></button>`).join('')}</div>
+  <div class="opts">${d.opts.map((o,i)=>`<button class="opt ${pick===i?(o.r==='good'?'right':o.r==='bad'?'wrong':'meh'):''}" data-pick="${i}" aria-pressed="${pick===i}"><i>${L[i]}</i><span>${o.t}</span></button>`).join('')}</div>
   ${pick!=null?`<div class="fb ${d.opts[pick].r}"><h4>${d.opts[pick].r==='good'?t('pv_good'):d.opts[pick].r==='bad'?t('pv_bad'):t('pv_meh')}</h4><p>${d.opts[pick].fb}</p></div>${d.opts[pick].r!=='good'?`<p class="note">${t('pv_compare')}</p>`:''}`:''}`;
  } else {
   const chosen=new Set(S.plan.filter(x=>x.path===p.id).map(x=>planIdx(p0,x)));
   body=`<h2>${t('pv_plan_h')}</h2><p class="sub">${t('pv_plan_sub')}</p>
   <div class="checks">${p.plan.map((a,i)=>`<label class="check"><input type="checkbox" id="pl-${p.id}-${i}" data-plan="${i}" ${chosen.has(i)?'checked':''}><span><b>${a.t}</b>${a.w?`<small>${a.href?`<a href="${a.href}" target="_blank" rel="noopener">${a.w}</a>`:a.w}</small>`:''}</span></label>`).join('')}</div>
-  <div><h4 style="margin-bottom:10px">${t('pv_conf1')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c1="${n}" class="${st.c1===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div>
+  <div><h4 style="margin-bottom:10px">${t('pv_conf1')}</h4><div class="conf"><span>${t('pv_notatall')}</span>${[1,2,3,4,5].map(n=>`<button data-c1="${n}" aria-pressed="${st.c1===n}" class="${st.c1===n?'pick':''}" aria-label="${t('pv_of5',n)}">${n}</button>`).join('')}<span>${t('pv_very')}</span></div>
   ${st.c0&&st.c1?`<p class="note" style="margin-top:10px">${t('pv_moved',st.c0,st.c1)}</p>`:''}</div>`;
  }
  const canNext=step===0?(st.gut!=null&&!!st.c0):step===3?st.pick!=null:true;
@@ -2134,7 +2141,7 @@ function gamesHTML(){return `<div class="gcards">${GAMES.map(g=>`<article class=
 <div class="workshop"><p>${t('workshop')}${LANG!=='en'?` <span class="enonly">${t('games_en')}</span>`:''}</p><a class="btn line" href="college-sim.html" hreflang="en">${t('workshop_btn')}</a></div>`;}
 V.play=()=>`<section class="band playpage"><div class="wrap">
  <div class="pagehead"><h1>${t('nav_play')}</h1><p>${t('play_p')}</p></div>
- ${gamesHTML()}</div></section>`;
+ <h2 class="sr">${t('sr_games')}</h2>${gamesHTML()}</div></section>`;
 
 /* ----- campus help: situation-first -----
    Every contact below was checked against the office's official page on CHECKED.
@@ -2384,7 +2391,7 @@ V.plan=()=>{
  const avg=k=>gains.reduce((s,p)=>s+S.paths[p.id][k],0)/gains.length;
  const tried=PATHS.filter(p=>S.paths[p.id]?.gut!=null);
  if(!items.length&&!done.length&&!calcs.length)return `<div class="wrap page"><div class="pagehead"><h1>${t('nav_plan')}</h1><p>${t('plan_empty_p')}</p></div>
-  <div class="empty"><h3>${t('plan_none')}</h3><p class="muted">${t('plan_none_p')}</p><div class="btnrow"><a class="btn slug" href="#checkup">${t('plan_first')}</a><a class="btn line" href="#paths">${t('plan_browse')}</a></div></div></div>`;
+  <div class="empty"><h2 style="font-size:1.4rem">${t('plan_none')}</h2><p class="muted">${t('plan_none_p')}</p><div class="btnrow"><a class="btn slug" href="#checkup">${t('plan_first')}</a><a class="btn line" href="#paths">${t('plan_browse')}</a></div></div></div>`;
  return `<div class="wrap page"><div class="pagehead"><h1>${t('nav_plan')}</h1><p>${t('plan_p')}</p></div>
  <div class="summary"><div><b>${t('of',done.length,PATHS.length)}</b><span>${t('s_dec')}</span></div><div><b>${t('of',finished,items.length)}</b><span>${t('s_steps')}</span></div>
  <div><b>${gains.length?t('to',avg('c0').toFixed(1),avg('c1').toFixed(1)):t('none_yet')}</b><span>${t('s_conf')}</span></div><div><b>${tried.length?t('of',tried.filter(p=>S.paths[p.id].gut===p.gut.a).length,tried.length):t('none_yet')}</b><span>${t('s_guess')}</span></div></div>
@@ -2429,7 +2436,7 @@ V.why=()=>{
 
  <section class="sec"><div class="wrap">
   <div class="sechead"><div><h2>${t('ab_cmp_h')}</h2><p>${t('ab_cmp_p')}</p></div></div>
-  <div class="scroll"><table class="cmp"><thead><tr><th></th><th>${t('cmp_typ')}</th><th>Slugonomics</th></tr></thead><tbody>
+  <div class="scroll" tabindex="0" role="region" aria-label="${t('ab_cmp_h')}"><table class="cmp"><thead><tr><th><span class="sr">${t('sr_feature')}</span></th><th>${t('cmp_typ')}</th><th>Slugonomics</th></tr></thead><tbody>
   ${STR.cmp.map(r=>`<tr><td>${row4(r[0])}</td><td>${row4(r[1])}</td><td>${row4(r[2])}</td></tr>`).join('')}
   </tbody></table></div>
  </div></section>
@@ -2514,7 +2521,7 @@ V.videos=()=>`<div class="wrap page"><div class="pagehead"><h1>${t('vid_h')}</h1
  <p class="vidhow">${t('vid_how')}</p></div>
  ${VSERIES.map(x=>`<section class="vidseries" id="vs-${x.id}"><h2>${t(x.h)}</h2><p class="muted" style="margin-top:8px;max-width:68ch">${t(x.p)}</p>
  <div class="vplayer" data-s="${x.id}">${vidTheater(x)}</div>
- ${relatedHTML(x.rel,t('vid_practice'))}</section>`).join('')}
+ ${relatedHTML(x.rel,t('vid_practice'),t(x.h))}</section>`).join('')}
  <p class="note" style="margin-top:28px">${t('vid_note')}</p></div>`;
 function bindVideos(focusN){
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2563,9 +2570,9 @@ function relItem([k,id]){
  if(k==='game')return {href:id+'.html',ic:'play',kind:t('rk_game'),title:GAMEN[id],en:true};
  if(k==='help'){const x=SIT.find(z=>z.id===id);return {href:'#help-'+id,ic:x.ic,kind:t('rk_help'),title:tx(x.t)};}
 }
-function relatedHTML(list,head){
+function relatedHTML(list,head,of){
  if(!list||!list.length)return '';
- return `<section class="related" aria-label="${head||t('rel_h')}"><h2>${head||t('rel_h')}</h2><div class="relgrid">${list.map(relItem).map(r=>`<a class="relc" href="${r.href}" ${r.en&&LANG!=='en'?'hreflang="en"':''}><span class="relic">${icon(r.ic)}</span><span><small>${r.kind}${r.en&&LANG!=='en'?' · '+t('en_tag'):''}</small><b>${r.title}</b></span>${icon('chev','ic chev')}</a>`).join('')}</div></section>`;
+ return `<section class="related" aria-label="${head||t('rel_h')}${of?': '+of:''}"><h2>${head||t('rel_h')}</h2><div class="relgrid">${list.map(relItem).map(r=>`<a class="relc" href="${r.href}" ${r.en&&LANG!=='en'?'hreflang="en"':''}><span class="relic">${icon(r.ic)}</span><span><small>${r.kind}${r.en&&LANG!=='en'?' · '+t('en_tag'):''}</small><b>${r.title}</b></span>${icon('chev','ic chev')}</a>`).join('')}</div></section>`;
 }
 
 /* ==================== router ==================== */
@@ -2694,6 +2701,14 @@ function bindSources(){$$('.srcjump a').forEach(a=>a.onclick=e=>{e.preventDefaul
    Text lives in assets/legal.js (all four languages). The privacy page also holds the
    controls that let a visitor withdraw consent, find their anonymous code and erase local data. */
 Object.assign(STR,{
+ nav_access:['Accessibility','Accesibilidad','접근성','无障碍'],
+ lg_eye_a:['Accessibility','Accesibilidad','접근성','无障碍'],
+ lg_h_a:['Built so every student can use it','Hecho para que todos puedan usarlo','모든 학생이 쓸 수 있도록','让每位学生都能使用'],
+ lg_p_a:['Change how Slugonomics looks and moves, see what we test, and tell us when something gets in your way.','Cambia cómo se ve y se mueve Slugonomics, mira qué probamos y avísanos si algo te estorba.','Slugonomics의 화면과 움직임을 바꾸고, 무엇을 점검하는지 확인하고, 불편한 점을 알려 주세요.','调整 Slugonomics 的显示和动效，了解我们测试了什么，遇到障碍时告诉我们。'],
+ skip:['Skip to main content','Saltar al contenido principal','본문으로 건너뛰기','跳到主要内容'],
+ sr_paths:['All decisions','Todas las decisiones','모든 결정 가이드','全部决定'],
+ sr_games:['All simulators','Todos los simuladores','모든 시뮬레이터','全部模拟器'],
+ sr_feature:['Feature','Característica','항목','项目'],
  nav_privacy:['Privacy','Privacidad','개인정보','隐私'],
  nav_terms:['Terms of use','Términos de uso','이용약관','使用条款'],
  lg_eye_p:['Privacy policy','Política de privacidad','개인정보 처리방침','隐私政策'],
@@ -2734,14 +2749,15 @@ Object.assign(STR,{
 function contactLink(){const e=(window.SLUGO_CONFIG||{}).contactEmail;
  return e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:`<a href="${CONTACT_URL}" target="_blank" rel="noopener">${t('lg_contact_li')}</a>`;}
 function legalView(kind){
- const L=window.LEGAL||{privacy:[],terms:[]},secs=L[kind]||[],P=kind==='privacy';
+ const L=window.LEGAL||{privacy:[],terms:[]},secs=L[kind]||[],P=kind==='privacy',A=kind==='accessibility',x=P?'p':A?'a':'t',upd=A?L.a11yUpdated:L.updated;
  const txt=o=>(o[LANG]||o.en).replace(/\{contact\}/g,contactLink());
  return `<div class="wrap page legal">
- <div class="pagehead"><div class="eyebrow">${t(P?'lg_eye_p':'lg_eye_t')}</div><h1>${t(P?'lg_h_p':'lg_h_t')}</h1><p>${t(P?'lg_p_p':'lg_p_t')}</p><span class="upd">${icon('check')}${t('lg_upd',fmtDate(L.updated))}</span></div>
+ <div class="pagehead"><div class="eyebrow">${t('lg_eye_'+x)}</div><h1>${t('lg_h_'+x)}</h1><p>${t('lg_p_'+x)}</p><span class="upd">${icon('check')}${t('lg_upd',fmtDate(upd))}</span></div>
  <div class="lgrid">
-  <nav class="ltoc" aria-label="${t('lg_toc')}">${P?`<a href="#privacy" data-jump="privacy-controls">${t('pc_h')}</a>`:''}${secs.map(s=>`<a href="#${kind}" data-jump="lg-${s.id}">${esc(tx(s.h))}</a>`).join('')}</nav>
+  <nav class="ltoc" aria-label="${t('lg_toc')}">${P?`<a href="#privacy" data-jump="privacy-controls">${t('pc_h')}</a>`:''}${A?`<a href="#accessibility" data-jump="display-settings">${SlugPanels.title()}</a>`:''}${secs.map(s=>`<a href="#${kind}" data-jump="lg-${s.id}">${esc(tx(s.h))}</a>`).join('')}</nav>
   <div class="lbody">
-   ${P?`<section class="pctl" id="privacy-controls" aria-labelledby="pc-h"><h2 id="pc-h">${icon('lock')}${t('pc_h')}</h2><p>${t('pc_p')}</p><div id="pcmount"></div></section>`:''}
+   ${P?`<section class="pctl" id="privacy-controls" aria-labelledby="pc-h"><h2 id="pc-h">${icon('lock')}${t('pc_h')}</h2><p>${t('pc_p')}</p><div id="pcmount"></div><div id="pcmore"></div></section>`:''}
+   ${A?`<section class="pctl" id="display-settings" aria-labelledby="ds-h"><h2 id="ds-h">${SlugPanels.title()}</h2><p>${t('pc_p')}</p><div id="dsmount"></div></section>`:''}
    ${secs.map(s=>`<section class="lsec" id="lg-${s.id}" aria-labelledby="lg-${s.id}-h"><h2 id="lg-${s.id}-h">${esc(tx(s.h))}</h2>${txt(s.b)}</section>`).join('')}
    ${LANG!=='en'?`<p class="note" style="margin-top:24px">${t('lg_en')}</p>`:''}
   </div>
@@ -2749,8 +2765,10 @@ function legalView(kind){
  </div>`;}
 V.privacy=()=>legalView('privacy');
 V.terms=()=>legalView('terms');
+V.accessibility=()=>legalView('accessibility');
 function paintPrivacyControls(){
  const m=$('#pcmount');if(!m)return;
+ SlugPanels.privacy($('#pcmore'),()=>{S=store.get('state',{paths:{},plan:[],checkup:null});updCount();if(window.SlugShare)SlugShare.mountToggle($('#sharetoggle'));paintPrivacyControls();});
  const SS=window.SlugShare,st=SS?SS.status():{enabled:false,consent:null,gpc:false,counts:false},ids=SS?SS.ids():[];
  const on=st.enabled&&st.consent==='yes',when=st.when?fmtDate(st.when.slice(0,10)):'';
  const state=b=>`<span class="pcstate ${b?'on':'off'}">${t(b?'pc_on':'pc_off')}</span>`;
@@ -2777,20 +2795,28 @@ function bindLegal(){
  const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
  $$('.ltoc a[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.jump);});
  $$('.lsec a[href^="#privacy-controls"]').forEach(a=>a.onclick=e=>{e.preventDefault();go('privacy-controls');});
- paintPrivacyControls();
+ paintPrivacyControls();SlugPanels.display($('#dsmount'));
+}
+/* page title for tabs, history and screen readers: "Quarter Budget · Slugonomics" */
+function setTitle(){
+ const h=(location.hash||'#home').slice(1).split('?')[0],has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const v=/^video-(\d+)$/.exec(h),s=/^help-([a-z]+)$/.exec(h),sit=s&&SIT.find(x=>x.id===s[1]),vid=v&&VIDEOS.find(x=>x.n===+v[1]);
+ const name=has(PATH,h)?pathTitle(h):has(TOOLS,h)?TOOLS[h].name:h==='tools'?t('nav_tools'):h==='checkup'?t('checkup2'):h==='privacy-controls'?t('nav_privacy'):h==='accessibility'?t('nav_access'):vid?tx(vid.title):sit?tx(sit.t):has(STR,'nav_'+h)?t('nav_'+h):'';
+ document.title=name?name+' · Slugonomics':t('title');
 }
 
 function render(){
  applyChrome();
- const hfull=(location.hash||'#home').slice(1)||'home',[h,hq]=hfull.split('?');
+ const hfull=(location.hash||'#home').slice(1)||'home',[h0,hq]=hfull.split('?'),jump=h0==='privacy-controls',h=jump?'privacy':h0,has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const keep=SlugFocus.sig(document.activeElement),inApp=$('#app').contains(document.activeElement);
  const app=$('#app');let html,after=null,nav=h;
- if(PATH[h]){html=pathView(PATH[h]);after=()=>bindPath(PATH[h]);nav='paths';}
- else if(TOOLS[h]){html=toolsView(h);after=()=>mountTool($('#toolmount'),h,Object.fromEntries(new URLSearchParams(hq||'')),{url:true});nav='tools';}
+ if(has(PATH,h)){html=pathView(PATH[h]);after=()=>bindPath(PATH[h]);nav='paths';}
+ else if(has(TOOLS,h)){html=toolsView(h);after=()=>mountTool($('#toolmount'),h,Object.fromEntries(new URLSearchParams(hq||'')),{url:true});nav='tools';}
  else if(h==='tools'){html=toolsView();after=()=>mountTool($('#toolmount'),'budget',{},{url:true});nav='tools';}
  else if(h==='checkup'){html=V.checkup();after=bindCheckup;nav='paths';}
  else if(/^video-\d+$/.test(h)){html=V.videos();nav='videos';after=()=>bindVideos(+h.slice(6));}
  else if(/^help-[a-z]+$/.test(h)&&SIT.some(x=>x.id===h.slice(5))){helpSel=h.slice(5);html=V.resources();nav='resources';after=()=>{const d=$('#hdet');if(d&&innerWidth<=900)d.scrollIntoView({block:'start'});};}
- else if(V[h]&&h!=='home'){html=V[h]();}
+ else if(has(V,h)&&h!=='home'){html=V[h]();}
  else{html=V.home();nav='home';after=bindHome;}
  app.innerHTML=html;
  $$('.links a').forEach(a=>{const on=a.dataset.nav===nav;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
@@ -2798,10 +2824,26 @@ function render(){
  if(h==='resources'||nav==='resources')bindHelp();
  if(h==='plan')bindPlan();
  if(h==='sources')bindSources();
- if(h==='privacy'||h==='terms')bindLegal();
+ if(h==='privacy'||h==='terms'||h==='accessibility')bindLegal();
+ if(jump){const c=$('#privacy-controls');if(c)c.scrollIntoView({block:'start'});}
  if(h==='videos')bindVideos();
  if(after)after();
  updCount();fitNav();
+ keepFocus(h,inApp?keep:null);
+}
+/* Every redraw deletes the focused control. New page: focus its heading. Same page: the same control again, or, when a
+   step or question changed or an answer appeared, the new text. On first load focus stays at the top. */
+let lastView=null;
+function keepFocus(h,keep){
+ const app=$('#app'),step=$('.stepper [aria-current="step"]'),fb=$('.stage .fb');
+ const view={h,sub:h==='checkup'?ck.i:step?step.dataset.go:'',fb:fb?fb.textContent:''},was=lastView;lastView=view;
+ if(!was)return;
+ const a=document.activeElement;if(a&&a!==document.body&&a.isConnected&&app.contains(a))return;
+ if(was.h!==h){if(!/^video-/.test(h))SlugFocus.focus(/^help-/.test(h)&&$('#hdet')||SlugFocus.heading(app));return;}
+ if(!keep)return;
+ if(was.sub!==view.sub){SlugFocus.focus(h==='checkup'?SlugFocus.heading(app):$('.stage h2')||SlugFocus.heading(app));return;}
+ if(view.fb&&was.fb!==view.fb){SlugFocus.focus(fb);return;}
+ SlugFocus.focus(SlugFocus.find(keep,app)||SlugFocus.heading(app));
 }
 /* Pick the header layout that fits: full row with the CTA, full row without it, or the menu button. Works for every language. */
 function fitNav(){const top=$('.top'),row=$('.navrow');if(!top||!row)return;
@@ -2816,8 +2858,12 @@ let lastHash=null;
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('?')[0];
  if(PATH[h]&&S.paths[h])S.paths[h].view=S.paths[h].done?4:S.paths[h].step||0;
  if(h==='checkup'&&lastHash!=='checkup'&&ck.i>=CHECK.length)ck={i:0,a:[]};
- lastHash=h;render();window.scrollTo({top:0});});
+ lastHash=h;render();if(h!=='privacy-controls')window.scrollTo({top:0});});
 $('#menubtn').onclick=()=>{const n=$('#navlinks');n.classList.toggle('open');$('#menubtn').setAttribute('aria-expanded',n.classList.contains('open'));};
+const closeMenu=()=>{$('#navlinks').classList.remove('open');$('#menubtn').setAttribute('aria-expanded','false');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#navlinks').classList.contains('open')){closeMenu();$('#menubtn').focus();}});
+document.addEventListener('click',e=>{if($('#navlinks').classList.contains('open')&&!e.target.closest('.top'))closeMenu();});
+$('#skip').onclick=e=>{e.preventDefault();const a=$('#app');SlugFocus.focus(SlugFocus.heading(a),true);};
 render();
 </script>
 </body>

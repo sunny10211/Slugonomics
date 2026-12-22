@@ -6,6 +6,40 @@ New entries go at the top.
 
 ---
 
+## Privacy and accessibility (22 December 2026)
+
+**Reason:** the founder asked for extensive privacy protection and accessibility "for ADA and compliance", covering the main site and all games. It covers audit roadmap H4 (B-03, B-04, B-05, B-08, B-11, B-12, B-21), the results-dashboard security gaps (S7, S8), and problems found inside the games that the audit's first-screen checks could not see. Not deployed until the founder approves.
+
+**Target:** WCAG 2.2 AA, which includes the WCAG 2.1 AA standard in the ADA Title II web rule (compliance date for large public entities: 26 April 2027, 91 FR, 20 Apr 2026) and UC policy IMT-1300. That rule binds public bodies. Slugonomics is an independent student project, so nobody has certified or required this, and the site must not claim "ADA compliant".
+
+**Accessibility changes**
+- `assets/focus.js` (new): the games redraw the whole screen after every click, which dropped keyboard focus to the top of the page each time. Focus now stays on the same control or moves to the new screen. Dialogs hold focus, close with Escape where they can be closed, and return focus. Pop-up messages are read out.
+- `index.html`: skip link, a title per route, focus on the new heading after navigation and on feedback after an answer, Escape and outside click close the menu, heading order, `<noscript>`, `#privacy-controls` opens directly, `#constructor` no longer blanks the page.
+- `assets/a11y.css` (new): two-colour focus ring (the yellow one alone was too faint on light pages), 24 px targets, clearer field outlines, display settings.
+- Games: `lang`, `<main>`, skip link, page headings, darker red and green text in Slug Life, faded text replaced with readable text, right/wrong marks said in words.
+- `index.html#accessibility` (new, `assets/accessibility.js`): display settings for every page and game, and a statement that lists what doesn't work yet.
+
+**Privacy changes**
+- `assets/prefs.js` (new): shared-computer mode (saves to the tab only, cleared with "End and clear"; no sharing prompt, no page count), a list of what is saved with per-item erase, and a download of everything saved.
+- `assets/share.js`: **with page counts on, the address sent would have included the numbers typed into a calculator** (`#budget?rent=1200`). Counts are still off, so nothing was ever sent. Only the part before "?" is counted now.
+- `firestore.rules`: the owner is matched by user ID instead of email, and quiz answers can only hold small whole numbers. `results.html`: a comment that starts with `=`, `+`, `-` or `@` can't run as a spreadsheet formula.
+- `on-hold.html`: the CSP no longer allows every `workers.dev` address. Add the exact one if the live mode is switched on.
+- Links out no longer send a referrer. Browsers no longer store the money amounts typed into the simulators for autofill.
+- `assets/legal.js`: the policy describes all of this in four languages, and corrects one claim: storage is readable by pages on the same web address (`sunny10211.github.io`), not by this site alone.
+
+**Testing:** `tests/a11y.js` (new, in CI): axe on 22 pages in 3 modes, keyboard focus, 150% text, shared-computer mode, page-count path. Also done by hand-written scripts, not in CI: axe on every tab, about 14 events and the ending of Slug Life and Slug College, a full On Hold call, random keyboard-only play in 3 games with no lost focus, and all settings in 4 languages at 390 px. The calculator, smoke and playtest suites pass.
+
+**Remaining risk**
+- No one who uses a screen reader daily has tested it, and nothing was tested in Safari or on a real phone.
+- Six of the nine video lessons have no spoken narration yet, only music and on-screen text (captions and a text version shipped with PR #18). **When narration is added, change "What doesn't work well yet" in `assets/accessibility.js`.**
+- The CSP still needs `'unsafe-inline'` until the page scripts move into files (roadmap M6, M7).
+- The Firestore rules are not deployed anywhere and were not run against an emulator. Test them when Firebase is set up.
+- axe reports the Slug College "Next month" button because of month names drawn inside its hidden calendar picture. The spoken name is correct.
+- Accessibility reports go to the project inbox, so someone has to check it. The page gives no reply time (the founder removed the draft one-week promise on 22 December 2026).
+- Spanish, Korean and Chinese text needs a native reader, like the earlier translations.
+
+---
+
 ## Videos: captions, transcripts and the 15-week budget video (22 December 2026)
 
 **Asked by the founder (22 Dec 2026):** start on captions and transcripts for the videos, and bring any video that is not on the current version up to it. Narration for the remaining 6 videos waits for funding, so no ElevenLabs calls were made.

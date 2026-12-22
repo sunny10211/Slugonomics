@@ -55,7 +55,7 @@
 .cl-board{display:grid;gap:10px}
 @media (min-width:760px){.cl-board{grid-template-columns:1fr 1fr}}
 .cl-job{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
-.cl-job.locked{opacity:.78}
+.cl-job.locked{border-style:dashed}.cl-job.locked .cl-jobart{opacity:.6}
 .cl-jb{display:grid;gap:6px;min-width:0;align-content:start}
 .cl-jt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cl-jt b{font-size:15px;margin-right:2px}

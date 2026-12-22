@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slug Life · Slugonomics"><meta property="og:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slug Life · Slugonomics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slug Life · Slugonomics"><meta name="twitter:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta name="description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Slug Life</title>
+<!doctype html><html lang="en" data-page="game"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="theme-color" content="#10251F"><meta property="og:type" content="website"><meta property="og:site_name" content="Slugonomics"><meta property="og:title" content="Slug Life · Slugonomics"><meta property="og:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta property="og:url" content="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta property="og:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Slug Life · Slugonomics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slug Life · Slugonomics"><meta name="twitter:description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name="twitter:image" content="https://sunny10211.github.io/Slugonomics/assets/og/slug-life.png"><link rel="canonical" href="https://sunny10211.github.io/Slugonomics/slug-life.html"><meta name="description" content="A free Santa Cruz life simulator that starts at 18. Play it random, or with your real aid, rent and job."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script src="assets/prefs.js"></script><title>Slug Life</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/fonts/games/life.css">
 <style>
@@ -7,7 +7,7 @@
    a fixed dock at the bottom with five sections and the big Age button. UCSC blue and gold, redwood green for good news. */
 :root{
   --bg:#EDF2F7; --surface:#FFFFFF; --surface-2:#E1E8F0; --ink:#0B1F33; --muted:#4F6377; --line:#CAD6E2;
-  --kelp:#003C6C; --kelp-ink:#FFFFFF; --gold:#FDC700; --gold-ink:#2A2100; --sea:#2A6F9E; --coral:#C9472E; --good:#22804F; --warn:#9A6400;
+  --kelp:#003C6C; --kelp-ink:#FFFFFF; --gold:#FDC700; --gold-ink:#2A2100; --sea:#2A6F9E; --coral:#A93419; --good:#17633B; --warn:#8A5900;
   --display:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .energy i.on{background:var(--gold);border-color:var(--gold)}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface))}
-.badge.no{border-color:var(--line);background:transparent;opacity:.5;font-weight:500}
+.badge.no{border-color:var(--line);background:transparent;color:var(--muted);border-style:dashed;font-weight:500}
 .note{font-size:13px;color:var(--muted)}
 
 /* dock */
@@ -163,7 +163,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;max-width:60ch;margin
 .goals{display:flex;flex-direction:column;gap:6px}
 .goal{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--line);font-size:14px;font-weight:600}
 .goal.ok{border-style:solid;border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
-.goal.no{opacity:.6}
+.goal.no{color:var(--muted)}
 .thead{display:flex;gap:12px;align-items:flex-start}
 .thead h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
 .thead p{font-size:14px;color:var(--muted)}
@@ -480,7 +480,9 @@ body{background:radial-gradient(600px 400px at 0% 0%,color-mix(in srgb,var(--gol
 .dock:empty{display:none}
 @media (prefers-reduced-motion:reduce){.hero .slug{animation:none}.sheet{animation:none}.btn,.chip,.opt,.mode,.dock button{transition:none}}
 </style>
-<div class="wrap" id="app"></div>
+<link rel="stylesheet" href="assets/a11y.css">
+<a class="skip" id="skip" href="#app">Skip to the game</a>
+<main class="wrap" id="app"></main>
 <nav class="dock" id="dock" aria-label="Sections"></nav>
 <div id="sheet"></div>
 <script>
@@ -1420,7 +1422,7 @@ function checkResults(C){
  return `<section class="panel score"><span class="kicker">Your learning check</span>
   <div class="cmp"><div><small>Before</small><b>${pre?pre.score:"—"}<span>/${STUDY_Q.length}</span></b></div><div class="arr" aria-hidden="true">→</div><div><small>After</small><b class="good">${post?post.score:"—"}<span>/${STUDY_Q.length}</span></b></div></div>
   <p>${pre&&post?(post.score>pre.score?`You got ${post.score-pre.score} more right after one life. That's the game doing its job.`:post.score===pre.score?"Same score as before. Try another life and unlock more lessons.":"A few slipped. Review the money lessons and try again next life."):""}</p>
-  <div class="goals">${STUDY_Q.map((q,i)=>{const b=pre&&pre.ans[i]===q.a,a=post&&post.ans[i]===q.a;return `<div class="goal ${a?"ok":"no"}"><span aria-hidden="true">${a?"✅":"❌"}</span><span>${esc(LESSONS[STUDY_Q_LESSON[i]].t)}${b!==a?` <span class="muted small">${a?"(new!)":"(missed this time)"}</span>`:""}</span></div>`;}).join("")}</div>
+  <div class="goals">${STUDY_Q.map((q,i)=>{const b=pre&&pre.ans[i]===q.a,a=post&&post.ans[i]===q.a;return `<div class="goal ${a?"ok":"no"}"><span aria-hidden="true">${a?"✅":"❌"}</span><span class="a11y-sr">${a?"Right: ":"Wrong: "}</span><span>${esc(LESSONS[STUDY_Q_LESSON[i]].t)}${b!==a?` <span class="muted small">${a?"(new!)":"(missed this time)"}</span>`:""}</span></div>`;}).join("")}</div>
   <button class="btn gold" data-h="${reg(()=>{UI.check=null;UI.screen="game";render();window.scrollTo(0,0);})}">Done</button></section>`;
 }
 
@@ -1509,7 +1511,7 @@ function rbOut(){
 }
 function realScreen(){
  const v=rbGet();
- const field=f=>`<label class="rbf"><span><b>${f.l}</b> <span class="muted small">per ${f.per}</span>${f.hint?`<small>${f.hint}</small>`:""}</span><span class="rbin"><span aria-hidden="true">${f.k==="hours"?"":"$"}</span><input inputmode="decimal" type="number" min="0" step="any" data-rb="${f.k}" value="${v[f.k]!=null&&v[f.k]!==""?esc(String(v[f.k])):""}" placeholder="${f.ph}"></span></label>`;
+ const field=f=>`<label class="rbf"><span><b>${f.l}</b> <span class="muted small">per ${f.per}</span>${f.hint?`<small>${f.hint}</small>`:""}</span><span class="rbin"><span aria-hidden="true">${f.k==="hours"?"":"$"}</span><input inputmode="decimal" type="number" autocomplete="off" min="0" step="any" data-rb="${f.k}" value="${v[f.k]!=null&&v[f.k]!==""?esc(String(v[f.k])):""}" placeholder="${f.ph}"></span></label>`;
  return `<div class="thead"><button class="back" id="rb-back" aria-label="Back">←</button><div><h2>My Real Budget</h2><p>Your actual numbers for one UCSC quarter. Saved on this device only, never posted.</p></div></div>
  <section class="panel"><h3>💵 Money coming in</h3>${RB_FIELDS.filter(f=>f.g==="in").map(field).join("")}</section>
  <section class="panel"><h3>🧾 Money going out</h3>${RB_FIELDS.filter(f=>f.g==="out").map(field).join("")}</section>
@@ -1579,13 +1581,13 @@ function shortText(left,sav){
 function realForm(){
  const v=realDefaults(rbGet());lsSet(rbKey(),v);
  const chip=(k,val,l,on)=>`<button class="chip ${on?"on":""}" aria-pressed="${on}" data-rk="${k}" data-rv="${val}">${l}</button>`;
- const num=([k,l,per])=>`<label class="rbf"><span><b>${l}</b>${per?` <span class="muted small">${per}</span>`:""}${k==="card"?'<small>Leave blank if you don\'t have a card.</small>':""}</span><span class="rbin"><span aria-hidden="true">${k==="hours"?"":"$"}</span><input inputmode="decimal" type="number" min="0" step="any" data-rf="${k}" value="${v[k]!=null&&v[k]!==""?esc(String(v[k])):""}" placeholder="${RPH[k]||""}"></span></label>`;
+ const num=([k,l,per])=>`<label class="rbf"><span><b>${l}</b>${per?` <span class="muted small">${per}</span>`:""}${k==="card"?'<small>Leave blank if you don\'t have a card.</small>':""}</span><span class="rbin"><span aria-hidden="true">${k==="hours"?"":"$"}</span><input inputmode="decimal" type="number" autocomplete="off" min="0" step="any" data-rf="${k}" value="${v[k]!=null&&v[k]!==""?esc(String(v[k])):""}" placeholder="${RPH[k]||""}"></span></label>`;
  const H=REAL_HOMES[v.home];
  return `<div class="rgrp"><h3>🏫 School</h3><div class="seg">${chip("school","ucsc","UC Santa Cruz",v.school==="ucsc")}${chip("school","cabrillo","Cabrillo",v.school==="cabrillo")}${chip("school","none","Not in school",v.school==="none")}</div>
   ${v.school==="ucsc"?`<div class="field"><span class="kicker">Year</span><div class="seg">${[1,2,3,4].map(y=>chip("uyear",y,["1st","2nd","3rd","4th"][y-1],+v.uyear===y)).join("")}</div></div>
   <label class="field"><span class="kicker">Major</span><select id="r-major">${Object.entries(MAJORS).map(([k,M])=>`<option value="${k}" ${v.major===k?"selected":""}>${esc(M.n)}</option>`).join("")}</select></label>`:""}</div>
  <div class="rgrp"><h3>🏠 Where you live</h3><div class="seg">${Object.entries(REAL_HOMES).filter(([k])=>k!=="campus"||v.school==="ucsc").map(([k,h])=>chip("home",k,h.n,v.home===k)).join("")}</div>
-  <label class="rbf"><span><b>Rent or housing</b> <span class="muted small">per month</span><small>${H.hint}</small></span><span class="rbin"><span aria-hidden="true">$</span><input inputmode="decimal" type="number" min="0" step="any" data-rf="rent" value="${v.rent!=null&&v.rent!==""?esc(String(v.rent)):""}" placeholder="${H.ph}"></span></label></div>
+  <label class="rbf"><span><b>Rent or housing</b> <span class="muted small">per month</span><small>${H.hint}</small></span><span class="rbin"><span aria-hidden="true">$</span><input inputmode="decimal" type="number" autocomplete="off" min="0" step="any" data-rf="rent" value="${v.rent!=null&&v.rent!==""?esc(String(v.rent)):""}" placeholder="${H.ph}"></span></label></div>
  ${REAL_GROUPS.filter(g=>!g.school||v.school!=="none").map(g=>`<div class="rgrp"><h3>${g.ic} ${g.t}</h3>${g.f.map(num).join("")}</div>`).join("")}
  <div class="rgrp rsum" aria-live="polite"><h3>📊 Your real year</h3><div id="r-sum">${realSummary(v)}</div></div>`;
 }
@@ -1764,7 +1766,7 @@ function project(over={}){
 /* ======================= HEADER ======================= */
 function header(){
  const d=G.delta||{};
- return `<section class="who"><button class="avbtn" id="menu" aria-label="Menu"><span class="ava">${esc(G.name[0]||"?")}<small>${G.age}</small></span></button>
+ return `<section class="who"><button class="avbtn" id="menu"><span class="ava">${esc(G.name[0]||"?")}<small>${G.age}</small></span><span class="a11y-sr"> Menu</span></button>
   <div style="min-width:0"><h1>${esc(G.name)} ${esc(G.last)}</h1><p class="sub">${esc(statusLine())}</p></div>
   <button class="cash" data-tab="money"><span>${G.age<18?"Savings":"Bank"}</span><b class="${G.cash<0?"bad":""}">${$(G.cash)}</b></button><button class="rbtn" data-restart aria-label="Restart life" title="Restart life">↺</button></section>
  <section class="gauges">${[["health","Health","❤️","--hp"],["happy","Happiness","😊","--joy"],["smarts","Smarts","🧠","--iq"],["social","Social","🤝","--soc"]].map(([k,l,e,c])=>{const dv=Math.round(d[k]||0),v=Math.round(G.st[k]),low=v<35;return `<div class="g ${low?"low":""}" style="--c:var(${c})"><div class="top"><span><span aria-hidden="true">${e}</span> ${l}</span><b>${v}${dv?`<em class="${dv>0?"up":"dn"}">${sign(dv)}</em>`:""}</b></div>${meter(v,low?"var(--coral)":`var(${c})`,l)}${low?`<span class="lowtxt">Low</span>`:""}</div>`;}).join("")}</section>`;
@@ -1940,7 +1942,7 @@ function obituary(){
  const st=stars(sc);
  return `<section class="hero" style="min-height:230px"><canvas id="heroc" aria-hidden="true"></canvas><div class="in"><span class="kicker" style="color:#FDC700">In memory · ${G.year-G.age}–${G.year}</span><h1>${esc(G.name)} ${esc(G.last)}</h1><p>${D.age} years in Santa Cruz County</p></div></section>
  <section class="panel score"><span class="kicker">Life score</span><p class="sc">${sc}<span>/100</span></p><p class="stars" aria-label="${st} of 3 stars">${"★".repeat(st)}${"☆".repeat(3-st)}</p><p class="hint">${G.newBest?"New personal best!":`Your best: ${best}. Beat it next life.`}</p>
-  <div class="goals">${G.goals.map(id=>{const ok=G.goalsDone.includes(id)||goalState(id);return `<div class="goal ${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✅":"❌"}</span><span>${GOALS[id].t}</span></div>`;}).join("")}</div>
+  <div class="goals">${G.goals.map(id=>{const ok=G.goalsDone.includes(id)||goalState(id);return `<div class="goal ${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✅":"❌"}</span><span class="a11y-sr">${ok?"Met: ":"Not met: "}</span><span>${GOALS[id].t}</span></div>`;}).join("")}</div>
   <p class="lbrank">🏆 Leaderboard rank <b data-lbrank>${(k=>`#${k.rank} of ${k.of}`)(lbRank(sc,PROF?PROF.id:"guest"))}</b></p>
   <p class="hint">Score = goals (40) + average happiness (20) + peak net worth (15) + lifespan (15) + lessons learned (10).</p></section>
  ${canPost()?`<section class="panel postchk"><h3>🎓 What did you learn?</h3><p>Take the same ${STUDY_Q.length} questions you answered before this life and see how your score changes.</p><button class="btn gold" data-h="${reg(()=>{UI.check={phase:"post",i:-1,ans:[]};UI.screen="check";render();window.scrollTo(0,0);})}">Take the after-check</button></section>`:""}
@@ -1967,12 +1969,12 @@ function createScreen(){
   <button class="btn gold big" id="c-go">${real?"Start my real life":"Start at 18"}</button></section>
  <section class="how"><div><b>🎯 3 life goals</b><span>Hit them for a higher score.</span></div><div><b>📒 Money lessons</b><span>Unlock real concepts as they happen to you.</span></div><div><b>⭐ Life score</b><span>${best?`Your best so far: ${best}/100.`:"Every life ends with a score out of 100."}</span></div></section>
  ${boardHtml()}
- <footer>A student-made game. Not affiliated with UC Santa Cruz, Cabrillo College or any business named. Places are used as the setting. Education, not financial advice. <button class="more" data-open="about" style="padding:0;font-size:12px">About &amp; sources</button> · <a href="index.html#privacy">Privacy</a> · <a href="index.html#terms">Terms</a></footer>`;
+ <footer>A student-made game. Not affiliated with UC Santa Cruz, Cabrillo College or any business named. Places are used as the setting. Education, not financial advice. <button class="more" data-open="about" style="padding:0;font-size:12px">About &amp; sources</button> · <a href="index.html#privacy">Privacy</a> · <a href="index.html#terms">Terms</a> · <a href="index.html#accessibility">Accessibility</a></footer>`;
 }
 function dock(){
  if(!G||!G.alive||["create","profile","picker","real","check"].includes(UI.screen))return"";
  const b=(t,e,l)=>`<button data-tab="${t}" class="${UI.tab===t?"on":""}" aria-current="${UI.tab===t?"page":"false"}"><span class="e" aria-hidden="true">${e}</span>${l}</button>`;
- return `<div class="in">${b("life","📖","Life")}${b("path","💼",G.age<18||isStudent()?"School":"Career")}${b("money","💰","Money")}<button class="age ${G.energy?"":"pulse"}" id="ageup" ${G.pending?'aria-disabled="true"':""} aria-label="Age up one year"><b>+1</b>Age</button>${b("people","❤️","People")}${b("do","✨","Activities")}${b("board","🏆","Ranks")}</div>`;
+ return `<div class="in">${b("life","📖","Life")}${b("path","💼",G.age<18||isStudent()?"School":"Career")}${b("money","💰","Money")}<button class="age ${G.energy?"":"pulse"}" id="ageup" ${G.pending?'aria-disabled="true"':""} aria-label="+1 Age: age up one year"><b>+1</b> Age</button>${b("people","❤️","People")}${b("do","✨","Activities")}${b("board","🏆","Ranks")}</div>`;
 }
 
 /* ======================= SHEETS ======================= */
@@ -2158,6 +2160,7 @@ window.claude?.hot?.snapshot?.(()=>({G,UI}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 </script>
 
-<a href="index.html#play" id="slugo-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#003C6C;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Slugonomics</a>
+<nav aria-label="Slugonomics"><a href="index.html#play" id="slugo-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#003C6C;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Slugonomics</a></nav>
+<script src="assets/focus.js"></script>
 <script src="assets/config.js"></script><script src="assets/share.js" defer></script>
 </body></html>
