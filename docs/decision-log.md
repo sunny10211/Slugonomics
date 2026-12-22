@@ -31,12 +31,62 @@ New entries go at the top.
 
 **Remaining risk**
 - No one who uses a screen reader daily has tested it, and nothing was tested in Safari or on a real phone.
-- Videos have no captions or transcripts yet (separate work). **When they ship, change "What doesn't work well yet" in `assets/accessibility.js`.**
+- Six of the nine video lessons have no spoken narration yet, only music and on-screen text (captions and a text version shipped with PR #18). **When narration is added, change "What doesn't work well yet" in `assets/accessibility.js`.**
 - The CSP still needs `'unsafe-inline'` until the page scripts move into files (roadmap M6, M7).
 - The Firestore rules are not deployed anywhere and were not run against an emulator. Test them when Firebase is set up.
 - axe reports the Slug College "Next month" button because of month names drawn inside its hidden calendar picture. The spoken name is correct.
 - Accessibility reports go to the project inbox, so someone has to check it. The page gives no reply time (the founder removed the draft one-week promise on 22 December 2026).
 - Spanish, Korean and Chinese text needs a native reader, like the earlier translations.
+
+---
+
+## Videos: captions, transcripts and the 15-week budget video (22 December 2026)
+
+**Asked by the founder (22 Dec 2026):** start on captions and transcripts for the videos, and bring any video that is not on the current version up to it. Narration for the remaining 6 videos waits for funding, so no ElevenLabs calls were made.
+
+### V1. Budget video now matches the Quarter Budget (15-week fall quarter)
+- **Reason:** Milestone 1 (F1, founder-confirmed) made the budget period run from aid date to aid date: fall is 15 weeks (Sep 15 to Dec 28). The "Make your quarter last" video still said 11 weeks and $188 a week.
+- **Change:** same sample ($5,887 refund, rent Oct/Nov/Dec $3,150, other fixed costs unchanged, $2,071 left). $2,071 ÷ 15 = **$138 a week** (was ÷ 11 = $188). Weekly split now groceries $70, eating out $20, getting around $15, fun $20, everything else $13 (sums to $138). 15 week dots on the autopay screen. The refund card now says the deposit has to last until winter aid, winter break included. All four languages, on-screen text and narration script.
+- **Files:** `video/episodes/budget.js`, `video/episodes/budget.str.js`, `video/vo/*.json`, re-rendered `assets/videos/money101-budget-2027-<lang>.mp4/.webp`, `assets/videos-data.js`.
+- **Testing:** stills checked in en/es/ko before the full render; new test asserts no "11 weeks"/"$188" remains in the budget video's page data.
+- **Remaining risk:** each re-render adds about 5–6 MB per language (about 22 MB for this video in 4 languages) to the repository history (moving videos to release assets is still an open founder question). The other 8 videos were checked against Milestone 1 figures and needed no change.
+
+### V2. Captions (WebVTT) for all 36 videos
+- **Reason:** the December audit found no captions on any video (WCAG 2.1 1.2.2, ADA Title II web rule).
+- **Change:** `video/site-data.mjs` now writes `assets/videos/captions/<name>-2027-<lang>.vtt`. Narrated videos (aid, credit, paycheck in all 4 languages) get the spoken words at their real recorded times. The other 24 have music and on-screen text only, so their captions describe the sound ("[Upbeat music. No narration: the words are on screen.]", "[Music ends]") and never invent speech. Real timings are now committed in `video/vo/timing/`, and `voice.py` writes them on every real run, so captions update when narration is added.
+- **Files:** `video/site-data.mjs`, `video/voice.py`, `video/narrate.sh`, `video/vo/timing/*.json`, `assets/videos/captions/*.vtt`, `index.html` (`<track kind="captions">`, label in the site language).
+- **Testing:** `tests/captions.test.mjs` (every file exists, valid WebVTT, cues ordered and inside the video, narrated captions match the script word for word, silent videos show only sound tags). Browser: captions load and display in all 4 languages; no CSP errors (`media-src 'self'` covers same-origin tracks).
+- **Remaining risk:** captions are off by default (the viewer turns on CC), which is the usual pattern. The narration scripts were machine-assisted translations; a native review (X5) still applies.
+
+### V3. Transcript / text version under every player
+- **Reason:** WCAG 1.2.1 and 1.2.3 (text alternative for media), and screen-reader users cannot read on-screen text inside a video.
+- **Change:** a collapsible panel under each player: "Transcript" for narrated videos, "Text version" (with a note that there is no narration yet) for the rest. Lines are grouped by chapter; each time is a button that jumps the video there, and the line playing now is highlighted. Strings in en/es/ko/zh; the "How these videos work" text now mentions captions and transcripts.
+- **Files:** `index.html` (STR keys `vid_tx`, `vid_txt`, `vid_tx_s`, `vid_txt_s`, `vid_jump`, `vid_cc_label`, updated `vid_how`; `vidTx`, `.vtx` styles; transcript sync in `bindVideos`), `assets/videos-data.js` (`tr`, `vo`, `cc` fields).
+- **Testing:** browser QA in en/es/ko/zh, light and dark, 390/900/1024/1366 px; transcript buttons seek and highlight; keyboard focus visible; `tests/smoke.js` passes.
+- **Remaining risk:** numbers in the transcript are written as spoken words ("fifteen weeks"), as in the narration.
+
+---
+
+## Milestone 2, first maintenance release: broken links (20 December 2026)
+
+**Approved scope (founder, 20 Dec 2026):** D1, D2 and D3 from the Milestone 1 outstanding-issues register, plus R7 (gameplay check of the three card-table scenes, no code). Branch `claude/m2-maintenance-links` from `main` @ `682d68b`, the verified Milestone 1 deployment. No calculator, formula, approved value, translation or game behavior changed.
+
+| Item | Change | File | Why |
+|---|---|---|---|
+| D1 | Undocumented Student Services link → https://belong.ucsc.edu/diverse-pathways/undocumented/ ; phone (831) 459-4055 → (831) 459-2296 | `index.html` (`HC.uss`) | The old EOP page returns 404. The new page is the program's current official home, and it lists (831) 459-2296 (checked 20 Dec 2026) |
+| D2 | UCSC ITS link → https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/ | `index.html` (`HC.its`) | The old `security/scams.html` returns 404. The student guide is ITS's current page for students and links to its phishing and scam articles. phishing@ucsc.edu is still the reporting address |
+| D3 | On Hold logo → `index.html#play` (Simulators), as the other game pages already do | `on-hold.html` | `#games` is not a route, so the logo landed on Home (audit B-07) |
+| D3 | Removed the B-07 line from `KNOWN_BAD_LINKS`, which is now empty | `tests/smoke.js` | The smoke test now checks this link like every other one |
+
+**Testing:**
+- `node --test tests/*.test.mjs`: 62 tests, 62 pass, 0 fail, 0 todo (unchanged).
+- `node tests/playtest/ci.js 40`: PASSED.
+- `node tests/smoke.js`: all 168 route loads and all links pass. On the maintainer's Mac (Playwright 1.66.1), the run is reported FAILED only for `.webp` images aborted (`net::ERR_ABORTED`) when the test navigates away mid-load. The baseline `682d68b` shows the same thing on that machine, so it is not caused by this change. The GitHub "Tests" run on the pull request is the reference result.
+- Browser QA (`qa.js`, 154 records) against this branch served locally: 153 pass. The one failure is the informational external-link check, caused by sites that block automated browsers (details in the pull request). D1 and D2 links, the D1 phone number and the D3 logo checked in en, es, ko and zh on desktop and mobile.
+
+**Follow-up in the same PR (founder approved, 22 Dec 2026, "link fix: fix what you need to do"):** the On Hold game had its own copy of the dead ITS link, in its resources list (`assets/on-hold/calls.js`, line 492: "UCSC ITS: scams and phishing"). It now points to the same ITS student guide as D2 (https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/). Only the URL changed; the label, description and game behavior are unchanged. The guide says to contact the ITS Service Desk about anything that looks like a scam and links to ITS's phishing and online-scam articles (checked 22 Dec 2026). Tests after this change: `node --test` 62/62 pass, smoke PASSED, playtest 40 PASSED, and no copy of `security/scams.html` is left in the site.
+
+**Still open:** R7 (gameplay evidence) and R1–R6, R8, R9 as listed in the Milestone 1 closure record.
 
 ---
 

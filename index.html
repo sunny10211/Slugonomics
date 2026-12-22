@@ -409,6 +409,26 @@ table.cmp td:nth-child(2){color:var(--muted)}
 .todayk{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .todayk .ic{width:16px;height:16px}
 .today p{font-weight:650;font-size:1.02rem;line-height:1.4}
+.vtx{grid-column:1/-1;border-top:1px solid var(--band-2)}
+.vtx summary{display:flex;align-items:center;gap:14px;padding:16px 24px;cursor:pointer;list-style:none;color:var(--band-text)}
+.vtx summary::-webkit-details-marker{display:none}
+.vtx summary:hover{background:var(--band-2)}
+.vtx summary:focus-visible{outline:2px solid var(--slug);outline-offset:-2px}
+.vtx summary>span{display:grid;gap:2px;flex:1;min-width:0}
+.vtx summary b{color:#fff;font-weight:650}
+.vtx summary small{color:var(--band-muted);font-size:.88rem;line-height:1.4}
+.vtx summary>.ic:first-child{color:var(--slug)}
+.vtxchev{transform:rotate(90deg);transition:transform .2s;color:var(--band-muted)}
+.vtx[open] .vtxchev{transform:rotate(-90deg)}
+.vtxb{padding:4px 24px 24px;columns:2 340px;column-gap:40px}
+.vtxb section{break-inside:avoid;padding-top:1px}
+.vtxb h4{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted);margin:14px 0 6px}
+.vtxb p{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:baseline;margin:0;padding:5px 8px;border-radius:8px;border-left:3px solid transparent;font-size:.95rem;line-height:1.5;color:var(--band-text)}
+.vtxb p.on{background:var(--band-2);border-left-color:var(--slug);color:#fff}
+.vtxt{background:none;border:0;padding:2px 0;font:inherit;font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--slug);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.vtxt:focus-visible{outline:2px solid var(--slug);outline-offset:2px;border-radius:4px}
+@media (max-width:900px){.vtx{grid-column:auto}.vtxb{columns:1;padding:4px 16px 20px}.vtx summary{padding:14px 16px}}
+@media (prefers-reduced-motion:reduce){.vtxchev{transition:none}}
 .vtiles{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .vtile{width:100%;display:grid;gap:10px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 12px;color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
 .vtile:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -1023,7 +1043,13 @@ const STR={
  vs_money:['Money 101 · The essentials','Dinero 101 · Lo esencial','머니 101 · 꼭 알아야 할 것','理财 101 · 必修课'],
  vs_money_p:['Six short lessons on the money you\'ll handle in your first year: financial aid, credit cards, paychecks, taxes, banking and budgeting. Built on 2027 numbers.','Seis lecciones cortas sobre el dinero de tu primer año: ayuda financiera, tarjetas de crédito, cheques de pago, impuestos, bancos y presupuesto. Con cifras de 2027.','첫해에 다루게 될 돈에 관한 짧은 강의 6편: 학자금 지원, 신용카드, 급여, 세금, 은행, 예산. 2027년 숫자로 만들었어요.','六节短课，讲你第一年会碰到的钱：助学金、信用卡、工资、报税、银行和预算。全部使用 2027 年的数字。'],
  vid_learn:['Key takeaways','Ideas clave','핵심 정리','要点'],
- vid_how:['Every video plays in the language you pick, with all the words on screen, so it works with the sound off. Jump to any chapter, and check off what you\'ve watched (saved only on this device).','Cada video se ve en el idioma que elijas, con todo el texto en pantalla, así que funciona sin sonido. Salta a cualquier capítulo y marca lo que ya viste (se guarda solo en este dispositivo).','모든 영상은 선택한 언어로 나오고, 내용이 전부 화면에 글자로 나와서 소리 없이도 볼 수 있어요. 원하는 챕터로 바로 가고, 본 영상은 체크돼요(이 기기에만 저장).','每个视频都用你选的语言播放，所有内容都以文字显示在屏幕上，静音也能看。可以跳到任意章节，看过的会打勾（只保存在这台设备上）。'],
+ vid_how:['Every video plays in the language you pick, with all the words on screen, captions (CC) in the player and a full transcript under it, so it works with the sound off or with a screen reader. Jump to any chapter, and check off what you\'ve watched (saved only on this device).','Cada video se ve en el idioma que elijas, con todo el texto en pantalla, subtítulos (CC) en el reproductor y una transcripción completa debajo, así que funciona sin sonido o con lector de pantalla. Salta a cualquier capítulo y marca lo que ya viste (se guarda solo en este dispositivo).','모든 영상은 선택한 언어로 나오고, 내용이 화면에 글자로 나오며, 플레이어에 자막(CC)이, 아래에 전체 스크립트가 있어서 소리 없이도, 스크린 리더로도 볼 수 있어요. 원하는 챕터로 바로 가고, 본 영상은 체크돼요(이 기기에만 저장).','每个视频都用你选的语言播放，内容都以文字显示在屏幕上，播放器有字幕（CC），下方有完整文字稿，静音或用读屏软件都能看。可以跳到任意章节，看过的会打勾（只保存在这台设备上）。'],
+ vid_cc_label:['English','Español','한국어','中文（简体）'],
+ vid_tx:['Transcript','Transcripción','스크립트','文字稿'],
+ vid_txt:['Text version','Versión en texto','텍스트 버전','文字版'],
+ vid_tx_s:['Everything the narrator says, by chapter. Select a time to jump to that moment.','Todo lo que dice la narradora, por capítulo. Elige un tiempo para ir a ese momento.','내레이터가 하는 말을 챕터별로 모았어요. 시간을 누르면 그 장면으로 가요.','旁白说的每一句，按章节排列。点时间就能跳到那一刻。'],
+ vid_txt_s:['This video has music and on-screen text but no narration yet. Here is the whole lesson in words, by chapter. Select a time to jump to that moment.','Este video tiene música y texto en pantalla, pero aún no tiene narración. Aquí está toda la lección en palabras, por capítulo. Elige un tiempo para ir a ese momento.','이 영상은 음악과 화면 글자로 되어 있고 아직 내레이션이 없어요. 수업 전체를 챕터별 글로 정리했어요. 시간을 누르면 그 장면으로 가요.','这个视频有音乐和屏幕文字，暂时还没有旁白。下面按章节用文字讲完整节课。点时间就能跳到那一刻。'],
+ vid_jump:[x=>`Jump to ${x}`,x=>`Ir a ${x}`,x=>`${x}로 이동`,x=>`跳到 ${x}`],
  vid_ch:['Chapters','Capítulos','챕터','章节'],
  vid_today:['Do this today','Haz esto hoy','오늘 해 볼 일','今天就做'],
  vid_seen:['Watched','Visto','시청함','已看'],
@@ -1091,7 +1117,7 @@ const STR={
  p4d:['Students start from the moment they\'re in, like an aid offer, a lease or a card offer, and leave with steps for this week.','Los estudiantes empiezan desde el momento que están viviendo, como una oferta de ayuda, un contrato de renta o una oferta de tarjeta, y salen con pasos para esta semana.','학생들은 학자금 제안, 임대 계약, 카드 권유처럼 지금 마주한 순간에서 시작해, 이번 주에 할 일을 들고 나가요.','学生从自己正面对的时刻出发，比如助学金通知、租约或信用卡推销，离开时带走本周就能做的事。'],
  p5t:['Private by default','Privado desde el inicio','기본은 개인정보 보호','默认保护隐私'],
  p5d:['No sign-up. Progress, plans and real budgets stay in the student\'s own browser. Sharing quiz results is opt-in and anonymous.','Sin registro. El progreso, los planes y los presupuestos reales se quedan en el navegador de cada estudiante. Compartir resultados es opcional y anónimo.','가입이 필요 없어요. 진행 상황, 계획, 실제 예산은 학생 본인의 브라우저에만 저장돼요. 퀴즈 결과 공유는 선택이며 익명이에요.','无需注册。进度、计划和真实预算都只保存在学生自己的浏览器中。分享测验结果完全自愿且匿名。'],
- founder_h:['Made by Sungjun Lee and Dutch Turner','Creado por Sungjun Lee y Dutch Turner','Sungjun Lee와 Dutch Turner가 만들었어요','由 Sungjun Lee 和 Dutch Turner 创建'],
+ founder_h:['Made by Sungjun Lee & Dutch Turner','Creado por Sungjun Lee & Dutch Turner','Sungjun Lee & Dutch Turner가 만들었어요','由 Sungjun Lee & Dutch Turner 创建'],
  founder_p:['Sungjun started Slugonomics to give UCSC students the money guide nobody hands them: rent, student loans, a first credit card and a first paycheck. A Business Economics student who has worked as a financial accounting analyst since 2023, Sungjun leads the product and turns interviews with UCSC students into the decisions, calculators and videos on this site.','Sungjun creó Slugonomics para dar a los estudiantes de UCSC la guía de dinero que nadie les entrega: renta, préstamos estudiantiles, una primera tarjeta de crédito y un primer cheque de pago. Estudiante de Business Economics que trabaja como analista de contabilidad financiera desde 2023, Sungjun dirige el producto y convierte entrevistas con estudiantes de UCSC en las decisiones, calculadoras y videos de este sitio.','Sungjun은 아무도 알려 주지 않는 돈 가이드를 UCSC 학생들에게 주려고 Slugonomics를 시작했어요. 월세, 학자금 대출, 첫 신용카드, 첫 월급까지요. 경영경제학(Business Economics)을 공부하며 2023년부터 재무회계 분석가로 일해 온 Sungjun은 제품을 이끌고, UCSC 학생 인터뷰를 이 사이트의 결정 가이드, 계산기, 영상으로 만들어요.','Sungjun 创立 Slugonomics，是想给 UCSC 学生一份没人会主动给的理财指南：房租、学生贷款、第一张信用卡和第一份薪水。作为自 2023 年起担任财务会计分析师的商业经济学（Business Economics）学生，Sungjun 负责产品，把对 UCSC 学生的访谈变成本站的决定、计算器和视频。'],
  contact:['Contact Sungjun','Contactar a Sungjun','Sungjun에게 연락하기','联系 Sungjun'],
 
@@ -1357,7 +1383,7 @@ const STR={
  pv_saved:['Saved to My plan','Guardado en Mi plan','나의 계획에 저장했어요','已保存到我的计划'],
  pv_steps_aria:['Steps','Pasos','단계','步骤'],
  us_h:['About us','Sobre nosotros','만든 사람','关于我们'],
- us_p:['Slugonomics is created by Sungjun Lee, UC Santa Cruz.','Slugonomics es creado por Sungjun Lee, UC Santa Cruz.','Slugonomics는 UC Santa Cruz의 Sungjun Lee가 만들었어요.','Slugonomics 由 UC Santa Cruz 的 Sungjun Lee 创建。']
+ us_p:['Slugonomics is created by Sungjun Lee & Dutch Turner, UC Santa Cruz.','Slugonomics es creado por Sungjun Lee y Dutch Turner, UC Santa Cruz.','Slugonomics는 UC Santa Cruz의 Sungjun Lee & Dutch Turner가 만들었어요.','Slugonomics 由 UC Santa Cruz 的 Sungjun Lee 和 Dutch Turner 创建。'],
 };
 const pathTitle=id=>STR['pt_'+id]?t('pt_'+id):PATH[id].title;
 const pathQ=id=>STR['pq_'+id]?t('pq_'+id):PATH[id].q;
@@ -1391,6 +1417,7 @@ const IC={
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/>',
+ txt:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
@@ -2149,7 +2176,7 @@ const HC={
   u:'https://slugcents.ucsc.edu/meet-with-us/'},
  uss:{n:'Undocumented Student Services (EOP)',
   d:{en:'Help with the California Dream Act Application, scholarships and emergency support for undocumented and DACAmented students.',es:'Ayuda con la Solicitud del California Dream Act, becas y apoyo de emergencia para estudiantes indocumentados y con DACA.',ko:'서류 미비 학생과 DACA 학생을 위한 California Dream Act 신청, 장학금, 긴급 지원 도움.',zh:'为无证学生和 DACA 学生提供 California Dream Act 申请、奖学金和紧急援助方面的帮助。'},
-  ph:['8314594055','(831) 459-4055'],u:'https://eop.ucsc.edu/undocumented_student_services/'},
+  ph:['8314592296','(831) 459-2296'],u:'https://belong.ucsc.edu/diverse-pathways/undocumented/'},
  cowell:{n:'Cowell Coffee Shop pantry',
   d:{en:'Free groceries. Open to all UCSC students.',es:'Comida gratis. Abierto para todos los estudiantes de UCSC.',ko:'무료 식료품. 모든 UCSC 학생 이용 가능.',zh:'免费食品，所有 UCSC 学生都可以使用。'},
   where:{en:'Near the Cowell/Stevenson Dining Hall',es:'Cerca del comedor de Cowell/Stevenson',ko:'Cowell/Stevenson 식당 근처',zh:'Cowell/Stevenson 食堂附近'},
@@ -2190,7 +2217,7 @@ const HC={
   u:'https://caps.ucsc.edu'},
  its:{n:'UCSC ITS',
   d:{en:'Forward suspicious emails to phishing@ucsc.edu. If you entered your UCSC password or approved a Duo push you didn\'t start, contact the ITS Support Center right away.',es:'Reenvía los correos sospechosos a phishing@ucsc.edu. Si escribiste tu contraseña de UCSC o aprobaste un aviso de Duo que no iniciaste, contacta de inmediato al ITS Support Center.',ko:'의심스러운 이메일은 phishing@ucsc.edu로 전달하세요. UCSC 비밀번호를 입력했거나 내가 시작하지 않은 Duo 알림을 승인했다면 바로 ITS Support Center에 연락하세요.',zh:'把可疑邮件转发到 phishing@ucsc.edu。如果你输入了 UCSC 密码，或批准了不是你发起的 Duo 推送，请立即联系 ITS Support Center。'},
-  em:'phishing@ucsc.edu',em2:'help@ucsc.edu',u:'https://its.ucsc.edu/security/scams.html'},
+  em:'phishing@ucsc.edu',em2:'help@ucsc.edu',u:'https://its.ucsc.edu/get-support/it-guides/cybersecurity-for-students/'},
  ftc:{n:'ReportFraud.ftc.gov',
   d:{en:'The federal government\'s place to report scams. If someone is using your identity, go to IdentityTheft.gov for a recovery plan.',es:'El sitio del gobierno federal para denunciar estafas. Si alguien usa tu identidad, entra a IdentityTheft.gov para un plan de recuperación.',ko:'사기를 신고하는 연방 정부 사이트. 누군가 내 신원을 도용하고 있다면 IdentityTheft.gov에서 복구 계획을 받으세요.',zh:'美国联邦政府的诈骗举报网站。如果有人盗用你的身份，请到 IdentityTheft.gov 获取恢复方案。'},
   u:'https://reportfraud.ftc.gov'},
@@ -2465,7 +2492,13 @@ const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const vidEp=v=>LANG==='zh'?t('vid_ep')+' '+v.ep+' 集':t('vid_ep')+' '+v.ep;
 const vWatched=()=>store.get('vw',[]);
 const VCUR={};/* series id -> selected video n */
-const vidStage=v=>`<div class="stage"><video controls preload="metadata" playsinline poster="${vlang(v.poster)}" data-n="${v.n}" aria-label="${tx(v.title)}"><source src="${vlang(v.src)}" type="video/mp4"></video></div>
+/* Transcript / text version: the narration script grouped by chapter, with
+   times that seek the player. Narrated videos use the real spoken timings. */
+const vidTx=v=>{const ch=tx(v.ch),tr=tx(v.tr)||[],nar=!!(v.vo&&v.vo[LANG]);
+ const groups=ch.map(([s,l],i)=>({s,l,lines:tr.filter(([a])=>(i===0||a>=s-0.05)&&(i+1>=ch.length||a<ch[i+1][0]-0.05))})).filter(g=>g.lines.length);
+ return `<details class="vtx"><summary>${icon('txt')}<span><b>${t(nar?'vid_tx':'vid_txt')}</b><small>${t(nar?'vid_tx_s':'vid_txt_s')}</small></span>${icon('chev','ic vtxchev')}</summary>
+ <div class="vtxb" lang="${LANG==='zh'?'zh-CN':LANG}">${groups.map(g=>`<section><h4>${g.l}</h4>${g.lines.map(([a,x])=>`<p><button type="button" class="vtxt" data-t="${a}" aria-label="${t('vid_jump',mmss(a))}">${mmss(a)}</button><span>${x}</span></p>`).join('')}</section>`).join('')}</div></details>`;};
+const vidStage=v=>`<div class="stage"><video controls preload="metadata" playsinline poster="${vlang(v.poster)}" data-n="${v.n}" aria-label="${tx(v.title)}"><source src="${vlang(v.src)}" type="video/mp4"><track kind="captions" src="${vlang(v.cc)}" srclang="${LANG==='zh'?'zh-CN':LANG}" label="${t('vid_cc_label')}"></video></div>
  <div class="tside">
   <div class="tmeta"><span>${vidEp(v)}</span><span>${v.len}</span></div>
   <h3>${tx(v.title)}</h3><p class="tdesc">${tx(v.desc)}</p>
@@ -2475,7 +2508,8 @@ const vidStage=v=>`<div class="stage"><video controls preload="metadata" playsin
  <div class="tbelow">
   <div class="takes"><h4>${t('vid_learn')}</h4><ul>${tx(v.learn).map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="today"><span class="todayk">${icon('check')}${t('vid_today')}</span><p>${tx(v.action)}</p></div>
- </div>`;
+ </div>
+ ${vidTx(v)}`;
 const vidTile=(v,cur,seen)=>`<li><button type="button" class="vtile" id="video-${v.n}" data-n="${v.n}"${v.n===cur?' aria-current="true"':''}>
   <span class="vthumb"><img src="${vlang(v.poster)}" alt="" loading="lazy" width="320" height="180"><span class="vlen">${v.len}</span>${seen.includes(v.n)?`<span class="vseen" title="${t('vid_seen')}">${icon('check')}<span class="sr">${t('vid_seen')}</span></span>`:''}</span>
   <span class="vtt"><small>${vidEp(v)}</small><b>${tx(v.title)}</b></span></button></li>`;
@@ -2496,7 +2530,10 @@ function bindVideos(focusN){
  const wire=box=>{
   const th=box.querySelector('.theater'),vid=th.querySelector('video'),btns=[...th.querySelectorAll('.chap button')],n=+vid.dataset.n;
   btns.forEach(b=>b.onclick=()=>{vid.currentTime=+b.dataset.t+0.05;vid.play().catch(()=>{});});
-  const sync=()=>{const tm=vid.currentTime;let k=0;btns.forEach((b,i)=>{if(tm>=+b.dataset.t-0.01)k=i;});btns.forEach((b,i)=>b.toggleAttribute('aria-current',i===k));const ol=btns[k]&&btns[k].closest('ol'),li=btns[k]&&btns[k].parentNode;if(ol&&ol.scrollHeight>ol.clientHeight&&li.offsetTop>ol.scrollTop+ol.clientHeight-60)ol.scrollTop=li.offsetTop-20;if(vid.duration&&tm/vid.duration>0.9)markSeen(n);};
+  const txb=[...th.querySelectorAll('.vtxt')];
+  txb.forEach(b=>b.onclick=()=>{vid.currentTime=+b.dataset.t+0.05;vid.play().catch(()=>{});vid.focus({preventScroll:true});th.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'});});
+  const txSync=tm=>{let k=-1;txb.forEach((b,i)=>{if(tm>=+b.dataset.t-0.05)k=i;});txb.forEach((b,i)=>b.parentNode.classList.toggle('on',i===k&&tm>0));};
+  const sync=()=>{const tm=vid.currentTime;let k=0;btns.forEach((b,i)=>{if(tm>=+b.dataset.t-0.01)k=i;});btns.forEach((b,i)=>b.toggleAttribute('aria-current',i===k));const ol=btns[k]&&btns[k].closest('ol'),li=btns[k]&&btns[k].parentNode;if(ol&&ol.scrollHeight>ol.clientHeight&&li.offsetTop>ol.scrollTop+ol.clientHeight-60)ol.scrollTop=li.offsetTop-20;if(vid.duration&&tm/vid.duration>0.9)markSeen(n);txSync(tm);};
   vid.addEventListener('timeupdate',sync);vid.addEventListener('seeked',sync);vid.addEventListener('ended',()=>markSeen(n));
   box.querySelectorAll('.vtile').forEach(b=>b.onclick=()=>selectVid(+b.dataset.n,{play:true}));
  };

@@ -14,7 +14,6 @@ const ROOT = path.resolve(__dirname, "..");
 const LANGS = ["en", "es", "ko", "zh"];
 /* Known problems from the December 2026 audit, fixed in a later milestone. Remove each line when it's fixed. */
 const KNOWN_BAD_LINKS = new Set([
-  "on-hold.html → index.html#games", // audit B-07: the On Hold logo link lands on Home (Milestone 2)
 ]);
 /* in-page jumps, not routes: the Privacy/Terms pages handle the first (bindLegal), the skip link is the second */
 const IN_PAGE = new Set(["privacy-controls", "app"]);
