@@ -13,3 +13,4 @@ for ep in $EPS; do for lang in en es ko zh; do
     -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -c:a aac -b:a 128k -shortest -movflags +faststart \
     ../assets/videos/$(name $ep)-2027-$lang.mp4
 done; done
+node site-data.mjs   # refresh captions + transcripts from vo/timing
