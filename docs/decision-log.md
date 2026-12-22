@@ -6,6 +6,33 @@ New entries go at the top.
 
 ---
 
+## Videos: captions, transcripts and the 15-week budget video (22 December 2026)
+
+**Asked by the founder (22 Dec 2026):** start on captions and transcripts for the videos, and bring any video that is not on the current version up to it. Narration for the remaining 6 videos waits for funding, so no ElevenLabs calls were made.
+
+### V1. Budget video now matches the Quarter Budget (15-week fall quarter)
+- **Reason:** Milestone 1 (F1, founder-confirmed) made the budget period run from aid date to aid date: fall is 15 weeks (Sep 15 to Dec 28). The "Make your quarter last" video still said 11 weeks and $188 a week.
+- **Change:** same sample ($5,887 refund, rent Oct/Nov/Dec $3,150, other fixed costs unchanged, $2,071 left). $2,071 ÷ 15 = **$138 a week** (was ÷ 11 = $188). Weekly split now groceries $70, eating out $20, getting around $15, fun $20, everything else $13 (sums to $138). 15 week dots on the autopay screen. The refund card now says the deposit has to last until winter aid, winter break included. All four languages, on-screen text and narration script.
+- **Files:** `video/episodes/budget.js`, `video/episodes/budget.str.js`, `video/vo/*.json`, re-rendered `assets/videos/money101-budget-2027-<lang>.mp4/.webp`, `assets/videos-data.js`.
+- **Testing:** stills checked in en/es/ko before the full render; new test asserts no "11 weeks"/"$188" remains in the budget video's page data.
+- **Remaining risk:** each re-render adds about 5–6 MB per language (about 22 MB for this video in 4 languages) to the repository history (moving videos to release assets is still an open founder question). The other 8 videos were checked against Milestone 1 figures and needed no change.
+
+### V2. Captions (WebVTT) for all 36 videos
+- **Reason:** the December audit found no captions on any video (WCAG 2.1 1.2.2, ADA Title II web rule).
+- **Change:** `video/site-data.mjs` now writes `assets/videos/captions/<name>-2027-<lang>.vtt`. Narrated videos (aid, credit, paycheck in all 4 languages) get the spoken words at their real recorded times. The other 24 have music and on-screen text only, so their captions describe the sound ("[Upbeat music. No narration: the words are on screen.]", "[Music ends]") and never invent speech. Real timings are now committed in `video/vo/timing/`, and `voice.py` writes them on every real run, so captions update when narration is added.
+- **Files:** `video/site-data.mjs`, `video/voice.py`, `video/narrate.sh`, `video/vo/timing/*.json`, `assets/videos/captions/*.vtt`, `index.html` (`<track kind="captions">`, label in the site language).
+- **Testing:** `tests/captions.test.mjs` (every file exists, valid WebVTT, cues ordered and inside the video, narrated captions match the script word for word, silent videos show only sound tags). Browser: captions load and display in all 4 languages; no CSP errors (`media-src 'self'` covers same-origin tracks).
+- **Remaining risk:** captions are off by default (the viewer turns on CC), which is the usual pattern. The narration scripts were machine-assisted translations; a native review (X5) still applies.
+
+### V3. Transcript / text version under every player
+- **Reason:** WCAG 1.2.1 and 1.2.3 (text alternative for media), and screen-reader users cannot read on-screen text inside a video.
+- **Change:** a collapsible panel under each player: "Transcript" for narrated videos, "Text version" (with a note that there is no narration yet) for the rest. Lines are grouped by chapter; each time is a button that jumps the video there, and the line playing now is highlighted. Strings in en/es/ko/zh; the "How these videos work" text now mentions captions and transcripts.
+- **Files:** `index.html` (STR keys `vid_tx`, `vid_txt`, `vid_tx_s`, `vid_txt_s`, `vid_jump`, `vid_cc_label`, updated `vid_how`; `vidTx`, `.vtx` styles; transcript sync in `bindVideos`), `assets/videos-data.js` (`tr`, `vo`, `cc` fields).
+- **Testing:** browser QA in en/es/ko/zh, light and dark, 390/900/1024/1366 px; transcript buttons seek and highlight; keyboard focus visible; `tests/smoke.js` passes.
+- **Remaining risk:** numbers in the transcript are written as spoken words ("fifteen weeks"), as in the narration.
+
+---
+
 ## Milestone 1: financial accuracy (started 20 December 2026)
 
 **Current state (pre-merge review, 20 Dec 2026):**

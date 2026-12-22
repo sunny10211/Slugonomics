@@ -62,7 +62,9 @@ video/
   lib/kit.js              shared building blocks: paper docs, statements, envelopes, phones,
                           app rows, toggles, stamps, highlighter, pen rings, bands, scenes
   lib/common.str.js       strings shared by every episode (chapter labels, "Sample" marks)
-  site-data.mjs           builds assets/videos-data.js (titles, chapters, takeaways) for the site
+  site-data.mjs           builds assets/videos-data.js (titles, chapters, takeaways, transcripts)
+                          and the captions in assets/videos/captions/*.vtt for the site
+  vo/<lang>.json          narration scripts; vo/timing/ holds the real spoken timings
   episodes/<ep>.js        the scenes: objects on the desk, camera keys, seek(t)
   episodes/<ep>.str.js    every on-screen string in en/es/ko/zh
   render.mjs              steps the clock frame by frame, encodes MP4, adds sound
@@ -106,5 +108,21 @@ only if it would run into the next chapter, ducks the music about 10 dB under th
 `python3 video/voice.py <ep> <lang> --dry` checks timing without calling the API.
 The key comes from the environment's network secret for `api.elevenlabs.io` (or `ELEVENLABS_API_KEY`);
 pick the voice with `ELEVENLABS_VOICE_ID`.
+
+## Captions and transcripts
+
+`node video/site-data.mjs` also writes one WebVTT caption file per video and language
+(`assets/videos/captions/<name>-2027-<lang>.vtt`) and the transcript the Videos page shows under
+each player. Both come from the narration scripts:
+
+- **Narrated videos** (a `vo/timing/<ep>-<lang>.json` exists): captions are the spoken words at
+  their real times, split into two-line cues, with `[Upbeat music]` / `[Music ends]` around them.
+  The page labels the text "Transcript". `voice.py` writes the timing file on every real run, and
+  `site-data.mjs` refuses to run if a timing file no longer matches its script.
+- **Videos without narration yet**: captions only describe the sound (music, no narration), so they
+  never show words nobody says. The page shows the full script as a "Text version" by chapter.
+
+After narrating more videos, `narrate.sh` re-runs `site-data.mjs`, so captions switch over by
+themselves. `tests/captions.test.mjs` checks every file.
 
 Requirements: Node 18+ with Playwright and Chromium, Python 3 with NumPy, and ffmpeg.
