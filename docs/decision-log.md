@@ -35,7 +35,7 @@ New entries go at the top.
 - The CSP still needs `'unsafe-inline'` until the page scripts move into files (roadmap M6, M7).
 - The Firestore rules are not deployed anywhere and were not run against an emulator. Test them when Firebase is set up.
 - axe reports the Slug College "Next month" button because of month names drawn inside its hidden calendar picture. The spoken name is correct.
-- The page promises a reply to accessibility reports within about one week, so someone has to check the project inbox.
+- Accessibility reports go to the project inbox, so someone has to check it. The page gives no reply time (the founder removed the draft one-week promise on 22 December 2026).
 - Spanish, Korean and Chinese text needs a native reader, like the earlier translations.
 
 ---

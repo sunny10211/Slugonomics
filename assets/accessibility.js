@@ -33,10 +33,10 @@ LEGAL.accessibility = [
     zh:'<p>这是我们的自查，并非外部审核。我们在每类页面和每个游戏的主要界面上，以浅色、深色模式和手机尺寸运行 WCAG 2.2 AA 自动测试（axe），再只用键盘逐一操作。自动测试只能发现一部分问题，所以你的反馈很重要。</p>'}},
 {id:'report',
  h:{en:'Tell us about a barrier',es:'Avísanos de una barrera',ko:'불편한 점 알리기',zh:'反馈障碍'},
- b:{en:'<p>If something is hard to use, or you need any of this in another format, write to {contact}. Tell us the page and what you were trying to do. You don\'t need to share a disability or a diagnosis. We aim to reply within one week.</p><p>For accommodations in UCSC classes, housing or services, contact the campus <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>.</p>',
-    es:'<p>Si algo te resulta difícil de usar, o necesitas algo de esto en otro formato, escribe a {contact}. Dinos la página y qué intentabas hacer. No tienes que contarnos una discapacidad ni un diagnóstico. Procuramos responder en una semana.</p><p>Para adaptaciones en clases, vivienda o servicios de UCSC, contacta al <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a> del campus.</p>',
-    ko:'<p>쓰기 어려운 부분이 있거나 다른 형식이 필요하면 {contact}(으)로 알려 주세요. 어떤 페이지에서 무엇을 하려고 했는지 적어 주세요. 장애나 진단 내용을 밝힐 필요는 없어요. 일주일 안에 답장하려고 해요.</p><p>UCSC 수업, 기숙사, 서비스에서 편의 지원이 필요하면 캠퍼스 <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>에 문의하세요.</p>',
-    zh:'<p>如果有内容难以使用，或你需要其他格式，请写信至 {contact}，告诉我们是哪个页面、你当时想做什么。你不需要说明残障情况或诊断。我们力争在一周内回复。</p><p>如需 UCSC 课程、住宿或服务方面的便利安排，请联系校内的 <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>。</p>'}}
+ b:{en:'<p>If something is hard to use, or you need any of this in another format, write to {contact}. Tell us the page and what you were trying to do. You don\'t need to share a disability or a diagnosis.</p><p>For accommodations in UCSC classes, housing or services, contact the campus <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>.</p>',
+    es:'<p>Si algo te resulta difícil de usar, o necesitas algo de esto en otro formato, escribe a {contact}. Dinos la página y qué intentabas hacer. No tienes que contarnos una discapacidad ni un diagnóstico.</p><p>Para adaptaciones en clases, vivienda o servicios de UCSC, contacta al <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a> del campus.</p>',
+    ko:'<p>쓰기 어려운 부분이 있거나 다른 형식이 필요하면 {contact}(으)로 알려 주세요. 어떤 페이지에서 무엇을 하려고 했는지 적어 주세요. 장애나 진단 내용을 밝힐 필요는 없어요.</p><p>UCSC 수업, 기숙사, 서비스에서 편의 지원이 필요하면 캠퍼스 <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>에 문의하세요.</p>',
+    zh:'<p>如果有内容难以使用，或你需要其他格式，请写信至 {contact}，告诉我们是哪个页面、你当时想做什么。你不需要说明残障情况或诊断。</p><p>如需 UCSC 课程、住宿或服务方面的便利安排，请联系校内的 <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">Disability Resource Center</a>。</p>'}}
 ];
 
 (function () {
