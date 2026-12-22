@@ -16,8 +16,8 @@ const LANGS = ["en", "es", "ko", "zh"];
 const KNOWN_BAD_LINKS = new Set([
   "on-hold.html → index.html#games", // audit B-07: the On Hold logo link lands on Home (Milestone 2)
 ]);
-/* in-page jumps that the Privacy/Terms pages handle themselves (bindLegal), not routes */
-const IN_PAGE = new Set(["privacy-controls"]);
+/* in-page jumps, not routes: the Privacy/Terms pages handle the first (bindLegal), the skip link is the second */
+const IN_PAGE = new Set(["privacy-controls", "app"]);
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp",
   ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".mp4": "video/mp4" };

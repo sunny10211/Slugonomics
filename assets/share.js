@@ -16,6 +16,8 @@
   const K_CONSENT = 'slugShare.consent', K_SENT = 'slugShare.sent', K_DEV = 'slugShare.device', K_WHEN = 'slugShare.when';
   const GPC = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   const PRIVACY_URL = 'index.html#privacy';
+  // Shared-computer mode (assets/prefs.js): never ask, never send, never count.
+  const PRIVATE = () => !!(window.SlugPrefs && SlugPrefs.isPrivate());
   function setConsent(v) { LS.set(K_CONSENT, v); LS.set(K_WHEN, new Date().toISOString()); if (v === 'no') pending = []; }
 
   function deviceId() {
@@ -47,7 +49,7 @@
   /* ---------- queue ---------- */
   let pending = [];
   async function flush() {
-    if (!ON || LS.get(K_CONSENT, null) !== 'yes') return;
+    if (!ON || PRIVATE() || LS.get(K_CONSENT, null) !== 'yes') return;
     const sent = LS.get(K_SENT, {});
     const todo = pending.splice(0);
     for (const p of todo) {
@@ -69,7 +71,7 @@
   /* sync(game, profileId, studyObject, meta)
      studyObject: {pre:{score,of,ans,t}, post:{...}, survey:{learn,rec,change,t}} */
   async function sync(game, pid, v, meta) {
-    if (!ON || !v) return;
+    if (!ON || !v || PRIVATE()) return;
     meta = meta || {};
     const anon = await anonId(pid);
     const sent = LS.get(K_SENT, {});
@@ -147,29 +149,32 @@
 
   /* ---------- privacy controls (used by the Privacy page) ---------- */
   // consent: 'yes' | 'no' | null (never asked)
-  function status() { return { enabled: ON, consent: LS.get(K_CONSENT, null), when: LS.get(K_WHEN, null), gpc: GPC, counts: !!CFG.goatcounterCode && !GPC }; }
+  function status() { return { enabled: ON, consent: LS.get(K_CONSENT, null), when: LS.get(K_WHEN, null), gpc: GPC, counts: !!CFG.goatcounterCode && !GPC && !PRIVATE() }; }
   // Anonymous IDs of rows already sent from this device (needed for a deletion request).
   function ids() { const out = new Set(); Object.keys(LS.get(K_SENT, {})).forEach(k => { const a = k.split(':')[1]; if (a) out.add(a); }); return [...out]; }
   // Remove everything Slugonomics saved in this browser (plan, settings, game saves, sharing choice).
   // Only our own keys: other sites on the same github.io origin keep theirs.
   const OURS = /^(slugo:|slugShare\.|slug[A-Z]|sc[A-Z])/;
   function clearLocal() {
+    pending = [];
+    if (window.SlugPrefs) return SlugPrefs.erase();
     let n = 0;
     try { Object.keys(localStorage).forEach(k => { if (OURS.test(k)) { localStorage.removeItem(k); n++; } }); } catch (e) {}
-    pending = [];
     return n;
   }
 
   /* ---------- page counts (GoatCounter, no cookies) ---------- */
   function counts() {
-    if (!CFG.goatcounterCode || GPC) return;
+    if (!CFG.goatcounterCode || GPC || PRIVATE()) return;
     window.goatcounter = { no_onload: true };
     const s = document.createElement('script');
     s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.setAttribute('data-goatcounter', `https://${CFG.goatcounterCode}.goatcounter.com/count`);
-    const hit = () => { try { window.goatcounter.count({ path: location.pathname + (location.hash || '') }); } catch (e) {} };
+    // A calculator's address holds the numbers typed into it (#budget?rent=1200). Only the part before "?" is counted.
+    const hit = () => { try { window.goatcounter.count({ path: location.pathname + (location.hash || '').split('?')[0] }); } catch (e) {} };
     s.onload = hit;
-    window.addEventListener('hashchange', () => { if (window.goatcounter && window.goatcounter.count) hit(); });
+    let lastPage = location.hash.split('?')[0];
+    window.addEventListener('hashchange', () => { const p = location.hash.split('?')[0]; if (p === lastPage) return; lastPage = p; if (window.goatcounter && window.goatcounter.count) hit(); });
     document.head.appendChild(s);
   }
   counts();

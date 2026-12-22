@@ -14,7 +14,8 @@ and the date. Never names, emails, real budgets or anything typed into the calcu
 4. **Authentication → Users → Add user**: your own email + a strong password. This is the only account that can read results.
 
 ## 2. Publish the security rules
-1. Open `firestore.rules` from this repo and replace `OWNER_EMAIL` with the email from step 1.4.
+1. Open `firestore.rules` from this repo and replace `OWNER_UID` with the owner's **User UID**
+   (Authentication → Users → the "User UID" column, next to the email from step 1.4).
 2. Firebase console → **Firestore → Rules** → paste the whole file → **Publish**.
 
 These rules let anyone *add* a well-formed result but never read, change or delete one.

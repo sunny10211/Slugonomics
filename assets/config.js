@@ -17,6 +17,7 @@ window.SLUGO_CONFIG = {
 
   // On Hold live characters (AI). Empty = scripted characters, nothing sent.
   // After deploying workers/on-hold (see its README), paste its address, e.g.
-  // "https://on-hold.your-name.workers.dev". Update the Privacy Policy first.
+  // "https://on-hold.your-name.workers.dev". Update the Privacy Policy first, and add
+  // that exact address to connect-src in on-hold.html's Content-Security-Policy.
   onHoldEndpoint: ""
 };
