@@ -5,7 +5,7 @@
    - dates:     deadlines and events. `d` = date, optional `e` = end date for a range. Past items hide themselves.
    Every item needs en, es, ko and zh text and an official link in `u`. */
 window.CAMPUS_UPDATES={
- updated:'2026-12-23',
+ updated:'2026-12-24',
  reminders:[
   {id:'winter-aid',from:'2026-12-17',until:'2026-12-31',
    t:{en:'Winter financial aid goes to student accounts on Dec 28. Check MyUCSC after that day: aid pays your charges first, and any extra comes to you as a refund. If something looks wrong, contact Financial Aid before campus closes on Dec 24.',
@@ -13,12 +13,12 @@ window.CAMPUS_UPDATES={
       ko:'겨울 학기 재정 지원금은 12월 28일에 학생 계정으로 지급돼요. 그날 이후 MyUCSC를 확인하세요. 지원금은 먼저 청구액에 쓰이고, 남는 금액은 환급금으로 받아요. 이상한 점이 있으면 캠퍼스가 문을 닫는 12월 24일 전에 Financial Aid에 연락하세요.',
       zh:'冬季学期助学金将于 12 月 28 日发放到学生账户。请在那天之后查看 MyUCSC：助学金先用于支付你的费用，剩余部分会作为退款发给你。如有问题，请在 12 月 24 日校园关闭前联系 Financial Aid。'},
    u:'https://financialaid.ucsc.edu/managing-aid/disbursement-refunds/'},
-  {id:'break-closure',from:'2026-11-29',until:'2026-12-23',
-   t:{en:'Campus offices close for winter break from Dec 24 through Jan 3. Sort out aid, billing and housing questions before Dec 23. CAPS still answers 24/7 at (831) 459-2628.',
-      es:'Las oficinas del campus cierran por las vacaciones de invierno del 24 de diciembre al 3 de enero. Resuelve tus dudas de ayuda, facturas y vivienda antes del 23 de diciembre. CAPS sigue contestando las 24 horas al (831) 459-2628.',
-      ko:'캠퍼스 사무실은 겨울방학 동안 12월 24일부터 1월 3일까지 문을 닫아요. 재정 지원, 고지서, 주거 관련 문의는 12월 23일 전에 해결하세요. CAPS는 (831) 459-2628에서 24시간 전화를 받아요.',
-      zh:'校园办公室在寒假期间（12 月 24 日至 1 月 3 日）关闭。请在 12 月 23 日前处理好资助、账单和住房问题。CAPS 仍 24 小时接听：(831) 459-2628。'},
-   u:'https://news.ucsc.edu/2026/10/winter-curtailment-2026-2027/'},
+  {id:'break-caps',from:'2026-12-24',until:'2027-01-03',
+   t:{en:'Campus offices are closed until Jan 4, but CAPS still answers 24/7 at (831) 459-2628. After hours, press 3 to reach a crisis counselor. In a life-threatening emergency, call 911.',
+      es:'Las oficinas del campus están cerradas hasta el 4 de enero, pero CAPS sigue contestando las 24 horas al (831) 459-2628. Fuera del horario de oficina, marca 3 para hablar con un consejero de crisis. En una emergencia que ponga en riesgo la vida, llama al 911.',
+      ko:'캠퍼스 사무실은 1월 4일까지 문을 닫지만, CAPS는 (831) 459-2628에서 24시간 전화를 받아요. 업무 시간 외에는 3번을 누르면 위기 상담사와 연결돼요. 생명이 위급한 상황이면 911에 전화하세요.',
+      zh:'校园办公室关闭至 1 月 4 日，但 CAPS 仍 24 小时接听：(831) 459-2628。非工作时间请按 3 联系危机咨询师。如遇危及生命的紧急情况，请拨打 911。'},
+   u:'https://caps.ucsc.edu/get-help/'},
   {id:'fafsa-open',from:'2026-11-29',until:'2027-03-02',
    t:{en:'The 2027–28 FAFSA and California Dream Act Application are open now. Filing early is the easiest way to protect your Cal Grant.',
       es:'La FAFSA y la Solicitud del California Dream Act para 2027–28 ya están abiertas. Presentarlas temprano es la forma más fácil de proteger tu Cal Grant.',
